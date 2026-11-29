@@ -74,6 +74,7 @@ jobs:
           npm run test:igpsport
           npm run test:shared-files
           npm run test:import-source
+          npm run test:icon-font
 
       - name: Run RSpec
         run: bundle exec rspec

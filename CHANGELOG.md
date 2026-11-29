@@ -10,6 +10,18 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.10.4] - 2026-11-29
+
+### Fixed
+
+- Icons show again. `@tabler/icons-webfont` 3.53.0 splits its font into
+  fifty chunks by default, while `bin/sync-icon-fonts` copies the single file,
+  so 0.10.3 requested fonts it did not serve and drew every icon as an empty
+  box. The split is turned off (`$ti-font-split: false`), and a Node test run
+  by CI (`npm run test:icon-font`) now fails when the compiled stylesheet asks
+  for an icon font that `public/fonts/tabler` does not hold
+  ([DESIGN.md](docs/dev/DESIGN.md) §5).
+
 ## [0.10.3] - 2026-11-29
 
 ### Added

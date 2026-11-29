@@ -136,6 +136,7 @@ dip npm run test:route-renderer
 dip npm run test:igpsport
 dip npm run test:shared-files
 dip npm run test:import-source
+dip npm run test:icon-font
 dip docs_build
 ```
 
