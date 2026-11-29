@@ -77,11 +77,15 @@ export default class extends Controller {
   }
 
   // A page-level form replaces the whole page; a Turbo Frame submission only
-  // swaps its frame and leaves the rest of the page, and its entries, alone.
+  // swaps its frame and leaves the rest of the page, and its entries, alone. A
+  // frame that targets `_top` (the connected-services card) is page-level all
+  // the same: its form submission replaces the page, so it must not be taken
+  // for entries a redirect is about to drop.
   #pageLevel(form) {
     const explicit = form.getAttribute("data-turbo-frame");
     if (explicit) return explicit === "_top";
-    return form.closest("turbo-frame") === null;
+    const frame = form.closest("turbo-frame");
+    return frame === null || frame.getAttribute("target") === "_top";
   }
 
   #dirtyForms() {
