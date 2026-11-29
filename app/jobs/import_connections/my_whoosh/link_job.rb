@@ -4,12 +4,12 @@ module ImportConnections
   module MyWhoosh
     # Signs in to MyWhoosh's web API once with the password a pending link
     # holds (docs/dev/REMOTE-IMPORTS.md) and keeps only the access token, the
-    # device id and the player id. MyWhoosh approves a new device by e-mail
+    # device id and the WhooshId. MyWhoosh approves a new device by e-mail
     # (release 6.3) before it answers with a token: that branch returns the
-    # connection to its previous state with a message naming the address to
-    # approve, and the owner submits the password again, which proves the
-    # password once more. The password is wiped before the request and never
-    # kept. Never retried.
+    # connection to its previous state with a message asking for the approval,
+    # and the owner submits the password again, which proves the password once
+    # more. The password is wiped before the request and never kept. Never
+    # retried.
     class LinkJob < ApplicationJob
       queue_as :remote_imports
 
@@ -46,8 +46,8 @@ module ImportConnections
 
         tokens = @session.sign_in(email:, password:, device_id:)
         finish(tokens, email)
-      rescue Allure::MyWhoosh::Error::DeviceApproval
-        await_approval(email)
+      rescue Allure::MyWhoosh::Error::DeviceApproval => error
+        await_approval(device_id: error.payload.to_h["DeviceId"].to_s.presence || device_id)
       rescue Allure::MyWhoosh::Error => error
         @connection.with_lock { @linking.reset!(REASONS.fetch(error.class, "unavailable")) }
       rescue StandardError => error
@@ -56,14 +56,15 @@ module ImportConnections
       end
 
       # The account is right but the device is not trusted yet: MyWhoosh mailed
-      # a link. The connection returns to its previous state with the message
-      # and keeps the device id, so the member approves the device and submits
-      # the password again.
-      def await_approval(email)
+      # a link. The connection returns to its previous state with the message,
+      # and keeps the device id the answer names, so the member approves that
+      # device and submits the password again.
+      def await_approval(device_id:)
         @connection.with_lock do
           @linking.reset!(nil)
           @connection.update!(
-            last_sync_error: I18n.t("settings.connections.my_whoosh.errors.device_approval", email:)
+            credentials: @connection.credentials.to_h.merge("device_id" => device_id),
+            last_sync_error: I18n.t("settings.connections.my_whoosh.errors.device_approval")
           )
         end
       end

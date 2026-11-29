@@ -4351,7 +4351,7 @@ en:
           rate_limited: "MyWhoosh limits sign-ins: try again later."
           unavailable: MyWhoosh is not responding. Try again later.
           expired_attempt: Signing in took too long and was cancelled. Start again.
-          device_approval: "MyWhoosh asks you to approve this device: open the e-mail sent to %{email}, approve the device, then reconnect below."
+          device_approval: "MyWhoosh asks you to approve this device: open the approval e-mail it sent to your account, approve the device, then reconnect below."
     elevation:
       title: Elevation
       pretitle: Settings

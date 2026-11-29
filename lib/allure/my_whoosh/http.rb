@@ -16,10 +16,10 @@ module Allure
     #
     # Only HTTPS is spoken, redirects are never followed, every JSON body is
     # bounded, and requests are spaced by `min_interval`. The pre-signed URL is
-    # checked before it is fetched: HTTPS, no user information, no unusual
-    # port, and no literal address in a private range, so a hostile answer can
-    # never turn the download into a request to this instance's network.
-    # Framework independent.
+    # checked before it is fetched: HTTPS, no user information, the default
+    # port, and an Amazon S3 host, so a hostile answer can never turn the
+    # download into a request to another host, this instance's network
+    # included. Framework independent.
     class Http
       LOGIN_HOST = "services.mywhoosh.com"
       LOGIN_BASE_URL = "https://#{LOGIN_HOST}".freeze
@@ -47,10 +47,9 @@ module Allure
         Net::HTTPBadResponse, Net::ProtocolError, EOFError
       ].freeze
 
-      # Hosts a mobile client may be sent to: a literal IP is never one, and a
-      # single-label name (a Compose service, a machine name) neither.
-      PRIVATE_HOST_PATTERN = /\A(?:localhost|.*\.local|.*\.internal)\z/i
-      PRIVATE_ADDRESS_PATTERN = /\A(?:0\.|10\.|127\.|169\.254\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|\[?::1\]?|\[?f[cd])/i
+      # The object store a file pointer may name: Amazon S3 in any region, in
+      # the virtual-hosted or the path style. A literal address matches none.
+      OBJECT_STORE_HOST = /\A(?:[a-z0-9][a-z0-9.-]*\.)?s3(?:[.-][a-z0-9-]+)?\.amazonaws\.com\z/
 
       attr_reader :user_agent
 
@@ -98,11 +97,11 @@ module Allure
         raise ArgumentError, "the file pointer uses port #{uri.port}" unless uri.port == URI::HTTPS::DEFAULT_PORT
 
         host = uri.host.to_s.downcase
-        if host.empty? || PRIVATE_HOST_PATTERN.match?(host) || PRIVATE_ADDRESS_PATTERN.match?(host)
-          raise ArgumentError, "the file pointer names a private host"
-        end
+        raise ArgumentError, "host #{host} is not an object store" unless OBJECT_STORE_HOST.match?(host)
 
         uri
+      rescue URI::Error
+        raise ArgumentError, "the file pointer is not a URL"
       end
 
       def perform(request, uri, headers, sink: nil, max_bytes: MAX_BODY_BYTES)

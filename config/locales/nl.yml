@@ -4387,7 +4387,7 @@ nl:
           rate_limited: "MyWhoosh beperkt het aantal aanmeldingen: probeer het later opnieuw."
           unavailable: MyWhoosh antwoordt niet. Probeer het later opnieuw.
           expired_attempt: Het aanmelden duurde te lang en is geannuleerd. Begin opnieuw.
-          device_approval: "MyWhoosh vraagt dit apparaat goed te keuren: open de e-mail aan %{email}, keur het apparaat goed en koppel hier daarna opnieuw."
+          device_approval: "MyWhoosh vraagt dit apparaat goed te keuren: open de goedkeuringsmail die naar je account is gestuurd, keur het apparaat goed en koppel hier daarna opnieuw."
     elevation:
       title: Hoogte
       pretitle: Instellingen

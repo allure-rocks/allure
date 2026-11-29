@@ -16,7 +16,7 @@ module Allure
     # every metric, the 3D vertical term, and the serialized points all read
     # that same profile. Consumers downstream re-use the stored points as-is.
     class Analyzer
-      VERSION = 16
+      VERSION = 15
       POINT_SPEED_WINDOW_SECONDS = 5.0
 
       Interval = Data.define(:distance, :duration, :speed)

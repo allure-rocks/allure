@@ -38,9 +38,9 @@ module ImportConnections
           region: ImportConnection::REGIONS.include?(region.to_s) ? region.to_s : "com",
           pending_expires_at: ImportConnection::PENDING_LIFETIME.from_now,
           last_sync_error: nil,
-          # What the attempt needs, on top of what the row already keeps: the
-          # device id MyWhoosh approved survives a second submission.
-          credentials: @connection.credentials.to_h.except(*PENDING_KEYS).merge(
+          # MyWhoosh approves a device, not an attempt: its device id is the one
+          # secret that outlives the previous attempt.
+          credentials: @connection.credentials.to_h.slice("device_id").merge(
             "pending_email" => email.to_s.strip,
             "pending_password" => password.to_s,
             "return_status" => @connection.status

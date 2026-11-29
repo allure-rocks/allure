@@ -68,6 +68,13 @@ recorded-distance calibration (§7, §7.1); the MyWhoosh files measured so far
 carry none, and their drawn length matched the listed distance within 0.2 %,
 so the calibration stays fail-closed and changes nothing.
 
+The entry bumps no generation marker, although §6 asks for one when a provider
+changes: its source name and its sport are the ones the file already gives (the
+parser reads the catalogue first and the device table second, and both name
+MyWhoosh), and its track changes only for a teleport or for a file with a lap
+distance. None of the MyWhoosh files measured so far shows a teleport, and
+activities imported earlier keep the track they were drawn with.
+
 ## 2. World map images
 
 A virtual world's recorded positions are fictional, so the ordinary basemap

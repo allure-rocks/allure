@@ -4158,7 +4158,7 @@ connected card. Persistent and non-dismissible
 ([REMOTE-IMPORTS.md](REMOTE-IMPORTS.md)). Without equipment, the unlink checkbox
 of §19.24 names the workouts only. MyWhoosh approves a new device by e-mail
 before it issues a token: the card says so, and a refused attempt shows the
-message naming the address to approve, with the form again below it — the
+message asking for the approval e-mail, with the form again below it — the
 member approves the device, then submits the password again. The access token
 lasts about fifteen days and is not refreshable, so the connected card's
 « Connexion valable jusqu'au » shows its end and the copy says the password is

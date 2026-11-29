@@ -4387,7 +4387,7 @@ de:
           rate_limited: "MyWhoosh begrenzt die Anmeldungen: Versuche es später erneut."
           unavailable: MyWhoosh antwortet nicht. Versuche es später erneut.
           expired_attempt: Die Anmeldung hat zu lange gedauert und wurde abgebrochen. Beginne erneut.
-          device_approval: "MyWhoosh bittet um Bestätigung dieses Geräts: Öffne die E-Mail an %{email}, bestätige das Gerät und verbinde dich danach hier erneut."
+          device_approval: "MyWhoosh bittet um Bestätigung dieses Geräts: Öffne die Bestätigungs-E-Mail, die an dein Konto gesendet wurde, bestätige das Gerät und verbinde dich danach hier erneut."
     elevation:
       title: Höhe
       pretitle: Einstellungen

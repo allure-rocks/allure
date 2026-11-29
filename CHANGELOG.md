@@ -15,12 +15,11 @@ The developer contracts are published under `docs/dev/`; see
 - A MyWhoosh activity is recognised as a virtual one: a teleport is split
   instead of drawn across the map, and its drawn positions are fitted to the
   distance the trainer recorded whenever the file carries one, as for EXR and
-  Zwift. MyWhoosh re-creates real places
-  loosely and moves them between builds, so no world is catalogued and the
-  ordinary basemap stays rather than naming a place the athlete never visited
-  ([VIRTUAL-PLATFORMS.md](docs/dev/VIRTUAL-PLATFORMS.md) §1). Existing
-  activities are re-read by the rebuild sweep; the analysis version is 16 and
-  the import-detection version is 4.
+  Zwift. MyWhoosh re-creates real places loosely and moves them between builds,
+  so no world is catalogued and the ordinary basemap stays rather than naming a
+  place the athlete never visited
+  ([VIRTUAL-PLATFORMS.md](docs/dev/VIRTUAL-PLATFORMS.md) §1). Activities
+  imported earlier keep the track they were drawn with.
 - MyWhoosh joins the connected services
   ([REMOTE-IMPORTS.md](docs/dev/REMOTE-IMPORTS.md)), off unless the operator
   sets `MY_WHOOSH_IMPORT_ENABLED`. MyWhoosh publishes no API: the connection

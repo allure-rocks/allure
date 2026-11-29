@@ -4388,7 +4388,7 @@ fr:
           rate_limited: "MyWhoosh limite le nombre de connexions : réessayez plus tard."
           unavailable: MyWhoosh ne répond pas. Réessayez plus tard.
           expired_attempt: La connexion a pris trop de temps et a été annulée. Recommencez.
-          device_approval: "MyWhoosh demande d'approuver cet appareil : ouvrez l'e-mail envoyé à %{email}, approuvez l'appareil, puis reconnectez-vous ci-dessous."
+          device_approval: "MyWhoosh demande d'approuver cet appareil : ouvrez l'e-mail d'approbation envoyé à votre compte, approuvez l'appareil, puis reconnectez-vous ci-dessous."
     elevation:
       title: Altitudes
       pretitle: Paramètres

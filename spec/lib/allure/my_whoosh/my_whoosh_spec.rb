@@ -206,7 +206,7 @@ RSpec.describe "Allure::MyWhoosh" do
     end
 
     it "downloads the original file through the pre-signed URL" do
-      signed = "https://files.example.test/activity.fit?X-Amz-Signature=abc"
+      signed = "https://mywhoosh-activities.s3.eu-west-1.amazonaws.com/activity.fit?X-Amz-Signature=abc"
       pointer = stub_request(:post, download_url)
         .with(body: { "fileId" => "file-one" })
         .to_return(body: JSON.generate("data" => signed))
@@ -228,16 +228,39 @@ RSpec.describe "Allure::MyWhoosh" do
         .to raise_error(Allure::MyWhoosh::Error::NotFound)
     end
 
-    it "refuses a file pointer that names a private host" do
-      stub_request(:post, download_url)
-        .to_return(body: JSON.generate("data" => "https://127.0.0.1/activity.fit"))
+    it "refuses a file pointer outside the object store" do
+      [
+        "https://127.0.0.1/activity.fit",
+        "https://169.254.169.254/latest/meta-data/",
+        "https://files.example.test/activity.fit",
+        "https://mywhoosh.s3.amazonaws.com.attacker.test/activity.fit",
+        "https://user@mywhoosh.s3.amazonaws.com/activity.fit",
+        "https://[bad/activity.fit"
+      ].each do |pointer|
+        stub_request(:post, download_url).to_return(body: JSON.generate("data" => pointer))
 
-      expect { client.download_activity_file("file-one", io: StringIO.new) }
-        .to raise_error(Allure::MyWhoosh::Error::NotFound)
+        expect { client.download_activity_file("file-one", io: StringIO.new) }
+          .to raise_error(Allure::MyWhoosh::Error::NotFound), pointer
+      end
+    end
+
+    it "reads the object store in either addressing style" do
+      [
+        "https://s3.eu-west-1.amazonaws.com/mywhoosh-activities/activity.fit",
+        "https://mywhoosh-activities.s3.amazonaws.com/activity.fit"
+      ].each do |signed|
+        stub_request(:post, download_url).to_return(body: JSON.generate("data" => signed))
+        stub_request(:get, signed).to_return(body: fit_bytes)
+        io = StringIO.new(+"", "w+b")
+
+        client.download_activity_file("file-one", io:)
+
+        expect(io.string).to eq(fit_bytes)
+      end
     end
 
     it "refuses a download that is not a FIT file" do
-      signed = "https://files.example.test/activity.fit"
+      signed = "https://mywhoosh-activities.s3.amazonaws.com/activity.fit"
       stub_request(:post, download_url).to_return(body: JSON.generate("data" => signed))
       stub_request(:get, signed).to_return(body: "<html>nope</html>")
 

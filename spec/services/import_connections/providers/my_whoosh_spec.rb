@@ -16,7 +16,7 @@ RSpec.describe ImportConnections::Providers::MyWhoosh do
                                                        "whoosh_id" => "whoosh-1" })
   end
   let(:fit) { "\x0E\x10\x00\x00\x00\x00\x00\x00.FIT".b + ("\x00".b * 20) }
-  let(:signed_url) { "https://files.example.test/activity.fit?X-Amz-Signature=abc" }
+  let(:signed_url) { "https://mywhoosh-activities.s3.eu-west-1.amazonaws.com/activity.fit?X-Amz-Signature=abc" }
   let(:row) do
     {
       "id" => "6b04a062ce0ddf62c2e2b834", "title" => "MyWhoosh - Amazonia",

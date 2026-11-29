@@ -80,9 +80,28 @@ RSpec.describe ImportConnections::MyWhoosh::LinkJob do
       status: "unlinked", credentials: hash_including("device_id" => anything)
     )
     expect(connection.last_sync_error).to eq(
-      I18n.t("settings.connections.my_whoosh.errors.device_approval", email: "rider@example.test",
-                                                                     locale: user.locale)
+      I18n.t("settings.connections.my_whoosh.errors.device_approval", locale: user.locale)
     )
+  end
+
+  it "keeps the device id the approval answer names, and submits that one next time" do
+    allow(session).to receive(:sign_in)
+      .with(email: "rider@example.test", password: "secret-pass", device_id: anything)
+      .and_raise(Allure::MyWhoosh::Error::DeviceApproval.new("Device trust verification required.",
+                                                             payload: { "DeviceId" => "device-named" }))
+
+    run
+
+    expect(connection.reload.credential(:device_id)).to eq("device-named")
+
+    ImportConnections::Linking.new(connection).start!(email: "rider@example.test", password: "secret-pass")
+    allow(session).to receive(:sign_in)
+      .with(email: "rider@example.test", password: "secret-pass", device_id: "device-named")
+      .and_return(tokens)
+
+    run
+
+    expect(connection.reload.status).to eq("linked")
   end
 
   {
