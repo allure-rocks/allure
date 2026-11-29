@@ -121,6 +121,7 @@ x-rails: &rails
     EXR_IMPORT_ENABLED: ${EXR_IMPORT_ENABLED:-}
     WITHINGS_IMPORT_ENABLED: ${WITHINGS_IMPORT_ENABLED:-}
     ZWIFT_IMPORT_ENABLED: ${ZWIFT_IMPORT_ENABLED:-}
+    MY_WHOOSH_IMPORT_ENABLED: ${MY_WHOOSH_IMPORT_ENABLED:-}
   volumes:
     # Rails.root is the image's WORKDIR (/rails), and Active Storage writes to
     # its storage/ directory; the three application containers share it.

@@ -1,0 +1,29 @@
+# frozen_string_literal: true
+
+# docs/dev/REMOTE-IMPORTS.md: MyWhoosh joins the remote providers. The
+# provider of a connection and the source of a batch are checked lists in the
+# database.
+class AdmitMyWhooshImportSource < ActiveRecord::Migration[8.1]
+  PROVIDERS = "'garmin_connect', 'exr', 'withings', 'zwift'"
+  SOURCES = "'file', 'strava_archive', 'garmin_connect', 'exr', 'withings', 'zwift'"
+
+  def up
+    remove_check_constraint :import_connections, name: "import_connections_provider"
+    add_check_constraint :import_connections, "provider IN (#{PROVIDERS}, 'my_whoosh')",
+                         name: "import_connections_provider"
+
+    remove_check_constraint :workout_import_batches, name: "workout_import_batches_source"
+    add_check_constraint :workout_import_batches, "source IN (#{SOURCES}, 'my_whoosh')",
+                         name: "workout_import_batches_source"
+  end
+
+  def down
+    remove_check_constraint :workout_import_batches, name: "workout_import_batches_source"
+    add_check_constraint :workout_import_batches, "source IN (#{SOURCES})",
+                         name: "workout_import_batches_source"
+
+    remove_check_constraint :import_connections, name: "import_connections_provider"
+    add_check_constraint :import_connections, "provider IN (#{PROVIDERS})",
+                         name: "import_connections_provider"
+  end
+end

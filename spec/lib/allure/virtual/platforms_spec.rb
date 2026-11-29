@@ -85,6 +85,30 @@ RSpec.describe Allure::Virtual::Platforms do
     end
   end
 
+  describe "the MyWhoosh catalogue" do
+    it "names the platform from its manufacturer, whatever product number the build wrote" do
+      expect(described_class.creator_for(manufacturer: 331, product: 3570)).to eq("MyWhoosh")
+      expect(described_class.creator_for(manufacturer: 331)).to eq("MyWhoosh")
+      expect(described_class.creator_for(manufacturer: 331, product: 12_345)).to eq("MyWhoosh")
+      expect(described_class.for_creator("MyWhoosh")&.key).to eq("my_whoosh")
+    end
+
+    it "has no sport fallback: the FIT sub-sport names the virtual sport" do
+      expect(described_class.fetch("my_whoosh").sport_slug).to be_nil
+    end
+
+    it "catalogues no world and leaves its positions on the ordinary basemap" do
+      # The January 2026 sample starts near Bruges: MyWhoosh places its
+      # re-created worlds near the real places they name, with an offset that
+      # moves between releases, so no anchor is claimed (VIRTUAL-PLATFORMS.md).
+      my_whoosh = described_class.fetch("my_whoosh")
+
+      expect(my_whoosh.venues).to be_empty
+      expect(my_whoosh.venue_at(longitude: 3.2177, latitude: 51.1883)).to be_nil
+      expect(described_class.basemap_at(longitude: 3.2177, latitude: 51.1883, public_root: @public_root)).to be_nil
+    end
+  end
+
   describe "the Zwift catalogue" do
     it "names the platform from either manufacturer it writes" do
       expect(described_class.creator_for(manufacturer: 144, product: 0)).to eq("Zwift")

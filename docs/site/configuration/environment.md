@@ -219,6 +219,7 @@ Each source appears to members only while its flag is on. See
 | `EXR_IMPORT_ENABLED` | `false` | env file | Lets members link an EXR (virtual rowing) account and import from it. The integration is unofficial and may stop working. |
 | `WITHINGS_IMPORT_ENABLED` | `false` | env file | Lets members link a Withings (connected watches) account and import from it. The integration is unofficial and may stop working; only a day-long session is kept, never the password. |
 | `ZWIFT_IMPORT_ENABLED` | `false` | env file | Lets members link a Zwift (virtual cycling and running) account and import from it. The integration is unofficial and may stop working; only an eight-day refresh token is kept, never the password. |
+| `MY_WHOOSH_IMPORT_ENABLED` | `false` | env file | Lets members link a MyWhoosh (virtual cycling) account and import from it. The integration is unofficial and may stop working; only a fifteen-day access token is kept, never the password. A new device must first be approved by e-mail. |
 
 ## Push notifications
 

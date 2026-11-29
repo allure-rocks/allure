@@ -15,7 +15,8 @@ module ImportConnections
       "garmin_connect" => "ImportConnections::GarminConnect::LinkJob",
       "exr" => "ImportConnections::Exr::LinkJob",
       "withings" => "ImportConnections::Withings::LinkJob",
-      "zwift" => "ImportConnections::Zwift::LinkJob"
+      "zwift" => "ImportConnections::Zwift::LinkJob",
+      "my_whoosh" => "ImportConnections::MyWhoosh::LinkJob"
     }.freeze
 
     def self.supported?(provider) = LINK_JOBS.key?(provider.to_s)
@@ -37,11 +38,13 @@ module ImportConnections
           region: ImportConnection::REGIONS.include?(region.to_s) ? region.to_s : "com",
           pending_expires_at: ImportConnection::PENDING_LIFETIME.from_now,
           last_sync_error: nil,
-          credentials: {
+          # MyWhoosh approves a device, not an attempt: its device id is the one
+          # secret that outlives the previous attempt.
+          credentials: @connection.credentials.to_h.slice("device_id").merge(
             "pending_email" => email.to_s.strip,
             "pending_password" => password.to_s,
             "return_status" => @connection.status
-          }
+          )
         )
       end
       link_job.perform_later(@connection)

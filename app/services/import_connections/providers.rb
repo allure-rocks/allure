@@ -19,7 +19,8 @@ module ImportConnections
       "garmin_connect" => "ImportConnections::Providers::GarminConnect",
       "exr" => "ImportConnections::Providers::Exr",
       "withings" => "ImportConnections::Providers::Withings",
-      "zwift" => "ImportConnections::Providers::Zwift"
+      "zwift" => "ImportConnections::Providers::Zwift",
+      "my_whoosh" => "ImportConnections::Providers::MyWhoosh"
     }.freeze
 
     # What a provider offers beyond listing and fetching: gear to retrieve, a
@@ -31,7 +32,8 @@ module ImportConnections
       "garmin_connect" => %i[equipment fallback_sport],
       "exr" => %i[session_expiry],
       "withings" => %i[fallback_sport session_expiry route_filter],
-      "zwift" => %i[session_expiry]
+      "zwift" => %i[session_expiry],
+      "my_whoosh" => %i[session_expiry]
     }.freeze
 
     module_function

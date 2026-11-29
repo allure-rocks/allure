@@ -1197,6 +1197,7 @@ nl:
         exr: EXR
         withings: Withings
         zwift: Zwift
+        my_whoosh: MyWhoosh
       maps:
         label: Kaarten
         what: "Je browser laadt kaarttegels, en routeafbeeldingen worden getekend, via:"
@@ -3023,6 +3024,8 @@ nl:
           label: Withings
         zwift:
           label: Zwift
+        my_whoosh:
+          label: MyWhoosh
         manual:
           label: Handmatige invoer
         igpsport_device:
@@ -4366,6 +4369,25 @@ nl:
           rate_limited: "Zwift beperkt het aantal aanmeldingen: probeer het later opnieuw."
           unavailable: Zwift antwoordt niet. Probeer het later opnieuw.
           expired_attempt: Het aanmelden duurde te lang en is geannuleerd. Begin opnieuw.
+      my_whoosh:
+        email: MyWhoosh-e-mailadres
+        password: MyWhoosh-wachtwoord
+        link_hint: Het aanmelden gebeurt op de achtergrond en duurt een paar seconden. Een onbekend apparaat moet eerst per e-mail worden goedgekeurd.
+        link: MyWhoosh koppelen
+        relink: MyWhoosh opnieuw koppelen
+        resume: Opnieuw koppelen en doorgaan
+        pending_entries:
+          one: "%{count} wachtende activiteit gaat verder na het opnieuw koppelen."
+          other: "%{count} wachtende activiteiten gaan verder na het opnieuw koppelen."
+        signing_in: Aanmelden bij MyWhoosh…
+        description: Importeer je MyWhoosh-activiteiten met hun originele bestand en hun metingen.
+        privacy: "MyWhoosh biedt geen openbare API: deze verbinding gebruikt je MyWhoosh-account en kan op elk moment stoppen met werken. Je wachtwoord wordt één keer gebruikt om de verbinding tot stand te brengen: het wordt versleuteld bewaard zolang de taak loopt (hoogstens een paar minuten) en daarna verwijderd. Een onbekend apparaat moet eerst door het account per e-mail worden goedgekeurd. Alleen het toegangstoken wordt versleuteld bewaard, en het verloopt na vijftien dagen; dan voer je je wachtwoord opnieuw in. Geïmporteerde activiteiten blijven privé tot je ze publiceert."
+        errors:
+          invalid_credentials: MyWhoosh heeft het e-mailadres of het wachtwoord geweigerd.
+          rate_limited: "MyWhoosh beperkt het aantal aanmeldingen: probeer het later opnieuw."
+          unavailable: MyWhoosh antwoordt niet. Probeer het later opnieuw.
+          expired_attempt: Het aanmelden duurde te lang en is geannuleerd. Begin opnieuw.
+          device_approval: "MyWhoosh vraagt dit apparaat goed te keuren: open de goedkeuringsmail die naar je account is gestuurd, keur het apparaat goed en koppel hier daarna opnieuw."
     elevation:
       title: Hoogte
       pretitle: Instellingen

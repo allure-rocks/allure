@@ -8,7 +8,7 @@ apply; the operator documentation carries the warning and the variables.
 ## 1. Scope and vocabulary
 
 - **Remote import source** — an external service a member links to this
-  instance: Garmin Connect, EXR, Withings or Zwift.
+  instance: Garmin Connect, EXR, Withings, Zwift or MyWhoosh.
 - **Connection** — one `ImportConnection` per account and provider, stable
   across re-links.
 - **Remote batch** — one listing of a date range, imported entry by entry.
@@ -24,8 +24,8 @@ connection.
 ## 2. Registry and operator gate
 
 `Allure::ImportSources` is the registry. Each remote provider is a key:
-`GARMIN_CONNECT`, `EXR`, `WITHINGS`, `ZWIFT`. A provider is offered only while
-its variable is set:
+`GARMIN_CONNECT`, `EXR`, `WITHINGS`, `ZWIFT`, `MY_WHOOSH`. A provider is offered
+only while its variable is set:
 
 | Provider | Variable |
 |---|---|
@@ -33,8 +33,9 @@ its variable is set:
 | EXR | `EXR_IMPORT_ENABLED` |
 | Withings | `WITHINGS_IMPORT_ENABLED` |
 | Zwift | `ZWIFT_IMPORT_ENABLED` |
+| MyWhoosh | `MY_WHOOSH_IMPORT_ENABLED` |
 
-All four default to off. The operator documentation lists them, the operator
+All five default to off. The operator documentation lists them, the operator
 warning and the credential handling; `.env.example` and the production example
 document the keys. The application never enables a provider at runtime.
 
@@ -48,7 +49,7 @@ the admin panels.
 | Column | Meaning |
 |---|---|
 | `user_id` | owner |
-| `provider` | `garmin_connect`, `exr`, `withings` or `zwift` |
+| `provider` | `garmin_connect`, `exr`, `withings`, `zwift` or `my_whoosh` |
 | `status` | `pending`, `linked`, `expired`, `revoked` |
 | `credentials` | encrypted JSON; provider-specific, never rendered, never a job argument |
 | `token_expires_at` | when the current session or token ends |
@@ -67,11 +68,11 @@ credential or the external account's name.
 ### 3.2 Batches and entries
 
 `workout_import_batches.source` accepts `file`, `strava_archive`,
-`garmin_connect`, `exr`, `withings` and `zwift`. A remote batch carries its
-`trigger` (`manual` or `scheduled`), the requested `range_from`/`range_to`, a
-`paused_until` for a quota pause, and `discovered_at`. Its entries are the
-ordinary import entries; an entry the provider cannot import ends `skipped`
-with a bounded `skip_reason`.
+`garmin_connect`, `exr`, `withings`, `zwift` and `my_whoosh`. A remote batch
+carries its `trigger` (`manual` or `scheduled`), the requested
+`range_from`/`range_to`, a `paused_until` for a quota pause, and
+`discovered_at`. Its entries are the ordinary import entries; an entry the
+provider cannot import ends `skipped` with a bounded `skip_reason`.
 
 `workouts.import_connection_id` and `workouts.external_id` keep provenance.
 The pair is unique where both are present, so a re-link does not duplicate a
@@ -102,7 +103,8 @@ lists and fetches.
 `ImportConnections::Providers::CAPABILITIES` hides what a provider lacks: EXR
 has no equipment and no fallback sport, Withings declares a sport and imports
 positioned sessions by default, Zwift lists the newest 250 activities and
-excludes the one still in progress.
+excludes the one still in progress, MyWhoosh keeps no refresh token and lists an
+activity only once its file exists and its declared end has settled.
 
 `ImportConnections::Linking` holds the request side shared by the providers:
 start, code, cancel, stale expiry and the state to return to. A password is
@@ -151,10 +153,28 @@ upload.
 | Garmin Connect | FIT in a ZIP | yes | yes | `com` / `cn` | no | the session token rotates on refresh |
 | EXR | FIT | no | no | — | no | a persistent session credential is kept |
 | Withings | TCX synthesized | no | no | — | yes | positioned sessions by default |
-| Zwift | FIT | no | no | — | no | newest 250 activities; the one in progress is excluded |
+| Zwift | FIT | no | no | — | yes | newest 250 activities; the one in progress is excluded |
+| MyWhoosh | FIT | no | device approval | — | yes | a fifteen-day access token, not refreshable; a new device is approved by e-mail |
 
 The capability set is catalogue data. Adding a provider is one adapter and one
 registry entry, not a new batch job.
+
+MyWhoosh publishes no API. Its sign-in answer carries an access token, a refresh
+token and the WhooshId, but the access token is a JWT with an `exp` claim of
+about fifteen days, and the probe found no endpoint that exchanges the refresh
+token — so the connection keeps the access token, shows its end, and the owner
+reconnects when it passes. A device MyWhoosh has not seen before answers
+`LoginType: 6` (« Device trust verification required ») and mails an approval
+link; the answer names the `DeviceId`, and the approval applies to that device,
+not to the attempt. The link job keeps the device id the answer names (or the
+one it sent) in the connection's credentials and returns to the previous state
+with a message asking for the approval; the owner approves the device from the
+e-mail and submits the password again. The password is spent by each attempt
+and never kept. A listed activity without an `activityFileId` is one MyWhoosh
+is still writing, and the adapter leaves it until a later sync, as it leaves an
+activity whose declared end has not settled. The original FIT carries positions,
+and the platform is catalogued without worlds or map images
+(`VIRTUAL-PLATFORMS.md` §1).
 
 ## 8. UI and copy
 
@@ -163,8 +183,10 @@ registry entry, not a new batch job.
   its own page with the connection, the retrieval, the preferences and the
   unlink action. A link or an unlink refreshes that service alone.
 - The link form asks for the provider's credentials, with the provider's own
-  sentence; a provider with MFA asks for the code. The password is used once
-  and never stored.
+  sentence; a provider with MFA asks for the code, and MyWhoosh's device
+  approval comes back as the connection's warning, asking the member to approve
+  the device from the e-mail MyWhoosh sent, with the form again below it. The
+  password is used once and never stored.
 - The retrieval form offers a date range, a fallback sport and the
   provider's preferences. The import page carries the same panel.
 - The batch page names each entry, its state and its translated skip reason.
@@ -240,7 +262,7 @@ host.
 
 ## 12. Operations
 
-- Environment: the four provider variables, documented in `.env.example` and
+- Environment: the five provider variables, documented in `.env.example` and
   forwarded by `docker-compose.yml`, default off. The production example says
   that these services use sign-ins that may stop working and that the
   provider's terms apply.

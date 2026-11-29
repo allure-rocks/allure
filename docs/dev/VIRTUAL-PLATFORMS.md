@@ -51,6 +51,30 @@ of the 4096 px frame), and the anchor is its centre. Gravel Mountain (world id
 Watopia map includes the north-west archipelago its races start on, and the
 current Paris map includes Montmartre, Parc Monceau and the Madeleine.
 
+MyWhoosh entry: fingerprint `manufacturer: 331` alone — MyWhoosh's own FIT code,
+with a product number that follows the game build (3570 on the January 2026
+sample), so pinning it would break on the next build — aliases `mywhoosh` and
+`my_whoosh`, no sport fallback (the FIT `sub_sport: virtual_activity` already
+detects `cycling_virtual`), and **no world**. MyWhoosh re-creates real places
+loosely and shifts them between releases, so a fixed anchor would name a
+recorded point after a world it no longer belongs to; the ordinary basemap stays
+instead, which is roughly right because a world sits near the real place it
+names. A world is catalogued only once a reference geometry that stays stable
+across releases exists. No map image ships either: MyWhoosh publishes no
+bounds and licenses no artwork for redistribution, so the recognition and the
+image are both withheld rather than guessed (§2, "Selection"). The entry still
+buys the teleport split and, whenever a file carries a lap distance, the
+recorded-distance calibration (§7, §7.1); the MyWhoosh files measured so far
+carry none, and their drawn length matched the listed distance within 0.2 %,
+so the calibration stays fail-closed and changes nothing.
+
+The entry bumps no generation marker, although §6 asks for one when a provider
+changes: its source name and its sport are the ones the file already gives (the
+parser reads the catalogue first and the device table second, and both name
+MyWhoosh), and its track changes only for a teleport or for a file with a lap
+distance. None of the MyWhoosh files measured so far shows a teleport, and
+activities imported earlier keep the track they were drawn with.
+
 ## 2. World map images
 
 A virtual world's recorded positions are fictional, so the ordinary basemap
@@ -307,7 +331,9 @@ body weight, are later contracts.
   entry (both manufacturers, Watopia, Richmond and both Paris circuits, no sport
   fallback, an unnamed point, the world map lookup, an anchor centred on its
   rectangle, a shipped image per world with no orphan file, and each image's
-  proportions matching its rectangle).
+  proportions matching its rectangle). It also proves the MyWhoosh entry (its
+  manufacturer alone whatever product the build wrote, no sport fallback, no
+  world and no world map).
 - `spec/lib/allure/virtual/basemap_spec.rb` proves the rectangle test, the
   MapLibre corner order, the public path, the dark colour and the refusals.
 - `spec/lib/allure/virtual/distance_calibration_spec.rb` proves the doubled,

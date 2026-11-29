@@ -10,7 +10,8 @@ module Allure
         "garmin_connect" => "GARMIN_CONNECT_IMPORT_ENABLED",
         "exr" => "EXR_IMPORT_ENABLED",
         "withings" => "WITHINGS_IMPORT_ENABLED",
-        "zwift" => "ZWIFT_IMPORT_ENABLED"
+        "zwift" => "ZWIFT_IMPORT_ENABLED",
+        "my_whoosh" => "MY_WHOOSH_IMPORT_ENABLED"
       }.freeze
       TRUE_VALUES = %w[1 true yes on].freeze
 

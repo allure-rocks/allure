@@ -28,6 +28,25 @@ module Allure
           ]
         },
         {
+          # MyWhoosh writes manufacturer 331, its own FIT code, and a product
+          # number that follows the game build (3570 on the January 2026
+          # sample), so the fingerprint is the manufacturer alone, like Zwift's.
+          # The FIT `sport`/`sub_sport` pair already names the virtual sport, so
+          # the entry has no fallback.
+          #
+          # No world is catalogued. MyWhoosh re-creates real places loosely and
+          # moves them between releases, so a fixed anchor would rename a
+          # recorded point to a world it no longer belongs to; the ordinary
+          # basemap stays, which is roughly right because the game places its
+          # worlds near the real places they name. Its maps are neither
+          # published nor licensed for redistribution, so no image ships either
+          # (docs/dev/VIRTUAL-PLATFORMS.md).
+          key: "my_whoosh",
+          name: "MyWhoosh",
+          fit_fingerprints: [ { manufacturer: 331 } ],
+          creator_aliases: %w[mywhoosh my_whoosh]
+        },
+        {
           # Zwift writes manufacturer 144 or 260 and no product name, so the
           # fingerprint is the manufacturer alone. The FIT `sport`/`sub_sport`
           # pair (`virtual_activity`) already names the virtual sport, so the

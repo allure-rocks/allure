@@ -9,14 +9,15 @@ automatically. Each source is **off** until you enable it.
 | EXR (virtual rowing) | `EXR_IMPORT_ENABLED=true` | FIT files of rowing sessions. |
 | Withings | `WITHINGS_IMPORT_ENABLED=true` | TCX originals synthesized from the Health Mate series; positioned sessions by default. |
 | Zwift | `ZWIFT_IMPORT_ENABLED=true` | Original FIT files of rides and runs, with their world. |
+| MyWhoosh | `MY_WHOOSH_IMPORT_ENABLED=true` | Original FIT files of rides. |
 
 Members who are moving from Strava can always import the archive Strava sends
 them; it needs no setting. A direct Strava connection is not available.
 
 ::: warning Unofficial integrations
-Neither Garmin, EXR, Withings nor Zwift offers a public API for this. These
-integrations are unofficial and not endorsed by the providers: they can stop
-working whenever a provider changes something, and each provider's terms
+Neither Garmin, EXR, Withings, Zwift nor MyWhoosh offers a public API for this.
+These integrations are unofficial and not endorsed by the providers: they can
+stop working whenever a provider changes something, and each provider's terms
 apply. Review them before enabling a source.
 :::
 
@@ -34,6 +35,12 @@ Members link from the account menu's « Connected services » entry (`/connectio
 - **Zwift:** the password is discarded the same way; only the refresh token
   (eight days, rotated on every refresh) and the athlete id are kept,
   encrypted. Zwift exposes only the newest 250 activities.
+- **MyWhoosh:** the password is discarded the same way. A new device must be
+  approved by e-mail by the account before MyWhoosh issues a token; the member
+  opens that e-mail and submits the password again, because the approval
+  applies to the device, not to the attempt. Only the access token (about
+  fifteen days, not refreshable) and the device id are kept, encrypted; the
+  member reconnects when it ends.
 
 Health data (sleep, heart-rate variability…) is never imported.
 
@@ -67,9 +74,14 @@ allure run --rm -e GARMIN_EMAIL=you@example.org -e GARMIN_PASSWORD='…' \
 
 `exr:probe` with `EXR_EMAIL` and `EXR_PASSWORD` does the same for EXR,
 `withings:probe` with `WITHINGS_EMAIL` and `WITHINGS_PASSWORD` for Withings,
-and `zwift:probe` with `ZWIFT_EMAIL` and `ZWIFT_PASSWORD` for Zwift. In
-development, set those variables inside `dip sh`; `dip rails` does not
+`zwift:probe` with `ZWIFT_EMAIL` and `ZWIFT_PASSWORD` for Zwift, and
+`my_whoosh:probe` with `MY_WHOOSH_EMAIL` and `MY_WHOOSH_PASSWORD` for MyWhoosh.
+In development, set those variables inside `dip sh`; `dip rails` does not
 forward them.
+
+MyWhoosh answers a new device with « Device trust verification required » and
+mails an approval link. Run the probe once, approve the device, then run it
+again with the same `DEVICE_ID` the first run printed.
 
 ## Operator controls
 

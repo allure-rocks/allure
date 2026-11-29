@@ -28,9 +28,10 @@ module Allure
     EXR = Source.new(key: "exr", kind: :remote, icon: "kayak")
     WITHINGS = Source.new(key: "withings", kind: :remote, icon: "device-heart-monitor")
     ZWIFT = Source.new(key: "zwift", kind: :remote, icon: "brand-zwift")
+    MY_WHOOSH = Source.new(key: "my_whoosh", kind: :remote, icon: "bike")
     MANUAL = Source.new(key: "manual", kind: :manual, icon: "pencil")
 
-    ALL = [ FILE, STRAVA_ARCHIVE, IGPSPORT_DEVICE, GARMIN_CONNECT, EXR, WITHINGS, ZWIFT, MANUAL ].freeze
+    ALL = [ FILE, STRAVA_ARCHIVE, IGPSPORT_DEVICE, GARMIN_CONNECT, EXR, WITHINGS, ZWIFT, MY_WHOOSH, MANUAL ].freeze
     KINDS = %i[file device remote archive manual].freeze
 
     module_function
