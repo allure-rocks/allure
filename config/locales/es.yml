@@ -175,6 +175,7 @@ es:
   date:
     formats:
       default: "%d/%m/%Y"
+      long: "%-d de %B de %Y"
       month_year: "%B de %Y"
       day_month: "%-d de %B"
       day_month_year: "%-d de %B de %Y"
