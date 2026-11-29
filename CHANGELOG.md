@@ -26,7 +26,8 @@ The developer contracts are published under `docs/dev/`; see
   keeps a fifteen-day access token and never the password, an unknown device is
   approved by e-mail before MyWhoosh issues it, and the token is not
   refreshable, so the member reconnects when it ends. `bin/rails
-  my_whoosh:probe` checks the sign-in against a real account.
+  my_whoosh:probe` checks the sign-in against a real account. Its connection
+  and its import tab carry MyWhoosh's own rider mark, like EXR and Garmin.
 
 ### Security
 

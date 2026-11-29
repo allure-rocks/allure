@@ -654,8 +654,8 @@ tooltip), `.sport-icon` scales it to the surrounding text.
 
 Import sources are the one place a third-party mark appears: a source with a
 partial under `app/views/import_sources/icons/` (Garmin's delta from Simple
-Icons, EXR's mark from its own favicon, iGPSPORT's pin traced from its app
-icon) shows it, filled in
+Icons, EXR's mark from its own favicon, iGPSPORT's pin and MyWhoosh's rider
+traced from their site icons) shows it, filled in
 `currentColor`, monochrome, beside its name on the service's page, its row in
 the connected-services hub and the import tabs (`import_source_icon_tag`,
 `.import-source-icon`); any other source
