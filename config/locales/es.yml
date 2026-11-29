@@ -1197,6 +1197,7 @@ es:
         exr: EXR
         withings: Withings
         zwift: Zwift
+        my_whoosh: MyWhoosh
       maps:
         label: Mapas
         what: "Tu navegador carga las teselas del mapa, y las imágenes de los recorridos se dibujan, desde:"
@@ -3023,6 +3024,8 @@ es:
           label: Withings
         zwift:
           label: Zwift
+        my_whoosh:
+          label: MyWhoosh
         manual:
           label: Entrada manual
         igpsport_device:
@@ -4366,6 +4369,25 @@ es:
           rate_limited: "Zwift limita las conexiones: inténtalo más tarde."
           unavailable: Zwift no responde. Inténtalo más tarde.
           expired_attempt: La conexión tardó demasiado y se canceló. Vuelve a empezar.
+      my_whoosh:
+        email: Correo electrónico de MyWhoosh
+        password: Contraseña de MyWhoosh
+        link_hint: La conexión se hace en segundo plano y tarda unos segundos. Un dispositivo desconocido debe aprobarse antes por correo electrónico.
+        link: Conectar MyWhoosh
+        relink: Volver a conectar MyWhoosh
+        resume: Volver a conectar y reanudar
+        pending_entries:
+          one: "%{count} actividad pendiente se reanudará tras la reconexión."
+          other: "%{count} actividades pendientes se reanudarán tras la reconexión."
+        signing_in: Conectando con MyWhoosh…
+        description: Importa tus actividades de MyWhoosh con su archivo original y sus medidas.
+        privacy: "MyWhoosh no ofrece una API pública: esta conexión utiliza tu cuenta de MyWhoosh y puede dejar de funcionar en cualquier momento. Tu contraseña se usa una sola vez para establecer la conexión: se conserva cifrada mientras se ejecuta la tarea (como máximo unos minutos) y después se borra. Un dispositivo desconocido debe aprobarse antes por correo electrónico desde la cuenta. Solo se guarda el token de acceso, cifrado, y caduca a los quince días; entonces volverás a introducir tu contraseña. Las actividades importadas siguen siendo privadas hasta que las publiques."
+        errors:
+          invalid_credentials: MyWhoosh ha rechazado el correo electrónico o la contraseña.
+          rate_limited: "MyWhoosh limita las conexiones: inténtalo más tarde."
+          unavailable: MyWhoosh no responde. Inténtalo más tarde.
+          expired_attempt: La conexión tardó demasiado y se canceló. Vuelve a empezar.
+          device_approval: "MyWhoosh pide aprobar este dispositivo: abre el correo enviado a %{email}, aprueba el dispositivo y vuelve a conectarte aquí."
     elevation:
       title: Altitud
       pretitle: Ajustes

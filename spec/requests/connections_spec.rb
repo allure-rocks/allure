@@ -7,6 +7,32 @@ RSpec.describe "Connected services" do
 
   before { sign_in_as(user) }
 
+  describe "the MyWhoosh service" do
+    it "opens its own page with the sign-in form" do
+      with_remote_import_enabled("my_whoosh") do
+        get connection_path("my_whoosh")
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include(ERB::Util.html_escape(I18n.t("settings.connections.my_whoosh.description")))
+        expect(response.body).to include(I18n.t("settings.connections.my_whoosh.link"))
+        expect(response.body).to include(ERB::Util.html_escape(I18n.t("settings.connections.my_whoosh.privacy")))
+      end
+    end
+
+    it "shows the e-mail approval message a refused device leaves" do
+      create(:import_connection, user:, provider: "my_whoosh", status: "unlinked",
+                                 last_sync_error: I18n.t("settings.connections.my_whoosh.errors.device_approval",
+                                                         email: "rider@example.test"))
+
+      with_remote_import_enabled("my_whoosh") do
+        get connection_path("my_whoosh")
+
+        expect(response.body).to include("rider@example.test")
+        expect(response.body).to include(I18n.t("settings.connections.my_whoosh.link"))
+      end
+    end
+  end
+
   describe "the hub" do
     it "lists an enabled provider with its state and opens its own page" do
       with_remote_import_enabled do

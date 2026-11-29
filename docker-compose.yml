@@ -118,6 +118,7 @@ x-app: &app
     EXR_IMPORT_ENABLED: ${EXR_IMPORT_ENABLED:-}
     WITHINGS_IMPORT_ENABLED: ${WITHINGS_IMPORT_ENABLED:-}
     ZWIFT_IMPORT_ENABLED: ${ZWIFT_IMPORT_ENABLED:-}
+    MY_WHOOSH_IMPORT_ENABLED: ${MY_WHOOSH_IMPORT_ENABLED:-}
   volumes:
     # node_modules is deliberately NOT a named volume: it must stay readable on
     # the host for editor tooling, and for reading Tabler's SCSS sources and

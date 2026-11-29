@@ -4150,6 +4150,37 @@ lasts eight days without a sync: the copy says so, and the connected card's
 > newest activities. Imported activities stay private until you publish
 > them."
 
+### 19.23e MyWhoosh — on the MyWhoosh connection card
+
+Placement: the MyWhoosh page of `/connections`, under the sign-in form (e-mail
+and password only; the range is the connected card's retrieval form) and on the
+connected card. Persistent and non-dismissible
+([REMOTE-IMPORTS.md](REMOTE-IMPORTS.md)). Without equipment, the unlink checkbox
+of §19.24 names the workouts only. MyWhoosh approves a new device by e-mail
+before it issues a token: the card says so, and a refused attempt shows the
+message naming the address to approve, with the form again below it — the
+member approves the device, then submits the password again. The access token
+lasts about fifteen days and is not refreshable, so the connected card's
+« Connexion valable jusqu'au » shows its end and the copy says the password is
+asked again then.
+
+> **FR** — « MyWhoosh ne propose pas d'API publique : cette connexion utilise
+> votre compte MyWhoosh et peut cesser de fonctionner à tout moment. Votre mot
+> de passe sert une seule fois à établir la connexion : il est conservé chiffré
+> pendant l'exécution de la tâche (quelques minutes au plus), puis effacé. Un
+> appareil inconnu doit d'abord être approuvé par e-mail depuis votre compte.
+> Seul le jeton d'accès est conservé, chiffré, et il expire après quinze jours ;
+> vous resaisirez alors votre mot de passe. Les activités importées restent
+> privées jusqu'à ce que vous les publiiez. »
+>
+> **EN** — "MyWhoosh offers no public API: this connection uses your MyWhoosh
+> account and may stop working at any time. Your password is used once to
+> establish the connection: it is kept encrypted while the task runs (a few
+> minutes at most), then deleted. An unknown device has to be approved by
+> e-mail by the account first. Only the access token is stored, encrypted, and
+> it expires after fifteen days; you will enter your password again then.
+> Imported activities stay private until you publish them."
+
 ### 19.24 Disconnecting a service — in the unlink confirmation
 
 Placement: the « Déconnecter » card of the service's page, above its button: the deletion

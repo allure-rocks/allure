@@ -1161,6 +1161,7 @@ en:
         exr: EXR
         withings: Withings
         zwift: Zwift
+        my_whoosh: MyWhoosh
       maps:
         label: Maps
         what: "Your browser loads map tiles, and route images are drawn, from:"
@@ -2987,6 +2988,8 @@ en:
           label: Withings
         zwift:
           label: Zwift
+        my_whoosh:
+          label: MyWhoosh
         manual:
           label: Manual entry
         igpsport_device:
@@ -4330,6 +4333,25 @@ en:
           rate_limited: "Zwift limits sign-ins: try again later."
           unavailable: Zwift is not responding. Try again later.
           expired_attempt: Signing in took too long and was cancelled. Start again.
+      my_whoosh:
+        email: MyWhoosh e-mail address
+        password: MyWhoosh password
+        link_hint: Signing in happens in the background and takes a few seconds. An unknown device must first be approved by e-mail.
+        link: Connect MyWhoosh
+        relink: Reconnect MyWhoosh
+        resume: Reconnect and resume
+        pending_entries:
+          one: "%{count} waiting activity will resume after the reconnection."
+          other: "%{count} waiting activities will resume after the reconnection."
+        signing_in: Signing in to MyWhoosh…
+        description: Import your MyWhoosh activities with their original file and their measurements.
+        privacy: "MyWhoosh offers no public API: this connection uses your MyWhoosh account and may stop working at any time. Your password is used once to establish the connection: it is kept encrypted while the task runs (a few minutes at most), then deleted. An unknown device has to be approved by e-mail by the account first. Only the access token is stored, encrypted, and it expires after fifteen days; you will enter your password again then. Imported activities stay private until you publish them."
+        errors:
+          invalid_credentials: MyWhoosh refused the e-mail address or the password.
+          rate_limited: "MyWhoosh limits sign-ins: try again later."
+          unavailable: MyWhoosh is not responding. Try again later.
+          expired_attempt: Signing in took too long and was cancelled. Start again.
+          device_approval: "MyWhoosh asks you to approve this device: open the e-mail sent to %{email}, approve the device, then reconnect below."
     elevation:
       title: Elevation
       pretitle: Settings

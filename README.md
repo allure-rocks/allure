@@ -94,13 +94,13 @@ instances over ActivityPub.
 | GPX, FIT and TCX files | one at a time, in batches, or as ZIP and `.gz` archives |
 | Strava | the full account export archive, with names, gear, notes and photos |
 | Garmin Connect | a linked account, synchronised automatically |
-| Withings, Zwift, EXR | a linked account |
+| Withings, Zwift, MyWhoosh, EXR | a linked account |
 | iGPSPORT bike computers | over Bluetooth from Chrome or Edge |
 | Manual entry | for sessions with no file |
 
-Garmin Connect, Withings, Zwift and EXR are operator options: each appears only
-when the instance enables it. An indoor recording without GPS — trainer,
-treadmill, erg, pool — imports and analyses like any other.
+Garmin Connect, Withings, Zwift, MyWhoosh and EXR are operator options: each
+appears only when the instance enables it. An indoor recording without GPS —
+trainer, treadmill, erg, pool — imports and analyses like any other.
 
 ## Federation
 

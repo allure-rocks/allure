@@ -10,9 +10,9 @@ module Workouts
   #
   # Version 3 replaced the hand-written FIT manufacturer table, nine of whose
   # codes named the wrong brand, by `Allure::Fit::Devices`, which also names
-  # the model.
+  # the model. Version 4 registers MyWhoosh in the virtual-platform catalogue.
   module ImportDetection
-    VERSION = 3
+    VERSION = 4
 
     # Every name the version-2 manufacturer table could store. A stored device
     # among them was derived from a code, not read from the file, so the

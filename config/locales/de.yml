@@ -1197,6 +1197,7 @@ de:
         exr: EXR
         withings: Withings
         zwift: Zwift
+        my_whoosh: MyWhoosh
       maps:
         label: Karten
         what: "Dein Browser lädt Kartenkacheln, und Routenbilder werden gezeichnet, von:"
@@ -3023,6 +3024,8 @@ de:
           label: Withings
         zwift:
           label: Zwift
+        my_whoosh:
+          label: MyWhoosh
         manual:
           label: Manueller Eintrag
         igpsport_device:
@@ -4366,6 +4369,25 @@ de:
           rate_limited: "Zwift begrenzt die Anmeldungen: Versuche es später erneut."
           unavailable: Zwift antwortet nicht. Versuche es später erneut.
           expired_attempt: Die Anmeldung hat zu lange gedauert und wurde abgebrochen. Beginne erneut.
+      my_whoosh:
+        email: MyWhoosh-E-Mail-Adresse
+        password: MyWhoosh-Passwort
+        link_hint: Die Anmeldung läuft im Hintergrund und dauert einige Sekunden. Ein unbekanntes Gerät muss zuerst per E-Mail bestätigt werden.
+        link: MyWhoosh verbinden
+        relink: MyWhoosh erneut verbinden
+        resume: Erneut verbinden und fortsetzen
+        pending_entries:
+          one: "%{count} wartende Aktivität wird nach der erneuten Verbindung fortgesetzt."
+          other: "%{count} wartende Aktivitäten werden nach der erneuten Verbindung fortgesetzt."
+        signing_in: Anmeldung bei MyWhoosh…
+        description: Importiere deine MyWhoosh-Aktivitäten mit ihrer Originaldatei und ihren Messwerten.
+        privacy: "MyWhoosh bietet keine öffentliche API: Diese Verbindung verwendet dein MyWhoosh-Konto und kann jederzeit aufhören zu funktionieren. Dein Passwort dient einmalig zum Aufbau der Verbindung: Es wird verschlüsselt aufbewahrt, solange die Aufgabe läuft (höchstens einige Minuten), und danach gelöscht. Ein unbekanntes Gerät muss zuerst vom Konto per E-Mail bestätigt werden. Nur das Zugriffstoken wird verschlüsselt gespeichert, und es läuft nach fünfzehn Tagen ab; dann gibst du dein Passwort erneut ein. Importierte Aktivitäten bleiben privat, bis du sie veröffentlichst."
+        errors:
+          invalid_credentials: MyWhoosh hat die E-Mail-Adresse oder das Passwort abgelehnt.
+          rate_limited: "MyWhoosh begrenzt die Anmeldungen: Versuche es später erneut."
+          unavailable: MyWhoosh antwortet nicht. Versuche es später erneut.
+          expired_attempt: Die Anmeldung hat zu lange gedauert und wurde abgebrochen. Beginne erneut.
+          device_approval: "MyWhoosh bittet um Bestätigung dieses Geräts: Öffne die E-Mail an %{email}, bestätige das Gerät und verbinde dich danach hier erneut."
     elevation:
       title: Höhe
       pretitle: Einstellungen

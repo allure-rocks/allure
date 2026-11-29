@@ -210,8 +210,9 @@ behaviours updates its page in every language in the same patch.
   [docs/dev/NOTIFICATIONS.md](docs/dev/NOTIFICATIONS.md)
 - **Remote imports.** `ImportConnection` keeps one encrypted credential set per
   account and provider; `Workouts::RemoteImportBatchJob` lists a range once and
-  imports each entry through `Workouts::Importer`. Garmin Connect, EXR, Withings
-  and Zwift are operator-enabled adapters under `ImportConnections::Providers`
+  imports each entry through `Workouts::Importer`. Garmin Connect, EXR, Withings,
+  Zwift and MyWhoosh are operator-enabled adapters under
+  `ImportConnections::Providers`
   and each appears only when its variable is set; the Strava archive source is
   always available. No health data is imported.
   [docs/dev/REMOTE-IMPORTS.md](docs/dev/REMOTE-IMPORTS.md)

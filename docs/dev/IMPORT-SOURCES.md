@@ -294,12 +294,12 @@ A `:remote` source keeps the same panel contract but adds a server-side
 provider: an encrypted `ImportConnection` per user and provider, an operator
 enable flag, `list`/`fetch` operations, and the same batch discovery and
 processing phases. `REMOTE-IMPORTS.md` is that design: the `garmin_connect`,
-`exr`, `withings` and `zwift` sources, the `ImportSources.enabled` filter driven
-by the operator flags, the `Workouts::RemoteImportBatchJob` that reuses the
-batch pipeline with entries discovered by a provider listing, the original-FIT
-rule for Garmin, the `/connections` area and the hourly sync. Nothing in the
-file and device sources presumes it; the registry gains `remote?` and `enabled`
-there.
+`exr`, `withings`, `zwift` and `my_whoosh` sources, the `ImportSources.enabled`
+filter driven by the operator flags, the `Workouts::RemoteImportBatchJob` that
+reuses the batch pipeline with entries discovered by a provider listing, the
+original-FIT rule for Garmin, the `/connections` area and the hourly sync.
+Nothing in the file and device sources presumes it; the registry gains `remote?`
+and `enabled` there.
 
 ## 7. Manual source
 
