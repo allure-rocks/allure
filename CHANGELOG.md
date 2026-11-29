@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-11-29
+
 ### Added
 
 - A MyWhoosh activity is recognised as a virtual one: a teleport is split
@@ -54,6 +56,14 @@ The developer contracts are published under `docs/dev/`; see
   as two whole groups, the arrow being decorative with the channel named to
   screen readers, and the weather card's wind and gusts each stay on one
   line ([DESIGN.md](docs/dev/DESIGN.md) §20.3, [WEATHER.md](docs/dev/WEATHER.md) §7).
+- Connecting a service no longer asks « Quitter cette page ? » on the redirect
+  that follows: the connection card's form sits in a frame that targets the
+  whole page, and the unsaved-changes guard now treats it as the page-level
+  form it is. Leaving the page with a filled form still asks
+  ([DESIGN.md](docs/dev/DESIGN.md) §14.3).
+- Long dates follow each language: the connected-services card read
+  « décembre 14, 2026 » because no locale declared `date.formats.long`; every
+  locale now mirrors its own day-month-year form (« 14 décembre 2026 »).
 
 ### Changed
 
