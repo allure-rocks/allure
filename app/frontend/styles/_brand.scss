@@ -49,7 +49,7 @@ $primary: #c5426c;
 $font-google: false;
 $font-local: false;
 
-// Tabler's icon webfont declares `src: url('./fonts/...woff2?v3.48.0')`. Vite
+// Tabler's icon webfont declares `src: url('./fonts/...woff2?v3.53.0')`. Vite
 // cannot rebase that through a node_modules @import (the version query defeats
 // it), so the font is served from public/ instead and the path is absolute.
 // bin/sync-icon-fonts copies it there on npm install.
@@ -57,4 +57,9 @@ $font-local: false;
 // Only woff2 is shipped: ApplicationController declares
 // `allow_browser versions: :modern`, and every browser meeting that bar
 // supports woff2. That saves 3.4 MB against also carrying woff and ttf.
+//
+// Since 3.53.0 the package splits the font into fifty unicode-range chunks by
+// default; bin/sync-icon-fonts copies the single file only, so the split stays
+// off.
 $ti-font-path: "/fonts/tabler";
+$ti-font-split: false;

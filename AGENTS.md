@@ -403,8 +403,8 @@ Run `bin/bundler-audit` inside the container when the host does not have the
 locked Ruby environment.
 
 `package.json` has focused Node tests for static-map input validation,
-simplification, the iGPSPORT protocol, shared files and the import-source
-contract, but no general frontend test, lint, formatter, typecheck, or build
+simplification, the iGPSPORT protocol, shared files, the import-source
+contract and the served icon font, but no general frontend test, lint, formatter, typecheck, or build
 script. Do not claim broader frontend checks ran unless the application was
 verified through Vite/browser loading.
 
@@ -416,8 +416,8 @@ Compose. Navigate that browser to `http://rails:3001`, not
 `rails:3001`.
 
 There is no general JavaScript test suite; the focused Node tests cover the
-static route renderer, the iGPSPORT protocol, shared files and the import-source
-contract. The browser remains the only end-to-end check for anything in
+static route renderer, the iGPSPORT protocol, shared files, the import-source
+contract and the served icon font. The browser remains the only end-to-end check for anything in
 `app/frontend/`. Verify frontend work in the browser and read the console; do
 not infer from a green RSpec run.
 
@@ -1116,7 +1116,7 @@ sensitive headers/data, and keep cassettes pinned.
 Brakeman. `.github/workflows/ci.yml` runs those checks against PostgreSQL
 18/PostGIS 3.6 on every pull request and on `main`, and also performs an
 explicit Vite build and the focused static-route renderer, iGPSPORT protocol,
-shared-files and import-source tests with Node 24. Its `docs` job builds the
+shared-files, import-source and icon-font tests with Node 24. Its `docs` job builds the
 operator documentation on every pull request and on `main`, and the `docs` job
 of `.github/workflows/release.yml` publishes it to GitHub Pages on release tags.
 GitHub is the source host; `.github/workflows/release.yml` publishes the
@@ -1135,6 +1135,7 @@ dip npm run test:route-renderer
 dip npm run test:igpsport
 dip npm run test:shared-files
 dip npm run test:import-source
+dip npm run test:icon-font
 dip docs_build
 ```
 

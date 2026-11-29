@@ -418,7 +418,7 @@ Allure styles **Tabler**, it does not replace it. Three rules:
 | `$primary` | `#c5426c` | The Allure rose. Route tracks and metric shades derive from it. |
 | `$border-radius` | `6px` | Tabler's default; no override. |
 | Typography | system stack | `$font-google: false`, `$font-local: false`. No third-party font request from a self-hosted instance, ever. |
-| Icon font | `@tabler/icons-webfont` 3.49.0, woff2 only, served from `/fonts/tabler` | |
+| Icon font | `@tabler/icons-webfont` 3.53.0, a single woff2 file (`$ti-font-split: false`), served from `/fonts/tabler` | |
 | Brand mark | inline SVG partial `shared/_brand_mark`, mirrored in `public/icon.svg` | The Allure monogram: an A holding a shield and two orbital nodes (§23). |
 | Wordmark | shared partial `shared/_brand_wordmark` | `allure` in lowercase with a rose full stop: `allure.` The name remains **Allure** in prose, accessible names, page titles and installable identity. |
 
