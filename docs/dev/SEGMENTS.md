@@ -21,6 +21,9 @@ efforts and records. `WORKOUT.md` covers the source workout and its metrics.
 - **Personal best** — the fastest effort of one athlete on one course and
   sport.
 - **Board** — the ranking of the efforts a reader may see on one course.
+- **Catalog course** — a course owned by an instance catalog rather than by a
+  member, matched against every member's activities of the catalog's practice
+  place ([CATALOGS.md](CATALOGS.md)).
 
 A recording segment (`TrackSegment`) is a different thing: one contiguous run
 between pauses, owned by a workout. The codebase keeps the two apart by name.
@@ -200,7 +203,8 @@ groups and the invariants.
 
 | Group | Columns |
 |---|---|
-| Identity | `uuid`, `user_id`, `sport_id` (nullable = all sports), `kind` (`segment`, `route`, `loop`) |
+| Identity | `uuid`, `user_id` (nullable for a catalog course), `sport_id` (nullable = all sports), `kind` (`segment`, `route`, `loop`) |
+| Catalog | `catalog_id`, `catalog_key`, `catalog_digest` ([CATALOGS.md](CATALOGS.md) §2.2) |
 | Description | `name` (1–120), `description` (≤ 2 000) |
 | Geometry | `geom:geography(LineString,4326)`, `start_point`, `end_point`, `bounds:float[]`, `distance`, `signature:real[]` |
 | Elevation | `ascent`, `descent`, `min_elevation`, `max_elevation`, `average_grade`, `elevation_profile:jsonb`, `elevation_source`, `elevation_status` |
@@ -905,7 +909,10 @@ Vite HMR websocket noise from the isolated browser is not an application error.
 ## 10. Out of scope
 
 - Automatic creation of segments or routes without an explicit user action.
-- Freehand segment drawing that is not derived from a stored workout.
+  Catalog courses are the one exception: the operator's import or a bundled
+  release creates them ([CATALOGS.md](CATALOGS.md)).
+- Freehand segment drawing that is not derived from a stored workout, beyond
+  the operator's catalog imports.
 - Importing Wanderer trails as routes.
 - Federating efforts, routes and leaderboards. Course-only distribution is
   `SEGMENTS-FEDERATION.md`; no effort, athlete, alias or leaderboard row ever

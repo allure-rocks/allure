@@ -193,7 +193,7 @@ module Workouts
     end
 
     def segment_efforts
-      efforts = workout.segment_efforts.includes(:segment, :sport).order(:started_at, :segment_id, :occurrence_index).to_a
+      efforts = workout.segment_efforts.on_listed_courses.includes(:segment, :sport).order(:started_at, :segment_id, :occurrence_index).to_a
       return [] if efforts.empty?
 
       places = Segments::PersonalPlaces.new(user:, efforts:).call

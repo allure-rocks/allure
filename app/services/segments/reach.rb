@@ -23,7 +23,7 @@ module Segments
     end
 
     def call
-      return nil if @user.nil? || !@segment.shareable? || !@segment.active?
+      return nil if @user.nil? || !@segment.ranked? || !@segment.active?
 
       all_efforts = @segment.segment_efforts.where(user_id: @user.id)
       return nil unless all_efforts.exists?

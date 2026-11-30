@@ -31,6 +31,23 @@
     <% end %>
 
     <div class="allure-filter-bar__controls">
+      <% if list_query.catalogs.any? %>
+        <%# The origin of the courses (docs/dev/CATALOGS.md §9): every course,
+            the members' own, or one enabled catalog. %>
+        <div class="input-icon allure-filter-bar__select">
+          <span class="input-icon-addon"><i class="ti ti-books" aria-hidden="true"></i></span>
+          <%= select_tag :catalog,
+                options_for_select(
+                  [ [ t("segments.index.filters.catalog_all"), "" ],
+                    [ t("segments.index.filters.catalog_members"), Segments::ListQuery::MEMBER_FILTER ] ] +
+                    list_query.catalogs.map { |catalog| [ catalog.name, catalog.key ] },
+                  list_query.catalog_filter
+                ),
+                class: "form-select form-select-sm",
+                aria: { label: t("segments.index.filters.catalog") },
+                data: { action: "change->filter-bar#submit" } %>
+        </div>
+      <% end %>
       <div class="input-icon allure-filter-bar__select">
         <span class="input-icon-addon"><i class="ti ti-arrows-sort" aria-hidden="true"></i></span>
         <%= select_tag :sort,
@@ -39,8 +56,8 @@
               aria: { label: t("segments.index.filters.sort") },
               data: { action: "change->filter-bar#submit" } %>
       </div>
-      <% if list_query.sport_ids.any? %>
-        <%= link_to t("segments.index.filters.clear"), segments_path(segment_list_params(sports: nil)),
+      <% if list_query.sport_ids.any? || list_query.catalog_filter %>
+        <%= link_to t("segments.index.filters.clear"), segments_path(segment_list_params(sports: nil, catalog: nil)),
               class: "btn btn-sm btn-ghost-secondary ms-auto" %>
       <% end %>
     </div>

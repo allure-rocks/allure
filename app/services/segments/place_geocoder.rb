@@ -26,7 +26,7 @@ module Segments
     # transport failure, so the job can retry.
     def call(force: false)
       return @segment if !force && %w[ready unavailable].include?(@segment.place_status)
-      return mark("unavailable", nil) if @segment.sport&.virtual?
+      return mark("unavailable", nil) if @segment.sport&.virtual? || @segment.catalog&.virtual?
       return @segment unless @client
 
       longitude, latitude = midpoint

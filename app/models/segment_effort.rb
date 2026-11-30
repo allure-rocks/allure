@@ -9,6 +9,11 @@ class SegmentEffort < ApplicationRecord
   belongs_to :sport, inverse_of: :segment_efforts
   has_many :detected_laps, dependent: :nullify, inverse_of: :segment_effort
 
+  # The efforts a workout lists: every member course's, and a catalog course's
+  # only while its catalog is enabled and the course is live
+  # (docs/dev/CATALOGS.md §4).
+  scope :on_listed_courses, -> { where(segment_id: Segment.member_owned.or(Segment.live_catalog_courses).select(:id)) }
+
   validates :uuid, uniqueness: true, allow_nil: true
   validates :occurrence_index,
             numericality: { only_integer: true, greater_than_or_equal_to: 0 },

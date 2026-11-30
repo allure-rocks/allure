@@ -231,8 +231,11 @@ module Segments
     # One workout keeps a single loop effort set: this releases its efforts
     # from every loop but `keep` (nil releases all). Loops that survive refresh
     # their counters, so a loop shared with another workout stays truthful.
+    # A catalog loop is a reference course, not a detected one: its efforts
+    # are the catalog matcher's and are never released here
+    # (docs/dev/CATALOGS.md).
     def release_loop_efforts(workout, keep: nil)
-      ids = workout.segment_efforts.joins(:segment).where(segments: { kind: "loop" })
+      ids = workout.segment_efforts.joins(:segment).where(segments: { kind: "loop", catalog_id: nil })
         .distinct.pluck(:segment_id)
       ids -= [ keep.id ] if keep
       return if ids.empty?

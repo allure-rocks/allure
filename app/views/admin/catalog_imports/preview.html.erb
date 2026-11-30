@@ -1,0 +1,83 @@
+<%# The import preview (docs/dev/CATALOGS.md §6): nothing is written until the
+    operator confirms. Each course reads as new, updated, replaced (a new
+    geometry archives the previous course and its efforts) or unchanged. %>
+<% content_for :title, t("admin.catalogs.import.preview_title") %>
+
+<% content_for :page_header do %>
+  <div class="page-pretitle"><%= @catalog.name %></div>
+  <h1 class="page-title"><%= t("admin.catalogs.import.preview_title") %></h1>
+<% end %>
+
+<% if @result.rejections.any? %>
+  <div class="alert alert-warning" role="alert">
+    <h2 class="alert-title h4"><%= t("admin.catalogs.import.rejected", count: @result.rejections.size) %></h2>
+    <ul class="mb-0">
+      <% @result.rejections.each do |rejection| %>
+        <li>
+          <%= rejection.name || t("admin.catalogs.import.position", position: rejection.position + 1) %> —
+          <%= t("admin.catalogs.import.reasons.#{rejection.reason}") %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with url: admin_confirm_catalog_import_path(@catalog), method: :post do %>
+  <%= hidden_field_tag :blob, @blob_token, id: nil %>
+  <div class="card mb-3">
+    <div class="table-responsive">
+      <table class="table table-sm table-vcenter card-table allure-table-nums">
+        <caption class="visually-hidden"><%= t("admin.catalogs.import.preview_title") %></caption>
+        <thead>
+          <tr>
+            <th scope="col" class="w-1"><%= t("admin.catalogs.import.include") %></th>
+            <th scope="col" class="w-1"><span class="visually-hidden"><%= t("segments.index.table.shape") %></span></th>
+            <th scope="col"><%= t("admin.catalogs.courses.name") %></th>
+            <th scope="col"><%= t("admin.catalogs.courses.kind") %></th>
+            <th scope="col"><%= t("admin.catalogs.courses.sport") %></th>
+            <th scope="col" class="text-end"><%= t("admin.catalogs.courses.distance") %></th>
+            <th scope="col"><%= t("admin.catalogs.import.status") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @plans.each_with_index do |plan, index| %>
+            <% course = plan.course %>
+            <% field = "courses[#{index}]" %>
+            <tr>
+              <td>
+                <%= hidden_field_tag "#{field}[include]", "0", id: nil %>
+                <%= check_box_tag "#{field}[include]", "1", plan.status != "unchanged", class: "form-check-input",
+                      id: "course_include_#{index}", aria: { label: t("admin.catalogs.import.include_course", name: course.name) } %>
+              </td>
+              <td><%= course_thumbnail_tag(course.coordinates) %></td>
+              <td>
+                <%= text_field_tag "#{field}[name]", course.name, class: "form-control form-control-sm", maxlength: 120,
+                      id: "course_name_#{index}", aria: { label: t("admin.catalogs.courses.name") } %>
+                <div class="text-secondary small"><%= course.key %></div>
+              </td>
+              <td>
+                <%= select_tag "#{field}[kind]", options_for_select(catalog_kind_options, course.kind),
+                      class: "form-select form-select-sm", id: "course_kind_#{index}",
+                      aria: { label: t("admin.catalogs.courses.kind") } %>
+              </td>
+              <td>
+                <%= select_tag "#{field}[sport]",
+                      options_for_select([ [ t("segments.details.all_sports"), "" ] ] +
+                                         @sports.map { |sport| [ sport_display_name(sport), sport.slug ] }, course.sport_slug),
+                      class: "form-select form-select-sm", id: "course_sport_#{index}",
+                      aria: { label: t("admin.catalogs.courses.sport") } %>
+              </td>
+              <td class="text-end text-nowrap"><%= format_distance(course.distance) %></td>
+              <td><span class="badge <%= { "new" => "bg-success-lt", "updated" => "bg-info-lt", "replaced" => "bg-warning-lt" }.fetch(plan.status, "bg-secondary-lt") %>"><%= t("admin.catalogs.import.statuses.#{plan.status}") %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="text-secondary"><%= t("admin.catalogs.import.replace_hint") %></p>
+  <div class="btn-list">
+    <%= submit_tag t("admin.catalogs.import.confirm"), class: "btn btn-primary", name: nil, disabled: @plans.empty? %>
+    <%= link_to t("admin.catalogs.import.cancel"), admin_catalog_path(@catalog), class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

@@ -32,6 +32,6 @@ class SegmentOptOutsController < ApplicationController
 
   # A private route or loop has no board, so there is nothing to opt out of.
   def require_shared_segment
-    raise ActiveRecord::RecordNotFound unless @segment.shareable? && @segment.viewable_by?(current_user)
+    raise ActiveRecord::RecordNotFound unless @segment.ranked? && @segment.viewable_by?(current_user)
   end
 end

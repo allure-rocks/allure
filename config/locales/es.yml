@@ -764,6 +764,113 @@ es:
         deletion_scheduled: "Eliminación de @%{username} programada."
         deletion_cancelled: "Eliminación de @%{username} cancelada."
         deletion_started: La eliminación ya ha comenzado y ya no se puede cancelar.
+    catalogs:
+      title: Catálogos de recorridos
+      hint: Un catálogo reúne recorridos de referencia que pertenecen a la instancia. Una vez activado, sus recorridos se reconocen en las actividades de todos los miembros registradas en el mismo lugar — el mundo real o una plataforma virtual — y comparten una clasificación.
+      new: Nuevo catálogo
+      edit: Editar catálogo
+      back: Volver
+      empty: Todavía no hay ningún catálogo.
+      enable: Activar
+      disable: Desactivar
+      delete: Eliminar
+      bundled_hint: "Este catálogo viene con Allure (datos %{version}). No se edita aquí: solo puedes activarlo o desactivarlo."
+      enable_confirm:
+        title: ¿Activar este catálogo?
+        body: "Sus recorridos (%{count}) pasan a ser visibles para todos los miembros y se buscan en las actividades existentes, en segundo plano."
+      disable_confirm:
+        title: ¿Desactivar este catálogo?
+        body: Sus recorridos desaparecen de las listas y ya no se buscan en las nuevas actividades. Los esfuerzos ya registrados se conservan y vuelven a aparecer si lo activas de nuevo.
+      delete_confirm:
+        title: ¿Eliminar este catálogo?
+        body: "Sus recorridos (%{courses}) y los esfuerzos registrados en ellos (%{efforts}) se eliminarán definitivamente."
+      table:
+        name: Nombre
+        source: Origen
+        place: Lugar de práctica
+        courses: Recorridos
+        state: Estado
+      sources:
+        local: Creado en esta instancia
+        bundled: Incluido con Allure
+      states:
+        enabled: Activado
+        disabled: Desactivado
+      form:
+        name: Nombre
+        description: Descripción
+        attribution: Atribución
+        attribution_hint: Se muestra en cada recorrido del catálogo, por ejemplo la fuente de los trazados.
+        place: Lugar de práctica
+        place_hint: Los recorridos solo se buscan en las actividades registradas en este lugar. Esta elección no podrá cambiarse después.
+        create: Crear catálogo
+        save: Guardar
+      flash:
+        created: Catálogo creado.
+        updated: Catálogo guardado.
+        deleted: Catálogo eliminado.
+        enabled: Catálogo activado. Las actividades existentes se revisan en segundo plano.
+        disabled: Catálogo desactivado.
+      import:
+        title: Importar recorridos
+        hint: "Un archivo GPX (cada track o ruta se convierte en un recorrido) o GeoJSON (cada línea se convierte en un recorrido), con %{courses} recorridos y %{points} puntos por recorrido como máximo. No se guarda nada hasta que confirmes."
+        file: Archivo
+        preview: Vista previa
+        preview_title: Revisar la importación
+        include: Importar
+        include_course: "Importar %{name}"
+        status: Efecto
+        position: "Recorrido n.º %{position}"
+        statuses:
+          new: Nuevo
+          updated: Actualizado
+          replaced: Trazado sustituido
+          unchanged: Sin cambios
+        replace_hint: Un trazado sustituido archiva el recorrido anterior con sus esfuerzos; el nuevo empieza con una clasificación vacía, recalculada a partir de las actividades existentes.
+        confirm: Importar
+        cancel: Cancelar
+        rejected:
+          one: Un recorrido del archivo no se puede importar
+          other: "%{count} recorridos del archivo no se pueden importar"
+        reasons:
+          multiple_parts: el trazado está dividido en varias partes
+          too_few_points: menos de dos puntos
+          too_many_points: demasiados puntos
+          invalid_coordinates: coordenadas no válidas
+          invalid_kind: tipo de recorrido desconocido
+          zero_length: longitud nula
+          duplicate_key: identificador ya usado en el archivo
+        errors:
+          missing: Elige un archivo.
+          too_large: Este archivo supera los 5 MB.
+          malformed: Este archivo no es un GPX ni un GeoJSON legible.
+          no_course: Este archivo no contiene ningún recorrido.
+          too_many_courses: Este archivo contiene demasiados recorridos.
+          expired: Esta vista previa ha caducado. Vuelve a importar el archivo.
+        flash:
+          applied: "Importación terminada: %{created} nuevos, %{updated} actualizados, %{replaced} sustituidos."
+      courses:
+        title:
+          one: Un recorrido
+          other: "%{count} recorridos"
+        empty: No hay ningún recorrido en este catálogo.
+        name: Nombre
+        kind: Tipo
+        sport: Deporte
+        distance: Distancia
+        ascent: Desnivel
+        efforts: Esfuerzos
+        tolerance: Tolerancia (m)
+        edit: Editar
+        edit_title: Editar recorrido
+        rematch_hint: Cambiar el tipo, el deporte o la tolerancia recalcula los esfuerzos de este recorrido.
+        remove: Retirar
+        remove_confirm:
+          title: ¿Retirar este recorrido?
+          body: "Se eliminarán los esfuerzos registrados en este recorrido (%{count})."
+        flash:
+          updated: Recorrido guardado.
+          removed: Recorrido retirado.
     invitations:
       title: Invitaciones
       new: Nueva invitación
@@ -917,6 +1024,7 @@ es:
         segment_publication: Publicación de recorrido
         user: Cuenta
         registration_invitation: Invitación
+        course_catalog: Catálogo de recorridos
       empty: Ninguna acción del operador registrada.
       actions:
         domain_blocked: Dominio bloqueado
@@ -959,6 +1067,14 @@ es:
         account_reinstated: Cuenta reactivada
         invitation_created: Invitación creada
         invitation_revoked: Invitación revocada
+        catalog_created: Catálogo creado
+        catalog_updated: Catálogo editado
+        catalog_enabled: Catálogo activado
+        catalog_disabled: Catálogo desactivado
+        catalog_deleted: Catálogo eliminado
+        catalog_imported: Recorridos importados en un catálogo
+        catalog_course_updated: Recorrido de catálogo editado
+        catalog_course_removed: Recorrido de catálogo retirado
         second_factor_reset: Verificación en dos pasos restablecida
         password_setup_sent: Enlace para definir la contraseña enviado
         import_connection_revoked: Servicio conectado revocado
@@ -1139,6 +1255,7 @@ es:
             base:
               invalid_selection: debe contener al menos dos puntos de un mismo tramo de grabación continuo
               corridor_privacy_zone: Este recorrido pasa por una de tus zonas de privacidad. Confirma que quieres compartirlo para continuar.
+              single_owner: Un recorrido pertenece o a un miembro o a un catálogo.
             visibility:
               published_restriction: no puede ser más restrictiva que la publicación activa. Elimínala o reemplázala primero
   sports:
@@ -1327,6 +1444,7 @@ es:
     admin_accounts: Cuentas
     admin_funding: Contribuciones
     admin_invitations: Invitaciones
+    admin_catalogs: Catálogos
     admin_imports: Importaciones
     admin_system: Sistema
     admin_events: Registro de auditoría
@@ -3296,6 +3414,13 @@ es:
         title: Ninguna actividad con recorrido GPS
         subtitle: Un segmento o una ruta se crea a partir de una actividad grabada con su posición. Importa una para empezar.
         action: Importar una actividad
+  catalogs:
+    practice_places:
+      real: Mundo real
+    kinds:
+      segment: Segmento
+      route: Ruta
+      loop: Circuito
   segments:
     index:
       title: Segmentos
@@ -3332,6 +3457,9 @@ es:
         title: Ningún recorrido coincide con este filtro
         action: Quitar el filtro
       filters:
+        catalog: Origen
+        catalog_all: Todos los recorridos
+        catalog_members: Recorridos de los miembros
         sport: Deporte
         courses:
           one: 1 recorrido

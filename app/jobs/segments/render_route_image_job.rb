@@ -30,7 +30,9 @@ module Segments
 
     def perform(segment, fallback: false)
       segments = [ segment.geom.points.map { [ it.x, it.y ] } ]
-      images = fallback ? render_fallback_pair(segments) : render_maplibre_pair(segments)
+      # A virtual course is drawn on its world's map (docs/dev/CATALOGS.md §8).
+      basemap = segment.virtual_basemap
+      images = fallback ? render_fallback_pair(segments, basemap) : render_maplibre_pair(segments, basemap)
       attach_images(segment, images)
     ensure
       images&.each_value(&:close!)
@@ -38,11 +40,12 @@ module Segments
 
     private
 
-    def render_maplibre_pair(segments)
+    def render_maplibre_pair(segments, basemap)
       light = Workouts::MaplibreRouteImageRenderer.new(
         segments:,
         line_colour: Workouts::RouteImageRenderer::TRACK_COLOUR,
-        smoothing: SMOOTHING
+        smoothing: SMOOTHING,
+        virtual_basemap: basemap
       ).call
       begin
         dark = Workouts::MaplibreRouteImageRenderer.new(
@@ -50,7 +53,8 @@ module Segments
           line_colour: Workouts::RouteImageRenderer::TRACK_COLOUR,
           smoothing: SMOOTHING,
           theme: "dark",
-          style_url: Allure::Maps.config.dark_style_url
+          style_url: Allure::Maps.config.dark_style_url,
+          virtual_basemap: basemap
         ).call
       rescue StandardError
         light.close!
@@ -62,14 +66,16 @@ module Segments
     # The light variant keeps its raster-then-tile-less chain; the dark variant
     # is tile-less by design, since the raster basemap is a light OSM render
     # (DESIGN.md §15.4).
-    def render_fallback_pair(segments)
-      light = render_fallback(segments)
+    def render_fallback_pair(segments, basemap)
+      light = render_fallback(segments, basemap)
       begin
         dark = Workouts::RouteImageRenderer.new(
           segments:,
           line_colour: Workouts::RouteImageRenderer::TRACK_COLOUR,
           smoothing: SMOOTHING,
-          theme: "dark"
+          theme: "dark",
+          background: basemap&.dark_background,
+          attribution: basemap&.attribution
         ).call
       rescue StandardError
         light.close!
@@ -78,13 +84,17 @@ module Segments
       { route_image: light, route_image_dark: dark }
     end
 
-    def render_fallback(segments)
-      basemap = fetch_basemap(segments)
+    # A virtual world has no raster tiles: its fallback is drawn in the
+    # world's own colour, like a virtual workout's.
+    def render_fallback(segments, virtual_basemap)
+      raster = virtual_basemap ? nil : fetch_basemap(segments)
       Workouts::RouteImageRenderer.new(
         segments:,
         line_colour: Workouts::RouteImageRenderer::TRACK_COLOUR,
-        basemap:,
-        smoothing: SMOOTHING
+        basemap: raster,
+        smoothing: SMOOTHING,
+        background: virtual_basemap&.background,
+        attribution: virtual_basemap&.attribution
       ).call
     end
 

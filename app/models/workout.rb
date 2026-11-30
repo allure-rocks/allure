@@ -363,6 +363,14 @@ class Workout < ApplicationRecord
   # A recording imported without any position (docs/dev/NO-GPS.md).
   def positionless? = recording? && !positioned?
 
+  # Where the recording happened (docs/dev/CATALOGS.md §3): "real", a virtual
+  # platform key, or nil for a virtual recording of an unknown platform. A
+  # credit row reads its source recording.
+  def practice_place
+    recording = track_workout || self
+    Allure::Catalogs::PracticePlace.for(virtual: recording.sport.virtual?, source: recording.source)
+  end
+
   # Whether the file's distance is worth showing: a duration-only session
   # persisted 0 because none was recorded.
   def distance_recorded? = distance.to_f.positive?

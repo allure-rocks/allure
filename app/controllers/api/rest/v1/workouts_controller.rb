@@ -157,7 +157,7 @@ module Api
 
         def segment_efforts
           workout = owned_workout
-          efforts = workout.segment_efforts.includes(:segment, :sport).order(:started_at, :segment_id, :occurrence_index).to_a
+          efforts = workout.segment_efforts.on_listed_courses.includes(:segment, :sport).order(:started_at, :segment_id, :occurrence_index).to_a
           places = Segments::PersonalPlaces.new(user: current_user, efforts:).call
           standings = Segments::Standings.new(segments: efforts.map(&:segment).uniq, viewer: current_user).call
                                          .index_by { [ it.segment.id, it.sport.id ] }

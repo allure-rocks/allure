@@ -52,6 +52,7 @@ Allure::Navigation.define do
     item :admin_accounts, icon: "users", path: :admin_accounts_path, policy: :instance_operator?
     item :admin_funding, icon: "coffee", path: :admin_funding_path, policy: :funding_admin_available?
     item :admin_invitations, icon: "mail", path: :admin_invitations_path, policy: :instance_operator?
+    item :admin_catalogs, icon: "books", path: :admin_catalogs_path, policy: :instance_operator?
     item :admin_imports, icon: "file-import", path: :admin_imports_path, policy: :instance_operator?
     item :admin_system, icon: "server-2", path: :admin_system_path, policy: :instance_operator?
     item :admin_events, icon: "history", path: :admin_events_path, policy: :instance_operator?

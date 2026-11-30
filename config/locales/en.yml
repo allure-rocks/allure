@@ -728,6 +728,113 @@ en:
         deletion_scheduled: "Deletion of @%{username} scheduled."
         deletion_cancelled: "Deletion of @%{username} cancelled."
         deletion_started: The deletion has already started and can no longer be cancelled.
+    catalogs:
+      title: Course catalogs
+      hint: A catalog gathers reference courses that belong to the instance. Once enabled, its courses are recognized in every member's activities recorded in the same place — the real world or a virtual platform — and share one leaderboard.
+      new: New catalog
+      edit: Edit catalog
+      back: Back
+      empty: No catalog yet.
+      enable: Enable
+      disable: Disable
+      delete: Delete
+      bundled_hint: "This catalog ships with Allure (data %{version}). It is not edited here: you can only enable or disable it."
+      enable_confirm:
+        title: Enable this catalog?
+        body: "Its courses (%{count}) become visible to every member and are looked for in existing activities, in the background."
+      disable_confirm:
+        title: Disable this catalog?
+        body: Its courses disappear from the lists and are no longer looked for in new activities. Efforts already recorded are kept and come back if you enable it again.
+      delete_confirm:
+        title: Delete this catalog?
+        body: "Its courses (%{courses}) and the efforts recorded on them (%{efforts}) will be permanently deleted."
+      table:
+        name: Name
+        source: Origin
+        place: Practice place
+        courses: Courses
+        state: State
+      sources:
+        local: Created on this instance
+        bundled: Ships with Allure
+      states:
+        enabled: Enabled
+        disabled: Disabled
+      form:
+        name: Name
+        description: Description
+        attribution: Attribution
+        attribution_hint: Shown on every course of the catalog, for example the source of the tracks.
+        place: Practice place
+        place_hint: Courses are only looked for in activities recorded in this place. This choice cannot be changed later.
+        create: Create catalog
+        save: Save
+      flash:
+        created: Catalog created.
+        updated: Catalog saved.
+        deleted: Catalog deleted.
+        enabled: Catalog enabled. Existing activities are being checked in the background.
+        disabled: Catalog disabled.
+      import:
+        title: Import courses
+        hint: "A GPX file (each track or route becomes a course) or a GeoJSON file (each line becomes a course), with at most %{courses} courses and %{points} points per course. Nothing is saved until you confirm."
+        file: File
+        preview: Preview
+        preview_title: Review the import
+        include: Import
+        include_course: "Import %{name}"
+        status: Effect
+        position: "Course no. %{position}"
+        statuses:
+          new: New
+          updated: Updated
+          replaced: Track replaced
+          unchanged: Unchanged
+        replace_hint: A replaced track archives the previous course with its efforts; the new one starts with an empty leaderboard, rebuilt from existing activities.
+        confirm: Import
+        cancel: Cancel
+        rejected:
+          one: One course of the file cannot be imported
+          other: "%{count} courses of the file cannot be imported"
+        reasons:
+          multiple_parts: the track is split into several parts
+          too_few_points: fewer than two points
+          too_many_points: too many points
+          invalid_coordinates: invalid coordinates
+          invalid_kind: unknown course kind
+          zero_length: zero length
+          duplicate_key: identifier already used in the file
+        errors:
+          missing: Choose a file.
+          too_large: This file is larger than 5 MB.
+          malformed: This file is neither a readable GPX nor GeoJSON file.
+          no_course: This file contains no course.
+          too_many_courses: This file contains too many courses.
+          expired: This preview has expired. Import the file again.
+        flash:
+          applied: "Import done: %{created} new, %{updated} updated, %{replaced} replaced."
+      courses:
+        title:
+          one: One course
+          other: "%{count} courses"
+        empty: No course in this catalog.
+        name: Name
+        kind: Kind
+        sport: Sport
+        distance: Distance
+        ascent: Elevation gain
+        efforts: Efforts
+        tolerance: Tolerance (m)
+        edit: Edit
+        edit_title: Edit course
+        rematch_hint: Changing the kind, the sport or the tolerance recomputes this course's efforts.
+        remove: Remove
+        remove_confirm:
+          title: Remove this course?
+          body: "The efforts recorded on this course (%{count}) will be deleted."
+        flash:
+          updated: Course saved.
+          removed: Course removed.
     invitations:
       title: Invitations
       new: New invitation
@@ -881,6 +988,7 @@ en:
         segment_publication: Course publication
         user: Account
         registration_invitation: Invitation
+        course_catalog: Course catalog
       empty: No operator action recorded.
       actions:
         domain_blocked: Domain blocked
@@ -923,6 +1031,14 @@ en:
         account_reinstated: Account reinstated
         invitation_created: Invitation created
         invitation_revoked: Invitation revoked
+        catalog_created: Catalog created
+        catalog_updated: Catalog edited
+        catalog_enabled: Catalog enabled
+        catalog_disabled: Catalog disabled
+        catalog_deleted: Catalog deleted
+        catalog_imported: Courses imported into a catalog
+        catalog_course_updated: Catalog course edited
+        catalog_course_removed: Catalog course removed
         second_factor_reset: Two-step verification reset
         password_setup_sent: Password setup link sent
         import_connection_revoked: Connected service revoked
@@ -1103,6 +1219,7 @@ en:
             base:
               invalid_selection: must contain at least two points from one continuous recording section
               corridor_privacy_zone: This course passes through one of your privacy zones. Confirm sharing to continue.
+              single_owner: A course belongs either to a member or to a catalog.
             visibility:
               published_restriction: cannot be more restrictive than the active publication; withdraw or replace it first
   sports:
@@ -1291,6 +1408,7 @@ en:
     admin_accounts: Accounts
     admin_funding: Contributions
     admin_invitations: Invitations
+    admin_catalogs: Catalogs
     admin_imports: Imports
     admin_system: System
     admin_events: Audit log
@@ -3260,6 +3378,13 @@ en:
         title: No workout with a GPS track
         subtitle: A segment or a route is created from a workout recorded with its position. Import one to get started.
         action: Import a workout
+  catalogs:
+    practice_places:
+      real: Real world
+    kinds:
+      segment: Segment
+      route: Route
+      loop: Loop
   segments:
     index:
       title: Segments
@@ -3296,6 +3421,9 @@ en:
         title: No course matches this filter
         action: Clear the filter
       filters:
+        catalog: Origin
+        catalog_all: All courses
+        catalog_members: Members' courses
         sport: Sport
         courses:
           one: 1 course

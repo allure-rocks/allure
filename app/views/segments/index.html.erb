@@ -106,7 +106,7 @@
         <div class="empty-icon"><i class="ti ti-filter fs-1 text-secondary"></i></div>
         <p class="empty-title"><%= t("segments.index.filtered_empty.title") %></p>
         <div class="empty-action">
-          <%= link_to t("segments.index.filtered_empty.action"), segments_path(segment_list_params(sports: nil)),
+          <%= link_to t("segments.index.filtered_empty.action"), segments_path(segment_list_params(sports: nil, catalog: nil)),
                 class: "btn btn-outline-primary" %>
         </div>
       </div>

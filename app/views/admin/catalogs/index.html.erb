@@ -1,0 +1,48 @@
+<% content_for :title, t("admin.catalogs.title") %>
+
+<% content_for :page_header do %>
+  <div class="row g-2 align-items-center">
+    <div class="col">
+      <div class="page-pretitle"><%= t("admin.pretitle") %></div>
+      <h1 class="page-title"><%= t("admin.catalogs.title") %></h1>
+    </div>
+    <div class="col-auto ms-auto">
+      <%= link_to t("admin.catalogs.new"), admin_new_catalog_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>
+
+<p class="text-secondary"><%= t("admin.catalogs.hint") %></p>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-sm table-vcenter card-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("admin.catalogs.table.name") %></th>
+          <th scope="col"><%= t("admin.catalogs.table.source") %></th>
+          <th scope="col"><%= t("admin.catalogs.table.place") %></th>
+          <th scope="col" class="text-end"><%= t("admin.catalogs.table.courses") %></th>
+          <th scope="col"><%= t("admin.catalogs.table.state") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @catalogs.each do |catalog| %>
+          <tr>
+            <td>
+              <%= link_to catalog.name, admin_catalog_path(catalog), class: "fw-medium" %>
+              <% if catalog.attribution %><div class="text-secondary small"><%= catalog.attribution %></div><% end %>
+            </td>
+            <td class="text-secondary"><%= t("admin.catalogs.sources.#{catalog.source}") %></td>
+            <td class="text-secondary"><%= catalog_practice_place_label(catalog) %></td>
+            <td class="text-end allure-table-nums"><%= @course_counts.fetch(catalog.id, 0) %></td>
+            <td><%= catalog_state_badge(catalog) %></td>
+          </tr>
+        <% end %>
+        <% if @catalogs.empty? %>
+          <tr><td colspan="5" class="text-secondary"><%= t("admin.catalogs.empty") %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

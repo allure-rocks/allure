@@ -7,13 +7,17 @@ module Segments
   class SegmentDeletion
     Result = Data.define(:segment_id, :publication, :delete_event)
 
-    def initialize(user:, segment:)
+    # A member deletes their own course; the operator removes a catalog's
+    # course by naming the catalog (docs/dev/CATALOGS.md §6). A catalog course
+    # is never published, so it has no withdrawal.
+    def initialize(segment:, user: nil, catalog: nil)
       @user = user
       @segment = segment
+      @catalog = catalog
     end
 
     def call!
-      raise ActiveRecord::RecordNotFound unless @segment.user_id == @user.id
+      raise ActiveRecord::RecordNotFound unless owner?
 
       @segment.association(:active_publication).reset
       unless @segment.active_publication
@@ -36,6 +40,12 @@ module Segments
     end
 
     private
+
+    def owner?
+      return @segment.catalog_id == @catalog.id if @catalog
+
+      @user.present? && @segment.user_id == @user.id
+    end
 
     # The segment row is locked before its efforts are destroyed: a match
     # writing efforts on it holds `FOR KEY SHARE` on the same row first

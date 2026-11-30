@@ -19,6 +19,7 @@
 | Publications | `/admin/publications` | Every activity and course publication, by status and audience. **Withdraw** one that should not be public: it is removed locally and from the instances it reached. |
 | Accounts | `/admin/accounts` | Search accounts; open one for its sessions, factors, sign-in methods, data export and deletion state. See [Accounts](./accounts). |
 | Invitations | `/admin/invitations` | Issue a single-use invitation (the link is shown once and is not mailed) and revoke pending ones. |
+| Catalogs | `/admin/catalogs` | Create course catalogs, import their courses from GPX or GeoJSON, and enable or disable them, the bundled Zwift catalog included ([Course catalogs](/features/catalogs)). |
 | Imports | `/admin/imports` | Import batches by status and source, with the reason each failed entry was refused. |
 | Service connections | `/admin/imports/connections` | Linked Garmin and EXR accounts, their last sync and error; revoke one. |
 | System | `/admin/system` | Versions (Allure, Ruby, Rails, Solid Queue, PostgreSQL, PostGIS), database sizes, storage used, and which features are enabled. |

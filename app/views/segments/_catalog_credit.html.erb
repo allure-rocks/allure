@@ -1,0 +1,8 @@
+<%# A catalog course names its catalog and the credit its data carries
+    (docs/dev/CATALOGS.md §9), where a member's course names its author. %>
+<div class="text-secondary small d-flex flex-wrap align-items-center gap-2">
+  <%= catalog_badge(catalog) %>
+  <% if catalog.attribution %>
+    <span><%= catalog.attribution %></span>
+  <% end %>
+</div>

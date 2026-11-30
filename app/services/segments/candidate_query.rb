@@ -9,14 +9,21 @@ module Segments
     # (`visibility != private`) segments. Routes stay owner-scoped; they are
     # never shared. A credit row is matched for its participant on its
     # source's track (docs/dev/SHARED-ACTIVITIES.md); a detached one has none.
+    #
+    # Catalog courses (docs/dev/CATALOGS.md) join when their catalog is
+    # enabled and applies to the workout's practice place: segments always,
+    # loops for a recording only. A member's shared segment keeps its own rule.
     def self.for_workout(workout)
       track = workout.track_workout
       return Segment.none unless track
 
-      shared = Segment.where(active: true, kind: "segment")
-      shared
+      shared = Segment.member_owned.where(active: true, kind: "segment")
+      member = shared
         .where(user_id: workout.user_id)
         .or(shared.where.not(visibility: "private"))
+      catalog_kinds = workout.recording? ? %w[segment loop] : %w[segment]
+      member
+        .or(catalog_candidates(workout).where(kind: catalog_kinds))
         .where(distance: ..workout.distance)
         .where(sport_id: [ nil, workout.sport_id ])
         .where(<<~SQL.squish, workout_id: track.id)
@@ -56,6 +63,7 @@ module Segments
     def self.for_route_workout(workout, minimum_tolerance: nil)
       Segment
         .where(active: true, kind: "route", user_id: workout.user_id)
+        .or(catalog_candidates(workout).where(kind: "route"))
         .where(
           "segments.distance * ? <= ?",
           Allure::Segments::Matcher::ROUTE_MIN_LENGTH_RATIO,
@@ -114,7 +122,7 @@ module Segments
 
       query = Workout.where(distance: distance_window(segment))
       query = query.where(origin: "import") unless segment.kind == "segment"
-      query = query.where(user_id: segment.user_id) if segment.visibility == "private"
+      query = query.where(user_id: segment.user_id) if segment.visibility == "private" && !segment.catalog_course?
       query = query.where(<<~SQL.squish, segment.start_point, segment.match_tolerance_meters, segment.end_point, segment.match_tolerance_meters)
         EXISTS (
           SELECT 1
@@ -130,7 +138,26 @@ module Segments
         )
       SQL
       query = query.where(sport_id: segment.sport_id) if segment.sport_id
+      query = practice_place_scope(query, segment.catalog) if segment.catalog_course?
       query.order(:id)
+    end
+
+    # The enabled catalog courses of the workout's practice place. A virtual
+    # recording of an unknown platform matches no catalog.
+    def self.catalog_candidates(workout)
+      place = workout.practice_place
+      return Segment.where("1 = 0") if place.nil?
+
+      platform = place == Allure::Catalogs::PracticePlace::REAL ? nil : place
+      Segment.where(active: true, catalog_id: CourseCatalog.active.where(platform:).select(:id))
+    end
+
+    # The workouts of a catalog's practice place, as SQL: the real world is
+    # every non-virtual sport; a platform is the virtual sports, narrowed in
+    # Ruby to the recordings whose source names it (`practice_place`).
+    def self.practice_place_scope(query, catalog)
+      virtual = Sport.where(virtual: true).select(:id)
+      catalog.virtual? ? query.where(sport_id: virtual) : query.where.not(sport_id: virtual)
     end
 
     def self.distance_window(segment)

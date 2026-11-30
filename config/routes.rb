@@ -101,6 +101,21 @@ Rails.application.routes.draw do
     # docs/dev/API.md: audited token revocation and webhook disabling.
     post "/accounts/:account_id/api_tokens/:id/revocation", to: "api_access#revoke_token", as: :account_api_token_revocation
     post "/accounts/:account_id/webhooks/:id/disabling", to: "api_access#disable_webhook", as: :account_webhook_disabling
+    # Course catalogs (docs/dev/CATALOGS.md §6), addressed by their stable key.
+    get "/catalogs", to: "catalogs#index", as: :catalogs
+    get "/catalogs/new", to: "catalogs#new", as: :new_catalog
+    post "/catalogs", to: "catalogs#create"
+    get "/catalogs/:key", to: "catalogs#show", as: :catalog
+    get "/catalogs/:key/edit", to: "catalogs#edit", as: :edit_catalog
+    patch "/catalogs/:key", to: "catalogs#update"
+    delete "/catalogs/:key", to: "catalogs#destroy"
+    post "/catalogs/:key/enable", to: "catalogs#enable", as: :enable_catalog
+    post "/catalogs/:key/disable", to: "catalogs#disable", as: :disable_catalog
+    post "/catalogs/:catalog_key/import", to: "catalog_imports#create", as: :catalog_import
+    post "/catalogs/:catalog_key/import/confirm", to: "catalog_imports#confirm", as: :confirm_catalog_import
+    get "/catalogs/:catalog_key/courses/:id/edit", to: "catalog_courses#edit", as: :edit_catalog_course
+    patch "/catalogs/:catalog_key/courses/:id", to: "catalog_courses#update", as: :catalog_course
+    delete "/catalogs/:catalog_key/courses/:id", to: "catalog_courses#destroy"
     get "/invitations", to: "invitations#index", as: :invitations
     get "/invitations/new", to: "invitations#new", as: :new_invitation
     post "/invitations", to: "invitations#create"

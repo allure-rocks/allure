@@ -30,6 +30,8 @@ class AdminEvent < ApplicationRecord
     summaries_backfill_enqueued
     photo_quota_changed
     funding_granted funding_revoked funding_attached
+    catalog_created catalog_updated catalog_enabled catalog_disabled catalog_deleted
+    catalog_imported catalog_course_updated catalog_course_removed
   ].freeze
 
   belongs_to :user, optional: true

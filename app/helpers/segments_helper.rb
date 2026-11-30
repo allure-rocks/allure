@@ -69,8 +69,15 @@ module SegmentsHelper
     {
       kind: (@kind == "segment" ? nil : @kind),
       sports: list_query.sport_ids.presence,
+      catalog: list_query.catalog_filter,
       sort: (list_query.sort_key == Segments::ListQuery::DEFAULT_SORT ? nil : list_query.sort_key)
     }.merge(overrides).compact
+  end
+
+  # The catalog a course belongs to (docs/dev/CATALOGS.md §9): its own state
+  # badge, never « À moi ».
+  def catalog_badge(catalog, fit: :auto)
+    state_badge(css: "bg-azure-lt", icon: "ti-books", label: catalog.name, fit:, data: { badge: "catalog" })
   end
 
   # An all-sports course reads one row per sport in the index, named like its
@@ -144,13 +151,19 @@ module SegmentsHelper
   def segment_thumbnail_tag(segment)
     geojson = segment.attributes["thumbnail_geojson"]
     coordinates = geojson.present? ? JSON.parse(geojson)["coordinates"] : nil
+    course_thumbnail_tag(coordinates)
+  rescue JSON::ParserError
+    nil
+  end
+
+  # The course glyph of a bare line, `[longitude, latitude]` pairs: the
+  # catalog import preview draws a course that is not stored yet.
+  def course_thumbnail_tag(coordinates)
     path = Allure::Segments::Thumbnail.new(coordinates, size: THUMBNAIL_SIZE).call
     content = path ? tag.path(d: path) : nil
 
     tag.svg(content, class: "allure-segment-thumbnail", viewBox: "0 0 #{THUMBNAIL_SIZE} #{THUMBNAIL_SIZE}",
                      width: THUMBNAIL_SIZE, height: THUMBNAIL_SIZE, aria: { hidden: true }, focusable: "false")
-  rescue JSON::ParserError
-    nil
   end
 
   # Display rows for an index podium. The top three go through the same
@@ -207,7 +220,7 @@ module SegmentsHelper
     primary = [ distance, lead ]
     if signed_in
       primary << { key: :efforts, label: t("segments.details.efforts"), value: efforts.size, has_unit: false }
-      if segment.shareable?
+      if segment.ranked?
         primary << ranking_tile(t("segments.details.ranking"), efforts, standing)
       else
         primary << participants

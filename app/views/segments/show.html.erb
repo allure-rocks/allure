@@ -1,6 +1,6 @@
 <% content_for :title, @segment.name %>
 <% publication_actions = @owner_view && @segment.kind == "segment" %>
-<% participation_action = current_user && @segment.shareable? %>
+<% participation_action = current_user && @segment.ranked? %>
 
 <% content_for :page_header do %>
   <div class="row g-2 align-items-center">
@@ -19,7 +19,9 @@
           <% end %>
         <% end %>
       </div>
-      <% unless @owner_view %>
+      <% if @segment.catalog_course? %>
+        <%= render "segments/catalog_credit", catalog: @segment.catalog %>
+      <% elsif !@owner_view %>
         <div class="text-secondary small">
           <%= t("segments.created_by") %>
           <%= link_to @segment.user.display_name, profile_path(@segment.user.username), class: "text-reset fw-medium" %>
@@ -155,7 +157,7 @@
 </div>
 
 <div class="allure-detail-fullwidth">
-  <% if @segment.shareable? %>
+  <% if @segment.ranked? %>
     <div class="card mb-3" id="classements">
       <div class="card-header">
         <h3 class="card-title"><%= t("segments.leaderboard.container_title") %></h3>

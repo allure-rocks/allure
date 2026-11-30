@@ -9,7 +9,10 @@ class Segment < ApplicationRecord
   ELEVATION_SOURCES = %w[device dem].freeze
   ELEVATION_STATUSES = %w[ready unavailable failed].freeze
 
-  belongs_to :user
+  # A course belongs to a member or to an instance catalog, never both
+  # (docs/dev/CATALOGS.md).
+  belongs_to :user, optional: true
+  belongs_to :catalog, class_name: "CourseCatalog", optional: true, inverse_of: :segments
   belongs_to :sport, optional: true
   belongs_to :source_workout, class_name: "Workout", optional: true, inverse_of: :source_segments
   belongs_to :remote_segment, optional: true, inverse_of: :local_copies
@@ -40,8 +43,20 @@ class Segment < ApplicationRecord
       .where(visibility: "public")
       .or(shared.where(user_id: viewer&.id))
       .or(shared.where(user_id: followed_owner_ids))
-      .where.not(user_id: User.where.not(deletion_scheduled_at: nil).select(:id))
+      .where(
+        arel_table[:user_id].eq(nil)
+          .or(arel_table[:user_id].not_in(User.where.not(deletion_scheduled_at: nil).select(:id).arel))
+      )
+      .where(
+        arel_table[:catalog_id].eq(nil)
+          .or(arel_table[:catalog_id].in(CourseCatalog.active.select(:id).arel))
+      )
   }
+
+  scope :member_owned, -> { where(catalog_id: nil) }
+  scope :catalog_courses, -> { where.not(catalog_id: nil) }
+  # The courses of the catalogs the operator enabled (docs/dev/CATALOGS.md).
+  scope :live_catalog_courses, -> { where(active: true, catalog_id: CourseCatalog.active.select(:id)) }
 
   # Courses the viewer has a trace on: at least one matched effort of their own.
   scope :run_by, ->(viewer) {
@@ -81,13 +96,19 @@ class Segment < ApplicationRecord
   validate :bounds_have_four_values
   validate :signature_has_64_values
   validate :geometry_has_two_points
+  validates :catalog_key, presence: true, length: { maximum: 120 }, if: :catalog_course?
+  validates :catalog_digest, presence: true, if: :catalog_course?
+  validate :single_owner
+  validate :catalog_course_is_public
   validate :only_segments_are_shareable
   validate :shared_corridor_acknowledged
   validate :active_publication_allows_visibility
 
   # A detected loop is derived from a single workout and matched inline by
   # `Segments::MatchWorkoutJob`; it never backfills other workouts.
-  after_create_commit :enqueue_backfill, unless: -> { kind == "loop" }
+  # A catalog course is backfilled once for its whole catalog by
+  # Catalogs::BackfillJob, so one activity is matched once, not once per course.
+  after_create_commit :enqueue_backfill, unless: -> { kind == "loop" || catalog_course? }
   # The owner image is derived media: created missing, rendered once on the
   # dedicated route_images worker, then re-rendered only by the sweeps
   # (docs/dev/DERIVATIONS.md).
@@ -113,6 +134,9 @@ class Segment < ApplicationRecord
   # (docs/dev/ACCESS.md): a public course is not served to `nil`. Every
   # denial surfaces as 404 via the controllers, never 403.
   def viewable_by?(viewer)
+    # A catalog course is the instance's, read by every member while its
+    # catalog is enabled (docs/dev/CATALOGS.md).
+    return viewer.present? && active && catalog.active? if catalog_course?
     return true if viewer == user
     # A deactivated owner's courses are hidden for the deletion window
     # (docs/dev/ACCOUNT.md).
@@ -143,7 +167,30 @@ class Segment < ApplicationRecord
 
   # Whether the course may be distributed at all: routes and loops never are,
   # and a private course has no audience to publish to.
-  def shareable? = kind == "segment" && visibility != "private"
+  # A catalog course is never distributed: every instance has its catalogs.
+  def shareable? = !catalog_course? && kind == "segment" && visibility != "private"
+
+  def catalog_course? = catalog_id.present? || catalog.present?
+
+  # The world map image a virtual course is drawn on (docs/dev/CATALOGS.md §8,
+  # VIRTUAL-PLATFORMS.md §2): a virtual catalog's course, or a course of a
+  # virtual sport, takes the world its start lies in. A real course never
+  # does, even where a world covers a real city.
+  def virtual_basemap(public_root: Rails.public_path)
+    return nil unless catalog&.virtual? || sport&.virtual?
+    return nil unless start_point
+
+    Allure::Virtual::Platforms.basemap_at(longitude: start_point.x, latitude: start_point.y, public_root:)
+  end
+
+  # Whether the course has a board other members read: a shared segment, or
+  # any catalog course — the only routes and loops with a shared board
+  # (docs/dev/CATALOGS.md §4).
+  def ranked? = visibility != "private" && (kind == "segment" || catalog_course?)
+
+  # Whether `viewer` owns this course and may edit, delete or publish it. A
+  # catalog course has no member owner.
+  def owned_by?(viewer) = viewer.present? && user_id.present? && user_id == viewer.id
 
   # Whether the owner renamed this course. A renamed loop is the identity the
   # owner chose: the reconciliation elects it and the orphan sweep spares it
@@ -208,9 +255,20 @@ class Segment < ApplicationRecord
     errors.add(:geom, :invalid) if geom && (!geom.respond_to?(:num_points) || geom.num_points < 2)
   end
 
+  def single_owner
+    owners = [ user_id || user, catalog_id || catalog ].compact.size
+    errors.add(:base, :single_owner) unless owners == 1
+  end
+
+  def catalog_course_is_public
+    errors.add(:visibility, :invalid) if catalog_course? && visibility != "public"
+  end
+
   # Routes and loops are never shared; only `kind: "segment"` leaves private.
+  # A catalog course is the exception: it is the instance's, whatever its kind
+  # (docs/dev/CATALOGS.md).
   def only_segments_are_shareable
-    return if kind == "segment"
+    return if kind == "segment" || catalog_course?
 
     errors.add(:visibility, :invalid) if visibility.present? && visibility != "private"
   end
