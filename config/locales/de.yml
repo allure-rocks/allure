@@ -1438,6 +1438,9 @@ de:
     help: Hilfe
     about: Über
     admin_dashboard: Dashboard
+    admin_members: Mitglieder
+    admin_contents: Inhalte
+    admin_instance: Instanz
     admin_jobs: Jobs
     admin_federation: Föderation
     admin_publications: Veröffentlichungen

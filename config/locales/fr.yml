@@ -1439,6 +1439,9 @@ fr:
     help: Aide
     about: À propos
     admin_dashboard: Tableau de bord
+    admin_members: Membres
+    admin_contents: Contenus
+    admin_instance: Instance
     admin_jobs: Tâches
     admin_federation: Fédération
     admin_publications: Publications

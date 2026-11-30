@@ -57,9 +57,12 @@ RSpec.describe "Admin catalogs" do
 
       post admin_catalog_import_path(catalog), params: { file: gpx }
 
+      expect(response).to redirect_to(%r{/admin/catalogs/#{catalog.key}/import/preview\?blob=})
+      expect(catalog.segments).to be_empty
+      follow_redirect!
+
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Col de la Croix", I18n.t("admin.catalogs.import.statuses.new"))
-      expect(catalog.segments).to be_empty
       token = response.body[/name="blob" value="([^"]+)"/, 1]
 
       post admin_confirm_catalog_import_path(catalog),

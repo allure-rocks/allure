@@ -51,7 +51,7 @@
               </td>
               <td><%= course_thumbnail_tag(course.coordinates) %></td>
               <td>
-                <%= text_field_tag "#{field}[name]", course.name, class: "form-control form-control-sm", maxlength: 120,
+                <%= text_field_tag "#{field}[name]", course.name, class: "form-control form-control-sm", maxlength: 120, size: nil,
                       id: "course_name_#{index}", aria: { label: t("admin.catalogs.courses.name") } %>
                 <div class="text-secondary small"><%= course.key %></div>
               </td>

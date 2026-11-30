@@ -1402,6 +1402,9 @@ en:
     help: Help
     about: About
     admin_dashboard: Dashboard
+    admin_members: Members
+    admin_contents: Content
+    admin_instance: Instance
     admin_jobs: Jobs
     admin_federation: Federation
     admin_publications: Publications

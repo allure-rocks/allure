@@ -847,9 +847,15 @@ topbar.
   product; the primary navigation is replaced by the console menu.
 - Menu: a horizontal bar under the brand, declared as the `position: :admin`
   section of `config/navigation.rb`, collapsing behind the hamburger below
-  `xxl` (nine destinations plus the exit action do not fit a 1280px topbar).
-  Every leaf is policy-gated; a leaf whose route does not exist yet is
-  skipped.
+  `lg`. The dashboard is a direct link; the other panels sit in three
+  dropdowns — **Membres** (Comptes, Invitations, Soutiens), **Contenus**
+  (Publications, Catalogues, Imports) and **Instance** (Tâches, Fédération,
+  Système, Journal) — so a new panel joins a group instead of widening the
+  bar, and a group of the current page carries the active state. A group has
+  no landing page of its own: unlike a §8.2 parent, it does not repeat its
+  first leaf as an overview, because its name never claims to be a
+  destination. Every leaf is policy-gated; a leaf whose route does not exist
+  yet is skipped.
 - The brand carries an « Administration » badge; each page uses the
   « Administration » pretitle and one `<h1>` like every other page.
 - A non-operator requesting any console route receives the standard 404, and a
@@ -1029,11 +1035,18 @@ Rules that `config/navigation.rb` must satisfy:
 2. **No single-child dropdown.** A parent with one visible child renders as a
    leaf pointing at that child; a collection with no accelerator value stays
    flat.
-3. **A branch is a real destination.** Every parent has a landing page; the
-   dropdown is an accelerator, not the only way in.
-4. **Labels are i18n keys**, never literals, in both locales.
+3. **A branch is a real destination.** Every parent of the product navigation
+   has a landing page; the dropdown is an accelerator, not the only way in.
+   The one exception is the console's panel groups (§7.6), which gather
+   panels under a name that is not a destination of its own.
+4. **Labels are i18n keys**, never literals, in every locale.
 5. **Active state is server-computed** by `NavigationHelper`, path-only, so
-   query parameters (filters, pagination) do not break highlighting.
+   query parameters (filters, pagination) do not break highlighting. A branch
+   is highlighted when one of its children is current but is never left open
+   on load: an open menu would cover the bar it hangs from, and Bootstrap
+   opens it on click. A leaf may declare `exact: true` to be current only on
+   its own page — the console dashboard at `/admin` is not current on
+   `/admin/catalogs` — while `/segments` stays current on a course page.
 6. **Icons are Tabler names without the `ti-` prefix**, and each is distinct
    within the tree.
 

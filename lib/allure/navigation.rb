@@ -8,7 +8,7 @@ module Allure
   # visible is the view layer's job (see NavigationHelper), because both need
   # request context that does not exist at load time.
   module Navigation
-    Item = Struct.new(:key, :icon, :path, :policy, :items, keyword_init: true) do
+    Item = Struct.new(:key, :icon, :path, :policy, :items, :exact, keyword_init: true) do
       def leaf? = items.empty?
     end
 
@@ -44,9 +44,12 @@ module Allure
 
       def initialize = @items = []
 
-      def item(key, icon:, path: nil, policy: nil, &block)
+      # `exact:` marks a leaf that is current only on its own page, never on a
+      # sub-path: the console dashboard at /admin is not current on
+      # /admin/catalogs, while /segments stays current on a course page.
+      def item(key, icon:, path: nil, policy: nil, exact: false, &block)
         children = block ? ItemBuilder.new.tap { it.instance_eval(&block) }.items : []
-        @items << Item.new(key:, icon:, path:, policy:, items: children.freeze)
+        @items << Item.new(key:, icon:, path:, policy:, items: children.freeze, exact: exact ? true : false)
       end
     end
   end

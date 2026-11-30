@@ -26,6 +26,22 @@ The developer contracts are published under `docs/dev/`; see
   against Zwift recordings once the operator enables it. A course of a virtual
   catalog or of a virtual sport is drawn on its world's map.
 
+### Changed
+
+- The administration menu groups its panels — Membres, Contenus, Instance —
+  beside the dashboard, so it fits a 1024px bar again and a new panel joins a
+  group instead of widening it. A group is highlighted where its page is
+  current and no longer opens over the page on load, and the dashboard is
+  current only on `/admin` ([DESIGN.md](docs/dev/DESIGN.md) §7.6, §8.2).
+
+### Fixed
+
+- The catalog forms no longer draw their fields wider than the card: a
+  `maxlength` gives Rails a `size` that overrides the field's width
+  ([CATALOGS.md](docs/dev/CATALOGS.md) §6).
+- A catalog import now opens its preview page instead of rendering it as a
+  form response, which Turbo Drive rejects.
+
 ## [0.10.4] - 2026-11-29
 
 ### Fixed

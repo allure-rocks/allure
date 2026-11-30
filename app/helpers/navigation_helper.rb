@@ -30,7 +30,7 @@ module NavigationHelper
   # An item is active when it is the current page; a parent is active when any
   # descendant is. Compared on path only, so `?page=2` still highlights.
   def nav_item_active?(item)
-    return true if item.leaf? && nav_current?(nav_item_path(item))
+    return true if item.leaf? && nav_current?(nav_item_path(item), exact: item.exact)
 
     item.items.any? { nav_item_active?(it) }
   end
@@ -132,7 +132,7 @@ module NavigationHelper
 
       Allure::Navigation::Item.new(
         key: item.key, icon: item.icon, path: item.path,
-        policy: item.policy, items: children
+        policy: item.policy, items: children, exact: item.exact
       )
     end
   end
@@ -143,10 +143,12 @@ module NavigationHelper
     respond_to?(item.policy, true) && public_send(item.policy)
   end
 
-  def nav_current?(path)
+  def nav_current?(path, exact: false)
     return false if path.blank?
 
     current = request.path
+    return current == path if exact
+
     current == path || (path != "/" && current.start_with?("#{path}/"))
   end
 

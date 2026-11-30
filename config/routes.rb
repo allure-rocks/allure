@@ -112,6 +112,7 @@ Rails.application.routes.draw do
     post "/catalogs/:key/enable", to: "catalogs#enable", as: :enable_catalog
     post "/catalogs/:key/disable", to: "catalogs#disable", as: :disable_catalog
     post "/catalogs/:catalog_key/import", to: "catalog_imports#create", as: :catalog_import
+    get "/catalogs/:catalog_key/import/preview", to: "catalog_imports#preview", as: :catalog_import_preview
     post "/catalogs/:catalog_key/import/confirm", to: "catalog_imports#confirm", as: :confirm_catalog_import
     get "/catalogs/:catalog_key/courses/:id/edit", to: "catalog_courses#edit", as: :edit_catalog_course
     patch "/catalogs/:catalog_key/courses/:id", to: "catalog_courses#update", as: :catalog_course

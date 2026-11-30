@@ -71,6 +71,11 @@ this document is silent.
 
 ## 4. Panels
 
+The menu groups them (DESIGN.md §7.6): the dashboard is a direct link,
+**Membres** holds accounts, invitations and funding, **Contenus** holds
+publications, catalogs and imports, **Instance** holds jobs, federation,
+system and the audit log.
+
 ### 4.1 Dashboard — `/admin`
 
 `Admin::Dashboard::Overview` returns a `Data` result of counts and bounded

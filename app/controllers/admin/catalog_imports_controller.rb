@@ -2,9 +2,11 @@
 
 module Admin
   # Fills a local catalog from a GPX or GeoJSON file (docs/dev/CATALOGS.md §6),
-  # in two steps: the upload is parsed and previewed without writing anything,
-  # then the operator confirms with their corrections. The file waits between
-  # the two steps as an unattached blob, purged on confirmation or after a day.
+  # in two steps: the upload answers a redirect to a preview page that parses
+  # the file without writing anything, then the operator confirms with their
+  # corrections. The preview is a GET, because Turbo Drive rejects a form
+  # response that renders instead of redirecting. The file waits between the
+  # two steps as an unattached blob, purged on confirmation or after a day.
   class CatalogImportsController < BaseController
     BLOB_PURPOSE = :catalog_import
     BLOB_LIFETIME = 1.day
@@ -22,23 +24,34 @@ module Admin
         return
       end
 
-      @result = Allure::Catalogs::FileReader.read(file.tap(&:rewind), filename: file.original_filename)
+      # Parse once here, so a file the reader refuses is refused before it is
+      # stored; the preview parses the stored copy again.
+      Allure::Catalogs::FileReader.read(file.tap(&:rewind), filename: file.original_filename)
       file.rewind
       blob = ActiveStorage::Blob.create_and_upload!(io: file, filename: file.original_filename.to_s.first(120),
                                                     content_type: file.content_type)
       ActiveStorage::PurgeJob.set(wait: BLOB_LIFETIME).perform_later(blob)
-      @blob_token = blob.signed_id(purpose: BLOB_PURPOSE, expires_in: BLOB_LIFETIME)
+      redirect_to admin_catalog_import_preview_path(@catalog, blob: blob.signed_id(purpose: BLOB_PURPOSE, expires_in: BLOB_LIFETIME))
+    rescue Allure::Catalogs::FileReader::InvalidFileError => error
+      redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.#{error.message}")
+    end
+
+    def preview
+      blob = import_blob
+      @result = read(blob)
+      @blob_token = params[:blob].to_s
       @plans = Catalogs::Apply.new(catalog: @catalog, courses: @result.courses).preview
       @sports = sport_choices
       render :preview
+    rescue ActiveSupport::MessageVerifier::InvalidSignature, ActiveRecord::RecordNotFound
+      redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.expired")
     rescue Allure::Catalogs::FileReader::InvalidFileError => error
       redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.#{error.message}")
     end
 
     def confirm
       blob = ActiveStorage::Blob.find_signed!(params[:blob].to_s, purpose: BLOB_PURPOSE)
-      result = blob.open { |io| Allure::Catalogs::FileReader.read(io, filename: blob.filename.to_s) }
-      courses = corrected(result.courses)
+      courses = corrected(read(blob).courses)
       applied = Catalogs::Apply.new(catalog: @catalog, courses:).call
       blob.purge_later
       Audit.record(actor: current_user, action: :catalog_imported, subject: @catalog,
@@ -58,6 +71,14 @@ module Admin
     def set_catalog
       @catalog = CourseCatalog.find_by!(key: params[:catalog_key])
       raise ActiveRecord::RecordNotFound unless @catalog.local?
+    end
+
+    def import_blob
+      ActiveStorage::Blob.find_signed!(params[:blob].to_s, purpose: BLOB_PURPOSE)
+    end
+
+    def read(blob)
+      blob.open { |io| Allure::Catalogs::FileReader.read(io, filename: blob.filename.to_s) }
     end
 
     # The operator's corrections, by position in the file: a course left

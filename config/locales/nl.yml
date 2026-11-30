@@ -1438,6 +1438,9 @@ nl:
     help: Hulp
     about: Over
     admin_dashboard: Dashboard
+    admin_members: Leden
+    admin_contents: Inhoud
+    admin_instance: Instantie
     admin_jobs: Taken
     admin_federation: Federatie
     admin_publications: Publicaties

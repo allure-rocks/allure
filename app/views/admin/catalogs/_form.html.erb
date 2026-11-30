@@ -11,7 +11,7 @@
   <% end %>
   <div class="col-12">
     <%= form.label :name, t("admin.catalogs.form.name"), class: "form-label required" %>
-    <%= form.text_field :name, class: "form-control", maxlength: 120, required: true %>
+    <%= form.text_field :name, class: "form-control", maxlength: 120, size: nil, required: true %>
   </div>
   <div class="col-12">
     <%= form.label :description, t("admin.catalogs.form.description"), class: "form-label" %>
@@ -19,7 +19,7 @@
   </div>
   <div class="col-12">
     <%= form.label :attribution, t("admin.catalogs.form.attribution"), class: "form-label" %>
-    <%= form.text_field :attribution, class: "form-control", maxlength: 200 %>
+    <%= form.text_field :attribution, class: "form-control", maxlength: 200, size: nil %>
     <div class="form-text"><%= t("admin.catalogs.form.attribution_hint") %></div>
   </div>
   <% if catalog.new_record? %>
