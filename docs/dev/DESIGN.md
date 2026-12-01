@@ -470,7 +470,7 @@ variables, so `data-bs-theme` swaps them for free.
 | `--allure-text-inverted-muted` | 78 % of `--tblr-text-inverted` | Muted lines **on the inverted surface**: tooltips and the hub's selection callouts (§15.1). The theme's own secondary grey is too weak there. |
 | `--allure-focus` | `--tblr-primary` | Focus ring; never removed, never restyled to invisibility. |
 
-Tabler 1.6's neutral gray scale is the base: `data-bs-theme-base` stays unset,
+Tabler 1.7's neutral gray scale is the base: `data-bs-theme-base` stays unset,
 and the 1.5 blue-tinted `gray` base is not restored. Contrast (§18.1) is
 validated against this scale.
 
@@ -1580,6 +1580,13 @@ header button never changes height against its neighbours.
 
 Icon-only buttons require `aria-label` and a tooltip, and are only used in table
 rows and card headers, plus the topbar import action below `lg` (§7.3). Minimum target size 44×44 CSS px on touch (§18.4).
+
+**Flat.** Buttons stay flat: the four levels differ by fill, border and weight
+alone, over the one subtle drop shadow the theme draws under a button with a
+surface. No level carries an inner edge or a gradient. Tabler 1.7 raises the
+filled color variants with a light top edge, a shaded bottom edge and a faint
+white gradient; `components/_buttons.scss` removes them, restoring the treatment
+the theme had before 1.7.
 
 **Action groups.** Every group of decision buttons — a `form-footer`, a
 `modal-footer`, or an `allure-actions` group in a `card-footer` or inline in a

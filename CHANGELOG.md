@@ -33,6 +33,14 @@ The developer contracts are published under `docs/dev/`; see
   group instead of widening it. A group is highlighted where its page is
   current and no longer opens over the page on load, and the dashboard is
   current only on `/admin` ([DESIGN.md](docs/dev/DESIGN.md) §7.6, §8.2).
+- Buttons are flat again. Tabler 1.7 had started to raise the filled color
+  variants — a light inner top edge, a shaded bottom edge and a faint white
+  gradient — so a primary action sat on a different plane from the outline and
+  ghost actions beside it. Allure drops both and keeps the one subtle drop
+  shadow the theme draws under a button with a surface, as before the update;
+  the four levels differ by fill, border and weight alone
+  ([DESIGN.md](docs/dev/DESIGN.md) §10.3). Tabler 1.7's neutral grey scale is
+  now the documented base.
 
 ### Fixed
 
