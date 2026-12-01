@@ -20,6 +20,20 @@ RSpec.describe Segments::RouteSuggestionDetector do
     end
   end
 
+  # The same 250 m track inside a longer outing: a warm-up before it and a
+  # cool-down after it. A route saved from the short track is contained in it,
+  # but the outing is not that route.
+  def long_track
+    first, middle, last = route_suggestion_track
+    [
+      { "t" => 0, "d" => 0.0, "lat" => 45.0693, "lon" => 6.4050, "ele" => 100.0 },
+      first.merge("t" => 120, "d" => 300.0),
+      middle.merge("t" => 180, "d" => 425.0),
+      last.merge("t" => 240, "d" => 550.0),
+      { "t" => 360, "d" => 850.0, "lat" => 45.0735, "lon" => 6.4100, "ele" => 110.0 }
+    ]
+  end
+
   it "suggests a route after three recordings of the same complete track" do
     oldest = recording(started_at: 3.days.ago)
     middle = recording(started_at: 2.days.ago)
@@ -75,6 +89,21 @@ RSpec.describe Segments::RouteSuggestionDetector do
     Segments::Creator.new(user:, workout: oldest, kind: "route", name: "Commute").call
 
     expect(described_class.call(newest)).to be_nil
+  end
+
+  it "still suggests a long recording that only contains a short saved route" do
+    short = recording(started_at: 4.days.ago)
+    route = Segments::Creator.new(user:, workout: short, kind: "route", name: "Lap").call
+    first_outing = recording(started_at: 3.days.ago, points: long_track)
+    middle_outing = recording(started_at: 2.days.ago, points: long_track)
+    newest = recording(started_at: 1.day.ago, points: long_track)
+    # The route is matched inside each outing, but covers only a quarter of it.
+    create(:segment_effort, workout: middle_outing, segment: route, distance: 250.0)
+
+    suggestion = described_class.call(newest)
+
+    expect(suggestion).to be_pending
+    expect(suggestion.workouts).to contain_exactly(first_outing, middle_outing, newest)
   end
 
   it "accepts a recording whose endpoints drift by the route tolerance" do

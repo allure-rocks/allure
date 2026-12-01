@@ -36,6 +36,12 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- A route is matched inside the recording rather than across the whole of it:
+  a warm-up before its start, a cool-down after its finish, or the metres ridden
+  past the line of a closed circuit no longer prevent the effort, which is
+  timed from the route's own start to its finish line. Closed catalog routes
+  such as The Big Ring now count their lap, and a route ridden twice still
+  yields a single effort ([SEGMENTS.md](docs/dev/SEGMENTS.md) §4.4).
 - The catalog forms no longer draw their fields wider than the card: a
   `maxlength` gives Rails a `size` that overrides the field's width
   ([CATALOGS.md](docs/dev/CATALOGS.md) §6).

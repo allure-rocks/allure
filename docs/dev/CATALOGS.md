@@ -84,8 +84,8 @@ current rules.
   kind `segment`, and of kind `loop` for a recording, whose catalog is active
   and whose practice place matches.
 - `Segments::CandidateQuery.for_route_workout` adds the catalog routes on the
-  same condition: a catalog route is matched end to end like any route
-  (`SEGMENTS.md` §4.4).
+  same condition: a catalog route is matched as a whole inside the recording
+  like any route (`SEGMENTS.md` §4.4).
 - `Segments::CandidateQuery.for_segment` keeps a catalog course to the
   activities of its practice place.
 - Detected-loop reconciliation (`Segments::MatchWorkoutJob`) never releases the

@@ -10,8 +10,8 @@ efforts and records. `WORKOUT.md` covers the source workout and its metrics.
 
 - **Segment** — a reusable course selected from one of the owner's workouts,
   matched against the owner's other workouts. It is never owned by a workout.
-- **Route** — a segment created from a complete workout track, matched end to
-  end.
+- **Route** — a segment created from a complete workout track, matched as a
+  whole: the recording must contain one complete traversal of it, in order.
 - **Loop** — a segment detected from a repeated circuit inside one workout,
   owned by the account and reused by every later workout closing the same
   circuit.
@@ -34,7 +34,8 @@ between pauses, owned by a workout. The codebase keeps the two apart by name.
 
 A single `segments` table carries `kind` ∈ `segment`, `route`, `loop`. The
 matcher, the effort table, the leaderboard queries, the visibility rules and
-the UI are identical for all three. A route is a segment matched end to end; a
+the UI are identical for all three. A route is a segment matched as a whole,
+inside a recording that need not start and finish on it; a
 loop is a segment sourced from a detected circuit. Separate tables would
 triple the code with no semantic gain. A file-recorded lap is a separate `laps`
 row, shown in preference to loop efforts.
@@ -449,13 +450,42 @@ never enters the shareable, leaderboard or federation matrix.
 ### 4.4 Routes
 
 A route is created explicitly by the user from a complete workout track
-("save as route"). Matching a workout to a route additionally requires:
+("save as route"). Matching a workout to a route requires the recording to
+contain one complete traversal of the route:
 
-- workout start within tolerance of `route.start_point`;
-- workout end within tolerance of `route.end_point`;
-- total length within ±10 % of `route.distance`;
+- an **entry** within `match_tolerance_meters` of `route.start_point`;
+- an **exit** within `match_tolerance_meters` of `route.end_point`, later in
+  the recording than the entry;
+- a **traversed length** between the two within ±10 % of `route.distance`;
+- the standard shape signature and Fréchet verification, computed on the
+  traversal between the entry and the exit.
 
-before the standard Fréchet verification runs.
+The traversal is searched *inside* the recording, not across the whole of it: a
+warm-up before the start, a cool-down after the finish, or the metres ridden
+past the line of a closed circuit are not part of the effort, which is timed
+from the entry to the exit and never from the recording's own artefacts. A
+**closed** route — one whose end sits on its start — needs no special case: the
+lap line is both an entry and an exit candidate, and the pair that fits the
+length window is the complete lap, whatever the rider does after crossing it.
+
+The **first** complete traversal in time is kept, one effort per route and per
+workout. A route ridden twice therefore yields a single effort; repeated-route
+laps remain out of scope (§10). The entry and the exit may sit in different
+recording segments, as before.
+
+A member's saved route and a catalog route follow the same rule. The candidate
+prefilter (`Segments::CandidateQuery`) requires the workout to be at least 90 %
+of the route's length and to reach both ends; the ±10 % window applies to the
+traversal, never to the whole recording, so a longer recording is offered
+rather than rejected.
+
+The rule lives behind `Allure::Segments::Matcher::VERSION`; bumping it replays
+every active route once (`ReconcileExistingRouteMatches`: member routes through
+`Segments::BackfillSegmentJob`, catalog routes through `Catalogs::BackfillJob`),
+because an effort is only replaced when its workout is matched again.
+
+The recurring-route detector (§4.7) is the exception: it keeps the
+whole-recording comparison, described there.
 
 `Segments::BackfillSegmentJob` attaches past workouts retroactively, so saving
 a route immediately produces its full history. Automatic *suggestion* of a
@@ -486,17 +516,25 @@ several individual boards named `segment (sport)`.
 ### 4.7 Recurring-route suggestions
 
 Allure suggests saving a recurring route; it never creates one. The verdict is
-the route matcher itself (§4.2, kind `route`): a recording is compared with the
-owner's other positioned recordings of the same sport, and a suggestion is
-created only when at least `MIN_OCCURRENCES = 3` recordings would be attached
-to the route saved from one of them. The comparison uses an unsaved preview
-route built exactly like `Segments::Creator` builds one — the whole flattened
-stream, its measured length, its shape signature — and the same ±10 % length
-window, endpoint tolerance (the route default, 100 m) and Fréchet verdict. An
-existing route is judged at the larger of its own tolerance and the route
-default, so a recording that resembles a route already saved at 25 m is not
-suggested as a new one. A reversed track, another sport, a recording already
-covered by a route, or a recording belonging to another account never matches.
+the route matcher itself (§4.2, kind `route`), in its whole-recording mode
+(`route_span: :whole`): a recording is compared with the owner's other
+positioned recordings of the same sport, and a suggestion is created only when
+at least `MIN_OCCURRENCES = 3` recordings would be attached to the route saved
+from one of them. The comparison uses an unsaved preview route built exactly
+like `Segments::Creator` builds one — the whole flattened stream, its measured
+length, its shape signature — and the same ±10 % length window, endpoint
+tolerance (the route default, 100 m) and Fréchet verdict. A route is matched
+inside a recording (§4.4), but a recording is not judged against a route it
+merely contains: an outing that is itself a route, longer than one it passes
+through, keeps being suggested on its own. An existing route is judged at the
+larger of its own tolerance and the route default, so a recording that
+resembles a route already saved at 25 m is not suggested as a new one. A
+reversed track, another sport, a recording **covered** by a route, or a
+recording belonging to another account never matches. A recording is covered
+when a route effort on it spans at least 90 % of its length
+(`SegmentEffort.route_covering_recording`); the same test hides the banner of
+an already-saved suggestion and excludes covered recordings from the candidate
+walk.
 
 Detection runs after a non-bulk import (`Segments::SuggestRouteJob`) and, for
 the existing history, through the audited `Segments::RouteSuggestionSweepJob`
@@ -865,6 +903,11 @@ generated by running the implementation under test and recording its output.
   known limitation**, asserting that two rotated copies collide.
 - `LoopDetector`: three-lap circuit, an out-and-back that must not loop, and a
   loop shorter than `min_loop_distance`.
+- Route matching: a route found inside a longer recording, with the warm-up
+  and cool-down left out; a closed circuit timed at the line however far the
+  rider carries on; the first of two complete traversals; a reversed or
+  abandoned track refused; and the whole-recording mode kept for the
+  recurring-route detector (§4.4, §4.7).
 - `PointStream`: cross-segment distance and time accumulation matching
   `ChartSeries`.
 - `Splits`: exact kilometre crossings, trailing partial split flagged, imperial

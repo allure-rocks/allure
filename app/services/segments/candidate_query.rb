@@ -50,9 +50,10 @@ module Segments
         SQL
     end
 
-    # A route is a whole track, so the matching workout is about the same length.
-    # The prefilter only guards against a route far longer than the workout; the
-    # matcher's ±10 % window and endpoint check make the final call.
+    # A route is a whole track, so the matching workout contains it rather than
+    # being about the same length. The prefilter only guards against a route
+    # far longer than the workout; the matcher's ±10 % window applies to the
+    # traversal itself, and its endpoint check makes the final call.
     #
     # `minimum_tolerance:` widens the endpoint search for a caller that judges
     # the route at a larger tolerance than the one it was saved with — the
@@ -162,8 +163,10 @@ module Segments
 
     def self.distance_window(segment)
       if segment.kind == "route"
+        # A route is matched inside a longer recording, so only its lower
+        # bound applies (docs/dev/SEGMENTS.md §4.4).
         from = segment.distance.to_d * Allure::Segments::Matcher::ROUTE_MIN_LENGTH_RATIO
-        from..(segment.distance.to_d * Allure::Segments::Matcher::ROUTE_MAX_LENGTH_RATIO)
+        from..
       else
         (segment.distance.to_d * Allure::Segments::Matcher::MIN_LENGTH_RATIO)..
       end

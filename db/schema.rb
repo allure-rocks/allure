@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_120100) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -597,7 +597,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_120100) do
     t.index ["provider", "status"], name: "index_import_connections_on_provider_and_status"
     t.index ["user_id", "provider"], name: "index_import_connections_on_user_id_and_provider", unique: true
     t.check_constraint "(status::text <> ALL (ARRAY['pending'::character varying::text, 'mfa_pending'::character varying::text])) OR pending_expires_at IS NOT NULL", name: "import_connections_pending_expiry"
-    t.check_constraint "provider::text = ANY (ARRAY['garmin_connect'::character varying::text, 'exr'::character varying::text, 'withings'::character varying::text, 'zwift'::character varying::text, 'my_whoosh'::character varying::text])", name: "import_connections_provider"
+    t.check_constraint "provider::text = ANY (ARRAY['garmin_connect'::character varying, 'exr'::character varying, 'withings'::character varying, 'zwift'::character varying, 'my_whoosh'::character varying]::text[])", name: "import_connections_provider"
     t.check_constraint "region::text = ANY (ARRAY['com'::character varying::text, 'cn'::character varying::text])", name: "import_connections_region"
     t.check_constraint "status::text = ANY (ARRAY['pending'::character varying::text, 'mfa_pending'::character varying::text, 'linked'::character varying::text, 'expired'::character varying::text, 'revoked'::character varying::text, 'unlinking'::character varying::text, 'unlinked'::character varying::text])", name: "import_connections_status"
   end
@@ -1585,7 +1585,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_120100) do
     t.check_constraint "range_from IS NULL OR range_to IS NULL OR range_from <= range_to", name: "workout_import_batches_range"
     t.check_constraint "skipped_entries >= 0", name: "workout_import_batches_skipped_entries"
     t.check_constraint "source::text <> 'file'::text OR sport_id IS NOT NULL", name: "workout_import_batches_file_sport"
-    t.check_constraint "source::text = ANY (ARRAY['file'::character varying::text, 'strava_archive'::character varying::text, 'garmin_connect'::character varying::text, 'exr'::character varying::text, 'withings'::character varying::text, 'zwift'::character varying::text, 'my_whoosh'::character varying::text])", name: "workout_import_batches_source"
+    t.check_constraint "source::text = ANY (ARRAY['file'::character varying, 'strava_archive'::character varying, 'garmin_connect'::character varying, 'exr'::character varying, 'withings'::character varying, 'zwift'::character varying, 'my_whoosh'::character varying]::text[])", name: "workout_import_batches_source"
     t.check_constraint "source_bytes >= 0", name: "workout_import_batches_source_bytes"
     t.check_constraint "status::text = ANY (ARRAY['queued'::character varying::text, 'processing'::character varying::text, 'completed'::character varying::text, 'failed'::character varying::text, 'cancelled'::character varying::text])", name: "workout_import_batches_status"
     t.check_constraint "total_entries >= 0", name: "workout_import_batches_total_entries"
