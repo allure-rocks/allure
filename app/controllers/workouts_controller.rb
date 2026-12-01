@@ -79,7 +79,7 @@ class WorkoutsController < ApplicationController
       {}
     end
     @segment_efforts = if @workout.user == current_user
-      @workout.segment_efforts.includes(:segment).order(:started_at, :segment_id, :occurrence_index)
+      @workout.segment_efforts.on_listed_courses.includes(segment: :catalog).order(:started_at, :segment_id, :occurrence_index)
     else
       []
     end
@@ -603,7 +603,7 @@ class WorkoutsController < ApplicationController
       @chart_table.any? { |point| !point[key].nil? }
     end
 
-    @segment_efforts = @workout.segment_efforts.includes(:segment).order(:started_at, :segment_id, :occurrence_index)
+    @segment_efforts = @workout.segment_efforts.on_listed_courses.includes(segment: :catalog).order(:started_at, :segment_id, :occurrence_index)
     @segment_effort_places = Segments::PersonalPlaces.new(user: current_user, efforts: @segment_efforts).call
     @segment_effort_gaps = Segments::PersonalBestGaps.new(user: current_user, efforts: @segment_efforts).call
     @best_efforts = @workout.best_efforts.order(:duration_seconds).to_a

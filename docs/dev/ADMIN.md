@@ -71,6 +71,11 @@ this document is silent.
 
 ## 4. Panels
 
+The menu groups them (DESIGN.md §7.6): the dashboard is a direct link,
+**Membres** holds accounts, invitations and funding, **Contenus** holds
+publications, catalogs and imports, **Instance** holds jobs, federation,
+system and the audit log.
+
 ### 4.1 Dashboard — `/admin`
 
 `Admin::Dashboard::Overview` returns a `Data` result of counts and bounded
@@ -218,6 +223,24 @@ inbox bodies, or remote HTML.
 
 Paginated, newest first: time, actor, translated action, subject, and
 metadata summary; filter by action. Read-only.
+
+### 4.10 Catalogs — `/admin/catalogs`
+
+The course catalogs ([CATALOGS.md](CATALOGS.md) §6), addressed by their stable
+key.
+
+- List: name and attribution, origin (created on the instance or shipped with
+  Allure), practice place, live course count, enabled state.
+- Detail: the courses (glyph, name, kind, sport, distance, ascent, efforts),
+  « Activer » / « Désactiver » with confirmation (enabling backfills the
+  existing activities), and for a local catalog the edit form, the deletion
+  (its confirmation names the course and effort counts), the two-step file
+  import and each course's edit and removal. A bundled catalog is only
+  switched on or off.
+- Audited actions: `catalog_created`, `catalog_updated`, `catalog_enabled`,
+  `catalog_disabled`, `catalog_deleted`, `catalog_imported`,
+  `catalog_course_updated`, `catalog_course_removed`; metadata carries the
+  catalog key, the course key and counts, never coordinates.
 
 ## 5. Audit log contract
 

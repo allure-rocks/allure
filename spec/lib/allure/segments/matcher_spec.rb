@@ -173,6 +173,56 @@ RSpec.describe Allure::Segments::Matcher do
 
       expect(described_class.new(segment: route, points:).call.length).to eq(1)
     end
+
+    it "matches a route inside a longer recording, ignoring the warm-up and the cool-down" do
+      warm_up = [ [ 6.3980, 45.0 ], [ 6.3990, 45.0 ] ]
+      cool_down = [ [ 6.4030, 45.0021 ], [ 6.4030, 45.0031 ] ]
+      points = points_for(warm_up + course + cool_down)
+
+      efforts = described_class.new(segment: route, points:).call
+
+      expect(efforts.length).to eq(1)
+      expect(efforts.first).to have_attributes(
+        start_point_index: 2,
+        end_point_index: 4,
+        elapsed_time: 120
+      )
+    end
+
+    it "times a closed circuit at the line, whatever is ridden past it" do
+      circuit = [ [ 6.4000, 45.0000 ], [ 6.4030, 45.0000 ], [ 6.4030, 45.0012 ],
+                  [ 6.4000, 45.0012 ], [ 6.4000, 45.0000 ] ]
+      closed = segment_for(circuit, kind: "route", match_tolerance_meters: 25)
+      past_the_line = [ [ 6.4010, 45.0 ], [ 6.4030, 45.0 ] ]
+
+      efforts = described_class.new(segment: closed, points: points_for(circuit + past_the_line)).call
+
+      expect(efforts.length).to eq(1)
+      expect(efforts.first).to have_attributes(
+        start_point_index: 0,
+        end_point_index: 4,
+        elapsed_time: 240
+      )
+    end
+
+    it "keeps the first complete traversal when the route is ridden twice" do
+      circuit = [ [ 6.4000, 45.0000 ], [ 6.4030, 45.0000 ], [ 6.4030, 45.0012 ],
+                  [ 6.4000, 45.0012 ], [ 6.4000, 45.0000 ] ]
+      closed = segment_for(circuit, kind: "route", match_tolerance_meters: 25)
+
+      efforts = described_class.new(segment: closed, points: points_for(circuit + circuit.drop(1))).call
+
+      expect(efforts.length).to eq(1)
+      expect(efforts.first).to have_attributes(start_point_index: 0, end_point_index: 4)
+    end
+
+    it "keeps the whole-recording rule for the recurring-route detector" do
+      warm_up = [ [ 6.3980, 45.0 ], [ 6.3990, 45.0 ] ]
+      cool_down = [ [ 6.4030, 45.0021 ], [ 6.4030, 45.0031 ] ]
+      points = points_for(warm_up + course + cool_down)
+
+      expect(described_class.new(segment: route, points:, route_span: :whole).call).to be_empty
+    end
   end
 
   private

@@ -764,6 +764,113 @@ nl:
         deletion_scheduled: "Verwijdering van @%{username} gepland."
         deletion_cancelled: "Verwijdering van @%{username} geannuleerd."
         deletion_started: De verwijdering is al begonnen en kan niet meer worden geannuleerd.
+    catalogs:
+      title: Parcourscatalogi
+      hint: Een catalogus bundelt referentieparcoursen die bij de instantie horen. Zodra hij is ingeschakeld, worden zijn parcoursen herkend in de activiteiten van alle leden die op dezelfde plek zijn vastgelegd — de echte wereld of een virtueel platform — en delen ze één klassement.
+      new: Nieuwe catalogus
+      edit: Catalogus bewerken
+      back: Terug
+      empty: Nog geen catalogus.
+      enable: Inschakelen
+      disable: Uitschakelen
+      delete: Verwijderen
+      bundled_hint: "Deze catalogus wordt met Allure meegeleverd (gegevens %{version}). Hij wordt hier niet bewerkt: je kunt hem alleen in- of uitschakelen."
+      enable_confirm:
+        title: Deze catalogus inschakelen?
+        body: "Zijn parcoursen (%{count}) worden zichtbaar voor alle leden en worden op de achtergrond gezocht in de bestaande activiteiten."
+      disable_confirm:
+        title: Deze catalogus uitschakelen?
+        body: Zijn parcoursen verdwijnen uit de lijsten en worden niet meer gezocht in nieuwe activiteiten. Al vastgelegde pogingen blijven bewaard en verschijnen weer als je hem opnieuw inschakelt.
+      delete_confirm:
+        title: Deze catalogus verwijderen?
+        body: "Zijn parcoursen (%{courses}) en de pogingen erop (%{efforts}) worden definitief verwijderd."
+      table:
+        name: Naam
+        source: Herkomst
+        place: Plek van beoefening
+        courses: Parcoursen
+        state: Status
+      sources:
+        local: Op deze instantie aangemaakt
+        bundled: Meegeleverd met Allure
+      states:
+        enabled: Ingeschakeld
+        disabled: Uitgeschakeld
+      form:
+        name: Naam
+        description: Beschrijving
+        attribution: Bronvermelding
+        attribution_hint: Wordt op elk parcours van de catalogus getoond, bijvoorbeeld de bron van de tracks.
+        place: Plek van beoefening
+        place_hint: De parcoursen worden alleen gezocht in activiteiten die op deze plek zijn vastgelegd. Deze keuze kan later niet meer worden gewijzigd.
+        create: Catalogus aanmaken
+        save: Opslaan
+      flash:
+        created: Catalogus aangemaakt.
+        updated: Catalogus opgeslagen.
+        deleted: Catalogus verwijderd.
+        enabled: Catalogus ingeschakeld. De bestaande activiteiten worden op de achtergrond nagekeken.
+        disabled: Catalogus uitgeschakeld.
+      import:
+        title: Parcoursen importeren
+        hint: "Een GPX-bestand (elke track of route wordt een parcours) of een GeoJSON-bestand (elke lijn wordt een parcours), met hoogstens %{courses} parcoursen en %{points} punten per parcours. Er wordt niets opgeslagen voordat je bevestigt."
+        file: Bestand
+        preview: Voorbeeld
+        preview_title: Import controleren
+        include: Importeren
+        include_course: "%{name} importeren"
+        status: Gevolg
+        position: "Parcours nr. %{position}"
+        statuses:
+          new: Nieuw
+          updated: Bijgewerkt
+          replaced: Track vervangen
+          unchanged: Ongewijzigd
+        replace_hint: Een vervangen track archiveert het vorige parcours met zijn pogingen; het nieuwe begint met een leeg klassement, opnieuw opgebouwd uit de bestaande activiteiten.
+        confirm: Importeren
+        cancel: Annuleren
+        rejected:
+          one: Eén parcours uit het bestand kan niet worden geïmporteerd
+          other: "%{count} parcoursen uit het bestand kunnen niet worden geïmporteerd"
+        reasons:
+          multiple_parts: de track is in meerdere delen gesplitst
+          too_few_points: minder dan twee punten
+          too_many_points: te veel punten
+          invalid_coordinates: ongeldige coördinaten
+          invalid_kind: onbekend soort parcours
+          zero_length: lengte nul
+          duplicate_key: kenmerk al gebruikt in het bestand
+        errors:
+          missing: Kies een bestand.
+          too_large: Dit bestand is groter dan 5 MB.
+          malformed: Dit bestand is geen leesbaar GPX- of GeoJSON-bestand.
+          no_course: Dit bestand bevat geen parcours.
+          too_many_courses: Dit bestand bevat te veel parcoursen.
+          expired: Dit voorbeeld is verlopen. Importeer het bestand opnieuw.
+        flash:
+          applied: "Import voltooid: %{created} nieuw, %{updated} bijgewerkt, %{replaced} vervangen."
+      courses:
+        title:
+          one: Eén parcours
+          other: "%{count} parcoursen"
+        empty: Geen parcours in deze catalogus.
+        name: Naam
+        kind: Soort
+        sport: Sport
+        distance: Afstand
+        ascent: Stijging
+        efforts: Pogingen
+        tolerance: Tolerantie (m)
+        edit: Bewerken
+        edit_title: Parcours bewerken
+        rematch_hint: Een ander soort, een andere sport of een andere tolerantie berekent de pogingen van dit parcours opnieuw.
+        remove: Verwijderen
+        remove_confirm:
+          title: Dit parcours verwijderen?
+          body: "De pogingen op dit parcours (%{count}) worden verwijderd."
+        flash:
+          updated: Parcours opgeslagen.
+          removed: Parcours verwijderd.
     invitations:
       title: Uitnodigingen
       new: Nieuwe uitnodiging
@@ -917,6 +1024,7 @@ nl:
         segment_publication: Publicatie van parcours
         user: Account
         registration_invitation: Uitnodiging
+        course_catalog: Parcourscatalogus
       empty: Geen beheerdersactie vastgelegd.
       actions:
         domain_blocked: Domein geblokkeerd
@@ -959,6 +1067,14 @@ nl:
         account_reinstated: Account hersteld
         invitation_created: Uitnodiging aangemaakt
         invitation_revoked: Uitnodiging ingetrokken
+        catalog_created: Catalogus aangemaakt
+        catalog_updated: Catalogus bewerkt
+        catalog_enabled: Catalogus ingeschakeld
+        catalog_disabled: Catalogus uitgeschakeld
+        catalog_deleted: Catalogus verwijderd
+        catalog_imported: Parcoursen in een catalogus geïmporteerd
+        catalog_course_updated: Catalogusparcours bewerkt
+        catalog_course_removed: Catalogusparcours verwijderd
         second_factor_reset: Verificatie in twee stappen gereset
         password_setup_sent: Link om wachtwoord in te stellen verstuurd
         import_connection_revoked: Gekoppelde dienst ingetrokken
@@ -1139,6 +1255,7 @@ nl:
             base:
               invalid_selection: moet minstens twee punten uit één doorlopend opnamedeel bevatten
               corridor_privacy_zone: Dit parcours loopt door een van je privacyzones. Bevestig het delen om verder te gaan.
+              single_owner: Een parcours hoort bij een lid of bij een catalogus.
             visibility:
               published_restriction: kan niet strenger zijn dan de actieve publicatie. Verwijder of vervang die eerst
   sports:
@@ -1321,12 +1438,16 @@ nl:
     help: Hulp
     about: Over
     admin_dashboard: Dashboard
+    admin_members: Leden
+    admin_contents: Inhoud
+    admin_instance: Instantie
     admin_jobs: Taken
     admin_federation: Federatie
     admin_publications: Publicaties
     admin_accounts: Accounts
     admin_funding: Bijdragen
     admin_invitations: Uitnodigingen
+    admin_catalogs: Catalogi
     admin_imports: Imports
     admin_system: Systeem
     admin_events: Auditlogboek
@@ -3296,6 +3417,13 @@ nl:
         title: Geen activiteit met gps-spoor
         subtitle: Een segment of route maak je van een activiteit die met positie is opgenomen. Importeer er een om te beginnen.
         action: Activiteit importeren
+  catalogs:
+    practice_places:
+      real: Echte wereld
+    kinds:
+      segment: Segment
+      route: Route
+      loop: Lus
   segments:
     index:
       title: Segmenten
@@ -3332,6 +3460,9 @@ nl:
         title: Geen parcours past bij dit filter
         action: Filter wissen
       filters:
+        catalog: Herkomst
+        catalog_all: Alle parcoursen
+        catalog_members: Parcoursen van leden
         sport: Sport
         courses:
           one: 1 parcours

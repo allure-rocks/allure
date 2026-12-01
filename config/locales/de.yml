@@ -764,6 +764,113 @@ de:
         deletion_scheduled: "Löschung von @%{username} geplant."
         deletion_cancelled: "Löschung von @%{username} abgebrochen."
         deletion_started: Die Löschung hat bereits begonnen und kann nicht mehr abgebrochen werden.
+    catalogs:
+      title: Streckenkataloge
+      hint: Ein Katalog sammelt Referenzstrecken, die der Instanz gehören. Sobald er aktiviert ist, werden seine Strecken in den Aktivitäten aller Mitglieder erkannt, die am selben Ort aufgezeichnet wurden — in der echten Welt oder auf einer virtuellen Plattform — und haben eine gemeinsame Bestenliste.
+      new: Neuer Katalog
+      edit: Katalog bearbeiten
+      back: Zurück
+      empty: Noch kein Katalog.
+      enable: Aktivieren
+      disable: Deaktivieren
+      delete: Löschen
+      bundled_hint: "Dieser Katalog wird mit Allure ausgeliefert (Daten %{version}). Er wird hier nicht bearbeitet: Du kannst ihn nur aktivieren oder deaktivieren."
+      enable_confirm:
+        title: Diesen Katalog aktivieren?
+        body: "Seine Strecken (%{count}) werden für alle Mitglieder sichtbar und im Hintergrund in den vorhandenen Aktivitäten gesucht."
+      disable_confirm:
+        title: Diesen Katalog deaktivieren?
+        body: Seine Strecken verschwinden aus den Listen und werden in neuen Aktivitäten nicht mehr gesucht. Bereits erfasste Durchgänge bleiben erhalten und erscheinen wieder, wenn du ihn erneut aktivierst.
+      delete_confirm:
+        title: Diesen Katalog löschen?
+        body: "Seine Strecken (%{courses}) und die darauf erfassten Durchgänge (%{efforts}) werden endgültig gelöscht."
+      table:
+        name: Name
+        source: Herkunft
+        place: Ort der Ausübung
+        courses: Strecken
+        state: Status
+      sources:
+        local: Auf dieser Instanz erstellt
+        bundled: Mit Allure ausgeliefert
+      states:
+        enabled: Aktiviert
+        disabled: Deaktiviert
+      form:
+        name: Name
+        description: Beschreibung
+        attribution: Quellenangabe
+        attribution_hint: Wird auf jeder Strecke des Katalogs angezeigt, zum Beispiel die Quelle der Tracks.
+        place: Ort der Ausübung
+        place_hint: Die Strecken werden nur in Aktivitäten gesucht, die an diesem Ort aufgezeichnet wurden. Diese Wahl lässt sich später nicht ändern.
+        create: Katalog erstellen
+        save: Speichern
+      flash:
+        created: Katalog erstellt.
+        updated: Katalog gespeichert.
+        deleted: Katalog gelöscht.
+        enabled: Katalog aktiviert. Die vorhandenen Aktivitäten werden im Hintergrund geprüft.
+        disabled: Katalog deaktiviert.
+      import:
+        title: Strecken importieren
+        hint: "Eine GPX-Datei (jeder Track oder jede Route wird eine Strecke) oder eine GeoJSON-Datei (jede Linie wird eine Strecke), mit höchstens %{courses} Strecken und %{points} Punkten pro Strecke. Nichts wird gespeichert, bevor du bestätigst."
+        file: Datei
+        preview: Vorschau
+        preview_title: Import prüfen
+        include: Importieren
+        include_course: "%{name} importieren"
+        status: Wirkung
+        position: "Strecke Nr. %{position}"
+        statuses:
+          new: Neu
+          updated: Aktualisiert
+          replaced: Track ersetzt
+          unchanged: Unverändert
+        replace_hint: Ein ersetzter Track archiviert die bisherige Strecke mit ihren Durchgängen; die neue beginnt mit einer leeren Bestenliste, die aus den vorhandenen Aktivitäten neu aufgebaut wird.
+        confirm: Importieren
+        cancel: Abbrechen
+        rejected:
+          one: Eine Strecke der Datei kann nicht importiert werden
+          other: "%{count} Strecken der Datei können nicht importiert werden"
+        reasons:
+          multiple_parts: der Track ist in mehrere Teile getrennt
+          too_few_points: weniger als zwei Punkte
+          too_many_points: zu viele Punkte
+          invalid_coordinates: ungültige Koordinaten
+          invalid_kind: unbekannte Streckenart
+          zero_length: Länge null
+          duplicate_key: Kennung in der Datei bereits verwendet
+        errors:
+          missing: Wähle eine Datei.
+          too_large: Diese Datei ist größer als 5 MB.
+          malformed: Diese Datei ist weder eine lesbare GPX- noch GeoJSON-Datei.
+          no_course: Diese Datei enthält keine Strecke.
+          too_many_courses: Diese Datei enthält zu viele Strecken.
+          expired: Diese Vorschau ist abgelaufen. Importiere die Datei erneut.
+        flash:
+          applied: "Import abgeschlossen: %{created} neu, %{updated} aktualisiert, %{replaced} ersetzt."
+      courses:
+        title:
+          one: Eine Strecke
+          other: "%{count} Strecken"
+        empty: Keine Strecke in diesem Katalog.
+        name: Name
+        kind: Art
+        sport: Sportart
+        distance: Distanz
+        ascent: Anstieg
+        efforts: Durchgänge
+        tolerance: Toleranz (m)
+        edit: Bearbeiten
+        edit_title: Strecke bearbeiten
+        rematch_hint: Eine Änderung der Art, der Sportart oder der Toleranz berechnet die Durchgänge dieser Strecke neu.
+        remove: Entfernen
+        remove_confirm:
+          title: Diese Strecke entfernen?
+          body: "Die auf dieser Strecke erfassten Durchgänge (%{count}) werden gelöscht."
+        flash:
+          updated: Strecke gespeichert.
+          removed: Strecke entfernt.
     invitations:
       title: Einladungen
       new: Neue Einladung
@@ -917,6 +1024,7 @@ de:
         segment_publication: Veröffentlichung einer Strecke
         user: Konto
         registration_invitation: Einladung
+        course_catalog: Streckenkatalog
       empty: Keine Betreiberaktion erfasst.
       actions:
         domain_blocked: Domain gesperrt
@@ -959,6 +1067,14 @@ de:
         account_reinstated: Konto entsperrt
         invitation_created: Einladung erstellt
         invitation_revoked: Einladung widerrufen
+        catalog_created: Katalog erstellt
+        catalog_updated: Katalog bearbeitet
+        catalog_enabled: Katalog aktiviert
+        catalog_disabled: Katalog deaktiviert
+        catalog_deleted: Katalog gelöscht
+        catalog_imported: Strecken in einen Katalog importiert
+        catalog_course_updated: Katalogstrecke bearbeitet
+        catalog_course_removed: Katalogstrecke entfernt
         second_factor_reset: Bestätigung in zwei Schritten zurückgesetzt
         password_setup_sent: Link zum Festlegen des Passworts gesendet
         import_connection_revoked: Verbundener Dienst widerrufen
@@ -1139,6 +1255,7 @@ de:
             base:
               invalid_selection: muss mindestens zwei Punkte aus einem durchgehenden Aufzeichnungsabschnitt enthalten
               corridor_privacy_zone: Diese Strecke führt durch eine deiner Privatsphäre-Zonen. Bestätige das Teilen, um fortzufahren.
+              single_owner: Eine Strecke gehört entweder einem Mitglied oder einem Katalog.
             visibility:
               published_restriction: darf nicht restriktiver sein als die aktive Veröffentlichung. Lösche oder ersetze sie zuerst
   sports:
@@ -1321,12 +1438,16 @@ de:
     help: Hilfe
     about: Über
     admin_dashboard: Dashboard
+    admin_members: Mitglieder
+    admin_contents: Inhalte
+    admin_instance: Instanz
     admin_jobs: Jobs
     admin_federation: Föderation
     admin_publications: Veröffentlichungen
     admin_accounts: Konten
     admin_funding: Beiträge
     admin_invitations: Einladungen
+    admin_catalogs: Kataloge
     admin_imports: Importe
     admin_system: System
     admin_events: Audit-Protokoll
@@ -3296,6 +3417,13 @@ de:
         title: Keine Aktivität mit GPS-Track
         subtitle: Ein Segment oder eine Route entsteht aus einer Aktivität, die mit Position aufgezeichnet wurde. Importiere eine, um loszulegen.
         action: Aktivität importieren
+  catalogs:
+    practice_places:
+      real: Echte Welt
+    kinds:
+      segment: Segment
+      route: Route
+      loop: Rundkurs
   segments:
     index:
       title: Segmente
@@ -3332,6 +3460,9 @@ de:
         title: Keine Strecke passt zu diesem Filter
         action: Filter zurücksetzen
       filters:
+        catalog: Herkunft
+        catalog_all: Alle Strecken
+        catalog_members: Strecken der Mitglieder
         sport: Sportart
         courses:
           one: 1 Strecke

@@ -258,6 +258,8 @@ stays `1 793 m`).
 | Reusable leaderboarded course | segment | segment | The `Segment` model, `kind: segment`. |
 | A saved course to follow | route | itinéraire | The `Segment` model, `kind: route`. |
 | A course returning to its start | loop | boucle | The `Segment` model, `kind: loop`. |
+| An instance collection of reference courses | catalog | catalogue | `CourseCatalog` ([CATALOGS.md](CATALOGS.md)); its courses belong to the instance, never « à moi ». |
+| Where a recording happened | practice place | lieu de pratique | The real world (« Monde réel ») or one virtual platform, named by its own name. |
 | One traversal of a segment | effort | effort | Never "attempt", never "passage". |
 | Best effort of a person on a segment | personal best | record | Named « Record » / "Record" like every personal first place; abbreviated **RP** / **PB** only inside the segment pill. |
 | Second or third personal place | second / third best time | 2e / 3e meilleur temps | Owner-only; `2e` / `2nd`, `3e` / `3rd` inside a pill. |
@@ -382,6 +384,7 @@ table above defines the concept; the notes there apply here too. A row's
 | permission | Berechtigung | permiso | machtiging | the scope code alone |
 | webhook / delivery | Webhook / Zustellung | webhook / envío | webhook / bezorging | "call" |
 | course (a segment, route or loop in general) | Strecke | recorrido | parcours | the §4 kind words when the kind is unknown |
+| catalog / practice place | Katalog / Ort der Ausübung | catálogo / lugar de práctica | catalogus / plek van beoefening | |
 | commute (flag and badge) | Arbeitsweg | trayecto diario | woon-werkrit | « Pendelfahrt », « desplazamiento al trabajo », « woon-werkverkeer » |
 | outing (an occasion several people shared) | Tour | salida | tocht | « Ausfahrt » (cycling only) |
 | source activity (of a participation) | Ausgangsaktivität | actividad de origen | oorspronkelijke activiteit | « Quellaktivität » |
@@ -844,9 +847,15 @@ topbar.
   product; the primary navigation is replaced by the console menu.
 - Menu: a horizontal bar under the brand, declared as the `position: :admin`
   section of `config/navigation.rb`, collapsing behind the hamburger below
-  `xxl` (nine destinations plus the exit action do not fit a 1280px topbar).
-  Every leaf is policy-gated; a leaf whose route does not exist yet is
-  skipped.
+  `lg`. The dashboard is a direct link; the other panels sit in three
+  dropdowns — **Membres** (Comptes, Invitations, Soutiens), **Contenus**
+  (Publications, Catalogues, Imports) and **Instance** (Tâches, Fédération,
+  Système, Journal) — so a new panel joins a group instead of widening the
+  bar, and a group of the current page carries the active state. A group has
+  no landing page of its own: unlike a §8.2 parent, it does not repeat its
+  first leaf as an overview, because its name never claims to be a
+  destination. Every leaf is policy-gated; a leaf whose route does not exist
+  yet is skipped.
 - The brand carries an « Administration » badge; each page uses the
   « Administration » pretitle and one `<h1>` like every other page.
 - A non-operator requesting any console route receives the standard 404, and a
@@ -1026,11 +1035,18 @@ Rules that `config/navigation.rb` must satisfy:
 2. **No single-child dropdown.** A parent with one visible child renders as a
    leaf pointing at that child; a collection with no accelerator value stays
    flat.
-3. **A branch is a real destination.** Every parent has a landing page; the
-   dropdown is an accelerator, not the only way in.
-4. **Labels are i18n keys**, never literals, in both locales.
+3. **A branch is a real destination.** Every parent of the product navigation
+   has a landing page; the dropdown is an accelerator, not the only way in.
+   The one exception is the console's panel groups (§7.6), which gather
+   panels under a name that is not a destination of its own.
+4. **Labels are i18n keys**, never literals, in every locale.
 5. **Active state is server-computed** by `NavigationHelper`, path-only, so
-   query parameters (filters, pagination) do not break highlighting.
+   query parameters (filters, pagination) do not break highlighting. A branch
+   is highlighted when one of its children is current but is never left open
+   on load: an open menu would cover the bar it hangs from, and Bootstrap
+   opens it on click. A leaf may declare `exact: true` to be current only on
+   its own page — the console dashboard at `/admin` is not current on
+   `/admin/catalogs` — while `/segments` stays current on a course page.
 6. **Icons are Tabler names without the `ti-` prefix**, and each is distinct
    within the tree.
 
@@ -1588,6 +1604,7 @@ action groups.
 |---|---|
 | Sport | §6.5 |
 | Audience | One badge (`PublicationBadgeHelper#publication_badge`) for every surface that states a workout's or a course's sharing state — owner cards, the list table, the feed, the workout page, a course, the administration console and the styleguide. **The mark says what it is, the colour and the label say which state**: public `bg-success-lt` + `ti-broadcast`, followers `bg-info-lt` + `ti-broadcast`, scheduled in the tint of the audience it will reach (green for public, blue for followers) + `ti-broadcast` with a slow pulse on the mark, the pulse alone telling it from a live publication beside the « Programmée » label (a publication waiting out its delay — never shown as "not published"; the pulse is dropped under `prefers-reduced-motion`; one badge per scheduled publication when no publication is live yet), not published `bg-secondary-lt` + `ti-broadcast-off`. The label is always in the DOM — never carried by colour alone (§18.6): `fit: :auto`, the default, prints it from `md` up and only hides it visually below, where the badge becomes the square icon pill and a tooltip gated on the same media query names the state and takes the focus stop; `fit: :icon` keeps the icon-only form at every width for the rows that have no room for a word — the workout cards and the phone rows of the list. The cards and phone rows show no badge for the not-published state — it is the default, and only a shared or scheduled workout is marked; the desktop table's state column, the workout page and the sharing card keep it. A course states the same states with its own words (`segment_visibility_badge`, `segments.visibility.*`), and its page header names the audience it is published to. The record and commute badges keep their own icon-only form on the cards. The estimated-elevation marker on the profile title takes the same icon-only form (`ti-mountain`) |
+| Catalog | A course that belongs to an instance catalog ([CATALOGS.md](CATALOGS.md) §9): the catalog's name, `SegmentsHelper#catalog_badge`, `bg-azure-lt` + `ti-books`, the same responsive rule as the audience badge; `fit: :icon` on the workout's efforts table. It replaces « À moi » and the sharing state on such a row, and the page header shows it with the catalog's attribution where a member's course names its author |
 | Mine | The viewer's own item: « À moi » on a course of theirs in the Segments list, « Vous » on their own publication in the feed. `BadgesHelper#mine_badge`, `bg-primary-lt` + `ti-user-circle`, the same responsive rule as the audience badge (label from `md` up, icon and tooltip below) |
 | Together | An activity done with someone (§10.18): « Avec @X » on the participant's page, the source's header and card for its owner, the linked recording's header and card, and the credit row's header and card. One badge per workout: every confirmed participant and linked source joins it (« Avec Eva », « Avec Eva et Joan », « Avec Eva et 2 autres », the tooltip naming everyone). `BadgesHelper#together_badge`, `bg-primary-lt` + `ti-users`, a link to the source while it exists and the badge names that single source, never a link to a profile, `bg-secondary-lt` « Avec @X · activité source supprimée » once it is deleted; responsive on headers, icon-only on cards |
 | Personal place (record) | **The trophy, you against yourself** (`ti-trophy`, `MedalsHelper#personal_place_*`). Gold is the record (« Record : 10 km »); silver and bronze are the owner's second and third best time (« 2e meilleur temps : 10 km »), shown only on best efforts and on one's own segment efforts, never published. Three sizes, the same everywhere: the **pill** (`bg-secondary-lt`, `personal_place_badge`) holding the trophy and its short label (`Record`, `RP`, `2e`, `3e`) in badge rows — the header and card record pill is gold only and its tooltip names every record held, classic types and best-effort distances; the **bare trophy** (`personal_place_icon`) beside a label — secondary metrics, best-effort rows, climbs, own efforts, the hub's personal column; the **stamp** (`personal_place_stamp`) on a primary metric tile (§10.2). A list made only of records (`/me/records`, the hub's latest-records card) carries no trophy: every row already is one. The trophy never marks a section, a tab or an empty state in a place colour |
@@ -5155,8 +5172,13 @@ control — a `nav-segmented` of labelled links above the list (§10.15), active
 on the current kind with `aria-current`, every choice a plain GET URL. The
 listing carries the readable shared courses (public ones, plus followers-only
 ones from owners the viewer follows) and the viewer's own courses, private
-ones included; routes and loops are never shared, so those kinds only ever
-hold the viewer's own. The section heading stays **Segments**, the pretitle
+ones included; a member's routes and loops are never shared, so those kinds
+hold the viewer's own and the enabled catalogs' ([CATALOGS.md](CATALOGS.md)).
+While an enabled catalog holds a course of the shown kind, the toolbar adds an
+**Origine** select — « Tous les parcours », « Parcours des membres », then one
+entry per catalog — and the record column appears on Routes and Loops too; a
+catalog row carries the catalog badge (§10.4) instead of « À moi ». The
+section heading stays **Segments**, the pretitle
 and the switch name the kind, and the document title names the kind too. The
 page header also carries the primary `[Nouveau segment]` action
 (`[Nouvel itinéraire]` on Routes; none on Loops, which are only detected) and

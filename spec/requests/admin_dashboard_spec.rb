@@ -52,6 +52,35 @@ RSpec.describe "Admin dashboard" do
     expect(wordmark.ancestors("a").first["aria-label"]).to eq(I18n.t("admin.console"))
   end
 
+  # The panels are grouped (DESIGN.md §7.6): the bar stays short as panels are
+  # added, a group is highlighted where its child is current, and the dashboard
+  # is current only on its own page — never on every console page.
+  it "groups the console panels and marks the group of the current page" do
+    sign_in_as(operator)
+
+    get admin_catalogs_path
+    page = Nokogiri::HTML(response.body)
+    nav = page.at_css("nav.navbar-collapse")
+
+    expect(nav["aria-label"]).to eq(I18n.t("admin.navigation"))
+    expect(nav.css(".nav-item.active .nav-link-title").map(&:text)).to eq([ I18n.t("navigation.admin_contents") ])
+    expect(nav.css(".dropdown-menu.show").size).to eq(0)
+    expect(nav.css(".dropdown-menu .dropdown-item").map(&:text))
+      .to include(I18n.t("navigation.admin_catalogs"), I18n.t("navigation.admin_publications"))
+  end
+
+  it "marks the dashboard only on its own page" do
+    sign_in_as(operator)
+
+    get admin_catalogs_path
+    active = Nokogiri::HTML(response.body).css("nav.navbar-collapse .nav-item.active .nav-link-title").map(&:text)
+    expect(active).not_to include(I18n.t("navigation.admin_dashboard"))
+
+    get admin_root_path
+    active = Nokogiri::HTML(response.body).css("nav.navbar-collapse .nav-item.active .nav-link-title").map(&:text)
+    expect(active).to eq([ I18n.t("navigation.admin_dashboard") ])
+  end
+
   it "links the console from the account menu only for the operator" do
     sign_in_as(operator)
     get me_path

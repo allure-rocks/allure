@@ -18,6 +18,7 @@ module Segments
     DIRECTIONS = %w[asc desc].freeze
     SORT_KEYS = SORTS.flat_map { |field| [ "#{field}_desc", "#{field}_asc" ] }.freeze
     DEFAULT_SORT = "created_desc"
+    MEMBER_FILTER = "members"
     ROW_SPORT = "COALESCE(segments.sport_id, row_sports.sport_id)"
 
     # The course glyph's simplification tolerance, as a fraction of the
@@ -31,6 +32,7 @@ module Segments
     end
 
     def resolve(scope)
+      scope = apply_catalog(scope)
       scope = expand_sports(scope)
       scope = apply_sport(scope)
       scope = apply_sort(scope)
@@ -48,7 +50,7 @@ module Segments
     # The sports of the unfiltered rows, most frequent first; the all-sports
     # rows nobody ran are counted under none of them.
     def practiced_sports(scope)
-      counts = expand_sports(scope).unscope(:order, :select).where(Arel.sql("#{ROW_SPORT} IS NOT NULL"))
+      counts = expand_sports(apply_catalog(scope)).unscope(:order, :select).where(Arel.sql("#{ROW_SPORT} IS NOT NULL"))
         .group(Arel.sql(ROW_SPORT)).count
       Sport.where(id: counts.keys).to_a
         .sort_by { |sport| [ -counts.fetch(sport.id), sport.position ] }
@@ -59,9 +61,24 @@ module Segments
       Array(@params[:sports]).map(&:to_s).select { |id| id.match?(/\A\d+\z/) }.uniq
     end
 
-    # Routes and loops are never shared, so they have no board and no record
-    # to sort by.
-    def records? = @kind == "segment"
+    # The catalogs the list can be narrowed to: the enabled ones holding a
+    # course of this kind (docs/dev/CATALOGS.md §9).
+    def catalogs
+      @catalogs ||= CourseCatalog.active.where(id: Segment.live_catalog_courses.where(kind: @kind).select(:catalog_id))
+        .ordered.to_a
+    end
+
+    # `mine` keeps the members' courses, a catalog key keeps that catalog's.
+    def catalog_filter
+      value = @params[:catalog].to_s
+      return value if value == MEMBER_FILTER || catalogs.any? { |catalog| catalog.key == value }
+
+      nil
+    end
+
+    # A member's routes and loops are never shared, so they have no board and
+    # no record to sort by; a catalog's are ranked (docs/dev/CATALOGS.md §4).
+    def records? = @kind == "segment" || (catalogs.any? && catalog_filter != MEMBER_FILTER)
 
     def sort_keys
       records? ? SORT_KEYS : SORT_KEYS.reject { it.start_with?("record_") }
@@ -87,6 +104,14 @@ module Segments
         "LEFT JOIN (SELECT DISTINCT segment_id, sport_id FROM ((#{visible.to_sql}) UNION (#{own.to_sql})) " \
         "AS run_sports) AS row_sports ON segments.sport_id IS NULL AND row_sports.segment_id = segments.id"
       )
+    end
+
+    def apply_catalog(scope)
+      case catalog_filter
+      when nil then scope
+      when MEMBER_FILTER then scope.member_owned
+      else scope.where(catalog_id: catalogs.find { |catalog| catalog.key == catalog_filter }.id)
+      end
     end
 
     def apply_sport(scope)

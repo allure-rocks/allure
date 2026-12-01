@@ -5,11 +5,15 @@
     <div class="col">
       <div class="page-pretitle"><%= @owner_view ? t("segments.leaderboard.pretitle") : t("segments.leaderboard.shared_pretitle") %></div>
       <h1 class="page-title"><%= @segment.name %></h1>
-      <div class="text-secondary small">
-        <%= t("segments.created_by") %>
-        <%= link_to @segment.user.display_name, profile_path(@segment.user.username), class: "text-reset fw-medium" %>
-        <span>@<%= @segment.user.username %></span>
-      </div>
+      <% if @segment.catalog_course? %>
+        <%= render "segments/catalog_credit", catalog: @segment.catalog %>
+      <% else %>
+        <div class="text-secondary small">
+          <%= t("segments.created_by") %>
+          <%= link_to @segment.user.display_name, profile_path(@segment.user.username), class: "text-reset fw-medium" %>
+          <span>@<%= @segment.user.username %></span>
+        </div>
+      <% end %>
     </div>
     <% if @segment.viewable_by?(current_user) %>
       <div class="col-auto"><%= link_to t("segments.leaderboard.back"), segment_path(@segment), class: "btn btn-outline-secondary" %></div>

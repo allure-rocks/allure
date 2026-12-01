@@ -9,6 +9,24 @@ class SegmentEffort < ApplicationRecord
   belongs_to :sport, inverse_of: :segment_efforts
   has_many :detected_laps, dependent: :nullify, inverse_of: :segment_effort
 
+  # The efforts a workout lists: every member course's, and a catalog course's
+  # only while its catalog is enabled and the course is live
+  # (docs/dev/CATALOGS.md §4).
+  scope :on_listed_courses, -> { where(segment_id: Segment.member_owned.or(Segment.live_catalog_courses).select(:id)) }
+
+  # A route is matched inside a recording, so a route effort does not mean the
+  # recording *is* that route: a long outing can contain a short route it is
+  # not. Only an effort covering at least ROUTE_COVERAGE_RATIO of the recording
+  # counts as the recording itself — the recurring-route detector and the
+  # suggestion banner use it (docs/dev/SEGMENTS.md §4.7).
+  ROUTE_COVERAGE_RATIO = 0.9
+  scope :route_covering_recording, lambda {
+    joins(:segment, :workout)
+      .where(segments: { kind: "route" })
+      .where("segment_efforts.distance >= workouts.distance * ?", ROUTE_COVERAGE_RATIO)
+      .select("segment_efforts.workout_id")
+  }
+
   validates :uuid, uniqueness: true, allow_nil: true
   validates :occurrence_index,
             numericality: { only_integer: true, greater_than_or_equal_to: 0 },

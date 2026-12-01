@@ -13,8 +13,12 @@ module Segments
     def self.eligible?(segment, config: Allure::Elevation::Config)
       return false unless config.configured?
       return false unless segment.elevation_source == "device" && segment.geom.present?
-      return false if segment.user.nil? || segment.user.deactivated?
       return false if segment.sport && (!segment.sport.records_elevation || segment.sport.virtual)
+      # A catalog course is public and nobody's: a real-world catalog follows
+      # the public-course rule, a virtual one has no terrain
+      # (docs/dev/CATALOGS.md §8).
+      return !segment.catalog.virtual? if segment.catalog_course?
+      return false if segment.user.nil? || segment.user.deactivated?
 
       segment.visibility == "public" || segment.user.elevation_enrichment_enabled?
     end
@@ -24,11 +28,13 @@ module Segments
     def self.pending_scope
       eligible = Segment
         .where(elevation_source: "device", elevation_status: [ nil, "failed" ])
-        .joins(:user).left_joins(:sport)
-        .where(users: { suspended_at: nil, deletion_scheduled_at: nil })
-      by_visibility = eligible
+        .left_joins(:user).left_joins(:sport)
+      members = eligible.where.not(user_id: nil).where(users: { suspended_at: nil, deletion_scheduled_at: nil })
+      catalog = eligible.where(catalog_id: CourseCatalog.where(platform: nil).select(:id))
+      by_visibility = members
         .where(visibility: "public")
-        .or(eligible.where(users: { elevation_enrichment_enabled: true }))
+        .or(members.where(users: { elevation_enrichment_enabled: true }))
+        .or(catalog)
       by_visibility
         .where(sports: { id: nil })
         .or(by_visibility.where(sports: { records_elevation: true, virtual: false }))

@@ -126,6 +126,21 @@ RSpec.describe SegmentEffort do
     end
   end
 
+  describe ".route_covering_recording" do
+    it "selects a route effort spanning its recording, not one matched inside a longer outing" do
+      user = create(:user)
+      sport = create(:sport)
+      route = create(:segment, :route, user:, sport:, distance: 400.0)
+      covered = create(:workout, user:, sport:, distance: 420.0)
+      longer = create(:workout, user:, sport:, distance: 1_200.0)
+      create(:segment_effort, workout: covered, segment: route, distance: 400.0)
+      create(:segment_effort, workout: longer, segment: route, distance: 400.0)
+
+      expect(described_class.route_covering_recording.pluck("segment_efforts.workout_id"))
+        .to contain_exactly(covered.id)
+    end
+  end
+
   private
 
   def expect_constraint(column, value, name)

@@ -74,6 +74,8 @@ efforts, splits, personal bests and leaderboards.
 `docs/dev/SEGMENTS-FEDERATION.md` is the course-only federation contract,
 `docs/dev/SMART-LAPS.md` the detected-laps contract, and
 `docs/dev/BEST-EFFORTS.md` the standard-distance best-efforts contract.
+`docs/dev/CATALOGS.md` is the course-catalogs contract: the instance-owned
+courses, the practice place, the local imports and the bundled Zwift catalog.
 
 `docs/dev/FEDERATION.md` is the federation contract: permanent identity,
 signatures, discovery, inbox and outbox, delivery, remote identity and follows,
@@ -196,8 +198,11 @@ behaviours updates its page in every language in the same patch.
   recording segment — the two are different things and the codebase keeps them
   apart by name. Boards are derived on read per viewer, personal bests are per
   `(segment, athlete, sport)`, and `best_efforts`/`effort_records` hold the
-  standard-distance efforts.
+  standard-distance efforts. A `CourseCatalog` owns instance courses instead of
+  a member, matched only against activities of its practice place (the real
+  world or one virtual platform).
   [docs/dev/SEGMENTS.md](docs/dev/SEGMENTS.md)
+  [docs/dev/CATALOGS.md](docs/dev/CATALOGS.md)
   [docs/dev/BEST-EFFORTS.md](docs/dev/BEST-EFFORTS.md)
 - **Social.** Comments (one level of replies, the origin hosts the thread),
   reactions (one active per actor and target), shared activities (credit and

@@ -765,6 +765,113 @@ fr:
         deletion_scheduled: "Suppression de @%{username} programmée."
         deletion_cancelled: "Suppression de @%{username} annulée."
         deletion_started: La suppression a déjà commencé et ne peut plus être annulée.
+    catalogs:
+      title: Catalogues de parcours
+      hint: Un catalogue regroupe des parcours de référence qui appartiennent à l'instance. Une fois activé, ses parcours sont reconnus dans les activités de tous les membres pratiquées au même endroit — le monde réel ou une plateforme virtuelle — et ont un classement commun.
+      new: Nouveau catalogue
+      edit: Modifier le catalogue
+      back: Retour
+      empty: Aucun catalogue pour le moment.
+      enable: Activer
+      disable: Désactiver
+      delete: Supprimer
+      bundled_hint: "Ce catalogue est livré avec Allure (données %{version}). Il ne se modifie pas ici : vous pouvez seulement l'activer ou le désactiver."
+      enable_confirm:
+        title: Activer ce catalogue ?
+        body: "Ses parcours (%{count}) deviennent visibles pour tous les membres et sont recherchés dans les activités existantes, en arrière-plan."
+      disable_confirm:
+        title: Désactiver ce catalogue ?
+        body: Ses parcours disparaissent des listes et ne sont plus recherchés dans les nouvelles activités. Les efforts déjà enregistrés sont conservés et réapparaissent si vous le réactivez.
+      delete_confirm:
+        title: Supprimer ce catalogue ?
+        body: "Ses parcours (%{courses}) et les efforts enregistrés dessus (%{efforts}) seront supprimés définitivement."
+      table:
+        name: Nom
+        source: Origine
+        place: Lieu de pratique
+        courses: Parcours
+        state: État
+      sources:
+        local: Créé sur l'instance
+        bundled: Livré avec Allure
+      states:
+        enabled: Activé
+        disabled: Désactivé
+      form:
+        name: Nom
+        description: Description
+        attribution: Attribution
+        attribution_hint: Affichée sur chaque parcours du catalogue, par exemple la source des tracés.
+        place: Lieu de pratique
+        place_hint: Les parcours ne sont recherchés que dans les activités pratiquées à cet endroit. Ce choix ne pourra plus être modifié.
+        create: Créer le catalogue
+        save: Enregistrer
+      flash:
+        created: Catalogue créé.
+        updated: Catalogue enregistré.
+        deleted: Catalogue supprimé.
+        enabled: Catalogue activé. Les activités existantes sont analysées en arrière-plan.
+        disabled: Catalogue désactivé.
+      import:
+        title: Importer des parcours
+        hint: "Un fichier GPX (chaque trace ou itinéraire devient un parcours) ou GeoJSON (chaque ligne devient un parcours), %{courses} parcours et %{points} points par parcours au plus. Rien n'est enregistré avant votre confirmation."
+        file: Fichier
+        preview: Prévisualiser
+        preview_title: Vérifier l'import
+        include: Importer
+        include_course: "Importer %{name}"
+        status: Effet
+        position: "Parcours n° %{position}"
+        statuses:
+          new: Nouveau
+          updated: Mis à jour
+          replaced: Tracé remplacé
+          unchanged: Inchangé
+        replace_hint: Un tracé remplacé archive l'ancien parcours avec ses efforts ; le nouveau repart avec un classement vide, recalculé sur les activités existantes.
+        confirm: Importer
+        cancel: Annuler
+        rejected:
+          one: Un parcours du fichier ne peut pas être importé
+          other: "%{count} parcours du fichier ne peuvent pas être importés"
+        reasons:
+          multiple_parts: la trace est coupée en plusieurs morceaux
+          too_few_points: moins de deux points
+          too_many_points: trop de points
+          invalid_coordinates: coordonnées invalides
+          invalid_kind: type de parcours inconnu
+          zero_length: longueur nulle
+          duplicate_key: identifiant déjà utilisé dans le fichier
+        errors:
+          missing: Choisissez un fichier.
+          too_large: Ce fichier dépasse 5 Mo.
+          malformed: Ce fichier n'est ni un GPX ni un GeoJSON lisible.
+          no_course: Ce fichier ne contient aucun parcours.
+          too_many_courses: Ce fichier contient trop de parcours.
+          expired: Cet aperçu a expiré. Importez le fichier à nouveau.
+        flash:
+          applied: "Import terminé : %{created} nouveaux, %{updated} mis à jour, %{replaced} remplacés."
+      courses:
+        title:
+          one: Un parcours
+          other: "%{count} parcours"
+        empty: Aucun parcours dans ce catalogue.
+        name: Nom
+        kind: Type
+        sport: Sport
+        distance: Distance
+        ascent: Dénivelé
+        efforts: Efforts
+        tolerance: Tolérance (m)
+        edit: Modifier
+        edit_title: Modifier le parcours
+        rematch_hint: Changer le type, le sport ou la tolérance recalcule les efforts de ce parcours.
+        remove: Retirer
+        remove_confirm:
+          title: Retirer ce parcours ?
+          body: "Les efforts enregistrés sur ce parcours (%{count}) seront supprimés."
+        flash:
+          updated: Parcours enregistré.
+          removed: Parcours retiré.
     invitations:
       title: Invitations
       new: Nouvelle invitation
@@ -918,6 +1025,7 @@ fr:
         segment_publication: Publication de parcours
         user: Compte
         registration_invitation: Invitation
+        course_catalog: Catalogue de parcours
       empty: Aucune action d'administration enregistrée.
       actions:
         domain_blocked: Domaine bloqué
@@ -960,6 +1068,14 @@ fr:
         account_reinstated: Compte réactivé
         invitation_created: Invitation créée
         invitation_revoked: Invitation révoquée
+        catalog_created: Catalogue créé
+        catalog_updated: Catalogue modifié
+        catalog_enabled: Catalogue activé
+        catalog_disabled: Catalogue désactivé
+        catalog_deleted: Catalogue supprimé
+        catalog_imported: Parcours importés dans un catalogue
+        catalog_course_updated: Parcours de catalogue modifié
+        catalog_course_removed: Parcours de catalogue retiré
         second_factor_reset: Double authentification réinitialisée
         password_setup_sent: Lien de création de mot de passe envoyé
         import_connection_revoked: Connexion à un service révoquée
@@ -1140,6 +1256,7 @@ fr:
             base:
               invalid_selection: doit contenir au moins deux points d'un seul tronçon d'enregistrement continu
               corridor_privacy_zone: Ce parcours traverse une de vos zones de confidentialité. Confirmez le partage pour continuer.
+              single_owner: Un parcours appartient soit à un membre, soit à un catalogue.
             visibility:
               published_restriction: ne peut pas être plus restrictive que la publication en cours ; retirez ou remplacez la publication d'abord
   sports:
@@ -1322,12 +1439,16 @@ fr:
     help: Aide
     about: À propos
     admin_dashboard: Tableau de bord
+    admin_members: Membres
+    admin_contents: Contenus
+    admin_instance: Instance
     admin_jobs: Tâches
     admin_federation: Fédération
     admin_publications: Publications
     admin_accounts: Comptes
     admin_funding: Soutiens
     admin_invitations: Invitations
+    admin_catalogs: Catalogues
     admin_imports: Imports
     admin_system: Système
     admin_events: Journal
@@ -3297,6 +3418,13 @@ fr:
         title: Aucune activité avec un tracé GPS
         subtitle: Un segment ou un itinéraire se crée à partir d'une activité enregistrée avec sa position. Importez-en une pour commencer.
         action: Importer une activité
+  catalogs:
+    practice_places:
+      real: Monde réel
+    kinds:
+      segment: Segment
+      route: Itinéraire
+      loop: Boucle
   segments:
     index:
       title: Segments
@@ -3333,6 +3461,9 @@ fr:
         title: Aucun parcours ne correspond à ce filtre
         action: Effacer le filtre
       filters:
+        catalog: Origine
+        catalog_all: Tous les parcours
+        catalog_members: Parcours des membres
         sport: Sport
         courses:
           one: 1 parcours

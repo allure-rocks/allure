@@ -1,0 +1,123 @@
+<% content_for :title, @catalog.name %>
+
+<% content_for :page_header do %>
+  <div class="row g-2 align-items-center">
+    <div class="col">
+      <div class="page-pretitle"><%= t("admin.catalogs.title") %></div>
+      <h1 class="page-title">
+        <%= @catalog.name %>
+        <%= catalog_state_badge(@catalog) %>
+      </h1>
+      <div class="text-secondary">
+        <%= t("admin.catalogs.sources.#{@catalog.source}") %> · <%= catalog_practice_place_label(@catalog) %>
+        <% if @catalog.attribution %> · <%= @catalog.attribution %><% end %>
+      </div>
+    </div>
+    <div class="col-auto ms-auto">
+      <div class="btn-list">
+        <% if @catalog.active? %>
+          <%= button_to t("admin.catalogs.disable"), admin_disable_catalog_path(@catalog), class: "btn btn-outline-secondary",
+                form: { data: { confirm_title: t("admin.catalogs.disable_confirm.title"),
+                                confirm_body: t("admin.catalogs.disable_confirm.body"),
+                                confirm_verb: t("admin.catalogs.disable") } } %>
+        <% else %>
+          <%= button_to t("admin.catalogs.enable"), admin_enable_catalog_path(@catalog), class: "btn btn-primary",
+                form: { data: { confirm_title: t("admin.catalogs.enable_confirm.title"),
+                                confirm_body: t("admin.catalogs.enable_confirm.body", count: @courses.size),
+                                confirm_verb: t("admin.catalogs.enable") } } %>
+        <% end %>
+        <% if @catalog.local? %>
+          <%= link_to t("admin.catalogs.edit"), admin_edit_catalog_path(@catalog), class: "btn btn-outline-primary" %>
+          <%= button_to t("admin.catalogs.delete"), admin_catalog_path(@catalog), method: :delete, class: "btn btn-outline-danger",
+                form: { data: { confirm_title: t("admin.catalogs.delete_confirm.title"),
+                                confirm_body: t("admin.catalogs.delete_confirm.body", courses: @courses.size, efforts: @efforts_count),
+                                confirm_verb: t("admin.catalogs.delete") } } %>
+        <% end %>
+        <%= link_to t("admin.catalogs.back"), admin_catalogs_path, class: "btn btn-ghost-secondary" %>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<% if @catalog.description %>
+  <div class="card mb-3"><div class="card-body"><%= simple_format(h(@catalog.description)) %></div></div>
+<% end %>
+
+<% if @catalog.bundled? %>
+  <div class="alert alert-info"><%= t("admin.catalogs.bundled_hint", version: @catalog.data_version) %></div>
+<% else %>
+  <div class="card mb-3">
+    <div class="card-header"><h2 class="card-title"><%= t("admin.catalogs.import.title") %></h2></div>
+    <div class="card-body">
+      <p class="text-secondary"><%= t("admin.catalogs.import.hint",
+                                       courses: Allure::Catalogs::FileReader::MAX_COURSES,
+                                       points: number_with_delimiter(Allure::Catalogs::FileReader::MAX_POINTS)) %></p>
+      <%= form_with url: admin_catalog_import_path(@catalog), method: :post, multipart: true,
+                    class: "d-flex flex-wrap gap-2 align-items-end", data: { unsaved_changes: "off" } do %>
+        <div class="flex-fill">
+          <%= label_tag :file, t("admin.catalogs.import.file"), class: "form-label" %>
+          <%= file_field_tag :file, accept: ".gpx,.geojson,.json,application/gpx+xml,application/geo+json,application/json",
+                class: "form-control", required: true %>
+        </div>
+        <%= submit_tag t("admin.catalogs.import.preview"), class: "btn btn-primary", name: nil %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title"><%= t("admin.catalogs.courses.title", count: @courses.size) %></h2>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-sm table-vcenter card-table allure-table-nums">
+      <thead>
+        <tr>
+          <th scope="col" class="w-1"><span class="visually-hidden"><%= t("segments.index.table.shape") %></span></th>
+          <th scope="col"><%= t("admin.catalogs.courses.name") %></th>
+          <th scope="col"><%= t("admin.catalogs.courses.kind") %></th>
+          <th scope="col"><%= t("admin.catalogs.courses.sport") %></th>
+          <th scope="col" class="text-end"><%= t("admin.catalogs.courses.distance") %></th>
+          <th scope="col" class="text-end"><%= t("admin.catalogs.courses.ascent") %></th>
+          <th scope="col" class="text-end"><%= t("admin.catalogs.courses.efforts") %></th>
+          <% if @catalog.local? %><th scope="col"></th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @courses.each do |course| %>
+          <tr>
+            <td><%= course_thumbnail_tag(course.geom.points.map { |point| [ point.x, point.y ] }) %></td>
+            <td>
+              <% if @catalog.active? %>
+                <%= link_to course.name, segment_path(course) %>
+              <% else %>
+                <%= course.name %>
+              <% end %>
+            </td>
+            <td class="text-secondary"><%= catalog_kind_label(course.kind) %></td>
+            <td class="text-secondary"><%= course.sport ? sport_display_name(course.sport) : t("segments.details.all_sports") %></td>
+            <td class="text-end text-nowrap"><%= format_distance(course.distance) %></td>
+            <td class="text-end text-nowrap"><%= course.ascent ? format_elevation(course.ascent) : "—" %></td>
+            <td class="text-end"><%= course.efforts_count %></td>
+            <% if @catalog.local? %>
+              <td class="text-end">
+                <div class="btn-list flex-nowrap justify-content-end">
+                  <%= link_to t("admin.catalogs.courses.edit"), admin_edit_catalog_course_path(@catalog, course),
+                        class: "btn btn-sm btn-outline-secondary" %>
+                  <%= button_to t("admin.catalogs.courses.remove"), admin_catalog_course_path(@catalog, course),
+                        method: :delete, class: "btn btn-sm btn-outline-danger",
+                        form: { data: { confirm_title: t("admin.catalogs.courses.remove_confirm.title"),
+                                        confirm_body: t("admin.catalogs.courses.remove_confirm.body", count: course.efforts_count),
+                                        confirm_verb: t("admin.catalogs.courses.remove") } } %>
+                </div>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+        <% if @courses.empty? %>
+          <tr><td colspan="8" class="text-secondary"><%= t("admin.catalogs.courses.empty") %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

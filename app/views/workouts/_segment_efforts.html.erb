@@ -31,6 +31,7 @@
           <tr <%= tag.attributes(analysis_row_attributes(range[0], range[1], source: "segment")) if range %>>
             <td>
               <%= link_to effort.segment.name, segment_path(effort.segment) %>
+              <%= catalog_badge(effort.segment.catalog, fit: :icon) if effort.segment.catalog_course? %>
               <% if (place = segment_places[effort.id]) %>
                 <%= render "workouts/segment_effort_marker", effort:, place:, segment_ranks: %>
               <% end %>
@@ -58,6 +59,7 @@
         <div class="d-flex justify-content-between align-items-baseline">
           <span class="allure-card-title">
             <%= link_to effort.segment.name, segment_path(effort.segment), class: "text-reset" %>
+            <%= catalog_badge(effort.segment.catalog, fit: :icon) if effort.segment.catalog_course? %>
             <% if (place = segment_places[effort.id]) %>
               <%= render "workouts/segment_effort_marker", effort:, place:, segment_ranks: %>
             <% end %>

@@ -1,0 +1,16 @@
+<% content_for :title, t("admin.catalogs.edit") %>
+
+<% content_for :page_header do %>
+  <div class="page-pretitle"><%= t("admin.pretitle") %></div>
+  <h1 class="page-title"><%= t("admin.catalogs.edit") %></h1>
+<% end %>
+
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <%= render "form", catalog: @catalog, url: admin_catalog_path(@catalog), method: :patch %>
+      </div>
+    </div>
+  </div>
+</div>

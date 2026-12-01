@@ -50,11 +50,11 @@ class SegmentsController < ApplicationController
     # board stays at /segments/:id/leaderboard. Only a shared course has one,
     # and each viewer reads their own (docs/dev/SEGMENTS.md).
     @board_scope = board_scope
-    @board_sections = @segment.shareable? ? @segment.leaderboard_sections(viewer: current_user, scope: @board_scope) : []
+    @board_sections = @segment.ranked? ? @segment.leaderboard_sections(viewer: current_user, scope: @board_scope) : []
     @standing = viewer_standing
     # A shared course counts the athletes this viewer sees ranked; a private
     # one is read by its owner alone (docs/dev/SEGMENTS.md).
-    @participants_count = if @segment.shareable?
+    @participants_count = if @segment.ranked?
       Segments::Listing.participants_count(@segment, viewer: current_user)
     else
       @segment.participants_count
@@ -160,7 +160,7 @@ class SegmentsController < ApplicationController
   # who declared a category also reads their place in it, once the category
   # is offered on that ranking (docs/dev/SEGMENTS.md).
   def viewer_standing
-    return nil unless current_user && @segment.shareable?
+    return nil unless current_user && @segment.ranked?
 
     @board_sections.filter_map do |_sport, efforts|
       index = efforts.index { |effort| effort.user_id == current_user.id }
@@ -211,7 +211,7 @@ class SegmentsController < ApplicationController
       .where("segments.user_id = :viewer OR segments.active = true", viewer: current_user.id)
     @unfiltered_count = scope.count
     @practiced_sports = list_query.practiced_sports(scope)
-    @pagy, @segments = pagy(list_query.resolve(scope.includes(:sport, :user)), limit: 20)
+    @pagy, @segments = pagy(list_query.resolve(scope.includes(:sport, :user, :catalog)), limit: 20)
   end
 
   # The course itself is readable at its own `visibility` level; the board is

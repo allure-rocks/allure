@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -106,7 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.index ["action"], name: "index_admin_events_on_action"
     t.index ["subject_type", "subject_id"], name: "index_admin_events_on_subject_type_and_subject_id"
     t.index ["user_id"], name: "index_admin_events_on_user_id"
-    t.check_constraint "action::text = ANY (ARRAY['domain_blocked'::character varying, 'domain_unblocked'::character varying, 'actor_blocked'::character varying, 'actor_unblocked'::character varying, 'peer_policy_set'::character varying, 'peer_policy_removed'::character varying, 'media_retried'::character varying, 'job_retried'::character varying, 'job_discarded'::character varying, 'jobs_retried'::character varying, 'jobs_discarded'::character varying, 'queue_paused'::character varying, 'queue_resumed'::character varying, 'analysis_backfill_enqueued'::character varying, 'elevation_backfill_enqueued'::character varying, 'places_backfill_enqueued'::character varying, 'toponymy_backfill_enqueued'::character varying, 'import_redetection_enqueued'::character varying, 'workouts_rebuild_enqueued'::character varying, 'route_images_backfill_enqueued'::character varying, 'segment_route_images_backfill_enqueued'::character varying, 'loop_reuse_backfill_enqueued'::character varying, 'elevation_profiles_backfill_enqueued'::character varying, 'publication_withdrawn'::character varying, 'publication_schedule_cancelled'::character varying, 'account_suspended'::character varying, 'account_reinstated'::character varying, 'invitation_created'::character varying, 'invitation_revoked'::character varying, 'second_factor_reset'::character varying, 'password_setup_sent'::character varying, 'import_connection_revoked'::character varying, 'api_token_revoked'::character varying, 'webhook_endpoint_disabled'::character varying, 'segment_places_backfill_enqueued'::character varying, 'together_detection_backfill_enqueued'::character varying, 'account_deletion_scheduled'::character varying, 'account_deletion_cancelled'::character varying, 'account_deleted'::character varying, 'weather_backfill_enqueued'::character varying, 'segment_terrain_elevation_backfill_enqueued'::character varying, 'heart_rate_backfill_enqueued'::character varying, 'photo_quota_changed'::character varying, 'funding_granted'::character varying, 'funding_revoked'::character varying, 'funding_attached'::character varying, 'route_suggestions_backfill_enqueued'::character varying, 'summaries_backfill_enqueued'::character varying]::text[])", name: "admin_events_action"
+    t.check_constraint "action::text = ANY (ARRAY['domain_blocked'::character varying, 'domain_unblocked'::character varying, 'actor_blocked'::character varying, 'actor_unblocked'::character varying, 'peer_policy_set'::character varying, 'peer_policy_removed'::character varying, 'media_retried'::character varying, 'job_retried'::character varying, 'job_discarded'::character varying, 'jobs_retried'::character varying, 'jobs_discarded'::character varying, 'queue_paused'::character varying, 'queue_resumed'::character varying, 'analysis_backfill_enqueued'::character varying, 'elevation_backfill_enqueued'::character varying, 'places_backfill_enqueued'::character varying, 'toponymy_backfill_enqueued'::character varying, 'import_redetection_enqueued'::character varying, 'workouts_rebuild_enqueued'::character varying, 'route_images_backfill_enqueued'::character varying, 'segment_route_images_backfill_enqueued'::character varying, 'loop_reuse_backfill_enqueued'::character varying, 'elevation_profiles_backfill_enqueued'::character varying, 'publication_withdrawn'::character varying, 'publication_schedule_cancelled'::character varying, 'account_suspended'::character varying, 'account_reinstated'::character varying, 'invitation_created'::character varying, 'invitation_revoked'::character varying, 'second_factor_reset'::character varying, 'password_setup_sent'::character varying, 'import_connection_revoked'::character varying, 'api_token_revoked'::character varying, 'webhook_endpoint_disabled'::character varying, 'segment_places_backfill_enqueued'::character varying, 'together_detection_backfill_enqueued'::character varying, 'account_deletion_scheduled'::character varying, 'account_deletion_cancelled'::character varying, 'account_deleted'::character varying, 'weather_backfill_enqueued'::character varying, 'segment_terrain_elevation_backfill_enqueued'::character varying, 'heart_rate_backfill_enqueued'::character varying, 'photo_quota_changed'::character varying, 'funding_granted'::character varying, 'funding_revoked'::character varying, 'funding_attached'::character varying, 'route_suggestions_backfill_enqueued'::character varying, 'summaries_backfill_enqueued'::character varying, 'catalog_created'::character varying, 'catalog_updated'::character varying, 'catalog_enabled'::character varying, 'catalog_disabled'::character varying, 'catalog_deleted'::character varying, 'catalog_imported'::character varying, 'catalog_course_updated'::character varying, 'catalog_course_removed'::character varying]::text[])", name: "admin_events_action"
     t.check_constraint "jsonb_typeof(metadata) = 'object'::text", name: "admin_events_metadata_object"
   end
 
@@ -220,6 +220,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.check_constraint "jsonb_typeof(raw) = 'object'::text AND jsonb_typeof(warnings) = 'array'::text", name: "comments_json_shapes"
     t.check_constraint "removal_reason IS NULL OR (removal_reason::text = ANY (ARRAY['owner'::character varying::text, 'blocked'::character varying::text, 'actor_deleted'::character varying::text, 'closed'::character varying::text, 'not_allowed'::character varying::text, 'inactive'::character varying::text, 'full'::character varying::text, 'unknown'::character varying::text]))", name: "comments_removal_reason"
     t.check_constraint "status::text = ANY (ARRAY['active'::character varying::text, 'deleted'::character varying::text, 'removed'::character varying::text, 'rejected'::character varying::text])", name: "comments_status"
+  end
+
+  create_table "course_catalogs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.string "source", null: false
+    t.string "platform"
+    t.string "attribution"
+    t.string "license"
+    t.string "source_url"
+    t.string "data_version"
+    t.boolean "active", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_course_catalogs_on_key", unique: true
+    t.check_constraint "attribution IS NULL OR char_length(attribution::text) <= 200", name: "course_catalogs_attribution_length"
+    t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 120", name: "course_catalogs_name_length"
+    t.check_constraint "description IS NULL OR char_length(description) <= 2000", name: "course_catalogs_description_length"
+    t.check_constraint "key::text ~ '^[a-z0-9_]{1,40}$'::text", name: "course_catalogs_key"
+    t.check_constraint "license IS NULL OR char_length(license::text) <= 120", name: "course_catalogs_license_length"
+    t.check_constraint "source::text = ANY (ARRAY['local'::character varying, 'bundled'::character varying]::text[])", name: "course_catalogs_source"
+    t.check_constraint "source_url IS NULL OR source_url::text ~ '^https?://'::text", name: "course_catalogs_source_url"
   end
 
   create_table "detected_laps", force: :cascade do |t|
@@ -1101,12 +1124,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.bigint "sport_id"
     t.geography "start_point", limit: {srid: 4326, type: "st_point", geographic: true}, null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.bigint "user_id"
     t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
     t.string "visibility", default: "private", null: false
     t.string "elevation_source", default: "device", null: false
     t.string "elevation_status"
     t.datetime "renamed_at"
+    t.bigint "catalog_id"
+    t.string "catalog_key"
+    t.string "catalog_digest"
+    t.index ["catalog_id", "catalog_key"], name: "index_segments_on_live_catalog_key", unique: true, where: "(active AND (catalog_id IS NOT NULL))"
+    t.index ["catalog_id"], name: "index_segments_on_catalog_id", where: "(catalog_id IS NOT NULL)"
     t.index ["end_point"], name: "index_segments_on_end_point", using: :gist
     t.index ["geom"], name: "index_segments_on_geom", using: :gist
     t.index ["place_status", "id"], name: "index_segments_on_place_status_and_id"
@@ -1116,9 +1144,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
     t.index ["user_id", "kind"], name: "index_segments_on_user_id_and_kind"
     t.index ["uuid"], name: "index_segments_on_uuid", unique: true
     t.index ["visibility", "kind"], name: "index_segments_on_visibility_and_kind"
+    t.check_constraint "(catalog_id IS NULL) = (catalog_key IS NULL) AND (catalog_id IS NULL) = (catalog_digest IS NULL)", name: "segments_catalog_identity"
+    t.check_constraint "(user_id IS NULL) <> (catalog_id IS NULL)", name: "segments_single_owner"
     t.check_constraint "ascent IS NULL OR ascent >= 0::numeric", name: "segments_ascent"
     t.check_constraint "cardinality(bounds) = 4", name: "segments_bounds"
     t.check_constraint "cardinality(signature) = 64", name: "segments_signature"
+    t.check_constraint "catalog_id IS NULL OR visibility::text = 'public'::text", name: "segments_catalog_public"
+    t.check_constraint "catalog_key IS NULL OR char_length(catalog_key::text) >= 1 AND char_length(catalog_key::text) <= 120", name: "segments_catalog_key_length"
     t.check_constraint "char_length(name::text) >= 1 AND char_length(name::text) <= 120", name: "segments_name_length"
     t.check_constraint "descent IS NULL OR descent >= 0::numeric", name: "segments_descent"
     t.check_constraint "description IS NULL OR char_length(description) <= 2000", name: "segments_description_length"
@@ -2023,6 +2055,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_120000) do
   add_foreign_key "segment_publications", "active_storage_blobs", column: "sanitized_route_image_dark_blob_id"
   add_foreign_key "segment_publications", "actors"
   add_foreign_key "segment_publications", "segments", on_delete: :nullify
+  add_foreign_key "segments", "course_catalogs", column: "catalog_id", on_delete: :cascade
   add_foreign_key "segments", "remote_segments", on_delete: :nullify
   add_foreign_key "segments", "sports"
   add_foreign_key "segments", "users"

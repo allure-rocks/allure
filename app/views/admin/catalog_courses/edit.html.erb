@@ -1,0 +1,51 @@
+<% content_for :title, t("admin.catalogs.courses.edit_title") %>
+
+<% content_for :page_header do %>
+  <div class="page-pretitle"><%= @catalog.name %></div>
+  <h1 class="page-title"><%= @course.name %></h1>
+<% end %>
+
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <%= form_with model: @course, url: admin_catalog_course_path(@catalog, @course), method: :patch, scope: :segment,
+                      class: "row g-3" do |form| %>
+          <% if @course.errors.any? %>
+            <div class="col-12">
+              <div class="alert alert-danger" role="alert" data-unsaved-changes="forced">
+                <%= @course.errors.full_messages.to_sentence %>
+              </div>
+            </div>
+          <% end %>
+          <div class="col-12">
+            <%= form.label :name, t("admin.catalogs.courses.name"), class: "form-label required" %>
+            <%= form.text_field :name, class: "form-control", maxlength: 120, size: nil, required: true %>
+          </div>
+          <div class="col-12">
+            <%= form.label :description, t("admin.catalogs.form.description"), class: "form-label" %>
+            <%= form.text_area :description, class: "form-control", rows: 3, maxlength: 2000 %>
+          </div>
+          <div class="col-md-6">
+            <%= form.label :kind, t("admin.catalogs.courses.kind"), class: "form-label" %>
+            <%= form.select :kind, catalog_kind_options, {}, class: "form-select" %>
+          </div>
+          <div class="col-md-6">
+            <%= form.label :sport_id, t("admin.catalogs.courses.sport"), class: "form-label" %>
+            <%= form.select :sport_id, [ [ t("segments.details.all_sports"), "" ] ] + @sports.map { |sport| [ sport_display_name(sport), sport.id ] },
+                  {}, class: "form-select" %>
+          </div>
+          <div class="col-md-6">
+            <%= form.label :match_tolerance_meters, t("admin.catalogs.courses.tolerance"), class: "form-label" %>
+            <%= form.number_field :match_tolerance_meters, class: "form-control", min: 5, max: 100 %>
+          </div>
+          <div class="col-12">
+            <div class="form-text mb-2"><%= t("admin.catalogs.courses.rematch_hint") %></div>
+            <%= form.submit t("admin.catalogs.form.save"), class: "btn btn-primary" %>
+            <%= link_to t("admin.catalogs.back"), admin_catalog_path(@catalog), class: "btn btn-outline-secondary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

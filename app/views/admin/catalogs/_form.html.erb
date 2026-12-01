@@ -1,0 +1,37 @@
+<%# The local catalog form (docs/dev/CATALOGS.md §6). The practice place is
+    chosen at creation and never changes: the courses were matched against
+    its activities. Locals: `catalog`, `url`, `method`. %>
+<%= form_with model: catalog, url:, method:, scope: :course_catalog, class: "row g-3" do |form| %>
+  <% if catalog.errors.any? %>
+    <div class="col-12">
+      <div class="alert alert-danger" role="alert" data-unsaved-changes="forced">
+        <%= catalog.errors.full_messages.to_sentence %>
+      </div>
+    </div>
+  <% end %>
+  <div class="col-12">
+    <%= form.label :name, t("admin.catalogs.form.name"), class: "form-label required" %>
+    <%= form.text_field :name, class: "form-control", maxlength: 120, size: nil, required: true %>
+  </div>
+  <div class="col-12">
+    <%= form.label :description, t("admin.catalogs.form.description"), class: "form-label" %>
+    <%= form.text_area :description, class: "form-control", rows: 3, maxlength: 2000 %>
+  </div>
+  <div class="col-12">
+    <%= form.label :attribution, t("admin.catalogs.form.attribution"), class: "form-label" %>
+    <%= form.text_field :attribution, class: "form-control", maxlength: 200, size: nil %>
+    <div class="form-text"><%= t("admin.catalogs.form.attribution_hint") %></div>
+  </div>
+  <% if catalog.new_record? %>
+    <div class="col-12">
+      <%= form.label :platform, t("admin.catalogs.form.place"), class: "form-label" %>
+      <%= form.select :platform, catalog_practice_place_options, {}, class: "form-select" %>
+      <div class="form-text"><%= t("admin.catalogs.form.place_hint") %></div>
+    </div>
+  <% end %>
+  <div class="col-12">
+    <%= form.submit t(catalog.new_record? ? "admin.catalogs.form.create" : "admin.catalogs.form.save"), class: "btn btn-primary" %>
+    <%= link_to t("admin.catalogs.back"), catalog.new_record? ? admin_catalogs_path : admin_catalog_path(catalog),
+          class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

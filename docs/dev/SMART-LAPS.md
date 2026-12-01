@@ -323,9 +323,10 @@ that boundary and are deleted with the workout.
 - **Loop closure.** `LoopDetector` closes at 30 m and requires two traversals;
   the circuit closes at 38 m and is traversed once. Raising the radius to ~50 m
   and accepting a single circuit as one loop lap is a separate decision.
-- **Route repeats.** `Allure::Segments::Matcher` matches a route end to end
-  once. Projecting repeated routes needs a repeat-aware route matcher; the
-  projection path is implemented and specced against fabricated efforts.
+- **Route repeats.** `Allure::Segments::Matcher` matches a route as a whole
+  once, inside the recording. Projecting repeated routes needs a repeat-aware
+  route matcher; the projection path is implemented and specced against
+  fabricated efforts.
 - Climb categories (Cat 4–HC), a grade series on the chart, map highlighting of
   a selected lap, and "save this climb as a segment".
 - Cadence-block detection and configurable thresholds (FTP, HR zones).

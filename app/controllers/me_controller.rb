@@ -343,7 +343,7 @@ class MeController < ApplicationController
   # meaningful for a personal best on a leaderboarded segment, so the standing
   # lookup is limited to those rows.
   def recent_segments
-    scope = current_user.segment_efforts.includes(segment: :sport)
+    scope = current_user.segment_efforts.on_listed_courses.includes(segment: :sport)
     scope = scope.where(sport_id: @filter_sport.id) if @filter_sport
     efforts = scope.order(started_at: :desc, id: :desc).limit(SEGMENT_LIMIT).to_a
     return [] if efforts.empty?

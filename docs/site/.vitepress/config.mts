@@ -85,6 +85,7 @@ export default defineConfig({
           { text: "Photos", link: "/features/photos" },
           { text: "Instance funding", link: "/features/funding" },
           { text: "Remote imports", link: "/features/remote-imports" },
+          { text: "Course catalogs", link: "/features/catalogs" },
           { text: "Push notifications", link: "/features/push" },
           { text: "API, webhooks and MCP", link: "/features/api" }
         ]

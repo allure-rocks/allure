@@ -44,16 +44,32 @@ Allure::Navigation.define do
   # skipped, so this tree may describe the finished console while its slices
   # land. Every item is policy-gated as defense in depth on top of
   # Admin::BaseController's 404.
+  #
+  # The panels are grouped (DESIGN.md §7.6): a console that gained panels one at
+  # a time stopped fitting a horizontal bar, and a group keeps the bar steady as
+  # operators are added. A group has no landing page of its own; its first leaf
+  # is not repeated as an overview, because the group name never claims to be a
+  # destination.
   section :admin, position: :admin do
-    item :admin_dashboard, icon: "gauge", path: :admin_root_path, policy: :instance_operator?
-    item :admin_jobs, icon: "stack-2", path: :admin_jobs_path, policy: :instance_operator?
-    item :admin_federation, icon: "broadcast", path: :admin_federation_path, policy: :instance_operator?
-    item :admin_publications, icon: "world", path: :admin_publications_path, policy: :instance_operator?
-    item :admin_accounts, icon: "users", path: :admin_accounts_path, policy: :instance_operator?
-    item :admin_funding, icon: "coffee", path: :admin_funding_path, policy: :funding_admin_available?
-    item :admin_invitations, icon: "mail", path: :admin_invitations_path, policy: :instance_operator?
-    item :admin_imports, icon: "file-import", path: :admin_imports_path, policy: :instance_operator?
-    item :admin_system, icon: "server-2", path: :admin_system_path, policy: :instance_operator?
-    item :admin_events, icon: "history", path: :admin_events_path, policy: :instance_operator?
+    item :admin_dashboard, icon: "gauge", path: :admin_root_path, policy: :instance_operator?, exact: true
+
+    item :admin_members, icon: "users-group" do
+      item :admin_accounts, icon: "users", path: :admin_accounts_path, policy: :instance_operator?
+      item :admin_invitations, icon: "mail", path: :admin_invitations_path, policy: :instance_operator?
+      item :admin_funding, icon: "coffee", path: :admin_funding_path, policy: :funding_admin_available?
+    end
+
+    item :admin_contents, icon: "folder" do
+      item :admin_publications, icon: "world", path: :admin_publications_path, policy: :instance_operator?
+      item :admin_catalogs, icon: "books", path: :admin_catalogs_path, policy: :instance_operator?
+      item :admin_imports, icon: "file-import", path: :admin_imports_path, policy: :instance_operator?
+    end
+
+    item :admin_instance, icon: "server" do
+      item :admin_jobs, icon: "stack-2", path: :admin_jobs_path, policy: :instance_operator?
+      item :admin_federation, icon: "broadcast", path: :admin_federation_path, policy: :instance_operator?
+      item :admin_system, icon: "server-2", path: :admin_system_path, policy: :instance_operator?
+      item :admin_events, icon: "history", path: :admin_events_path, policy: :instance_operator?
+    end
   end
 end

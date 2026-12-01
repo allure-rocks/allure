@@ -109,6 +109,12 @@ equipment_type_rows.each do |slug, label|
   equipment_type.save! if equipment_type.changed?
 end
 
+# The bundled course catalogs (docs/dev/CATALOGS.md §7): created disabled,
+# their pinned data applied only when its version changed, the operator's
+# on/off choice left alone. The test database stays without them: a spec that
+# needs a catalog builds its own, and every course count stays its own.
+Catalogs::BundledInstaller.new.call unless Rails.env.test?
+
 # Development demo dataset (db/seeds/development.rb). Production runs
 # `db:prepare db:seed` with RAILS_ENV=production and only gets the reference
 # catalogs above; the guard is `Rails.env.development?` because `.local?`

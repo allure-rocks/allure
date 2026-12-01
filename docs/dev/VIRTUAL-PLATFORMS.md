@@ -138,9 +138,12 @@ map image, which replaces the basemap wherever the track is drawn.
   existing publication keeps the image rendered at its identity: publication
   media are frozen snapshots (`PUBLISHING.md`).
 - **Scope.** Workout pages (owner and reader), publications, received notes and
-  route images. Course pages and the discover map still draw the ordinary
-  basemap and are a later slice. EXR is not concerned: its courses sit on real
-  water.
+  route images. A course of a virtual catalog or of a virtual sport is drawn on
+  its world too, on its page and in its image (`Segment#virtual_basemap`,
+  [CATALOGS.md](CATALOGS.md) §8); images rendered before that keep the ordinary
+  basemap until the next generation bump. The discover map still draws the
+  ordinary basemap and is a later slice. EXR is not concerned: its courses sit
+  on real water.
 
 ## 3. Virtual sports
 
@@ -319,10 +322,11 @@ body weight, are later contracts.
 - Elevation profiles are untouched, and maps and route images draw the
   calibrated positions on the world's own map image (§2).
 - Record markers, best efforts and the publication snapshot are untouched.
-- Circuits (one name per course inside a world) are not modeled yet; the venue
-  catalog is the natural place for them once a reference geometry exists. Until
-  then an owner can name a course once by creating a route from a workout
-  (`SEGMENTS.md`).
+- Circuits (one name per course inside a world) are catalog courses: the
+  bundled Zwift catalog ships the published segments and routes of every world,
+  matched only against the activities recorded on Zwift
+  ([CATALOGS.md](CATALOGS.md)). An owner can still name a course of their own by
+  creating a route from a workout (`SEGMENTS.md`).
 
 ## 10. Testing
 

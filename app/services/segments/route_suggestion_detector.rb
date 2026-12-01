@@ -15,8 +15,10 @@ module Segments
   # occurrence the walk reached first.
   class RouteSuggestionDetector
     # Bump when the candidate query, the verdict, or the minimum changes, so
-    # the history sweep re-examines the recordings it has not seen.
-    VERSION = 1
+    # the history sweep re-examines the recordings it has not seen. 2: a route
+    # is matched inside a recording, so only an effort covering the recording
+    # counts as already saved (SEGMENTS.md §4.4, §4.7).
+    VERSION = 2
     MIN_OCCURRENCES = 3
     MAX_CANDIDATES = 50
     DEFAULT_TOLERANCE = Segments::Creator::ROUTE_MATCH_TOLERANCE_METERS
@@ -62,6 +64,10 @@ module Segments
     # Segments::MatchWorkoutJob. An existing route is judged at the detection
     # tolerance, not only at the one it was saved with: a recording that
     # resembles a saved route at 100 m must not be suggested as a new one.
+    #
+    # The verdict is the whole-recording one (`route_span: :whole`): a long ride
+    # that merely contains a short route is not that ride, so it keeps being
+    # suggested as a route of its own (§4.4).
     def matches_existing_route?
       Segments::CandidateQuery.for_route_workout(@workout, minimum_tolerance: DEFAULT_TOLERANCE).any? do |route|
         matcher(segment: widened_route(route), points:).call.any?
@@ -155,7 +161,7 @@ module Segments
         .where.not(id: @workout.id)
         .where(distance: minimum..maximum)
         .where.not(id: RouteSuggestionWorkout.select(:workout_id))
-        .where.not(id: SegmentEffort.joins(:segment).where(segments: { kind: "route" }).select(:workout_id))
+        .where.not(id: SegmentEffort.route_covering_recording)
         .where(<<~SQL.squish, @workout.start_point, tolerance, end_point, tolerance)
           ST_DWithin(workouts.start_point, ?, ?)
           AND EXISTS (
@@ -183,7 +189,8 @@ module Segments
         points:,
         stopped_speed_threshold_km_h: @workout.sport.stopped_speed_threshold,
         grade_adjusted_pace: @workout.sport.grade_adjusted_pace?,
-        elevation_filter: @workout.elevation_filter
+        elevation_filter: @workout.elevation_filter,
+        route_span: :whole
       )
     end
 

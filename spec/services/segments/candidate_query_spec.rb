@@ -93,10 +93,20 @@ RSpec.describe Segments::CandidateQuery do
     expect(described_class.for_segment(route)).to contain_exactly(workout)
   end
 
-  it "does not backfill a workout outside a route's length window" do
+  it "backfills owner workouts at least 90 % of a route's length, however much longer" do
     user = create(:user)
     sport = create(:sport)
     workout = create(:workout, user:, sport:, distance: 400.0)
+    create(:track_segment, workout:)
+    route = create(:segment, :route, user:, sport:, distance: 250.0)
+
+    expect(described_class.for_segment(route)).to contain_exactly(workout)
+  end
+
+  it "does not backfill a workout shorter than 90 % of a route's length" do
+    user = create(:user)
+    sport = create(:sport)
+    workout = create(:workout, user:, sport:, distance: 200.0)
     create(:track_segment, workout:)
     route = create(:segment, :route, user:, sport:, distance: 250.0)
 
