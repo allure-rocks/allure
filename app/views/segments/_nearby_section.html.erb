@@ -1,0 +1,23 @@
+<%# The Découvrir tab's « around your places » section (DESIGN.md §20.6.2):
+    one card under the map. The list lives in a lazy Turbo Frame — anchored to
+    the viewer's own start points when they hold some, driven by the map's
+    viewport otherwise — so a move never reloads the page and an in-flight read
+    dies with the frame. Locals: `anchored`, `discover_map_center`. %>
+<section class="card mt-3" aria-labelledby="segments-nearby-title">
+  <div class="card-header">
+    <h2 class="card-title" id="segments-nearby-title"><%= t("segments.index.nearby.title") %></h2>
+    <% unless anchored %>
+      <div class="text-secondary small mt-1"><%= t("segments.index.nearby.viewport_hint") %></div>
+    <% end %>
+  </div>
+  <div class="card-body" data-controller="nearby-list"
+       data-nearby-list-anchored-value="<%= anchored %>"
+       data-nearby-list-url-value="<%= segments_nearby_path %>">
+    <turbo-frame id="segments-nearby" loading="lazy"
+                 <% if anchored %>src="<%= segments_nearby_path %>"<% end %>>
+      <div class="text-center py-4">
+        <%= render "workouts/table_skeleton" %>
+      </div>
+    </turbo-frame>
+  </div>
+</section>

@@ -39,6 +39,7 @@ module Users
         write_segments
         write_json("equipment.json", @user.equipments.includes(:equipment_type).order(:id).map { serializers::CatalogSerializers.equipment(it) })
         write_json("publishing_profiles.json", publishing_profiles)
+        write_json("segment_favorites.json", segment_favorites)
         write_json("privacy_zones.geojson", privacy_zones)
         write_json("publications.json", publications)
         write_social
@@ -274,6 +275,19 @@ module Users
     def publishing_profiles
       @user.publishing_profiles.order(:position, :id).map do
         serializers::CatalogSerializers.publishing_profile(it).merge(settings: it.settings)
+      end
+    end
+
+    # The starred courses and the followed and hidden catalogs (docs/dev/
+    # SEGMENTS.md §7.1, CATALOGS.md §9): private read-time state, exported
+    # with the dates the member set them.
+    def segment_favorites
+      @user.segment_favorites.joins(:segment).order(:created_at, :id).map do |favorite|
+        {
+          segment_uuid: favorite.segment.uuid,
+          segment_name: favorite.segment.name,
+          created_at: time(favorite.created_at)
+        }
       end
     end
 

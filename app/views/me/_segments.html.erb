@@ -1,7 +1,7 @@
 <div class="card h-100">
   <div class="card-header">
     <h3 class="card-title"><%= t("me.segments.title") %></h3>
-    <div class="card-actions"><%= link_to segments_path, class: "btn btn-sm btn-ghost-primary" do %><%= t("me.segments.action") %><i class="ti ti-chevron-right ms-1" aria-hidden="true"></i><% end %></div>
+    <div class="card-actions"><%= link_to segments_path(tab: "mine"), class: "btn btn-sm btn-ghost-primary" do %><%= t("me.segments.action") %><i class="ti ti-chevron-right ms-1" aria-hidden="true"></i><% end %></div>
   </div>
   <% if @recent_segments.any? %>
     <div class="table-responsive d-none d-md-block">

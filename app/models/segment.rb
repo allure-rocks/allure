@@ -18,6 +18,7 @@ class Segment < ApplicationRecord
   belongs_to :remote_segment, optional: true, inverse_of: :local_copies
   has_many :segment_efforts, dependent: :destroy, inverse_of: :segment
   has_many :segment_opt_outs, dependent: :destroy, inverse_of: :segment
+  has_many :segment_favorites, dependent: :delete_all, inverse_of: :segment
   has_many :segment_publications, dependent: :nullify, inverse_of: :segment
   # The recurring-route suggestions this route accepted (docs/dev/SEGMENTS.md
   # §7.7). A deleted route keeps the suggestion accepted: the owner's decision

@@ -1387,7 +1387,7 @@ en:
     feed: Feed
     federated: Federated
     trails: Trails
-    segments: Segments
+    segments: Courses
     people: People
     notifications: Notifications
     settings: Settings
@@ -3365,9 +3365,13 @@ en:
       pretitle:
         segment: New segment
         route: New route
+      kinds:
+        label: What you create
+        segment: Segment
+        route: Route
       hint:
-        segment: Choose the workout that contains the stretch. You will select its start and end in the next step.
-        route: Choose the workout whose full track becomes the route. You will name it in the next step.
+        segment: A segment is a stretch to compare your efforts on. Choose the workout that contains it; you will select its start and end in the next step.
+        route: "A route is a workout's complete track, to ride or run again as it is. Choose the workout whose full track becomes the route; you will name it in the next step."
       cancel: Cancel
       latest: Latest workout
       use_latest: Use this workout
@@ -3389,44 +3393,93 @@ en:
       route: Route
       loop: Loop
   segments:
+    favorite:
+      add: Add to favorites
+      add_label: "Add to favorites: %{name}"
+      remove: Remove from favorites
+      remove_label: "Remove from favorites: %{name}"
+      create:
+        success: "“%{name}” is in your favorites."
+      destroy:
+        success: "“%{name}” is out of your favorites."
+    catalogs:
+      groups:
+        relevant: For you
+        others: Other catalogs
+      card:
+        segments:
+          one: 1 segment
+          other: "%{count} segments"
+        routes:
+          one: 1 route
+          other: "%{count} routes"
+        loops:
+          one: 1 loop
+          other: "%{count} loops"
+        efforts:
+          one: You already ran it 1 time
+          other: You already ran it %{count} times
+      empty_title: No active catalog yet
+      empty_subtitle: The catalogs the instance enables appear here, with the real-world and virtual-platform courses they hold.
+      open_label: "Open the %{name} catalog"
+      course_list_empty_title: This catalog holds no course yet
     index:
-      title: Segments
+      favorites_empty:
+        title: No favorites yet
+        subtitle: Star the courses you want to keep at hand, from their row or their page.
+      title: Courses
       pretitle: Personal courses
-      new_button: New segment
+      new_button: New course
       new_button_short: New
-      route_title: Routes
-      route_pretitle: Saved routes
-      route_new_button: New route
-      route_new_button_short: New
-      view: View segment
+      mine_pretitle: Run by you or created by you
+      favorites_pretitle: The courses you keep at hand
+      catalogs_pretitle: The instance's catalogs
+      catalog_list_back: Catalogs
+      catalog_back_label: Back to the catalogs
+      tabs:
+        label: Course views
+        discover: Discover
+        mine: My courses
+        catalogs: Catalogs
+        favorites: Favorites
+      view: View course
       kinds:
         label: Course types
+        segment: Segment
+        route: Route
+        loop: Loop
+      types:
+        label: Course types
+        all: All types
         segment: Segments
         route: Routes
         loop: Loops
-        discover: Discover
-        list: List
       discover_title: Discover
-      discover_pretitle: All courses
+      discover_pretitle: Around your places
       discover_empty_title: Nothing to discover yet
       discover_empty_subtitle: Your courses and those from accounts you follow appear here.
       discover_empty_action: Find accounts
-      empty:
-        title: No segments yet
-        subtitle: Select a portion of one of your workouts to create a reusable segment.
-      route_empty_title: No routes yet
-      route_empty_subtitle: Save a complete workout track as a reusable route.
-      loop_title: Loops
-      loop_pretitle: Detected loops
-      loop_empty_title: No loops yet
-      loop_empty_subtitle: Finish a workout with repeated laps on the same course and matching loops appear here.
+      nearby:
+        title: Around your places
+        viewport_hint: The list follows the map. Move it to explore another area.
+        empty_anchored_title: No segment within 10 km of your recent workouts
+        empty_anchored_subtitle: Ride or run new places, or import more workouts. Segments around your start points appear here.
+        empty_bbox_title: No shared segment in this area
+        empty_bbox_subtitle: Move the map to explore another area.
+      mine_empty:
+        title: No courses yet
+        subtitle: "Create a segment or a route from one of your workouts, or run the catalogs' and other members' courses."
       filtered_empty:
         title: No course matches this filter
         action: Clear the filter
       filters:
-        catalog: Origin
-        catalog_all: All courses
-        catalog_members: Members' courses
+        origin: Origin
+        origin_all: All courses
+        origin_created: Created by me
+        toggle: Filters
+        apply: Show results
+        reset: Reset
+        remove_filter: "Remove the %{filter} filter"
         sport: Sport
         courses:
           one: 1 course
@@ -3435,6 +3488,10 @@ en:
         submit: Apply
         clear: Clear the filter
         sorts:
+          last_desc: Recently run
+          last_asc: Least recently run
+          favorited_desc: Recently favorited
+          favorited_asc: Favorited a while ago
           created_desc: Newest
           created_asc: Oldest
           name_asc: Name (A → Z)
@@ -3525,8 +3582,17 @@ en:
       save: Save changes
       cancel: Cancel
     show:
-      pretitle: Personal segment
-      shared_pretitle: Shared segment
+      pretitles:
+        owner:
+          segment: Personal segment
+          route: Personal route
+          loop: Detected loop
+        shared:
+          segment: Shared segment
+        catalog:
+          segment: Catalog segment
+          route: Catalog route
+          loop: Catalog loop
       edit: Edit
       delete: Delete
       actions:

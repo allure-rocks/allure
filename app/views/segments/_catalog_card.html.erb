@@ -1,0 +1,27 @@
+<%# One card of the Catalogues tab (docs/dev/CATALOGS.md §9): the catalog's name
+    and attribution, how many segments, routes and loops it holds, and the
+    viewer's effort count. The name is the card's one link: it opens the
+    catalog's page, where the kind is chosen. Locals: `card`
+    (Catalogs::Relevance's card: catalog, segments_count, routes_count,
+    loops_count, efforts_count). %>
+<% counts = [] %>
+<% counts << t("segments.catalogs.card.segments", count: card.segments_count) if card.segments_count.positive? %>
+<% counts << t("segments.catalogs.card.routes", count: card.routes_count) if card.routes_count.positive? %>
+<% counts << t("segments.catalogs.card.loops", count: card.loops_count) if card.loops_count.positive? %>
+<% counts << t("segments.catalogs.card.efforts", count: card.efforts_count) if card.efforts_count.positive? %>
+<div class="card mb-3 position-relative">
+  <div class="card-body d-flex align-items-center gap-3">
+    <div class="flex-fill min-w-0">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <i class="ti ti-books text-primary" aria-hidden="true"></i>
+        <%= link_to card.catalog.name, segments_catalog_path(card.catalog.key),
+              class: "fw-bold text-reset stretched-link" %>
+      </div>
+      <% if card.catalog.attribution %>
+        <div class="text-secondary small"><%= card.catalog.attribution %></div>
+      <% end %>
+      <div class="text-secondary small allure-table-nums mt-1"><%= safe_join(counts, " · ") %></div>
+    </div>
+    <i class="ti ti-chevron-right text-secondary flex-shrink-0" aria-hidden="true"></i>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<%# The Catalogues tab's groups (docs/dev/CATALOGS.md §9): the catalogs that
+    concern the viewer first, then the others — folded when some already
+    concern them, listed flat otherwise. Locals: `groups`
+    (Catalogs::Relevance's two groups). %>
+<% relevant, others = groups %>
+<% if (relevant.catalogs + others.catalogs).empty? %>
+  <div class="card">
+    <div class="card-body">
+      <div class="empty">
+        <div class="empty-icon"><i class="ti ti-books fs-1 text-primary"></i></div>
+        <p class="empty-title"><%= t("segments.catalogs.empty_title") %></p>
+        <p class="empty-subtitle text-secondary"><%= t("segments.catalogs.empty_subtitle") %></p>
+      </div>
+    </div>
+  </div>
+<% else %>
+  <% if relevant.catalogs.any? %>
+    <h2 class="h5 mb-2"><%= t("segments.catalogs.groups.relevant") %></h2>
+    <%= render partial: "segments/catalog_card", collection: relevant.catalogs, as: :card %>
+  <% end %>
+
+  <% if others.catalogs.any? %>
+    <% if relevant.catalogs.any? %>
+      <details class="mt-3">
+        <summary class="h5 mb-2 allure-catalogs-summary"><%= t("segments.catalogs.groups.others") %></summary>
+        <%= render partial: "segments/catalog_card", collection: others.catalogs, as: :card %>
+      </details>
+    <% else %>
+      <%= render partial: "segments/catalog_card", collection: others.catalogs, as: :card %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -3,9 +3,14 @@
     from `md` up, the icon and its tooltip below. A member's routes and loops
     are only ever the viewer's own and private, so their rows carry no badge.
     A catalog course carries its catalog's badge instead
-    (docs/dev/CATALOGS.md §9). Locals: `segment`, `owner_view`. %>
+    (docs/dev/CATALOGS.md §9). `show_kind` adds the course's kind where the
+    list mixes segments, routes and loops, as Mes parcours and Favoris do.
+    Locals: `segment`, `owner_view`. %>
+<% show_kind = local_assigns.fetch(:show_kind, false) %>
+<% kind_badge = show_kind ? course_kind_badge(segment) : nil %>
 <% if segment.catalog_course? %>
   <span class="d-inline-flex flex-shrink-0 gap-1 position-relative z-2">
+    <%= kind_badge %>
     <%= catalog_badge(segment.catalog) %>
   </span>
 <% elsif owner_view && segment.kind == "segment" %>
@@ -13,4 +18,6 @@
     <%= mine_badge(label: t("segments.card.mine")) %>
     <%= segment_visibility_badge(segment.visibility) %>
   </span>
+<% elsif kind_badge %>
+  <span class="d-inline-flex flex-shrink-0 gap-1 position-relative z-2"><%= kind_badge %></span>
 <% end %>

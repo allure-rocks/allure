@@ -5,6 +5,7 @@ require "rails_helper"
 # The members' side of the catalogs (docs/dev/CATALOGS.md §9).
 RSpec.describe "Catalog courses" do
   let(:member) { create(:user) }
+  let(:sport) { create(:sport) }
   let(:catalog) { create(:course_catalog, name: "Cols du club", attribution: "Club data") }
 
   it "shows a catalog course with its catalog and no member actions" do
@@ -39,28 +40,28 @@ RSpec.describe "Catalog courses" do
     expect(course.reload.name).not_to eq("Mine")
   end
 
-  it "lists catalog courses with a filter by origin" do
+  it "narrowest origin filter: Mes parcours keeps created courses and drops untraversed catalog ones" do
     create(:catalog_course, catalog:, name: "Col du catalogue")
     create(:segment, user: member, name: "Mon col")
     sign_in_as(member)
 
-    get segments_path
-    expect(response.body).to include("Col du catalogue", "Mon col", I18n.t("segments.index.filters.catalog"))
-
-    get segments_path(catalog: catalog.key)
-    expect(response.body).to include("Col du catalogue")
-    expect(response.body).not_to include("Mon col")
-
-    get segments_path(catalog: "members")
+    get segments_path(tab: "mine", origin: Segments::ListQuery::CREATED_FILTER)
     expect(response.body).to include("Mon col")
     expect(response.body).not_to include("Col du catalogue")
+
+    get segments_path(tab: "mine", origin: catalog.key)
+    expect(response.body).not_to include("Col du catalogue", "Mon col")
   end
 
-  it "lists a catalog route in the routes tab, with a record column" do
-    create(:catalog_course, :route, catalog:, name: "Tour du lac")
+  it "lists a traversed catalog route on Mes parcours with a record column" do
+    course = create(:catalog_course, :route, catalog:, name: "Tour du lac", sport:)
+    workout = create(:workout, user: member, sport:)
+    create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(member), status: "active")
+    create(:segment_effort, segment: course, workout:, user: member, sport:,
+                            elapsed_time: 900, moving_time: 890)
     sign_in_as(member)
 
-    get segments_path(kind: "route")
+    get segments_path(tab: "mine")
 
     expect(response.body).to include("Tour du lac", I18n.t("segments.index.table.record"))
   end

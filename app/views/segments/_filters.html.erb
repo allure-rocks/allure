@@ -1,11 +1,24 @@
-<%# Segment index toolbar (DESIGN.md §10.6, §20.6): one GET form, so the whole
-    state stays in the URL. The sport select-group leads (one scrolling row on
-    phones), then the sort select — the phone list has no column headers, so
-    the select is its only sort control. A course with no sport stays listed
-    under every sport. Locals: `practiced_sports`. %>
+<%# Course list toolbar (DESIGN.md §10.6, §20.6): one GET form carries every
+    control, so the whole state stays in the URL. The sport select-group leads
+    (one scrolling row on phones), then one row holds the sort — the phone list
+    has no column headers, so the select is its only sort control — and the
+    drawer toggle. The drawer owns the rarely used filters, the type of course
+    and the origin, and exists only where the list mixes kinds or origins; it
+    never opens by itself, and its chips stay visible below. A course with no
+    sport stays listed under every sport. The form posts to wherever the list
+    lives (`/segments` or one catalog's page) and carries the tab, or the
+    catalog's kind, so a filter action never leaves the page. Locals:
+    `practiced_sports`. %>
+<% drawer = segment_drawer? %>
+<% panel_count = segment_panel_filter_count %>
 <div class="allure-filter-bar mb-3" data-controller="filter-bar">
-  <%= form_with url: segments_path, method: :get, data: { filter_bar_target: "form" } do %>
-    <%= hidden_field_tag :kind, @kind, id: nil unless @kind == "segment" %>
+  <%= form_with url: segment_list_path, method: :get, data: { filter_bar_target: "form" } do %>
+    <% if @chosen_catalog %>
+      <%# One catalog's page keeps the kind it shows across sport and sort. %>
+      <%= hidden_field_tag :type, catalog_list_type, id: nil if catalog_list_type %>
+    <% else %>
+      <%= hidden_field_tag :tab, @tab, id: nil unless @tab == SegmentsController::DEFAULT_TAB %>
+    <% end %>
     <% if practiced_sports.length > 1 %>
       <fieldset class="allure-sport-filter mb-2">
         <legend class="visually-hidden"><%= t("segments.index.filters.sport") %></legend>
@@ -31,24 +44,9 @@
     <% end %>
 
     <div class="allure-filter-bar__controls">
-      <% if list_query.catalogs.any? %>
-        <%# The origin of the courses (docs/dev/CATALOGS.md §9): every course,
-            the members' own, or one enabled catalog. %>
-        <div class="input-icon allure-filter-bar__select">
-          <span class="input-icon-addon"><i class="ti ti-books" aria-hidden="true"></i></span>
-          <%= select_tag :catalog,
-                options_for_select(
-                  [ [ t("segments.index.filters.catalog_all"), "" ],
-                    [ t("segments.index.filters.catalog_members"), Segments::ListQuery::MEMBER_FILTER ] ] +
-                    list_query.catalogs.map { |catalog| [ catalog.name, catalog.key ] },
-                  list_query.catalog_filter
-                ),
-                class: "form-select form-select-sm",
-                aria: { label: t("segments.index.filters.catalog") },
-                data: { action: "change->filter-bar#submit" } %>
-        </div>
-      <% end %>
-      <div class="input-icon allure-filter-bar__select">
+      <%# With a drawer beside it the sort shrinks to its icon on phones; alone
+          it keeps the whole row. %>
+      <div class="input-icon allure-filter-bar__select <%= "allure-filter-bar__select--compact" if drawer %>">
         <span class="input-icon-addon"><i class="ti ti-arrows-sort" aria-hidden="true"></i></span>
         <%= select_tag :sort,
               options_for_select(list_query.sort_keys.map { |key| [ t("segments.index.filters.sorts.#{key}"), key ] }, list_query.sort_key),
@@ -56,14 +54,88 @@
               aria: { label: t("segments.index.filters.sort") },
               data: { action: "change->filter-bar#submit" } %>
       </div>
-      <% if list_query.sport_ids.any? || list_query.catalog_filter %>
-        <%= link_to t("segments.index.filters.clear"), segments_path(segment_list_params(sports: nil, catalog: nil)),
-              class: "btn btn-sm btn-ghost-secondary ms-auto" %>
+      <% if drawer %>
+        <button class="filter-toggle btn btn-sm btn-outline-secondary ms-auto" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#course-filters" aria-controls="course-filters">
+          <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+          <span class="allure-filter-bar__toggle-label"><%= t("segments.index.filters.toggle") %></span>
+          <% if panel_count.positive? %>
+            <span class="badge bg-primary text-primary-fg ms-1"><%= panel_count %></span>
+          <% end %>
+        </button>
       <% end %>
     </div>
 
+    <% if segment_filtered? %>
+      <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
+        <% segment_filter_chips.each do |chip| %>
+          <span class="badge bg-primary-lt">
+            <%= chip[:label] %>
+            <%= link_to chip[:url], class: "ms-1 text-reset",
+                  aria: { label: t("segments.index.filters.remove_filter", filter: chip[:label]) } do %>
+              <i class="ti ti-x" aria-hidden="true"></i>
+            <% end %>
+          </span>
+        <% end %>
+        <%= link_to t("segments.index.filters.clear"), segment_clear_filters_path,
+              class: "btn btn-sm btn-ghost-secondary" %>
+      </div>
+    <% end %>
+
+    <% if drawer %>
+      <div class="offcanvas offcanvas-end allure-filter-sheet" id="course-filters" tabindex="-1"
+           aria-labelledby="course-filters-title" data-filter-bar-target="sheet">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h3" id="course-filters-title"><%= t("segments.index.filters.toggle") %></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<%= t("close") %>"></button>
+        </div>
+        <div class="offcanvas-body">
+          <% if (types = segment_type_choices).any? %>
+            <div class="mb-3">
+              <%= label_tag :type, t("segments.index.types.label"), class: "form-label" %>
+              <%= select_tag :type,
+                    options_for_select(
+                      [ [ t("segments.index.types.all"), "" ] ] + types.map { |type| [ t("segments.index.types.#{type}"), type ] },
+                      list_query.type_filter
+                    ),
+                    class: "form-select" %>
+            </div>
+          <% end %>
+          <% if segment_origin_offered? %>
+            <div class="mb-3">
+              <%= label_tag :origin, t("segments.index.filters.origin"), class: "form-label" %>
+              <%= select_tag :origin,
+                    options_for_select(
+                      [ [ t("segments.index.filters.origin_all"), "" ],
+                        [ t("segments.index.filters.origin_created"), Segments::ListQuery::CREATED_FILTER ] ] +
+                        list_query.catalogs.map { |catalog| [ catalog.name, catalog.key ] },
+                      list_query.origin_filter
+                    ),
+                    class: "form-select" %>
+            </div>
+          <% end %>
+        </div>
+        <div class="allure-filter-sheet__footer">
+          <% if panel_count.positive? %>
+            <%= link_to t("segments.index.filters.reset"), segment_list_path(segment_list_params(type: nil, origin: nil)),
+                  class: "btn btn-ghost-secondary" %>
+          <% end %>
+          <%= submit_tag t("segments.index.filters.apply"), class: "btn btn-primary ms-auto", name: nil %>
+        </div>
+      </div>
+    <% else %>
+      <noscript>
+        <%= submit_tag t("segments.index.filters.submit"), class: "btn btn-sm btn-primary mt-2", name: nil %>
+      </noscript>
+    <% end %>
+  <% end %>
+
+  <% if drawer %>
     <noscript>
-      <%= submit_tag t("segments.index.filters.submit"), class: "btn btn-sm btn-primary mt-2", name: nil %>
+      <style>
+        .allure-filter-sheet.offcanvas { position: static; visibility: visible; transform: none; width: auto; height: auto; max-height: none; border: 1px solid var(--border-color); border-radius: var(--border-radius); margin-top: 0.5rem; }
+        .filter-toggle, .allure-filter-sheet .btn-close { display: none; }
+      </style>
     </noscript>
   <% end %>
 </div>

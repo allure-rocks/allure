@@ -2,9 +2,10 @@
 
 require "rails_helper"
 
-# The Découvrir page (docs/dev/SEGMENTS.md): the map alone, showing every
-# course the viewer may see — the readable shared ones and their own, private
-# ones included — with no filter and no cards.
+# The Découvrir tab (docs/dev/SEGMENTS.md §7.1): the map, showing every course
+# the viewer may see — the readable shared ones and their own, private ones
+# included — with no filter and no cards. It is the default tab of
+# `/segments`.
 RSpec.describe "Discover page" do
   let(:viewer) { create(:user) }
   let(:owner) { create(:user) }
@@ -16,11 +17,11 @@ RSpec.describe "Discover page" do
 
   before { sign_in(viewer) }
 
-  it "renders the map alone with its endpoint and opening position" do
+  it "is the default tab and renders the map with its endpoint and opening position" do
     create(:segment, user: owner, sport:, visibility: "public", name: "Col partagé")
     create(:workout, user: viewer)
 
-    get segments_path(kind: "discover")
+    get segments_path
 
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(
@@ -29,23 +30,21 @@ RSpec.describe "Discover page" do
       "data-segments-map-center-value=",
       I18n.t("segments.index.discover_title")
     )
-    expect(response.body).not_to include("allure-segment-card", "allure-filter-bar", "nav-tabs")
+    expect(response.body).not_to include("allure-segment-card", "allure-filter-bar")
   end
 
-  it "offers the way back to the list" do
-    create(:segment, user: owner, sport:, visibility: "public", name: "Col partagé")
-
+  it "answers the legacy discover kind with a permanent redirect to the tab" do
     get segments_path(kind: "discover")
 
-    link = Nokogiri::HTML(response.body).css(".page-header a, a.btn").find { |node| node.text.strip == I18n.t("segments.index.kinds.list") }
-    expect(link&.[]("href")).to eq(segments_path)
+    expect(response).to redirect_to(segments_path)
+    expect(response).to have_http_status(:moved_permanently)
   end
 
   it "wires the unit system and the account's basemap into the map" do
     viewer.update!(unit_system: "imperial", theme: "light", route_image_theme: "dark")
     create(:segment, user: owner, sport:, visibility: "public", name: "Col partagé")
 
-    get segments_path(kind: "discover")
+    get segments_path
 
     expect(response.body).to include(
       'data-segments-map-unit-system-value="imperial"',
@@ -56,7 +55,7 @@ RSpec.describe "Discover page" do
   end
 
   it "points at the people directory when nothing is visible yet" do
-    get segments_path(kind: "discover")
+    get segments_path
 
     expect(response.body).to include(
       I18n.t("segments.index.discover_empty_title"),
@@ -69,18 +68,48 @@ RSpec.describe "Discover page" do
   it "keeps the map when the viewer only has their own private courses" do
     create(:segment, user: viewer, sport:, visibility: "private", name: "Ma boucle privée")
 
-    get segments_path(kind: "discover")
+    get segments_path
 
     expect(response.body).not_to include(I18n.t("segments.index.discover_empty_title"))
     expect(response.body).to include('data-controller="segments-map"')
   end
 
-  it "offers the discover action from the kind page" do
+  it "carries the tab control with Découvrir active and no action beside the title" do
     get segments_path
 
     expect(response.body).to include(
-      segments_path(kind: "discover"),
-      I18n.t("segments.index.kinds.discover")
+      I18n.t("segments.index.tabs.discover"),
+      I18n.t("segments.index.tabs.mine")
     )
+    page = Nokogiri::HTML(response.body)
+    tabs = page.css(".allure-segments-kind-switch .nav-link")
+    active = tabs.find { |node| node["aria-current"] == "true" }
+    expect(active&.text&.strip).to eq(I18n.t("segments.index.tabs.discover"))
+    expect(page.at_css(".page-header h1").text).to eq(I18n.t("segments.index.title"))
+    expect(page.css(".page-header a")).to be_empty
+  end
+
+  it "carries the nearby section, anchored to the frame's own read" do
+    create(:segment, user: owner, sport:, visibility: "public", name: "Col partagé")
+    create(:workout, user: viewer)
+
+    get segments_path
+    page = Nokogiri::HTML(response.body)
+    frame = page.at_css("turbo-frame#segments-nearby")
+
+    expect(frame["src"]).to eq(segments_nearby_path)
+    expect(page.at_css("[data-controller='nearby-list']")["data-nearby-list-anchored-value"]).to eq("true")
+  end
+
+  it "lets the nearby list follow the map when the viewer has no anchored workout" do
+    create(:segment, user: owner, sport:, visibility: "public", name: "Col partagé")
+
+    get segments_path
+    page = Nokogiri::HTML(response.body)
+    frame = page.at_css("turbo-frame#segments-nearby")
+
+    expect(frame["src"]).to be_nil
+    expect(page.at_css("[data-controller='nearby-list']")["data-nearby-list-anchored-value"]).to eq("false")
+    expect(page.text).to include(I18n.t("segments.index.nearby.viewport_hint"))
   end
 end

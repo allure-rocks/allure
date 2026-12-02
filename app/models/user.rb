@@ -58,7 +58,7 @@ class User < ApplicationRecord
     www mail noreply no_reply postmaster hostmaster webmaster abuse security
     info contact billing press jobs status docs blog staging demo test dev
     media static cdn localhost
-    feed people notifications settings segments route_suggestions records stats workouts
+    feed people notifications settings segments routes itineraries route_suggestions records stats workouts
     equipments equipment imports workout_imports publications comments
     remote_notes remote_segments remote_participations developers mcp metrics
     cable auth session passwords registration onboarding invitations release_notes
@@ -104,6 +104,10 @@ class User < ApplicationRecord
   has_many :segments, dependent: :destroy
   has_many :segment_efforts, dependent: :destroy
   has_many :segment_opt_outs, dependent: :destroy, inverse_of: :user
+  # The member's starred courses (docs/dev/SEGMENTS.md §7.1): private,
+  # read-time, never federated; the database cascade deletes them with the
+  # account.
+  has_many :segment_favorites, dependent: :delete_all, inverse_of: :user
   has_many :records, dependent: :destroy
   has_many :best_efforts, dependent: :destroy
   has_many :effort_records, dependent: :destroy

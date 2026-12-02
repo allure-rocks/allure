@@ -1423,7 +1423,7 @@ es:
     feed: Publicaciones
     federated: Federado
     trails: Rutas
-    segments: Segmentos
+    segments: Recorridos
     people: Personas
     notifications: Notificaciones
     settings: Ajustes
@@ -3401,9 +3401,13 @@ es:
       pretitle:
         segment: Nuevo segmento
         route: Nueva ruta
+      kinds:
+        label: Lo que creas
+        segment: Segmento
+        route: Ruta
       hint:
-        segment: Elige la actividad que contiene el tramo. Seleccionarás su inicio y su final en el siguiente paso.
-        route: Elige la actividad cuyo recorrido completo se convierte en la ruta. Le pondrás nombre en el siguiente paso.
+        segment: Un segmento es un tramo donde comparar tus esfuerzos. Elige la actividad que lo contiene; seleccionarás su inicio y su final en el siguiente paso.
+        route: Una ruta es el recorrido completo de una actividad, para repetirlo tal cual. Elige la actividad cuyo recorrido completo se convierte en la ruta; le pondrás nombre en el siguiente paso.
       cancel: Cancelar
       latest: Última actividad
       use_latest: Usar esta actividad
@@ -3425,44 +3429,93 @@ es:
       route: Ruta
       loop: Circuito
   segments:
+    favorite:
+      add: Añadir a favoritos
+      add_label: "Añadir a favoritos: %{name}"
+      remove: Quitar de favoritos
+      remove_label: "Quitar de favoritos: %{name}"
+      create:
+        success: "« %{name} » está en tus favoritos."
+      destroy:
+        success: "« %{name} » se ha quitado de tus favoritos."
+    catalogs:
+      groups:
+        relevant: Para ti
+        others: Otros catálogos
+      card:
+        segments:
+          one: 1 segmento
+          other: "%{count} segmentos"
+        routes:
+          one: 1 ruta
+          other: "%{count} rutas"
+        loops:
+          one: 1 circuito
+          other: "%{count} circuitos"
+        efforts:
+          one: Ya lo has hecho 1 vez
+          other: Ya lo has hecho %{count} veces
+      empty_title: Aún no hay ningún catálogo activo
+      empty_subtitle: Los catálogos que la instancia activa aparecerán aquí, con sus recorridos del mundo real y de las plataformas virtuales.
+      open_label: "Abrir el catálogo %{name}"
+      course_list_empty_title: Este catálogo aún no contiene ningún recorrido
     index:
-      title: Segmentos
+      favorites_empty:
+        title: Aún no hay favoritos
+        subtitle: Marca con la estrella de su línea o de su página los recorridos que quieras tener a mano.
+      title: Recorridos
       pretitle: Recorridos personales
-      new_button: Nuevo segmento
+      new_button: Nuevo recorrido
       new_button_short: Nuevo
-      route_title: Rutas
-      route_pretitle: Rutas guardadas
-      route_new_button: Nueva ruta
-      route_new_button_short: Nueva
-      view: Ver segmento
+      mine_pretitle: Recorridos por ti o creados por ti
+      favorites_pretitle: Recorridos que tienes a mano
+      catalogs_pretitle: Los catálogos de la instancia
+      catalog_list_back: Catálogos
+      catalog_back_label: Volver a los catálogos
+      tabs:
+        label: Vistas de recorridos
+        discover: Descubrir
+        mine: Mis recorridos
+        catalogs: Catálogos
+        favorites: Favoritos
+      view: Ver recorrido
       kinds:
         label: Tipos de recorrido
+        segment: Segmento
+        route: Ruta
+        loop: Circuito
+      types:
+        label: Tipos de recorrido
+        all: Todos los tipos
         segment: Segmentos
         route: Rutas
         loop: Circuitos
-        discover: Descubrir
-        list: Lista
       discover_title: Descubrir
-      discover_pretitle: Todos los recorridos
+      discover_pretitle: Cerca de tus lugares
       discover_empty_title: Aún no hay nada que descubrir
       discover_empty_subtitle: Aquí aparecen tus recorridos y los de las cuentas que sigues.
       discover_empty_action: Buscar cuentas
-      empty:
-        title: Aún no hay segmentos
-        subtitle: Selecciona una parte de una de tus actividades para crear un segmento reutilizable.
-      route_empty_title: Aún no hay rutas
-      route_empty_subtitle: Guarda el track completo de una actividad como ruta reutilizable.
-      loop_title: Circuitos
-      loop_pretitle: Circuitos detectados
-      loop_empty_title: Aún no hay circuitos
-      loop_empty_subtitle: Termina una actividad con varias vueltas al mismo recorrido y los circuitos correspondientes aparecerán aquí.
+      nearby:
+        title: Cerca de tus lugares
+        viewport_hint: La lista sigue el mapa. Muévelo para explorar otra zona.
+        empty_anchored_title: Ningún segmento a menos de 10 km de tus salidas recientes
+        empty_anchored_subtitle: Recorre lugares nuevos o importa más actividades. Los segmentos cerca de tus puntos de partida aparecerán aquí.
+        empty_bbox_title: Ningún segmento compartido en esta zona
+        empty_bbox_subtitle: Mueve el mapa para explorar otra zona.
+      mine_empty:
+        title: Aún no hay recorridos
+        subtitle: Crea un segmento o una ruta a partir de una de tus actividades, o recorre los de los catálogos y de los otros miembros.
       filtered_empty:
         title: Ningún recorrido coincide con este filtro
         action: Quitar el filtro
       filters:
-        catalog: Origen
-        catalog_all: Todos los recorridos
-        catalog_members: Recorridos de los miembros
+        origin: Origen
+        origin_all: Todos los recorridos
+        origin_created: Creados por mí
+        toggle: Filtros
+        apply: Ver resultados
+        reset: Restablecer
+        remove_filter: "Quitar el filtro %{filter}"
         sport: Deporte
         courses:
           one: 1 recorrido
@@ -3471,6 +3524,10 @@ es:
         submit: Aplicar
         clear: Quitar el filtro
         sorts:
+          last_desc: Recorridos más recientemente
+          last_asc: Recorridos hace más tiempo
+          favorited_desc: Añadidos a favoritos recientemente
+          favorited_asc: Añadidos a favoritos hace tiempo
           created_desc: Más recientes
           created_asc: Más antiguos
           name_asc: Nombre (A → Z)
@@ -3561,8 +3618,17 @@ es:
       save: Guardar cambios
       cancel: Cancelar
     show:
-      pretitle: Segmento personal
-      shared_pretitle: Segmento compartido
+      pretitles:
+        owner:
+          segment: Segmento personal
+          route: Ruta personal
+          loop: Circuito detectado
+        shared:
+          segment: Segmento compartido
+        catalog:
+          segment: Segmento del catálogo
+          route: Ruta del catálogo
+          loop: Circuito del catálogo
       edit: Editar
       delete: Eliminar
       actions:

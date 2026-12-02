@@ -1,0 +1,32 @@
+<%# The nearby list's frame content (docs/dev/SEGMENTS.md §7.1): the rows or
+    the empty state of the frame's current read, wrapped in the matching
+    <turbo-frame> so Turbo swaps the shell's content. Rows carry no record and
+    no personal best — the viewer has no effort on them by definition — and
+    proximity is never rendered: no distance figure may appear, so the page
+    never betters a privacy-zone promise it cannot make. Locals:
+    `segments`, `pagy`, `anchored`. %>
+<turbo-frame id="segments-nearby">
+<% if segments.any? %>
+  <div data-controller="infinite-scroll"
+       data-infinite-scroll-url-value="<%= pagy.next ? pagy_url_for(pagy, pagy.next) : "" %>">
+    <%= render "segments/nearby_table", segments: %>
+    <div class="text-center py-3" data-infinite-scroll-target="sentinel" aria-hidden="true">
+      <%= render "workouts/table_skeleton" if pagy.next %>
+    </div>
+  </div>
+
+  <noscript>
+    <% if pagy.last > 1 %>
+      <div class="d-flex justify-content-center mt-4">
+        <%== pagy_bootstrap_nav(pagy) %>
+      </div>
+    <% end %>
+  </noscript>
+<% else %>
+  <div class="empty">
+    <div class="empty-icon"><i class="ti ti-map-pin fs-1 text-secondary"></i></div>
+    <p class="empty-title"><%= t(anchored ? "segments.index.nearby.empty_anchored_title" : "segments.index.nearby.empty_bbox_title") %></p>
+    <p class="empty-subtitle text-secondary"><%= t(anchored ? "segments.index.nearby.empty_anchored_subtitle" : "segments.index.nearby.empty_bbox_subtitle") %></p>
+  </div>
+<% end %>
+</turbo-frame>

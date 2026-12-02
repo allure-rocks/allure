@@ -1,7 +1,11 @@
 <%# A catalog course names its catalog and the credit its data carries
-    (docs/dev/CATALOGS.md §9), where a member's course names its author. %>
+    (docs/dev/CATALOGS.md §9), where a member's course names its author. The
+    badge is the way back to the catalog's page. %>
 <div class="text-secondary small d-flex flex-wrap align-items-center gap-2">
-  <%= catalog_badge(catalog) %>
+  <%= link_to segments_catalog_path(catalog.key), class: "text-reset text-decoration-none",
+        aria: { label: t("segments.catalogs.open_label", name: catalog.name) } do %>
+    <%= catalog_badge(catalog) %>
+  <% end %>
   <% if catalog.attribution %>
     <span><%= catalog.attribution %></span>
   <% end %>

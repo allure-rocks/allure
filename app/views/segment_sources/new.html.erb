@@ -1,7 +1,7 @@
 <%# Course creation, step one (DESIGN.md §20.6): choose the source activity.
     The most recent one leads as a shortcut; the others follow, newest first,
     filtered by a recorded place. Choosing one opens the selection step. %>
-<% back_path = source_kind == "route" ? segments_path(kind: "route") : segments_path %>
+<% back_path = segments_path(tab: "mine") %>
 <% content_for :title, t("segment_sources.new.title") %>
 
 <% content_for :page_header do %>
@@ -17,6 +17,17 @@
 <% end %>
 
 <% if @any_source %>
+  <%# The two things a member can create from an activity, each named by what
+      it is for (DESIGN.md §20.6): the choice stays a URL, and the sentence
+      under it explains the one chosen. %>
+  <nav class="nav nav-segmented mb-2" aria-label="<%= t("segment_sources.new.kinds.label") %>">
+    <% SegmentSourcesController::KINDS.each do |kind| %>
+      <%= link_to t("segment_sources.new.kinds.#{kind}"),
+            new_segment_path(kind: (kind == "segment" ? nil : kind), place: source_place.presence),
+            class: class_names("nav-link", active: kind == source_kind),
+            aria: { current: (kind == source_kind ? "true" : nil) } %>
+    <% end %>
+  </nav>
   <p class="text-secondary"><%= t("segment_sources.new.hint.#{source_kind}") %></p>
 
   <% if @latest && @pagy.page == 1 %>

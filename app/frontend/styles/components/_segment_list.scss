@@ -1,14 +1,6 @@
-// Segment index header (DESIGN.md §20.6): below md the actions stack in a
-// narrow column beside the title, right-aligned at their natural widths,
-// like the workout header's Publish and ⋯.
+// Course index switches (DESIGN.md §20.6): the tab control and a catalog's
+// kind switch span the width in equal parts below md.
 @include media-breakpoint-down(md) {
-  .allure-segments-header-actions {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: flex-end;
-  }
-
-  // The kind switch spans the width in three equal parts.
   .allure-segments-kind-switch {
     display: flex;
     flex-wrap: nowrap;
@@ -23,8 +15,15 @@
 // Segment index list (DESIGN.md §20.6): a dense table from md up, stacked
 // rows below. The whole row is the course link: the name's stretched link
 // covers it, so the row is the containing block, and the badges lift above.
+// The star lifts above the stretched link too: it is its own action, and the
+// rest of the row keeps navigating.
 .allure-segment-row {
   position: relative;
+}
+
+.allure-favorite-cell {
+  position: relative;
+  z-index: 2;
 }
 
 // The course glyph: the simplified line in the brand primary on a
@@ -103,4 +102,12 @@
 // A long alias never widens the record column past its time.
 .allure-segment-record__athlete {
   max-width: 10rem;
+}
+
+// The star of a course (DESIGN.md §20.6): the same glyph in both states, and
+// the amber tint carries the starred one. The filled icon set is not part of
+// the shipped webfont, so colour — never a second glyph — tells the state.
+// Only the glyph takes the tint: the button's label keeps its contrast.
+.allure-favorite-button.is-on .ti-star {
+  color: var(--yellow);
 }

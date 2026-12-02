@@ -530,6 +530,21 @@ Rails.application.routes.draw do
   get "/@:username", to: "profiles#show", as: :profile
   get "/@:username/avatar", to: "avatars#show", as: :profile_avatar
   resource :feedback, only: :create, controller: "feedback"
+  # The former itineraries page: routes and loops are kinds of « Mes parcours »
+  # now (docs/dev/SEGMENTS.md §7.1), so the old address and its `kind` carry
+  # over to the type filter of that tab.
+  get "/routes", to: redirect(status: 301) { |_params, request|
+    kind = request.params[:kind]
+    "/segments?#{{ tab: "mine", type: (kind if %w[route loop].include?(kind)) }.compact.to_query}"
+  }
+  # One catalog's courses (docs/dev/CATALOGS.md §9). Declared before the
+  # resource so `catalogs` never matches `:id`.
+  get "/segments/catalogs/:key", to: "segments#catalog", as: :segments_catalog,
+                                 constraints: { key: /[a-z0-9_]{1,40}/ }
+  # List read behind the Découvrir tab's « around your places » (docs/dev/
+  # SEGMENTS.md §7.1). Declared before the resource so `nearby` never matches
+  # `:id`.
+  get "/segments/nearby", to: "segment_nearby#index", as: :segments_nearby
   # Discover map (docs/dev/SEGMENTS.md): the viewport read behind the
   # Découvrir map. Declared before the resource so `discover_map` never matches
   # `:id`.
@@ -543,6 +558,9 @@ Rails.application.routes.draw do
       post :republish
       delete :publication, action: :destroy_publication
     end
+    # The member's starred course (docs/dev/SEGMENTS.md §7.1): the Favoris
+    # tab's toggle. Same Turbo Frame pattern as the catalog preference.
+    resource :favorite, only: %i[create destroy], controller: "segment_favorites"
     resource :leaderboard, only: :show, controller: "segment_leaderboards"
     # Copies another account's shared course into the copier's private
     # segments, forward or reversed; never the owner's own course.

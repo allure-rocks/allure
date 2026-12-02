@@ -88,19 +88,45 @@ RSpec.describe "Segment source picker" do
     expect(page_html.at_css(".empty-action a")["href"]).to eq(new_workout_import_path)
   end
 
-  describe "segment index entry" do
+  describe "course index entry" do
     before { sign_in_as(user) }
 
-    it "opens the picker from the segments and routes tabs, never from loops" do
+    it "opens the picker from Mes parcours alone" do
+      get segments_path(tab: "mine")
+      expect(page_html.css(".page-header a[href='#{new_segment_path}']")).to be_present
+
       get segments_path
-      expect(page_html.css("a[href='#{new_segment_path}']")).to be_present
-
-      get segments_path(kind: "route")
-      expect(page_html.css("a[href='#{new_segment_path(kind: 'route')}']")).to be_present
-
-      get segments_path(kind: "loop")
       expect(page_html.css("a[href^='#{new_segment_path}']")).to be_empty
-      expect(page_html.css(".empty-action a")).to be_empty
+    end
+
+    it "offers the two things to create, each explained, and leads back to Mes parcours" do
+      create(:workout, user:)
+
+      get new_segment_path
+
+      nav = page_html.at_css("nav[aria-label='#{I18n.t("segment_sources.new.kinds.label")}']")
+      expect(nav.css("a").map { it.text.strip }).to eq(
+        [ I18n.t("segment_sources.new.kinds.segment"), I18n.t("segment_sources.new.kinds.route") ]
+      )
+      expect(nav.at_css("a[aria-current='true']").text.strip).to eq(I18n.t("segment_sources.new.kinds.segment"))
+      expect(nav.at_css("a[href='#{new_segment_path(kind: "route")}']")).to be_present
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t("segment_sources.new.hint.segment")))
+      expect(page_html.at_css(".page-header a")["href"]).to eq(segments_path(tab: "mine"))
+
+      get new_segment_path(kind: "route")
+
+      expect(page_html.at_css("nav[aria-label='#{I18n.t("segment_sources.new.kinds.label")}'] a[aria-current='true']").text.strip)
+        .to eq(I18n.t("segment_sources.new.kinds.route"))
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t("segment_sources.new.hint.route")))
+      expect(page_html.at_css(".page-header a")["href"]).to eq(segments_path(tab: "mine"))
+    end
+
+    it "keeps a searched place when the kind changes" do
+      create(:workout, user:)
+
+      get new_segment_path(place: "Rochelune")
+
+      expect(page_html.at_css("nav a[href*='kind=route']")["href"]).to eq(new_segment_path(kind: "route", place: "Rochelune"))
     end
   end
 end

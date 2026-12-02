@@ -2,16 +2,18 @@
 
 require "rails_helper"
 
-# The segment index list (DESIGN.md §20.6): one row per course with its
-# glyph, name and place, sport, facts, mini profile, the board's record under
-# the alias rules and the viewer's own best time; a sport filter, sortable
-# columns and endless scroll. The discover page renders no list.
+# The segment index's Mes parcours tab (DESIGN.md §20.6): one row per course
+# with its glyph, name and place, sport, facts, mini profile, the board's
+# record under the alias rules and the viewer's own best time; a sport filter,
+# sortable columns and endless scroll. The discover tab renders no list.
 RSpec.describe "Segment index list" do
   let(:viewer) { create(:user) }
   let(:sport) { create(:sport) }
 
-  def run!(segment, user:, elapsed: 120, eligible: true, effort_sport: nil)
-    workout = create(:workout, user:, sport: effort_sport || segment.sport || sport)
+  def run!(segment, user:, elapsed: 120, eligible: true, effort_sport: nil, workout_started_at: nil)
+    attributes = { user:, sport: effort_sport || segment.sport || sport }
+    attributes[:started_at] = workout_started_at if workout_started_at
+    workout = create(:workout, **attributes)
     if eligible
       create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(user), status: "active")
     end
@@ -39,7 +41,7 @@ RSpec.describe "Segment index list" do
     )
     sign_in_as(viewer)
 
-    get segments_path
+    get segments_path(tab: "mine")
 
     expect(response).to have_http_status(:ok)
     page = Nokogiri::HTML(response.body)
@@ -64,7 +66,7 @@ RSpec.describe "Segment index list" do
                      ascent: 20.0, descent: 0.0, average_grade: 2.0)
     sign_in_as(viewer)
 
-    get segments_path(sort: "grade_desc")
+    get segments_path(tab: "mine", sort: "grade_desc")
 
     expect(row_names).to eq([ "Descente du Galibier", "Faux plat" ])
     row = Nokogiri::HTML(response.body).at_css("table.allure-segment-table tbody tr")
@@ -80,7 +82,7 @@ RSpec.describe "Segment index list" do
     run!(segment, user: viewer, elapsed: 200)
     sign_in_as(viewer)
 
-    get segments_path
+    get segments_path(tab: "mine")
 
     alias_name = Allure::Leaderboard::Alias.for(user_id: other.id, segment_id: segment.id, locale: I18n.locale)
     row = Nokogiri::HTML(response.body).at_css("table.allure-segment-table tbody tr")
@@ -96,7 +98,7 @@ RSpec.describe "Segment index list" do
     run!(segment, user: other, elapsed: 90)
     sign_in_as(viewer)
 
-    get segments_path
+    get segments_path(tab: "mine")
 
     expect(response.body).to include(other.display_name)
     expect(response.body).not_to include(
@@ -109,10 +111,11 @@ RSpec.describe "Segment index list" do
     run!(segment, user: viewer, elapsed: 125, eligible: false)
     sign_in_as(viewer)
 
-    get segments_path
+    get segments_path(tab: "mine")
 
     cells = Nokogiri::HTML(response.body).css("table.allure-segment-table tbody tr td.text-end").map { it.text.squish }
-    expect(cells.last(2)).to eq([ "—", "2:05" ])
+    # Record, best, then the star's icon-only form.
+    expect(cells.last(3)).to eq([ "—", "2:05", "" ])
     expect(response.body).not_to include("allure-medal--gold")
   end
 
@@ -123,7 +126,7 @@ RSpec.describe "Segment index list" do
     create(:segment, user: viewer, sport: nil, name: "Course tous sports")
     sign_in_as(viewer)
 
-    get segments_path(sports: [ sport.id ])
+    get segments_path(tab: "mine", sports: [ sport.id ])
 
     expect(row_names).to contain_exactly("Course du sport", "Course tous sports")
     expect(response.body).to include("segment_sport_filter_#{sport.id}", "segment_sport_filter_#{other_sport.id}")
@@ -139,7 +142,7 @@ RSpec.describe "Segment index list" do
     create(:segment, user: viewer, sport: nil, name: "Jamais parcouru")
     sign_in_as(viewer)
 
-    get segments_path(sort: "record_asc")
+    get segments_path(tab: "mine", sort: "record_asc")
 
     ride_title = I18n.t("segments.leaderboard.sport_title", name: "Citadelle", sport: ride.label)
     run_title = I18n.t("segments.leaderboard.sport_title", name: "Citadelle", sport: sport.label)
@@ -150,39 +153,31 @@ RSpec.describe "Segment index list" do
     expect(rows[1]).not_to include("7:13")
     expect(Nokogiri::HTML(response.body).css("ul.allure-segment-list li").size).to eq(3)
 
-    get segments_path(sports: [ sport.id ])
+    get segments_path(tab: "mine", sports: [ sport.id ])
     expect(row_names).to contain_exactly(run_title, "Jamais parcouru")
     expect(response.body).to include("segment_sport_filter_#{ride.id}")
   end
 
-  it "sorts by a column, keeps missing values last, and keeps the kind in the header links" do
+  it "sorts by a column and keeps missing values last" do
     create(:segment, user: viewer, sport:, name: "Bravo", distance: 2_000.0, ascent: nil, descent: nil)
     create(:segment, user: viewer, sport:, name: "alpha", distance: 3_000.0, ascent: 50.0)
     create(:segment, user: viewer, sport:, name: "Charlie", distance: 1_000.0, ascent: 10.0)
     sign_in_as(viewer)
 
-    get segments_path(sort: "name_asc")
+    get segments_path(tab: "mine", sort: "name_asc")
     expect(row_names).to eq(%w[alpha Bravo Charlie])
 
-    get segments_path(sort: "distance_desc")
+    get segments_path(tab: "mine", sort: "distance_desc")
     expect(row_names).to eq(%w[alpha Bravo Charlie])
 
     # The elevation column sorts by the leading figure, a descent's included.
     create(:segment, user: viewer, sport:, name: "Delta", distance: 1_500.0, ascent: 5.0, descent: 80.0)
 
-    get segments_path(sort: "ascent_asc")
+    get segments_path(tab: "mine", sort: "ascent_asc")
     expect(row_names).to eq(%w[Charlie alpha Delta Bravo])
 
-    get segments_path(sort: "ascent_desc")
+    get segments_path(tab: "mine", sort: "ascent_desc")
     expect(row_names).to eq(%w[Delta alpha Charlie Bravo])
-
-    create(:segment, :route, user: viewer, sport:)
-    get segments_path(kind: "route", sort: "bogus")
-    hrefs = Nokogiri::HTML(response.body).css("th.allure-sort-cell a").map { it["href"] }
-    expect(hrefs).to include(segments_path(kind: "route", sort: "name_asc"), segments_path(kind: "route", sort: "best_asc"))
-    # Routes are never shared: no board, so no record column nor record sort.
-    expect(hrefs).not_to include(segments_path(kind: "route", sort: "record_asc"))
-    expect(response.body).not_to include("value=\"record_asc\"")
   end
 
   it "sorts by the board's record and by the viewer's own best" do
@@ -198,14 +193,31 @@ RSpec.describe "Segment index list" do
     run!(slow, user: viewer, elapsed: 30, eligible: false)
     sign_in_as(viewer)
 
-    get segments_path(sort: "record_asc")
+    get segments_path(tab: "mine", sort: "record_asc")
     expect(row_names).to eq(%w[Rapide Lent Vierge])
 
-    get segments_path(sort: "record_desc")
+    get segments_path(tab: "mine", sort: "record_desc")
     expect(row_names).to eq(%w[Lent Rapide Vierge])
 
-    get segments_path(sort: "best_asc")
+    get segments_path(tab: "mine", sort: "best_asc")
     expect(row_names).to eq(%w[Lent Rapide Vierge])
+  end
+
+  it "sorts by the date of the viewer's own latest effort, missing ones last" do
+    segment = create(:segment, user: viewer, sport:, name: "La Côte")
+    other_segment = create(:segment, user: viewer, sport:, name: "Le Tour")
+    never = create(:segment, user: viewer, sport:, name: "Jamais parcourue")
+    run!(segment, user: viewer, elapsed: 100)
+    run!(other_segment, user: viewer, elapsed: 110,
+                        workout_started_at: 1.week.ago)
+    sign_in_as(viewer)
+
+    get segments_path(tab: "mine")
+
+    expect(row_names).to eq([ "Le Tour", "La Côte", "Jamais parcourue" ])
+
+    get segments_path(tab: "mine", sort: "last_asc")
+    expect(row_names).to eq([ "La Côte", "Le Tour", "Jamais parcourue" ])
   end
 
   it "reads the record from the board the viewer sees" do
@@ -220,13 +232,17 @@ RSpec.describe "Segment index list" do
       follower = create(:user)
       create(:following, :accepted, follower_actor: create(:actor, :local, user: follower),
                                     followed_actor: athlete.reload.actor || create(:actor, :local, user: athlete))
+      # A listed course is one the viewer traversed: a private effort of their
+      # own puts it on Mes parcours without touching the board.
+      run!(segment, user: viewer, elapsed: 400, eligible: false)
+      run!(segment, user: follower, elapsed: 410, eligible: false)
 
       sign_in_as(viewer)
-      get segments_path
+      get segments_path(tab: "mine")
       expect(Nokogiri::HTML(response.body).at_css("table.allure-segment-table tbody tr").text).not_to include("1:30")
 
       sign_in_as(follower)
-      get segments_path
+      get segments_path(tab: "mine")
       row = Nokogiri::HTML(response.body).at_css("table.allure-segment-table tbody tr")
       expect(row.text).to include("1:30", "Athlète abonnés")
     end
@@ -244,7 +260,7 @@ RSpec.describe "Segment index list" do
     create_list(:segment, 21, user: viewer, sport:)
     sign_in_as(viewer)
 
-    get segments_path(sort: "name_asc", sports: [ sport.id ])
+    get segments_path(tab: "mine", sort: "name_asc", sports: [ sport.id ])
 
     wrapper = Nokogiri::HTML(response.body).at_css("[data-controller='infinite-scroll']")
     next_url = wrapper["data-infinite-scroll-url-value"]
@@ -254,5 +270,22 @@ RSpec.describe "Segment index list" do
     get next_url
     expect(row_names.size).to eq(1)
     expect(Nokogiri::HTML(response.body).at_css("[data-controller='infinite-scroll']")["data-infinite-scroll-url-value"]).to eq("")
+  end
+
+  it "marks a catalog route the viewer ran as an itinerary, and a plain segment not at all" do
+    catalog = create(:course_catalog, name: "Zwift")
+    course = create(:catalog_course, :route, catalog:, sport:, name: "Tour du monde")
+    run!(course, user: viewer)
+    create(:segment, user: viewer, sport:, name: "Côte de la Citadelle")
+    sign_in_as(viewer)
+
+    get segments_path(tab: "mine")
+
+    page = Nokogiri::HTML(response.body)
+    rows = page.css("table.allure-segment-table tbody tr").to_h { |row| [ row.text, row ] }
+    badge = rows.fetch(rows.keys.find { it.include?("Tour du monde") }).at_css("[data-badge='kind']")
+    expect(badge.text).to include(I18n.t("catalogs.kinds.route"))
+    plain = rows.fetch(rows.keys.find { it.include?("Citadelle") })
+    expect(plain.at_css("[data-badge='kind']")).to be_nil
   end
 end

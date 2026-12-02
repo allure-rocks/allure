@@ -282,6 +282,13 @@ export default class extends Controller {
       const collection = await response.json();
       if (!this.connected) return;
       this.#render(collection);
+      // The Découvrir list (docs/dev/SEGMENTS.md §7.1) follows the same
+      // viewport when the viewer holds no anchored workout: one event per
+      // settled read, bbox included, so a listener never guesses the bounds.
+      this.element.dispatchEvent(new CustomEvent("segments-map:viewport", {
+        bubbles: true,
+        detail: { bbox },
+      }));
     } catch (error) {
       if (error.name === "AbortError" || !this.connected) return;
       this.#setState({ error: true });

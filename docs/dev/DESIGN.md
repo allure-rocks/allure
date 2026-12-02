@@ -255,6 +255,7 @@ stays `1 793 m`).
 | Home-location masking zone | privacy zone | zone de confidentialité | |
 | Start/finish trimming | mask the start / mask the finish | masquer le départ / masquer l'arrivée | Two independent controls. |
 | One contiguous GPX `<trkseg>` | recording segment | tronçon d'enregistrement | The M1 `TrackSegment`. Never plain "segment" in the UI. |
+| Segment, route or loop, taken together | course | parcours | The general term, and the name of the section (« Parcours » / "Courses"). The `Segment` model. Never « segment » for the three: a segment is one kind of course. |
 | Reusable leaderboarded course | segment | segment | The `Segment` model, `kind: segment`. |
 | A saved course to follow | route | itinéraire | The `Segment` model, `kind: route`. |
 | A course returning to its start | loop | boucle | The `Segment` model, `kind: loop`. |
@@ -999,7 +1000,7 @@ MAIN
   Moi / Me                    /me                    signed in
   Activités / Workouts        /workouts              signed in
 EXPLORE
-  Segments                   /segments              signed in
+  Parcours / Courses         /segments              signed in
   Équipement / Equipment     /equipment             signed in
 ```
 
@@ -5173,42 +5174,58 @@ workouts, the reversed one mirroring the geometry and elevation — without
 les sports" and its board is split per sport (§20.7). A course received from
 another instance has no stored profile and shows the unavailable state.
 
-The index at `/segments` lists every course the viewer may see, one kind at a
-time: **Segments**, **Routes** or **Loops**, chosen in the hub's period
-control — a `nav-segmented` of labelled links above the list (§10.15), active
-on the current kind with `aria-current`, every choice a plain GET URL. The
-listing carries the readable shared courses (public ones, plus followers-only
-ones from owners the viewer follows) and the viewer's own courses, private
-ones included; a member's routes and loops are never shared, so those kinds
-hold the viewer's own and the enabled catalogs' ([CATALOGS.md](CATALOGS.md)).
-While an enabled catalog holds a course of the shown kind, the toolbar adds an
-**Origine** select — « Tous les parcours », « Parcours des membres », then one
-entry per catalog — and the record column appears on Routes and Loops too; a
-catalog row carries the catalog badge (§10.4) instead of « À moi ». The
-section heading stays **Segments**, the pretitle
-and the switch name the kind, and the document title names the kind too. The
-page header also carries the primary `[Nouveau segment]` action
-(`[Nouvel itinéraire]` on Routes; none on Loops, which are only detected) and
-the `[Découvrir]` action, which opens the discover page. Both stay beside the
-title at every width, like the workout header (§20.3): on phones they stack
-in a narrow column at the top right at their natural widths, and the primary
-action reads `[Nouveau]`. The kind switch is a regular-size segmented control
-that spans the width in equal parts on phones. The primary action
-opens **Choisir une activité** (`/segments/new`, `?kind=route` for a route),
-the first of two steps: a sentence names the next step, the owner's most
-recent positioned recording leads as a shortcut card (its route image, facts,
-places and `[Utiliser cette activité →]`), then a place search (the workout
-list's autocomplete) and the other positioned recordings, newest first, as
-endless-scroll rows whose whole row opens the selection step on that
-workout's own creation page. While a place is searched the shortcut steps
-aside and the list holds every match; without any positioned recording the
-page offers `[Importer une activité]`. The courses are a
-dense list, not a card grid — a course is compared on its figures, so a route
-image per course spends the screen on little (§12):
+The section is **Parcours** (« Courses » in English, §4): the general term for
+the three kinds of course — a segment to be attempted, a route to follow, a loop
+that returns to its start — which are kinds of one list, never destinations of
+their own. The index at `/segments` is organized by the viewer's relation to
+the course, not by `kind`. Four tabs, the hub's period control — a
+`nav-segmented` of labelled links above the list (§10.15), active on the
+current tab with `aria-current`, every choice a plain GET URL (`?tab=…`), each
+answering one question:
+
+- **Découvrir** (default) — what is around me: the map and the « Autour de vos
+  lieux » list (§20.6.2);
+- **Mes parcours** — what I ran or made: every course the viewer traversed
+  (any owner, any catalog, any kind) plus their own, inactive ones included,
+  with the detected loops. Default sort **Plus récemment parcourus** (`last`,
+  the date of the viewer's own latest effort). The **Type** choice
+  (« Tous les types », Segments, Itinéraires, Boucles) is offered only while the
+  list holds several kinds; the **Origine** choice offers « Tous les
+  parcours », « Créés par moi », then one entry per enabled catalog holding a
+  listed course. Both live in the filter drawer (below); the record column
+  appears when the list holds a ranked course (a catalog course, or a shared
+  segment);
+- **Favoris** — what I starred, any kind, « Ajout récemment » by default, with
+  the same Type choice;
+- **Catalogues** — the instance's collections: one card per enabled catalog,
+  grouped relevant → others. The card counts a catalog's segments, routes and
+  loops and carries **one** link, its name, to the catalog's own page
+  (§20.6.1, [CATALOGS.md](CATALOGS.md) §9). In the lists that mix kinds (Mes
+  parcours, Favoris), a route or a loop carries its kind as a state badge.
+
+The header carries the section title, the tab's pretitle and, on **Mes
+parcours alone**, the one creation action `[Nouveau parcours]` (`[Nouveau]` on
+phones) beside the title at every width, like the workout header (§20.3); the
+other tabs carry none, and no secondary link repeats the tabs. The tab control
+is a regular-size segmented control that spans the width in equal parts on
+phones. The creation action opens **Choisir une activité** (`/segments/new`),
+the first of two steps: a segmented control names what is created — **Segment**
+or **Itinéraire** (`?kind=route`), keeping a searched place — and the sentence
+under it says what each is for, then the owner's most recent positioned
+recording leads as a shortcut card (its route image, facts, places and
+`[Utiliser cette activité →]`), then a place search (the workout list's
+autocomplete) and the other positioned recordings, newest first, as
+endless-scroll rows whose whole row opens the selection step on that workout's
+own creation page. While a place is searched the shortcut steps aside and the
+list holds every match; without any positioned recording the page offers
+`[Importer une activité]`. The way back is `[Annuler]`, to Mes parcours. The
+courses are a dense list, not a card grid — a course is compared on its
+figures, so a route image per course spends the screen on little (§12):
 
 ```
 ┌ (Course à pied 4) (Vélo route 2)          ← sport pills, §10.6 ┐
-│ [⇅ Plus récents ▾]                                              │
+│ [⇅ Plus récents ▾]                           [⚙ Filtres ②]      │
+│ (Itinéraires ✕) Effacer le filtre                               │
 ├─────────────────────────────────────────────────────────────────┤
 │    Nom ⇅               Sport Distance⇅ D+⇅ Pente⇅ Profil Record⇅ Mon RP⇅ │
 │ ⟋  Côte de la Citadelle (◍)  1,8 km  112 m 6,2 %  ▁▃▅█  (L)1 4:12  4:35   │
@@ -5228,8 +5245,8 @@ carries:
 - the **name**, and for the viewer's own course in the Segments kind the
   **À moi** badge (§10.4 Mine) beside its sharing state (§10.4, in the
   course's own words), both icon-only with their tooltip on phones.
-  Routes and loops are always the
-  viewer's own and private, so they carry no badge;
+  Routes and loops are always the viewer's own and private, so they carry no
+  badge but their kind where the list mixes kinds;
 - the **nearby place** under the name (`ti-map-pin`), geocoded once at the
   course midpoint; absent while pending, for a virtual course, or on an
   instance without geocoding — never a placeholder;
@@ -5245,34 +5262,86 @@ carries:
 - the **record**: the gold laurel and `1` (§10.4), the leader's time, and the
   leader of the row sport's board under the §20.7 alias rules (a real name
   only for the viewer, the accounts they follow, or on their own course; no
-  avatar, no date). A private course has no board and reads
-  `—`; the Routes and Loops kinds have no record column at all;
+  avatar, no date). A private course has no board and reads `—`; the record
+  column is absent where the list cannot hold a ranked course;
 - **Mon RP**: the viewer's fastest effort in the row's sport, and under it their
   standing rendered by `rank_medal` (`2 / 12`, the laurel for a top-three
-  place) when they rank on that board; `—` without an effort.
+  place) when they rank on that board; `—` without an effort;
+- the **star** (`ti-star`, amber once starred): « Ajouter aux favoris » /
+  « Retirer des favoris », `aria-pressed`, in the row and on the course page
+  header. The shipped icon webfont has no filled set, so the amber tint —
+  never a second glyph — carries the starred state. The click submits out of
+  band: the server answers with the star's own markup, rendered fresh with a
+  valid form token, and the wrapper replaces itself in place, so the list
+  keeps its scroll; without JavaScript the form posts and redirects back with
+  its notice. Private, never published or federated.
 
-The toolbar is the §10.6 filter bar reduced to what the list needs: the sport
-pills (shown from two sports; an all-sports course nobody ran stays under
-every sport)
-and the sort select, which is the phone's only sort control. The column
-headers write the same `sort` value (§10.5): newest first by default, name,
-distance, ascent, grade, record and best, empty values last either way. The
-list scrolls endlessly (§10.14, the workout table's two item containers and
-skeleton; `<noscript>`: pagination). A filter that matches nothing gets the
-filtered empty state with « Effacer le filtre ». The board itself, its
-podium and the participants live on the course page.
+The toolbar is the §10.6 filter bar reduced to what the list needs, and it
+follows the workout list's split between what is used on every visit and what
+is not. In view: the sport pills (shown from two sports; an all-sports course
+nobody ran stays under every sport) and the sort select, which is the phone's
+only sort control — beside the drawer toggle it shrinks to its icon on phones,
+alone it keeps its row. In the **drawer** (a bottom sheet on phones, never
+opened by itself, applied with « Afficher les résultats »): the **Type** and,
+on Mes parcours, the **Origine** — the per-catalog entries of the Catalogues
+tab replace « Parcours des membres ». The toggle carries the count of the
+drawer's active filters, and they show as removable chips below, beside
+« Effacer le filtre »; a sport pill shows its own state and gets no chip. The
+drawer, its toggle and its chips are rendered **only where there is something
+to choose**: a list holding one kind and one origin has the sort alone, and a
+catalog's page never has one (its kind is the page's own switch, §20.6.1). The
+column headers write the same `sort` value (§10.5): newest first by default
+(Plus récemment parcourus on Mes parcours), name, distance, ascent, grade,
+record and best, empty values last either way. The list scrolls endlessly
+(§10.14, the workout table's two item containers and
+skeleton; `<noscript>`: pagination, the drawer an ordinary block of the form).
+A filter that matches nothing gets the filtered empty state with « Effacer le
+filtre »; each tab has its own §11.4 empty state. The board itself, its podium
+and the participants live on the course page. The course page's kind line names
+what the course is and whose — « Segment personnel », « Itinéraire personnel »,
+« Boucle détectée », « Segment partagé », « Itinéraire du catalogue » — never
+« partagé » for a route nobody shared, and a catalog course's badge links to the
+catalog's page.
 
-The **Découvrir** page (`GET /segments?kind=discover`) is the map alone — no
-cards, no filter, no tabs — showing every course the viewer may see: the
-readable shared ones (public, plus followers-only ones from owners they
-follow) and their own, private ones included. A viewer with nothing to show
-gets the §11.4 empty state pointing at `/people` instead of an empty canvas.
-The map is the one map allowed to centre on the reader's own position (§14.4):
-an already-granted browser permission centres it silently at city zoom,
-otherwise only the `Me localiser` control button ever prompts — never an
-unsolicited dialog. Without a granted position it opens on the start point of
-the viewer's most recent workout, and with no activity at all on its default
-centre. The `segments-map` component reads the scope through
+### 20.6.1 `/segments/catalogs/:key` — Un catalogue
+
+One catalog's courses, on its own address so a sport filter, a sort or the back
+button never leaves it. The tabs step aside: the page header leads with the way
+back — `← Catalogues`, in the pretitle's place, above the title like the
+publication page's back link (§20.3) — then the catalog's name and its
+attribution; there is no creation action. Under the header, a regular-size
+`nav-segmented` switch (§10.15) names the kinds the catalog holds, **Segments**,
+**Itinéraires**, **Boucles**, each with its count; it is absent while the
+catalog holds one kind, and lists only the kinds it holds. Then the same
+toolbar without a drawer (the sport pills where there are two sports, and the
+sort) and the same dense list, the record column included — a catalog's
+courses are ranked. « Effacer le filtre » appears only once a sport is chosen,
+and keeps the kind shown. A catalog holding nothing says so; a disabled catalog
+or an unknown key is a 404. The page is reached from the Catalogues cards and
+from a catalog course's badge, and the former `/routes` address is a permanent
+redirect to Mes parcours.
+
+### 20.6.2 `/segments?tab=discover` — Découvrir
+
+The map and, beneath it, the **Autour de vos lieux** list — no cards, no
+filters, and no action in the header — showing the courses the viewer may see and has never traversed.
+The list (`Segments::NearbyQuery`) holds the readable active segments within
+10 km of the start points of the viewer's recent positioned workouts,
+narrowed to the sports they practiced; a virtual catalog course is a
+candidate only from the same practice place. It is ordered by proximity, and
+the proximity is **never rendered**: no distance figure may appear, so the
+page never betters a privacy-zone promise it cannot make. Without any
+positioned workout the list follows the map's viewport instead, fetched on
+`moveend` through a lazy Turbo Frame (`GET /segments/nearby?bbox=…`,
+debounced, in-flight reads aborted), and an empty viewport says so. Hidden
+catalogs are excluded from the map and the list alike. The map is the one map
+allowed to centre on the reader's own position (§14.4): an already-granted
+browser permission centres it silently at city zoom, otherwise only the
+`Me localiser` control button ever prompts — never an unsolicited dialog.
+Without a granted position it opens on the start point of the viewer's most
+recent workout, and with no activity at all on its default centre. A viewer
+with nothing to show gets the §11.4 empty state pointing at `/people` instead
+of an empty canvas. The `segments-map` component reads the scope through
 `GET /segments/discover_map?bbox=…` as the viewport moves (debounced, in-flight
 reads aborted) and draws one line per course, smoothed at the medium level for
 display like every other course map (§15.4), above the basemap geometry and
@@ -5310,8 +5379,7 @@ under its labels:
 The map uses the account's basemap and unit system, cooperative gestures on
 touch screens (§15.2; the wheel keeps zooming on a desktop, where the map is
 the page), the compact collapsed attribution, and on phones the `--discover`
-height. The page header carries `[Liste]` back to the index, beside the title
-on every width. The map card's count announces how many courses are on
+height. The map card's count announces how many courses are on
 screen, an empty viewport says so, and a failed read keeps the previous lines
 and shows the error state.
 

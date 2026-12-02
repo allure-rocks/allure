@@ -1424,7 +1424,7 @@ fr:
     feed: Publications
     federated: Fédéré
     trails: Itinéraires
-    segments: Segments
+    segments: Parcours
     people: Personnes
     notifications: Notifications
     settings: Paramètres
@@ -3402,9 +3402,13 @@ fr:
       pretitle:
         segment: Nouveau segment
         route: Nouvel itinéraire
+      kinds:
+        label: Ce que vous créez
+        segment: Segment
+        route: Itinéraire
       hint:
-        segment: Choisissez l'activité qui contient le tronçon. Vous en sélectionnerez le début et la fin à l'étape suivante.
-        route: Choisissez l'activité dont le tracé complet deviendra l'itinéraire. Vous le nommerez à l'étape suivante.
+        segment: "Un segment est une portion où comparer vos efforts. Choisissez l'activité qui contient le tronçon ; vous en sélectionnerez le début et la fin à l'étape suivante."
+        route: "Un itinéraire est le tracé complet d'une activité, à refaire tel quel. Choisissez l'activité dont le tracé deviendra l'itinéraire ; vous le nommerez à l'étape suivante."
       cancel: Annuler
       latest: Dernière activité
       use_latest: Utiliser cette activité
@@ -3426,44 +3430,93 @@ fr:
       route: Itinéraire
       loop: Boucle
   segments:
+    favorite:
+      add: Ajouter aux favoris
+      add_label: "Ajouter aux favoris : %{name}"
+      remove: Retirer des favoris
+      remove_label: "Retirer des favoris : %{name}"
+      create:
+        success: "« %{name} » est dans vos favoris."
+      destroy:
+        success: "« %{name} » est retiré de vos favoris."
+    catalogs:
+      groups:
+        relevant: Pour vous
+        others: Autres catalogues
+      card:
+        segments:
+          one: 1 segment
+          other: "%{count} segments"
+        routes:
+          one: 1 itinéraire
+          other: "%{count} itinéraires"
+        loops:
+          one: 1 boucle
+          other: "%{count} boucles"
+        efforts:
+          one: Vous avez déjà fait 1 passage
+          other: Vous avez déjà fait %{count} passages
+      empty_title: Aucun catalogue actif pour le moment
+      empty_subtitle: Les catalogues que l'instance active apparaîtront ici, avec les parcours du monde réel et des plateformes virtuelles.
+      open_label: "Ouvrir le catalogue %{name}"
+      course_list_empty_title: Ce catalogue ne contient aucun parcours pour le moment
     index:
-      title: Segments
+      favorites_empty:
+        title: Aucun favori pour le moment
+        subtitle: Épinglez les parcours que vous voulez retrouver, avec l'étoile de leur ligne ou de leur page.
+      title: Parcours
       pretitle: Parcours personnels
-      new_button: Nouveau segment
+      new_button: Nouveau parcours
       new_button_short: Nouveau
-      route_title: Itinéraires
-      route_pretitle: Itinéraires enregistrés
-      route_new_button: Nouvel itinéraire
-      route_new_button_short: Nouveau
-      view: Voir le segment
+      mine_pretitle: Parcourus ou créés par vous
+      favorites_pretitle: Parcours que vous suivez de près
+      catalogs_pretitle: Les catalogues de l'instance
+      catalog_list_back: Catalogues
+      catalog_back_label: Retour aux catalogues
+      tabs:
+        label: Vues des parcours
+        discover: Découvrir
+        mine: Mes parcours
+        catalogs: Catalogues
+        favorites: Favoris
+      view: Voir le parcours
       kinds:
         label: Types de parcours
+        segment: Segment
+        route: Itinéraire
+        loop: Boucle
+      types:
+        label: Types de parcours
+        all: Tous les types
         segment: Segments
         route: Itinéraires
         loop: Boucles
-        discover: Découvrir
-        list: Liste
       discover_title: Découvrir
-      discover_pretitle: Tous les parcours
+      discover_pretitle: Autour de vos lieux
       discover_empty_title: Aucun parcours à découvrir pour le moment
       discover_empty_subtitle: Vos parcours et ceux des comptes que vous suivez apparaîtront ici.
       discover_empty_action: Découvrir des comptes
-      empty:
-        title: Aucun segment pour le moment
-        subtitle: Sélectionnez une portion d'une de vos activités pour créer un segment réutilisable.
-      route_empty_title: Aucun itinéraire pour le moment
-      route_empty_subtitle: Enregistrez le tracé complet d'une activité comme itinéraire réutilisable.
-      loop_title: Boucles
-      loop_pretitle: Boucles détectées
-      loop_empty_title: Aucune boucle pour l'instant
-      loop_empty_subtitle: Terminez une activité avec des passages répétés sur le même parcours et les boucles correspondantes apparaîtront ici.
+      nearby:
+        title: Autour de vos lieux
+        viewport_hint: La liste suit la carte. Déplacez-la pour explorer une autre région.
+        empty_anchored_title: Aucun segment à moins de 10 km de vos sorties récentes
+        empty_anchored_subtitle: Parcourez de nouveaux lieux ou importez d'autres activités. Les segments autour de vos départs apparaîtront ici.
+        empty_bbox_title: Aucun segment partagé dans cette zone
+        empty_bbox_subtitle: Déplacez la carte pour explorer une autre région.
+      mine_empty:
+        title: Aucun parcours pour le moment
+        subtitle: "Créez un segment ou un itinéraire à partir d'une de vos activités, ou parcourez ceux des catalogues et des autres membres."
       filtered_empty:
         title: Aucun parcours ne correspond à ce filtre
         action: Effacer le filtre
       filters:
-        catalog: Origine
-        catalog_all: Tous les parcours
-        catalog_members: Parcours des membres
+        origin: Origine
+        origin_all: Tous les parcours
+        origin_created: Créés par moi
+        toggle: Filtres
+        apply: Afficher les résultats
+        reset: Réinitialiser
+        remove_filter: "Retirer le filtre %{filter}"
         sport: Sport
         courses:
           one: 1 parcours
@@ -3472,6 +3525,10 @@ fr:
         submit: Appliquer
         clear: Effacer le filtre
         sorts:
+          last_desc: Plus récemment parcourus
+          last_asc: Moins récemment parcourus
+          favorited_desc: Ajoutés récemment aux favoris
+          favorited_asc: Ajoutés il y a longtemps aux favoris
           created_desc: Plus récents
           created_asc: Plus anciens
           name_asc: Nom (A → Z)
@@ -3562,8 +3619,17 @@ fr:
       save: Enregistrer les modifications
       cancel: Annuler
     show:
-      pretitle: Segment personnel
-      shared_pretitle: Segment partagé
+      pretitles:
+        owner:
+          segment: Segment personnel
+          route: Itinéraire personnel
+          loop: Boucle détectée
+        shared:
+          segment: Segment partagé
+        catalog:
+          segment: Segment du catalogue
+          route: Itinéraire du catalogue
+          loop: Boucle du catalogue
       edit: Modifier
       delete: Supprimer
       actions:

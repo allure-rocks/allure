@@ -186,9 +186,12 @@ collected from Strava segment streams — is recorded in
 
 ## 9. Surfaces
 
-- `/segments`: a « Catalogue » filter beside the existing ones, a catalog badge
-  on catalog rows (never « À moi »).
-- `/segments/:id`: the catalog's name and attribution in the header; no edit
+- `/segments`: a catalog badge on catalog rows (never « À moi »), and on
+  Mes parcours an origin choice (every course, the viewer's own, or one
+  catalog) in the filter drawer.
+- `/segments/:id`: the catalog's name and attribution in the header, the
+  catalog badge linking to the catalog's page, and a kind line that names what
+  the course is (« Itinéraire du catalogue », not « Segment partagé »); no edit
   or delete action; the private copy (`SEGMENTS.md` §5.6) and the board opt-out
   stay.
 - The workout's Segments tab lists catalog efforts with the same badge.
@@ -196,12 +199,44 @@ collected from Strava segment streams — is recorded in
   is read through the existing representations, without an owner.
 - A catalog course is not part of any member's data: the account export,
   which lists the member's own courses, leaves it out.
+- **The Catalogues tab.** The tab replaces the plain filter with one card per
+  active catalog, grouped relevant → others (the others folded once some
+  already concern the viewer, listed flat otherwise). A catalog is
+  **relevant** to the viewer when any of these holds:
+  - it is a virtual catalog and its `platform` is the practice place of one of
+    the viewer's workouts;
+  - it is a real-world catalog and one of its courses lies within
+    `NEARBY_RADIUS_METERS` of one of the viewer's recent positioned-workout
+    start points (`Segments::NearbyQuery`'s anchor set);
+  - the viewer holds at least one effort on one of its courses.
+  Relevance is derived on every read: there is nothing to follow, hide or
+  remember, and no preference row exists. A course the viewer wants to keep
+  under the hand is starred instead (`SEGMENTS.md` §7.1).
+- **One catalog, one page.** A card counts a catalog's segments, routes and
+  loops apart and carries one link, the catalog's name, to
+  `GET /segments/catalogs/:key` (`SegmentsController#catalog`). The catalog is
+  part of the address, so the sport filter, the sort and the back button never
+  leave it, and a disabled or unknown catalog answers 404. The page replaces
+  the section's tabs with the way back — « ← Catalogues », above the title —
+  the catalog's name and its attribution, and offers no creation action.
+- **One kind at a time.** The page lists one kind, picked by `?type=segment|
+  route|loop`: segments lead, then routes, then loops, whichever the catalog
+  holds first, and an unknown or absent kind reads as that default. A switch
+  under the header names only the kinds the catalog holds, with their counts,
+  and is absent while it holds one; it keeps the chosen kind across the sport
+  filter and the sort, which a plain filter (« Effacer le filtre ») never
+  clears. Only active courses are listed, so a version an import replaced never
+  reappears. The former `?tab=catalogs&origin=<key>` address redirects to the
+  page. A course of another kind in a mixed list (Mes parcours, Favoris)
+  carries its kind as a badge.
 
 ## 10. Out of scope
 
 - Promoting a member's segment into a catalog.
 - A sport list narrower than « all sports » but wider than one sport.
 - Federating catalogs or subscribing to another instance's catalog.
+- Remembering a member's stance on a catalog: relevance is derived, and a
+  course worth keeping is starred.
 - New REST or MCP fields for catalogs.
 - A MyWhoosh catalog: no stable reference geometry is published.
 - Naming the Zwift route on an activity; links to third-party guides.

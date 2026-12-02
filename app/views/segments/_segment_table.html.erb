@@ -5,7 +5,9 @@
     elevation profile, the board's record under the §20.7 alias rules and
     the viewer's own best time with their standing. An all-sports course has
     one row per sport it was run in, each with that sport's record and best.
-    Locals: `segments` (rows carrying `row_sport_id`), `podiums`. %>
+    Locals: `segments` (rows carrying `row_sport_id`), `podiums`, and
+    `show_kind` for the lists that mix segments, routes and loops. %>
+<% show_kind = local_assigns.fetch(:show_kind, false) %>
 <div class="card d-none d-md-block allure-table-card">
   <div class="table-responsive">
     <table class="table table-sm table-vcenter card-table allure-table-nums allure-segment-table">
@@ -23,6 +25,7 @@
             <%= segment_sort_header t("segments.index.table.record"), "record", align: :end %>
           <% end %>
           <%= segment_sort_header t("segments.index.table.best"), "best", align: :end %>
+          <th scope="col" class="w-1"><span class="visually-hidden"><%= t("segments.favorite.add") %></span></th>
         </tr>
       </thead>
       <tbody data-infinite-scroll-target="items">
@@ -36,7 +39,7 @@
                 <%= link_to segment_row_title(segment, podium.sport), segment_path(segment),
                       class: "text-reset fw-medium stretched-link",
                       aria: { label: "#{t('segments.index.view')} : #{segment_row_title(segment, podium.sport)}" } %>
-                <%= render "segments/row_badges", segment:, owner_view: %>
+                <%= render "segments/row_badges", segment:, owner_view:, show_kind: %>
               </div>
               <% if segment.place_name.present? %>
                 <div class="text-secondary small">
@@ -53,6 +56,7 @@
               <td class="text-end"><%= render "segments/row_record", segment:, podium:, owner_view: %></td>
             <% end %>
             <td class="text-end"><%= render "segments/row_best", podium: %></td>
+            <td class="text-end allure-favorite-cell"><%= render "segments/favorite_button", segment:, favorited: @favorite_ids.include?(segment.id), icon_only: true %></td>
           </tr>
         <% end %>
       </tbody>
@@ -75,7 +79,7 @@
                       class: "text-reset stretched-link",
                       aria: { label: "#{t('segments.index.view')} : #{segment_row_title(segment, podium.sport)}" } %>
               </div>
-              <%= render "segments/row_badges", segment:, owner_view: %>
+              <%= render "segments/row_badges", segment:, owner_view:, show_kind: %>
             </div>
             <% if segment.place_name.present? %>
               <div class="text-secondary small text-truncate">
@@ -101,7 +105,10 @@
               </span>
             </div>
           </div>
-          <div class="flex-shrink-0 d-none d-sm-block"><%= segment_sparkline_tag(segment) %></div>
+          <div class="flex-shrink-0 d-flex align-items-center gap-2 allure-favorite-cell">
+            <div class="d-none d-sm-block"><%= segment_sparkline_tag(segment) %></div>
+            <%= render "segments/favorite_button", segment:, favorited: @favorite_ids.include?(segment.id), icon_only: true %>
+          </div>
         </div>
       </li>
     <% end %>
