@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -1044,6 +1044,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_130000) do
     t.check_constraint "start_offset_meters >= 0::numeric AND deviation_meters >= 0::numeric", name: "segment_efforts_geometry_metrics"
   end
 
+  create_table "segment_favorites", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "segment_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["segment_id"], name: "index_segment_favorites_on_segment_id"
+    t.index ["user_id", "segment_id"], name: "index_segment_favorites_on_user_id_and_segment_id", unique: true
+    t.index ["user_id"], name: "index_segment_favorites_on_user_id"
+  end
+
   create_table "segment_opt_outs", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.bigint "segment_id", null: false
@@ -2048,6 +2057,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_130000) do
   add_foreign_key "segment_efforts", "sports"
   add_foreign_key "segment_efforts", "users"
   add_foreign_key "segment_efforts", "workouts", on_delete: :cascade
+  add_foreign_key "segment_favorites", "segments", on_delete: :cascade
+  add_foreign_key "segment_favorites", "users", on_delete: :cascade
   add_foreign_key "segment_opt_outs", "segments", on_delete: :cascade
   add_foreign_key "segment_opt_outs", "users", on_delete: :cascade
   add_foreign_key "segment_publications", "active_storage_blobs", column: "sanitized_gpx_blob_id"

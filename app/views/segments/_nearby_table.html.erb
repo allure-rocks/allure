@@ -1,0 +1,76 @@
+<%# The nearby rows (docs/dev/SEGMENTS.md §7.1), the same dense list as the
+    other tabs' tables (DESIGN.md §20.6) without the record and personal-best
+    columns — a nearby course is one the viewer never traversed, so both read
+    « — » — and without sortable headers, since proximity is the order.
+    Locals: `segments` (rows carrying `row_sport_id` and `thumbnail_geojson`). %>
+<div class="d-none d-md-block">
+  <table class="table table-sm table-vcenter card-table allure-table-nums allure-segment-table">
+    <caption class="visually-hidden"><%= t("segments.index.nearby.title") %></caption>
+    <thead>
+      <tr>
+        <th scope="col" class="w-1"><span class="visually-hidden"><%= t("segments.index.table.shape") %></span></th>
+        <th scope="col"><%= t("segments.index.table.name") %></th>
+        <th scope="col" class="w-1"><%= t("segments.index.table.sport") %></th>
+        <th scope="col" class="text-end"><%= t("segments.index.table.distance") %></th>
+        <th scope="col" class="text-end"><%= t("segments.index.table.ascent") %></th>
+        <th scope="col" class="text-end"><%= t("segments.index.table.grade") %></th>
+        <th scope="col" class="d-none d-xl-table-cell"><%= t("segments.index.table.profile") %></th>
+      </tr>
+    </thead>
+    <tbody data-infinite-scroll-target="items">
+      <% segments.each do |segment| %>
+        <tr>
+          <td><%= segment_thumbnail_tag(segment) %></td>
+          <td class="allure-table-title">
+            <%= link_to segment.name, segment_path(segment),
+                  class: "text-reset fw-medium stretched-link",
+                  aria: { label: "#{t('segments.index.view')} : #{segment.name}" } %>
+            <% if segment.place_name.present? %>
+              <div class="text-secondary small">
+                <i class="ti ti-map-pin" aria-hidden="true"></i> <%= segment.place_name %>
+              </div>
+            <% end %>
+          </td>
+          <td><%= render "segments/row_sport", sport: segment.sport %></td>
+          <td class="text-end text-nowrap"><%= format_distance(segment.distance) %></td>
+          <td class="text-end text-nowrap"><%= segment_elevation_label(segment) || "—" %></td>
+          <td class="text-end text-nowrap"><%= segment_grade_label(segment) %></td>
+          <td class="d-none d-xl-table-cell"><%= segment_sparkline_tag(segment) %></td>
+          <td class="text-end allure-favorite-cell"><%= render "segments/favorite_button", segment:, favorited: @favorite_ids.include?(segment.id), icon_only: true %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<div class="d-md-none">
+  <ul class="list-group list-group-flush allure-segment-list" data-infinite-scroll-target="items">
+    <% segments.each do |segment| %>
+      <li class="list-group-item position-relative">
+        <div class="d-flex align-items-start gap-2">
+          <%= segment_thumbnail_tag(segment) %>
+          <div class="flex-fill min-w-0">
+            <%= link_to segment.name, segment_path(segment),
+                  class: "fw-bold text-reset stretched-link text-truncate d-block",
+                  aria: { label: "#{t('segments.index.view')} : #{segment.name}" } %>
+            <% if segment.place_name.present? %>
+              <div class="text-secondary small text-truncate">
+                <i class="ti ti-map-pin" aria-hidden="true"></i> <%= segment.place_name %>
+              </div>
+            <% end %>
+            <div class="text-secondary small allure-table-nums">
+              <%= segment.sport ? sport_display_name(segment.sport) : t("segments.details.all_sports") %>
+              · <span class="text-nowrap"><%= format_distance(segment.distance) %></span>
+              <% if (elevation = segment_elevation_label(segment)) %>· <span class="text-nowrap"><%= elevation %></span><% end %>
+              <% if segment.average_grade.present? %>· <span class="text-nowrap"><%= segment_grade_label(segment) %></span><% end %>
+            </div>
+          </div>
+          <div class="flex-shrink-0 d-flex align-items-center gap-2 allure-favorite-cell">
+            <div class="d-none d-sm-block"><%= segment_sparkline_tag(segment) %></div>
+            <%= render "segments/favorite_button", segment:, favorited: @favorite_ids.include?(segment.id), icon_only: true %>
+          </div>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+</div>

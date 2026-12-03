@@ -48,14 +48,14 @@ module SegmentsHelper
     next_direction = if current
       current == "asc" ? "desc" : "asc"
     else
-      field == "created" ? "desc" : "asc"
+      %w[last created favorited].include?(field) ? "desc" : "asc"
     end
     state = { "asc" => "ascending", "desc" => "descending" }.fetch(current, "none")
     icon = { "asc" => "ti-sort-ascending", "desc" => "ti-sort-descending" }.fetch(current, "ti-arrows-sort")
 
     tag.th(scope: "col", "aria-sort": state,
            class: class_names("allure-sort-cell", extra_classes, "text-end" => align == :end)) do
-      link_to segments_path(segment_list_params(sort: "#{field}_#{next_direction}")),
+      link_to segment_list_path(segment_list_params(sort: "#{field}_#{next_direction}")),
             class: class_names("allure-sort-link", "allure-sort-link--active" => current.present?),
             aria: { label: t("segments.index.table.sort_by", column: label) } do
         safe_join([ label, tag.i("", class: class_names("ti", icon, "ms-1"), aria: { hidden: true }) ], " ")
@@ -63,21 +63,136 @@ module SegmentsHelper
     end
   end
 
-  # The index URL state: the kind, the sport filter and the sort survive every
-  # link; the page never does.
+  # The list's own URL, wherever the course list is being rendered: the course
+  # index on `/segments`, or one catalog's page, whose address carries the
+  # catalog so a filter or a sort never leaves it.
+  def segment_list_path(params = {})
+    if @chosen_catalog
+      segments_catalog_path(@chosen_catalog.key, params)
+    else
+      segments_path(params)
+    end
+  end
+
+  # The list URL state: the tab, the origin and type filters, the sport filter
+  # and the sort survive every link; the page never does. A catalog page has no
+  # tab or origin — its address names the catalog — and its `type` is the kind
+  # it shows, not a filter.
   def segment_list_params(overrides = {})
-    {
-      kind: (@kind == "segment" ? nil : @kind),
-      sports: list_query.sport_ids.presence,
-      catalog: list_query.catalog_filter,
-      sort: (list_query.sort_key == Segments::ListQuery::DEFAULT_SORT ? nil : list_query.sort_key)
-    }.merge(overrides).compact
+    sort = (list_query.sort_key == list_query.default_sort ? nil : list_query.sort_key)
+    base = if @chosen_catalog
+      { type: catalog_list_type, sports: list_query.sport_ids.presence, sort: }
+    else
+      {
+        tab: (@tab == SegmentsController::DEFAULT_TAB ? nil : @tab),
+        origin: list_query.origin_filter.presence,
+        type: list_query.type_filter,
+        sports: list_query.sport_ids.presence,
+        sort:
+      }
+    end
+    base.merge(overrides).compact
+  end
+
+  # The way back to the unfiltered list: the sport, origin and type filters
+  # go, but a catalog page keeps the kind it shows, which is not a filter.
+  def segment_clear_filters_path
+    overrides = { sports: nil }
+    overrides.merge!(origin: nil, type: nil) unless @chosen_catalog
+    segment_list_path(segment_list_params(overrides))
+  end
+
+  # Whether the toolbar holds a filter worth clearing.
+  def segment_filtered?
+    list_query.sport_ids.any? || list_query.origin_filter.present? || list_query.type_filter.present?
+  end
+
+  # Whether the drawer offers the origin: Mes parcours mixes the viewer's own
+  # courses with the catalogs' they ran, so it is the one list that can be
+  # narrowed to either (DESIGN.md §20.6).
+  def segment_origin_offered?
+    !@chosen_catalog && @tab == "mine" && list_query.catalogs.any?
+  end
+
+  # What the drawer owns — the rarely used filters (DESIGN.md §10.6): the
+  # type of course and the origin, each only where it is offered.
+  def segment_drawer?
+    segment_type_choices.any? || segment_origin_offered?
+  end
+
+  # The drawer toggle's badge: how many of the filters it owns are active.
+  def segment_panel_filter_count
+    count = 0
+    count += 1 if segment_type_choices.any? && list_query.type_filter.present?
+    count += 1 if segment_origin_offered? && list_query.origin_filter.present?
+    count
+  end
+
+  # The drawer's active filters as removable chips, in the toolbar's order. A
+  # sport pill shows its own state, so it gets none.
+  def segment_filter_chips
+    chips = []
+    if segment_type_choices.any? && (type = list_query.type_filter)
+      chips << { label: t("segments.index.types.#{type}"), url: segment_list_path(segment_list_params(type: nil)) }
+    end
+    if segment_origin_offered? && (origin = list_query.origin_filter)
+      label = if origin == Segments::ListQuery::CREATED_FILTER
+        t("segments.index.filters.origin_created")
+      else
+        list_query.catalogs.find { |catalog| catalog.key == origin }.name
+      end
+      chips << { label:, url: segment_list_path(segment_list_params(origin: nil)) }
+    end
+    chips
+  end
+
+  # One catalog's list carries the kind it shows only when it is not the
+  # catalog's default (CATALOGS.md §9), so the bare URL stays canonical.
+  def catalog_list_type
+    return nil unless @chosen_catalog && @catalog_type && @catalog_type != @default_catalog_type
+
+    @catalog_type
+  end
+
+  # The kinds a mixed list holds, in reading order, for its type filter. Empty
+  # when one kind alone is present: there is nothing to choose between. A
+  # catalog's page chooses its kind with its own switch, never with a filter.
+  def segment_type_choices
+    return [] if @chosen_catalog || @type_counts.nil?
+
+    present = SegmentsController::COURSE_TYPES.select { @type_counts.fetch(it, 0).positive? }
+    present.many? ? present : []
+  end
+
+  # The kind line of a course page (DESIGN.md §20.6): what the course is and
+  # whose it is — a member's own, one shared by another member, or a
+  # catalog's — never « shared » for a route nobody shared.
+  def segment_show_pretitle(segment, owner_view:)
+    scope = if segment.catalog_course? then "catalog"
+    elsif owner_view then "owner"
+    else "shared"
+    end
+    icon = { "route" => "ti-route-2", "loop" => "ti-repeat" }.fetch(segment.kind, "ti-route")
+    # Only a segment is ever shared: a member's routes and loops stay private.
+    kind = scope == "shared" ? "segment" : segment.kind
+    safe_join([ tag.i("", class: class_names("ti", icon, "me-1"), aria: { hidden: true }),
+                t("segments.show.pretitles.#{scope}.#{kind}") ])
   end
 
   # The catalog a course belongs to (docs/dev/CATALOGS.md §9): its own state
   # badge, never « À moi ».
   def catalog_badge(catalog, fit: :auto)
     state_badge(css: "bg-azure-lt", icon: "ti-books", label: catalog.name, fit:, data: { badge: "catalog" })
+  end
+
+  # The kind of a course other than a segment, in the lists that mix them
+  # (Mes parcours, Favoris): an itinerary reads as such, a loop as a loop
+  # (DESIGN.md §20.6). A plain segment has no badge.
+  def course_kind_badge(segment, fit: :auto)
+    return if segment.kind == "segment"
+
+    icon = { "route" => "ti-route-2", "loop" => "ti-repeat" }.fetch(segment.kind, "ti-route")
+    state_badge(css: "bg-secondary-lt", icon:, label: t("catalogs.kinds.#{segment.kind}"), fit:, data: { badge: "kind" })
   end
 
   # An all-sports course reads one row per sport in the index, named like its

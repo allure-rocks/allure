@@ -649,15 +649,17 @@ session and a visitor is redirected to sign-in (`ACCESS.md`).
 
 An effort a viewer may not read stays invisible to them, the segment owner
 included. Names follow §5.5. Every course the viewer may see — the readable
-shared ones and their own, private ones included — is listed in the Segments
-index, one kind at a time, the viewer's own badged; the `Découvrir` page
-(`GET /segments?kind=discover`) is the map alone, fed by
-`GET /segments/discover_map?bbox=…`, with no filter. Creation starts from the
-index's `Nouveau segment` / `Nouvel itinéraire` action at `GET /segments/new`
-(`SegmentSourcesController`, `?kind=route` for a route): the owner picks the
-source among their own positioned recordings (`workouts.positioned`, latest
-first as a shortcut, a `place` filter through `Workouts::ListQuery`), then
-selects on `/workouts/:id/segments/new` or `/workouts/:id/routes/new`.
+shared ones and their own, private ones included — is listed in the course
+index (« Parcours », §7.1), by the viewer's relation to it rather than by kind,
+the viewer's own badged; the `Découvrir` tab is the map and the courses around
+the viewer's places, fed by `GET /segments/discover_map?bbox=…`, with no
+filter. Creation starts from the `Nouveau parcours` action of `Mes parcours` at
+`GET /segments/new` (`SegmentSourcesController`): a `Segment | Itinéraire`
+switch names what is created (`?kind=route` for a route) and explains it, then
+the owner picks the source among their own positioned recordings
+(`workouts.positioned`, latest first as a shortcut, a `place` filter through
+`Workouts::ListQuery`), then selects on `/workouts/:id/segments/new` or
+`/workouts/:id/routes/new`.
 
 The index is a list, not a card grid (`DESIGN.md` §20.6): one row per course
 and sport — an all-sports course has one row per sport it was run in (on the
@@ -772,12 +774,29 @@ groups are out of scope.
 # `bbox`, simplified, capped, facts only.
 get "/segments/discover_map", to: "segment_discoveries#show"
 
+# List read behind the discover tab's « around your places »: readable active
+# segments the viewer never traversed, within `NEARBY_RADIUS_METERS` of the
+# start points of their recent positioned workouts (their practice place
+# governs catalog courses), or intersecting `bbox` when they hold no anchored
+# workout. A Turbo Frame, private, no-store. The computed distance never
+# reaches the page: proximity is an ordering, not a displayed value.
+get "/segments/nearby", to: "segment_nearby#index"
+
+# One catalog's courses, one kind at a time (`?type=segment|route|loop`); the
+# catalog is part of the address (CATALOGS.md §9). A disabled catalog is 404.
+get "/segments/catalogs/:key", to: "segments#catalog", as: :segments_catalog
+
+# The former itineraries page: a permanent redirect to `Mes parcours`, its
+# `kind` carried over as the `type` filter (§7.1).
+get "/routes", to: redirect(...)
+
 resources :segments do
   resource  :leaderboard, only: :show
   resource  :copy,        only: :create   # another account's course, forward or reversed
   resources :efforts,     only: :index
   resource  :track,       only: :show   # geometry, gated by segment visibility
   resource  :chart,       only: :show   # stored profile, same visibility gate
+  resource  :favorite,    only: %i[create destroy], controller: "segment_favorites"
 end
 
 resources :workouts do
@@ -802,6 +821,63 @@ Navigation gains one entry in `config/navigation.rb`, section `explore`, key
 never a literal in the navigation file.
 
 ## 7. Frontend
+
+### 7.1 The list
+
+The section is named **Parcours** (« Courses » in English), the general term
+for a segment, a route or a loop; « segment » names one kind of it only
+(`DESIGN.md` §4). `/segments` is organized by the viewer's relation to the
+course, not by `kind`. Four tabs as a segmented control, each a plain GET
+(`?tab=`):
+
+- **Découvrir** (default) — the discover map, and beneath it the « around your
+  places » list (`Segments::NearbyQuery`): readable active segments the viewer
+  never traversed, within `NEARBY_RADIUS_METERS` (10 km) of the start points of
+  their last `NEARBY_ANCHOR_WORKOUTS` (100) positioned workouts, narrowed to
+  the sports they practiced, ordered by proximity (then `athletes_count`).
+  A virtual catalog course is a candidate only for start points of the same
+  practice place; member courses face every start point. A viewer without any
+  positioned workout has no anchors: the list follows the map's viewport
+  instead (the same intersect as the discover map), fetched on `moveend`
+  through a lazy Turbo Frame, and the map falls back to the browser's
+  geolocation — which is read for the view, never stored. The computed
+  distance is an ordering only and is never rendered, so the page never
+  betters a privacy-zone promise it cannot make. The map stays on the real
+  world.
+- **Mes parcours** — every course the viewer traversed (any owner, any
+  catalog, any kind) plus their own, inactive ones included: segments,
+  routes, and the loops detected in their workouts, with the catalogs' routes
+  and loops they ran. A member's routes and loops are private, so only the
+  viewer's own appear; a catalog's are public. Default sort `last`, the date
+  of the viewer's own latest effort; the existing sorts remain. The **Type**
+  filter (`?type=segment|route|loop`) narrows the list to one kind; it is
+  offered only while the list holds several, an unknown value reads as every
+  kind, and `Segments::ListQuery#type_filter` applies it before the sport
+  counts, so the sport pills count the chosen kind alone. Each route or loop row
+  carries its kind as a state badge.
+- **Favoris** — the courses the viewer starred, any kind; default sort
+  `favorited`, the same Type filter. Private, never published or federated, and
+  outside REST, MCP and webhooks.
+- **Catalogues** — one card per active catalog, ordered relevant → others,
+  each opening that catalog's own page (CATALOGS.md §9).
+
+The toolbar keeps the sport pills and the sort in view; the rarely used
+filters — the type, and on Mes parcours the origin — live in a drawer, a
+bottom sheet on phones, with the active ones as removable chips below
+(`DESIGN.md` §10.6, §20.6). The drawer is rendered only where the list mixes
+kinds or origins.
+
+There is **no page of itineraries** any more: routes and loops are kinds of
+course, not a destination of their own. `/routes` is a permanent redirect to
+`/segments?tab=mine`, its `kind=route|loop` carried over as `type`. The legacy
+`/segments?kind=route|loop` redirects the same way, `?kind=discover|segment`
+map to the tabs, and `?tab=catalogs&origin=<key>` redirects to the catalog's
+page, its `type`, `sort` and `sports` kept. The filter's parameter is `type`,
+never `kind`, so a legacy redirect cannot loop on a current address. Creation
+has a single entry point, the `Nouveau parcours` action of Mes parcours, which
+opens the two-step picker (§5.4).
+
+### 7.2 Creation and detail
 
 Segment creation reuses the existing controllers rather than adding libraries:
 
@@ -933,6 +1009,10 @@ generated by running the implementation under test and recording its output.
   path, avatar URL or exact timestamp.
 - Cache headers on every data endpoint.
 - Segment creation is scoped to the current user's own workouts.
+- Every tab of `/segments`, the legacy `?kind=` redirects, and the never-a-
+  displayed-distance rule: no proximity figure anywhere in the page.
+- `/routes` lists the owner's member courses of one kind only — never
+  another account's, never a catalog route.
 
 ### 9.5 Job specs
 
@@ -971,3 +1051,6 @@ Vite HMR websocket noise from the isolated browser is not an application error.
   delisted.
 - Whether an effort should be recomputable from a sanitized track rather than
   the raw track.
+- A virtual-world switch on the discover map: the map stays on the real world;
+  virtual catalog courses surface through the nearby list only.
+- Rank-loss or rank-change alerts for the list.

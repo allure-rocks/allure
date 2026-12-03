@@ -1,0 +1,25 @@
+<%# The course's star (DESIGN.md §20.6): « Ajouter aux favoris » / « Retirer
+    des favoris », aria-pressed, in the list rows and on the course page
+    header. Private, never published or federated (docs/dev/SEGMENTS.md
+    §7.1). The wrapper is the toggle's whole state — the favorite-toggle
+    controller swaps it with the one the server renders, so the list keeps
+    its scroll and the token is always fresh; without JavaScript the form
+    posts and the server redirects back. Locals: `segment`, `favorited`,
+    `icon_only` (the list rows carry the icon alone and name the action for
+    assistive technology). %>
+<span class="d-inline-flex" data-controller="favorite-toggle"
+      data-action="submit->favorite-toggle#submit">
+  <%= button_to segment_favorite_path(segment),
+        method: favorited ? :delete : :post,
+        params: { icon_only: icon_only },
+        class: class_names("btn", "btn-ghost-secondary", "btn-sm", "allure-favorite-button",
+                           { "btn-icon" => icon_only, "is-on" => favorited }),
+        aria: { pressed: favorited,
+                label: favorited ? t("segments.favorite.remove_label", name: segment.name) : t("segments.favorite.add_label", name: segment.name) },
+        form: { class: "d-inline" } do %>
+    <i class="ti ti-star<%= " me-1" unless icon_only %>" aria-hidden="true"></i>
+    <% unless icon_only %>
+      <span><%= favorited ? t("segments.favorite.remove") : t("segments.favorite.add") %></span>
+    <% end %>
+  <% end %>
+</span>

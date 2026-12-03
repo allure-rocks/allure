@@ -100,6 +100,7 @@ module Catalogs
         segment.update!(active: false)
         replacement = create(course)
         copy_opt_outs(segment, replacement)
+        copy_favorites(segment, replacement)
         [ :replaced, replacement.id ]
       elsif same_attributes?(segment, course)
         [ :unchanged, nil ]
@@ -132,6 +133,15 @@ module Catalogs
         { segment_id: to.id, user_id:, created_at: Time.current, updated_at: Time.current }
       end
       SegmentOptOut.insert_all(rows) if rows.any?
+    end
+
+    # The member's starred course survives its catalog's replacement like its
+    # opt-outs do (docs/dev/CATALOGS.md §9).
+    def copy_favorites(from, to)
+      rows = from.segment_favorites.pluck(:user_id).map do |user_id|
+        { segment_id: to.id, user_id:, created_at: Time.current }
+      end
+      SegmentFavorite.insert_all(rows) if rows.any?
     end
   end
 end

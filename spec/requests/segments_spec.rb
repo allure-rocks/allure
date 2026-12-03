@@ -32,50 +32,26 @@ RSpec.describe "Segments" do
       expect(response).to redirect_to(new_session_path)
     end
 
-    it "lists every visible segment and hides the others' private ones" do
+    it "lists the viewer's own segments on Mes parcours and not others' untraversed ones" do
       own = create(:segment, user:, name: "Mon col")
       create(:segment, name: "Col public", visibility: "public")
       create(:segment, name: "Col privé")
       sign_in_user
 
-      get segments_path
+      get segments_path(tab: "mine")
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Mon col", "Col public")
-      expect(response.body).not_to include("Col privé")
+      expect(response.body).to include("Mon col")
+      expect(response.body).not_to include("Col public", "Col privé")
     end
 
-    it "lists a followed owner's followers-only segment and hides a non-followed one" do
-      followed_owner = create(:user)
-      create(:segment, user: followed_owner, name: "Col des abonnés", visibility: "followers_only")
-      create(:segment, user: create(:user), name: "Col caché", visibility: "followers_only")
-      create(
-        :following,
-        :accepted,
-        follower_actor: create(:actor, :local, user:),
-        followed_actor: create(:actor, :local, user: followed_owner)
-      )
+    it "redirects the legacy segment kind to Mes parcours" do
       sign_in_user
 
-      get segments_path
+      get segments_path(kind: "segment")
 
-      expect(response.body).to include("Col des abonnés")
-      expect(response.body).not_to include("Col caché")
-    end
-
-    it "renders the kind switcher as a segmented control, active on the current kind" do
-      sign_in_user
-
-      get segments_path(kind: "loop")
-
-      expect(response.body).to include(
-        "<h1 class=\"page-title\">#{I18n.t('segments.index.title')}</h1>",
-        "nav nav-segmented",
-        I18n.t("segments.index.kinds.label"),
-        I18n.t("segments.index.kinds.loop")
-      )
-      expect(response.body).to match(/class="nav-link active"[^>]*aria-current="true"/)
-      expect(response.body).not_to include("nav-tabs", "role=\"tab\"")
+      expect(response).to redirect_to(segments_path(tab: "mine"))
+      expect(response).to have_http_status(:moved_permanently)
     end
 
     it "returns 404 for another user's segment" do
@@ -275,13 +251,22 @@ RSpec.describe "Segments" do
   end
 
   describe "routes" do
-    it "lists only the current user's routes on the routes tab" do
-      own = create(:segment, :route, user:, name: "Own route")
-      create(:segment, name: "Plain segment")
-      create(:segment, :route, name: "Hidden route")
+    it "redirects the legacy routes kind to its type of Mes parcours" do
       sign_in_user
 
       get segments_path(kind: "route")
+
+      expect(response).to redirect_to(segments_path(tab: "mine", type: "route"))
+      expect(response).to have_http_status(:moved_permanently)
+    end
+
+    it "lists only the current user's routes on Mes parcours, narrowed to routes" do
+      own = create(:segment, :route, user:, name: "Own route")
+      create(:segment, user:, name: "Plain segment")
+      create(:segment, :route, name: "Hidden route")
+      sign_in_user
+
+      get segments_path(tab: "mine", type: "route")
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Own route")
@@ -289,15 +274,18 @@ RSpec.describe "Segments" do
       expect(response.body).not_to include("Hidden route")
     end
 
-    it "still lists segments on the default tab" do
-      create(:segment, :route, user:, name: "A route")
-      segment = create(:segment, user:, name: "A segment")
+    it "renders the tabs as a segmented control, active on Mes parcours" do
       sign_in_user
 
-      get segments_path
+      get segments_path(tab: "mine")
+      page = Nokogiri::HTML(response.body)
+      nav = page.at_css(".allure-segments-kind-switch")
 
-      expect(response.body).to include("A segment")
-      expect(response.body).not_to include("A route")
+      expect(response.body).to include("<h1 class=\"page-title\">#{I18n.t('segments.index.title')}</h1>")
+      expect(nav).to be_present
+      expect(nav["aria-label"]).to eq(I18n.t("segments.index.tabs.label"))
+      expect(response.body).to match(/class="nav-link active"[^>]*aria-current="true"/)
+      expect(response.body).not_to include("nav-tabs", "role=\"tab\"")
     end
 
     it "renders the route creation workspace for the owner" do

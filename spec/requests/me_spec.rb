@@ -562,6 +562,18 @@ RSpec.describe "Me hub" do
       expect(rows.last.at_css("td:nth-last-child(2) i.ti-trophy.allure-medal--gold")).to be_present
       expect(rows.first.at_css("td:nth-last-child(2) i.ti-trophy.allure-medal--silver")).to be_present
     end
+
+    it "opens Mes parcours, the viewer's own list, from the card's action" do
+      create(:workout, user:, sport: running, started_at: 2.days.ago)
+      sign_in_as(user)
+
+      get me_path
+
+      page = Nokogiri::HTML(response.body)
+      action = page.at_css(".card-actions a[href='#{segments_path(tab: "mine")}']")
+      expect(action).to be_present
+      expect(action.text.squish).to eq(I18n.t("me.segments.action"))
+    end
   end
 
   describe "removed cards" do

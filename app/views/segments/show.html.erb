@@ -5,7 +5,7 @@
 <% content_for :page_header do %>
   <div class="row g-2 align-items-center">
     <div class="col">
-      <div class="page-pretitle"><i class="ti ti-route me-1"></i><%= @owner_view ? t("segments.show.pretitle") : t("segments.show.shared_pretitle") %></div>
+      <div class="page-pretitle"><%= segment_show_pretitle(@segment, owner_view: @owner_view) %></div>
       <h1 class="page-title"><%= @segment.name %></h1>
       <div class="text-secondary small d-flex flex-wrap align-items-center gap-2">
         <% if @segment.sport %><%= sport_tile_tag(@segment.sport, size: :sm) %><% end %>
@@ -32,6 +32,7 @@
     <% if @owner_view %>
       <div class="col-auto ms-auto d-print-none">
         <div class="btn-list">
+          <%= render "segments/favorite_button", segment: @segment, favorited: @favorited, icon_only: false %>
           <%= link_to t("segments.show.edit"), edit_segment_path(@segment), class: "btn btn-sm btn-outline-primary" %>
           <div class="dropdown">
             <button class="btn btn-sm btn-outline-secondary btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<%= t("segments.show.actions.menu") %>">
@@ -80,6 +81,7 @@
     <% elsif participation_action %>
       <div class="col-auto ms-auto d-print-none">
         <div class="btn-list">
+          <%= render "segments/favorite_button", segment: @segment, favorited: @favorited, icon_only: false %>
           <div class="dropdown">
             <button class="btn btn-sm btn-outline-secondary btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<%= t("segments.show.actions.menu") %>">
               <i class="ti ti-dots" aria-hidden="true"></i>

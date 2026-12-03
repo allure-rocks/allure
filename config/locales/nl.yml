@@ -1423,7 +1423,7 @@ nl:
     feed: Feed
     federated: Gefedereerd
     trails: Routes
-    segments: Segmenten
+    segments: Parcoursen
     people: Mensen
     notifications: Meldingen
     settings: Instellingen
@@ -3401,9 +3401,13 @@ nl:
       pretitle:
         segment: Nieuw segment
         route: Nieuwe route
+      kinds:
+        label: Wat je maakt
+        segment: Segment
+        route: Route
       hint:
-        segment: Kies de activiteit met het stuk dat je wilt. In de volgende stap kies je het begin en het einde.
-        route: Kies de activiteit waarvan het volledige spoor de route wordt. In de volgende stap geef je die een naam.
+        segment: Een segment is een stuk om je inspanningen op te vergelijken. Kies de activiteit met dat stuk; in de volgende stap kies je het begin en het einde.
+        route: Een route is het volledige spoor van een activiteit, om precies zo opnieuw te doen. Kies de activiteit waarvan het volledige spoor de route wordt; in de volgende stap geef je die een naam.
       cancel: Annuleren
       latest: Laatste activiteit
       use_latest: Deze activiteit gebruiken
@@ -3425,44 +3429,93 @@ nl:
       route: Route
       loop: Lus
   segments:
+    favorite:
+      add: Aan favorieten toevoegen
+      add_label: "Aan favorieten toevoegen: %{name}"
+      remove: Uit favorieten verwijderen
+      remove_label: "Uit favorieten verwijderen: %{name}"
+      create:
+        success: "« %{name} » staat in je favorieten."
+      destroy:
+        success: "« %{name} » is uit je favorieten verwijderd."
+    catalogs:
+      groups:
+        relevant: Voor jou
+        others: Andere catalogi
+      card:
+        segments:
+          one: 1 segment
+          other: "%{count} segmenten"
+        routes:
+          one: 1 route
+          other: "%{count} routes"
+        loops:
+          one: 1 lus
+          other: "%{count} lussen"
+        efforts:
+          one: Je hebt hem al 1 keer gedaan
+          other: Je hebt hem al %{count} keer gedaan
+      empty_title: Nog geen actieve catalogus
+      empty_subtitle: De catalogi die de instantie activeert verschijnen hier, met de parcoursen van de echte wereld en van de virtuele platforms.
+      open_label: "Catalogus %{name} openen"
+      course_list_empty_title: Deze catalogus bevat nog geen parcours
     index:
-      title: Segmenten
+      favorites_empty:
+        title: Nog geen favorieten
+        subtitle: Zet met de ster van hun regel of hun pagina een ster bij de parcoursen die je bij de hand wilt houden.
+      title: Parcoursen
       pretitle: Eigen parcoursen
-      new_button: Nieuw segment
+      new_button: Nieuw parcours
       new_button_short: Nieuw
-      route_title: Routes
-      route_pretitle: Opgeslagen routes
-      route_new_button: Nieuwe route
-      route_new_button_short: Nieuw
-      view: Segment bekijken
+      mine_pretitle: Door je gelopen of door je gemaakt
+      favorites_pretitle: Parcoursen die je bij de hand houdt
+      catalogs_pretitle: De catalogi van de instantie
+      catalog_list_back: Catalogi
+      catalog_back_label: Terug naar de catalogi
+      tabs:
+        label: Parcoursweergaven
+        discover: Ontdekken
+        mine: Mijn parcoursen
+        catalogs: Catalogi
+        favorites: Favorieten
+      view: Parcours bekijken
       kinds:
         label: Soorten parcours
+        segment: Segment
+        route: Route
+        loop: Lus
+      types:
+        label: Soorten parcours
+        all: Alle soorten
         segment: Segmenten
         route: Routes
         loop: Lussen
-        discover: Ontdekken
-        list: Lijst
       discover_title: Ontdekken
-      discover_pretitle: Alle parcoursen
+      discover_pretitle: Rond je plekken
       discover_empty_title: Nog niets te ontdekken
       discover_empty_subtitle: Hier verschijnen je eigen parcoursen en die van accounts die je volgt.
       discover_empty_action: Accounts zoeken
-      empty:
-        title: Nog geen segmenten
-        subtitle: Selecteer een stuk van een van je activiteiten om een herbruikbaar segment te maken.
-      route_empty_title: Nog geen routes
-      route_empty_subtitle: Sla de volledige track van een activiteit op als herbruikbare route.
-      loop_title: Lussen
-      loop_pretitle: Gedetecteerde lussen
-      loop_empty_title: Nog geen lussen
-      loop_empty_subtitle: Rond een activiteit af met meerdere ronden op hetzelfde parcours, dan verschijnen de bijbehorende lussen hier.
+      nearby:
+        title: Rond je plekken
+        viewport_hint: De lijst volgt de kaart. Verschuif hem om een andere streek te verkennen.
+        empty_anchored_title: Geen segment binnen 10 km van je recente activiteiten
+        empty_anchored_subtitle: Verken nieuwe plekken of importeer meer activiteiten. Segmenten rond je startpunten verschijnen hier.
+        empty_bbox_title: Geen gedeelde segmenten in dit gebied
+        empty_bbox_subtitle: Verschuif de kaart om een andere streek te verkennen.
+      mine_empty:
+        title: Nog geen parcoursen
+        subtitle: Maak een segment of een route van een van je activiteiten, of loop die van de catalogi en van andere leden.
       filtered_empty:
         title: Geen parcours past bij dit filter
         action: Filter wissen
       filters:
-        catalog: Herkomst
-        catalog_all: Alle parcoursen
-        catalog_members: Parcoursen van leden
+        origin: Herkomst
+        origin_all: Alle parcoursen
+        origin_created: Door mij gemaakt
+        toggle: Filters
+        apply: Resultaten tonen
+        reset: Herstellen
+        remove_filter: "Filter %{filter} verwijderen"
         sport: Sport
         courses:
           one: 1 parcours
@@ -3471,6 +3524,10 @@ nl:
         submit: Toepassen
         clear: Filter wissen
         sorts:
+          last_desc: Recentst gelopen
+          last_asc: Langst niet gelopen
+          favorited_desc: Recentst favoriet gemaakt
+          favorited_asc: Langst geleden favoriet gemaakt
           created_desc: Nieuwste
           created_asc: Oudste
           name_asc: Naam (A → Z)
@@ -3561,8 +3618,17 @@ nl:
       save: Wijzigingen opslaan
       cancel: Annuleren
     show:
-      pretitle: Eigen segment
-      shared_pretitle: Gedeeld segment
+      pretitles:
+        owner:
+          segment: Eigen segment
+          route: Eigen route
+          loop: Gedetecteerde lus
+        shared:
+          segment: Gedeeld segment
+        catalog:
+          segment: Segment van de catalogus
+          route: Route van de catalogus
+          loop: Lus van de catalogus
       edit: Bewerken
       delete: Verwijderen
       actions:

@@ -8,6 +8,8 @@
 # athlete or a source workout. Denials stay implicit: the scope simply never
 # matches a course the viewer may not see.
 class SegmentDiscoveriesController < ApplicationController
+  include BboxParam
+
   def show
     bbox = parse_bbox
     return head :bad_request unless bbox
@@ -20,20 +22,6 @@ class SegmentDiscoveriesController < ApplicationController
   end
 
   private
-
-  # A malformed or nonsensical viewport is a client error, never a silent
-  # PostGIS failure. The envelope is bounded to the real coordinate space.
-  def parse_bbox
-    values = params[:bbox].to_s.split(",").map { |value| Float(value, exception: false) }
-    return nil unless values.length == 4 && values.all? { |value| value.is_a?(Float) && value.finite? }
-
-    west, south, east, north = values
-    return nil unless west.between?(-180, 180) && east.between?(-180, 180)
-    return nil unless south.between?(-90, 90) && north.between?(-90, 90)
-    return nil unless west < east && south < north
-
-    values
-  end
 
   def feature(row)
     {

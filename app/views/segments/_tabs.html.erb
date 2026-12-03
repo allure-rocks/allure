@@ -1,0 +1,13 @@
+<%# The segment index's tab control (DESIGN.md §20.6): the hub's period
+    control, a segmented control of labelled links, active on the current tab,
+    at the regular size since it is the page's main choice, and spanning the
+    width in equal parts on phones. Each tab is a plain GET URL; the default
+    tab drops the parameter so the bare `/segments` link stays canonical. %>
+<nav class="nav nav-segmented allure-segments-kind-switch mb-3" aria-label="<%= t("segments.index.tabs.label") %>">
+  <% SegmentsController::TABS.each do |tab| %>
+    <%= link_to t("segments.index.tabs.#{tab}"),
+          segments_path(tab: tab == SegmentsController::DEFAULT_TAB ? nil : tab),
+          class: class_names("nav-link", active: tab == @tab),
+          aria: { current: (tab == @tab ? "true" : nil) } %>
+  <% end %>
+</nav>

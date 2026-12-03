@@ -1,0 +1,16 @@
+<%# One catalog's kind switch (docs/dev/CATALOGS.md §9): its segments, routes and
+    loops are separate lists. The same segmented control as the other course
+    switches (DESIGN.md §10.15), listing only the kinds the catalog holds and
+    shown only when it holds several. %>
+<% if @catalog_types.many? %>
+  <nav class="nav nav-segmented allure-segments-kind-switch mb-3" aria-label="<%= t("segments.index.types.label") %>">
+    <% @catalog_types.each do |type| %>
+      <%= link_to segments_catalog_path(@chosen_catalog.key, type: (type == @default_catalog_type ? nil : type)),
+            class: class_names("nav-link", active: type == @catalog_type),
+            aria: { current: (type == @catalog_type ? "true" : nil) } do %>
+        <%= t("segments.index.types.#{type}") %>
+        <span class="badge bg-secondary-lt ms-1 allure-table-nums"><%= @type_counts.fetch(type, 0) %></span>
+      <% end %>
+    <% end %>
+  </nav>
+<% end %>

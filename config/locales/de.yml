@@ -1423,7 +1423,7 @@ de:
     feed: Feed
     federated: Föderiert
     trails: Routen
-    segments: Segmente
+    segments: Strecken
     people: Personen
     notifications: Benachrichtigungen
     settings: Einstellungen
@@ -3401,9 +3401,13 @@ de:
       pretitle:
         segment: Neues Segment
         route: Neue Route
+      kinds:
+        label: Was du erstellst
+        segment: Segment
+        route: Route
       hint:
-        segment: Wähle die Aktivität, die den Abschnitt enthält. Start und Ende legst du im nächsten Schritt fest.
-        route: Wähle die Aktivität, deren gesamter Track zur Route wird. Den Namen vergibst du im nächsten Schritt.
+        segment: Ein Segment ist ein Abschnitt, auf dem du deine Zeiten vergleichst. Wähle die Aktivität, die ihn enthält. Start und Ende legst du im nächsten Schritt fest.
+        route: Eine Route ist der gesamte Track einer Aktivität, zum Nachfahren. Wähle die Aktivität, deren gesamter Track zur Route wird. Den Namen vergibst du im nächsten Schritt.
       cancel: Abbrechen
       latest: Letzte Aktivität
       use_latest: Diese Aktivität verwenden
@@ -3425,44 +3429,93 @@ de:
       route: Route
       loop: Rundkurs
   segments:
+    favorite:
+      add: Zu den Favoriten hinzufügen
+      add_label: "Zu den Favoriten hinzufügen: %{name}"
+      remove: Aus den Favoriten entfernen
+      remove_label: "Aus den Favoriten entfernen: %{name}"
+      create:
+        success: "„%{name}“ ist in deinen Favoriten."
+      destroy:
+        success: "„%{name}“ ist aus deinen Favoriten entfernt."
+    catalogs:
+      groups:
+        relevant: Für dich
+        others: Andere Kataloge
+      card:
+        segments:
+          one: 1 Segment
+          other: "%{count} Segmente"
+        routes:
+          one: 1 Route
+          other: "%{count} Routen"
+        loops:
+          one: 1 Rundkurs
+          other: "%{count} Rundkurse"
+        efforts:
+          one: Du bist sie schon 1 Mal gefahren
+          other: Du bist sie schon %{count} Mal gefahren
+      empty_title: Noch kein aktiver Katalog
+      empty_subtitle: Die Kataloge, die die Instanz aktiviert, erscheinen hier, mit den Strecken der echten Welt und der virtuellen Plattformen.
+      open_label: "Katalog %{name} öffnen"
+      course_list_empty_title: Dieser Katalog enthält noch keine Strecke
     index:
-      title: Segmente
+      favorites_empty:
+        title: Noch keine Favoriten
+        subtitle: Markiere die Strecken, die du griffbereit haben willst, mit dem Stern ihrer Zeile oder ihrer Seite.
+      title: Strecken
       pretitle: Eigene Strecken
-      new_button: Neues Segment
+      new_button: Neue Strecke
       new_button_short: Neu
-      route_title: Routen
-      route_pretitle: Gespeicherte Routen
-      route_new_button: Neue Route
-      route_new_button_short: Neu
-      view: Segment ansehen
+      mine_pretitle: Von dir gelaufen oder erstellt
+      favorites_pretitle: Strecken, die du griffbereit hältst
+      catalogs_pretitle: Die Kataloge der Instanz
+      catalog_list_back: Kataloge
+      catalog_back_label: Zurück zu den Katalogen
+      tabs:
+        label: Streckenansichten
+        discover: Entdecken
+        mine: Meine Strecken
+        catalogs: Kataloge
+        favorites: Favoriten
+      view: Strecke ansehen
       kinds:
         label: Streckentypen
+        segment: Segment
+        route: Route
+        loop: Rundkurs
+      types:
+        label: Streckentypen
+        all: Alle Typen
         segment: Segmente
         route: Routen
         loop: Rundkurse
-        discover: Entdecken
-        list: Liste
       discover_title: Entdecken
-      discover_pretitle: Alle Strecken
+      discover_pretitle: Rund um deine Orte
       discover_empty_title: Noch nichts zu entdecken
       discover_empty_subtitle: Hier erscheinen deine Strecken und die der Konten, denen du folgst.
       discover_empty_action: Konten finden
-      empty:
-        title: Noch keine Segmente
-        subtitle: Wähle einen Abschnitt einer deiner Aktivitäten aus, um ein wiederverwendbares Segment zu erstellen.
-      route_empty_title: Noch keine Routen
-      route_empty_subtitle: Speichere den kompletten Track einer Aktivität als wiederverwendbare Route.
-      loop_title: Rundkurse
-      loop_pretitle: Erkannte Rundkurse
-      loop_empty_title: Noch keine Rundkurse
-      loop_empty_subtitle: Beende eine Aktivität mit mehreren Runden auf derselben Strecke, dann erscheinen die passenden Rundkurse hier.
+      nearby:
+        title: Rund um deine Orte
+        viewport_hint: Die Liste folgt der Karte. Verschiebe sie, um eine andere Gegend zu erkunden.
+        empty_anchored_title: Kein Segment in weniger als 10 km Entfernung zu deinen letzten Aktivitäten
+        empty_anchored_subtitle: Erkunde neue Orte oder importiere weitere Aktivitäten. Segmente rund um deine Startpunkte erscheinen hier.
+        empty_bbox_title: Keine geteilten Segmente in diesem Gebiet
+        empty_bbox_subtitle: Verschiebe die Karte, um eine andere Gegend zu erkunden.
+      mine_empty:
+        title: Noch keine Strecken
+        subtitle: Erstelle ein Segment oder eine Route aus einer deiner Aktivitäten, oder laufe die Strecken der Kataloge und anderen Mitglieder.
       filtered_empty:
         title: Keine Strecke passt zu diesem Filter
         action: Filter zurücksetzen
       filters:
-        catalog: Herkunft
-        catalog_all: Alle Strecken
-        catalog_members: Strecken der Mitglieder
+        origin: Herkunft
+        origin_all: Alle Strecken
+        origin_created: Von mir erstellt
+        toggle: Filter
+        apply: Ergebnisse anzeigen
+        reset: Zurücksetzen
+        remove_filter: "Filter %{filter} entfernen"
         sport: Sportart
         courses:
           one: 1 Strecke
@@ -3471,6 +3524,10 @@ de:
         submit: Anwenden
         clear: Filter zurücksetzen
         sorts:
+          last_desc: Zuletzt gelaufen
+          last_asc: Am längsten nicht gelaufen
+          favorited_desc: Zuletzt favorisiert
+          favorited_asc: Vor längerer Zeit favorisiert
           created_desc: Neueste
           created_asc: Älteste
           name_asc: Name (A → Z)
@@ -3561,8 +3618,17 @@ de:
       save: Änderungen speichern
       cancel: Abbrechen
     show:
-      pretitle: Eigenes Segment
-      shared_pretitle: Geteiltes Segment
+      pretitles:
+        owner:
+          segment: Eigenes Segment
+          route: Eigene Route
+          loop: Erkannter Rundkurs
+        shared:
+          segment: Geteiltes Segment
+        catalog:
+          segment: Katalog-Segment
+          route: Katalog-Route
+          loop: Katalog-Rundkurs
       edit: Bearbeiten
       delete: Löschen
       actions:

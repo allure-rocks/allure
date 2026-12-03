@@ -58,7 +58,7 @@ when `limit` workouts were deleted and work remains (the job re-enqueues).
 | `funding` | every live provider subscription matched to the account — including one bound by a late verified checkout notification during the window (`Funding::Reference.resolve for_billing:`, [FUNDING.md](FUNDING.md)) — is cancelled at the provider (renewal stopped; paid periods retained); billing identifiers are purged only with the rows at the end | every live subscription answered `canceled` / confirmed `cancel_at_period_end`, or none existed; an unexplained provider 404 blocks the phase fail-closed with the billing identifiers intact |
 | `federation` | live participations withdrawn, then `Federation::ActorDeletion` (publications withdrawn, comments taken out, signed actor `Delete`, tombstone) | actor absent or tombstoned |
 | `workouts` | `Workouts::WorkoutDeletion` one by one, at most `limit` per call: participants' credit rows are detached, segment counters refreshed, blobs purged later | no workout left |
-| `rest` | `@user.destroy!` cascades the remaining small rows (segments, equipment, profiles, zones, records, exports, notifications) | row gone |
+| `rest` | `@user.destroy!` cascades the remaining small rows (segments, equipment, profiles, zones, records, exports, notifications, segment favorites) | row gone |
 
 Once `deletion_started_at` is set the deletion can no longer be cancelled.
 `Users::AccountPurgeJob` (queue `default`, one per account through a
@@ -102,6 +102,7 @@ past-due exports `expired` and purges their archive.
 | `workouts/originals-NNN.zip` | the original files, 1 000 per archive, named `<date>_<id>.<ext>` |
 | `records.json` | the seven classic records, best efforts and effort records |
 | `segments.json`, `segments.geojson` | the account's own segments, with their elevation profile |
+| `segment_favorites.json` | the starred courses and their dates (private, re-importable nowhere) |
 | `equipment.json`, `publishing_profiles.json` | catalog representations |
 | `privacy_zones.geojson` | the zones (they are the account's own data) |
 | `publications.json` | every publication snapshot the account published, live or withdrawn |

@@ -120,13 +120,13 @@ RSpec.describe "Slice 0 information architecture" do
   end
 
   describe "segment kinds" do
-    it "renders the loop tab" do
+    it "redirects the legacy loop kind to its type of Mes parcours" do
       sign_in_as
 
       get segments_path(kind: "loop")
 
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Boucles")
+      expect(response).to redirect_to(segments_path(tab: "mine", type: "loop"))
+      expect(response).to have_http_status(:moved_permanently)
     end
   end
 end

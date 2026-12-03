@@ -28,6 +28,26 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- The Segments section is reorganised and renamed **Parcours** (« Courses » in
+  English) — segments, routes and loops are kinds of one list, not separate
+  destinations ([SEGMENTS.md](docs/dev/SEGMENTS.md) §7.1,
+  [DESIGN.md](docs/dev/DESIGN.md) §4, §20.6). **Mes parcours** now holds
+  everything the member ran or made, loops included, and the **Type** filter
+  narrows it to segments, routes or loops. The Mes itinéraires page is gone:
+  `/routes` redirects to Mes parcours, its `kind` carried over as `type`, and
+  the creation action sits on Mes parcours alone, its first step naming what is
+  created — a segment or a route — and what each is for.
+- A catalog has its own page, `/segments/catalogs/:key` ([CATALOGS.md](docs/dev/CATALOGS.md)
+  §9): choosing a sport or a sort inside it no longer drops back to the
+  catalogs, « Effacer le filtre » appears only once a filter is set, the
+  general tabs step aside, and the back link reads « ← Catalogues » above the
+  title. A catalog card carries one link, and a catalog's loops are listed too.
+  The former `?tab=catalogs&origin=` address redirects to it.
+- The course list's toolbar keeps the sport pills and the sort in view and moves
+  the type and the origin into a filter drawer, a bottom sheet on phones, with
+  the active ones as removable chips; a list with nothing to choose has no
+  drawer. A course page names what it is — « Itinéraire du catalogue », no
+  longer « Segment partagé » — and a catalog course's badge opens its catalog.
 - The administration menu groups its panels — Membres, Contenus, Instance —
   beside the dashboard, so it fits a 1024px bar again and a new panel joins a
   group instead of widening it. A group is highlighted where its page is
