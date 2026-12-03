@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.10.5] - 2026-12-03
+
 ### Added
 
 - Course catalogs ([CATALOGS.md](docs/dev/CATALOGS.md)): collections of
