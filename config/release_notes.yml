@@ -7,6 +7,12 @@
 # One locale root, one exact Allure::VERSION key per release, a list of short
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
+  "0.10.5":
+    - "Les catalogues de parcours arrivent : l'opérateur de l'instance active des collections de segments et d'itinéraires, comme celles de Zwift, et Allure y retrouve vos passages, avec un classement par sport."
+    - "La rubrique Segments devient Parcours. « Mes parcours » réunit vos segments, itinéraires et boucles, un filtre de type les sépare, et la page Mes itinéraires disparaît."
+    - "Chaque catalogue a sa propre page : trier ou filtrer n'en fait plus sortir, et le retour du navigateur retrouve la même liste."
+    - "Le type et l'origine passent dans un tiroir « Filtres » : la liste commence plus haut, surtout sur téléphone."
+    - "Un itinéraire est reconnu même si votre sortie continue après l'arrivée : l'échauffement avant le départ et le retour au calme ne comptent plus."
   "0.10.4":
     - "Les icônes s'affichent de nouveau : la version précédente les remplaçait par des carrés vides."
   "0.10.3":
@@ -270,6 +276,12 @@ fr:
     - "Le badge de record de l'en-tête couvre désormais tous les records détenus par l'activité : types classiques, meilleurs efforts et plus grande ascension. Les tuiles de résumé portent le même trophée."
     - "Un nouveau réglage « records » des profils de publication, désactivé par défaut, partage ces marqueurs avec vos abonnés. Aucun chiffre n'est publié, et les marqueurs ne se mettent à jour qu'à la republication."
 en:
+  "0.10.5":
+    - "Course catalogs arrive: the instance operator enables collections of segments and routes, such as Zwift's, and Allure finds your efforts on them, with a leaderboard per sport."
+    - "The Segments section becomes Courses. My courses gathers your segments, routes and loops, a type filter tells them apart, and the My routes page is gone."
+    - "Each catalog has a page of its own: sorting or filtering no longer leaves it, and the browser's back button returns to the same list."
+    - "The type and the origin move into a Filters drawer, so the list starts higher, especially on a phone."
+    - "A route is recognized even when your outing carries on after its finish: the warm-up before the start and the cool-down no longer count."
   "0.10.4":
     - "Icons show again: the previous release drew them as empty boxes."
   "0.10.3":
@@ -535,6 +547,12 @@ en:
 # Release 0.9.4 adds native notes for the remaining supported locales; older
 # releases continue to use the English fallback when no translation exists.
 de:
+  "0.10.5":
+    - "Streckenkataloge sind da: Der Betreiber der Instanz aktiviert Sammlungen von Segmenten und Routen, etwa die von Zwift, und Allure findet deine Durchgänge darauf, mit einer Bestenliste pro Sportart."
+    - "Der Bereich Segmente heißt jetzt Strecken. „Meine Strecken“ vereint deine Segmente, Routen und Rundkurse, ein Typfilter trennt sie, und die Seite Meine Routen entfällt."
+    - "Jeder Katalog hat eine eigene Seite: Sortieren oder Filtern verlässt sie nicht mehr, und die Zurück-Taste des Browsers führt zur selben Liste."
+    - "Typ und Herkunft stehen jetzt unter „Filter“: Die Liste beginnt weiter oben, vor allem auf dem Handy."
+    - "Eine Route wird auch erkannt, wenn deine Aktivität nach ihrem Ziel weitergeht: Aufwärmen vor dem Start und Ausrollen zählen nicht mehr mit."
   "0.10.4":
     - "Die Symbole werden wieder angezeigt: Die vorige Version zeigte sie als leere Kästchen."
   "0.10.3":
@@ -595,6 +613,12 @@ de:
     - "Eine vollständige Runde reicht jetzt aus, um einen bekannten Rundkurs wiederzuerkennen, auch nach einem Anlaufweg. Für einen neuen Rundkurs sind weiterhin zwei Runden nötig."
     - "Ältere Aktivitäten werden im Hintergrund neu berechnet: Doppelte Rundkurse werden zusammengeführt, ihr Name und ihr Verlauf bleiben erhalten. Deine Veröffentlichungen ändern sich nicht."
 es:
+  "0.10.5":
+    - "Llegan los catálogos de recorridos: el operador de la instancia activa colecciones de segmentos y rutas, como las de Zwift, y Allure encuentra en ellas tus esfuerzos, con una clasificación por deporte."
+    - "La sección Segmentos pasa a llamarse Recorridos. «Mis recorridos» reúne tus segmentos, rutas y circuitos, un filtro de tipo los separa y la página Mis rutas desaparece."
+    - "Cada catálogo tiene su propia página: ordenar o filtrar ya no sale de ella, y el botón Atrás del navegador vuelve a la misma lista."
+    - "El tipo y el origen pasan a un panel «Filtros»: la lista empieza más arriba, sobre todo en el móvil."
+    - "Una ruta se reconoce aunque tu actividad siga después de su llegada: el calentamiento antes de la salida y la vuelta a la calma ya no cuentan."
   "0.10.4":
     - "Los iconos vuelven a mostrarse: la versión anterior los dibujaba como cuadros vacíos."
   "0.10.3":
@@ -655,6 +679,12 @@ es:
     - "Una vuelta completa ya basta para reconocer un circuito conocido, incluso tras un tramo de aproximación. Para descubrir un circuito nuevo siguen haciendo falta dos vueltas."
     - "Las actividades antiguas se recalculan en segundo plano: los circuitos duplicados se agrupan conservando su nombre y su historial. Tus publicaciones no cambian."
 nl:
+  "0.10.5":
+    - "Parcourscatalogi zijn er: de beheerder van de instantie activeert verzamelingen segmenten en routes, zoals die van Zwift, en Allure vindt je pogingen erop terug, met een klassement per sport."
+    - "De sectie Segmenten heet nu Parcoursen. ‘Mijn parcoursen’ verzamelt je segmenten, routes en lussen, een soortfilter scheidt ze en de pagina Mijn routes verdwijnt."
+    - "Elke catalogus heeft een eigen pagina: sorteren of filteren verlaat haar niet meer en de terugknop van de browser brengt je terug naar dezelfde lijst."
+    - "Soort en herkomst staan nu onder ‘Filters’: de lijst begint hoger, vooral op een telefoon."
+    - "Een route wordt ook herkend als je activiteit na de aankomst doorgaat: het inrijden voor de start en het uitrijden erna tellen niet meer mee."
   "0.10.4":
     - "De pictogrammen worden weer getoond: de vorige versie toonde ze als lege vakjes."
   "0.10.3":
