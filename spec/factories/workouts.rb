@@ -81,5 +81,11 @@ FactoryBot.define do
       min_elevation { nil }
       max_elevation { nil }
     end
+
+    # A workout its owner excluded from records, personal bests and boards
+    # (docs/dev/BEST-EFFORTS.md): a Zwift group workout, a mistagged e-bike ride.
+    trait :records_excluded do
+      records_excluded { true }
+    end
   end
 end

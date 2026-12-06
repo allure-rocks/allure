@@ -42,9 +42,11 @@ module Segments
     # to the earlier start, then the earlier row. Every athlete on the segment
     # is recomputed, not only its creator: a shared course is matched against
     # other accounts' workouts too. A multi-sport segment keeps one personal
-    # best per sport. One deterministic statement.
+    # best per sport. A workout its owner excluded from records never carries
+    # it (docs/dev/BEST-EFFORTS.md §1.1). One deterministic statement.
     def recompute_personal_bests
       winners = SegmentEffort.where(segment_id: @segment.id)
+        .where(workout_id: Workout.records_eligible.select(:id))
         .select("DISTINCT ON (user_id, sport_id) id")
         .order(:user_id, :sport_id, :elapsed_time, :started_at, :id)
       @segment.segment_efforts.update_all([ "personal_best = id IN (#{winners.to_sql})" ])

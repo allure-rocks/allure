@@ -2487,6 +2487,9 @@ de:
           body: Noch nicht bearbeitete Aktivitäten wurden nicht geändert.
     commute:
       badge: Arbeitsweg
+    records_excluded:
+      badge: Ohne Rekorde
+      badge_hint: Diese Aktivität ist von Rekorden und Bestenlisten ausgeschlossen.
     dates:
       today: Heute
       yesterday: Gestern
@@ -2799,6 +2802,8 @@ de:
         personal_best_gap_title: Zeit gegenüber meinem Rekord auf diesem Segment
         personal_best_gap_none: Erster Durchgang auf diesem Segment
         personal_best_margin: Vorsprung auf meine zweitbeste Zeit
+        personal_best_gap_excluded: "Abstand zum Rekord deiner gewerteten Aktivitäten; diese Aktivität ist von Rekorden ausgeschlossen"
+        personal_best_gap_excluded_none: "Aktivität von Rekorden ausgeschlossen; keine gewertete Zeit auf diesem Segment"
       laps:
         title: Analyse
         more: Mehr
@@ -2894,6 +2899,8 @@ de:
       notes_hint: Nur für dich sichtbar, wird nie geteilt
       commute: Arbeitsweg
       commute_hint: Markiere diese Aktivität als täglichen Arbeitsweg. Das ändert nie die Analyse oder die Rekorde.
+      records_excluded: Von Rekorden ausschließen
+      records_excluded_hint: Diese Aktivität hält keinen Rekord, auch keinen persönlichen Bestwert auf einem Segment, und erscheint in keiner Bestenliste. Analyse und Summen bleiben unverändert. Nützlich für ein Zwift-Gruppentraining, dessen Geschwindigkeit nicht von deinen Watt abhängt.
       equipment: Verwendete Ausrüstung
       equipment_hint: Wähle die für diese Aktivität verwendete Ausrüstung. Inaktive Ausrüstung kann nicht neu zugeordnet werden.
       equipment_inactive: inaktiv
@@ -3707,6 +3714,7 @@ de:
         route_hidden: Nicht in der Bestenliste
         unpublished: Nur für dich sichtbar
         credited: Nicht in der Bestenliste
+        records_excluded: Nicht in der Bestenliste
       reach_hint:
         public: Deine Aktivität ist mit ihrer Route für alle veröffentlicht.
         followers: Deine Aktivität ist mit ihrer Route für deine Follower veröffentlicht; andere Mitglieder sehen dich hier nicht.
@@ -3715,6 +3723,7 @@ de:
         route_hidden: Deine Aktivität ist ohne ihre Route veröffentlicht, deshalb verrät dieses Segment deinen Durchgang nicht.
         unpublished: Veröffentliche die Aktivität mit ihrer Route, um in der Bestenliste zu erscheinen.
         credited: Deine Durchgänge stammen aus einer Aktivität, die ein anderes Konto aufgezeichnet hat; sie zählen für deine Rekorde, nicht in der Bestenliste.
+        records_excluded: Deine Aktivität ist von Rekorden ausgeschlossen und erscheint deshalb nicht in der Bestenliste.
       exclude: Bestenliste verlassen
       rejoin: Wieder in die Bestenliste
       create:

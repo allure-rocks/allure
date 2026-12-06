@@ -86,6 +86,7 @@
             state carries no badge. The group is lifted above the stretched
             link whenever it holds a badge, like the feed card. %>
         <% card_commute = owner_view ? workout.commute? : display.commute %>
+        <% card_records_excluded = owner_view && workout.records_excluded? %>
         <%# The owner reads the records the workout holds now; every other
             reader, the owner on the public profile included, the markers
             frozen in the publication (DESIGN.md §8.3). %>
@@ -100,10 +101,13 @@
                                   publication_badge(display.publication.audience, fit: :icon)
                                 end %>
         <% together = owner_view ? owner_together_badges(workout, fit: :icon) : "" %>
-        <% if card_commute || record_labels.any? || publication_badges.present? || together.present? %>
+        <% if card_commute || card_records_excluded || record_labels.any? || publication_badges.present? || together.present? %>
           <div class="ms-auto workout-card__badges workout-card__lift">
             <% if card_commute %>
               <%= render "workouts/commute_badge", compact: true %>
+            <% end %>
+            <% if card_records_excluded %>
+              <%= render "workouts/records_excluded_badge", compact: true %>
             <% end %>
             <%= render "workouts/record_badge", labels: record_labels, compact: true %>
             <%= together %>

@@ -1599,7 +1599,7 @@ webhooks:
     post:
       operationId: "workout_updated_event"
       summary: workout.updated
-      description: "You changed a workout's title, description, notes, sport, commute or equipment, on the website, here or in bulk."
+      description: "You changed a workout's title, description, notes, sport, commute, records exclusion or equipment, on the website, here or in bulk."
       parameters:
         - { name: webhook-id, in: header, required: true, schema: { type: string } }
         - { name: webhook-timestamp, in: header, required: true, schema: { type: string } }
@@ -2176,7 +2176,7 @@ components:
     WorkoutSummary:
       type: object
       description: A workout as listed. SI units; a measurement the file did not record is `null`.
-      required: [id, title, sport, commute, started_at, ended_at, elapsed_time, moving_time, pause_time, distance,
+      required: [id, title, sport, commute, records_excluded, started_at, ended_at, elapsed_time, moving_time, pause_time, distance,
                  ascent, descent, min_elevation, max_elevation, average_speed, max_speed, average_heart_rate,
                  max_heart_rate, average_cadence, max_cadence, average_power, max_power, calories, device, places,
                  equipment_ids, import_format, elevation_source, contested_metrics, origin, positioned, credit,
@@ -2186,6 +2186,9 @@ components:
         title: { type: [string, "null"] }
         sport: { type: string, description: A sport slug., examples: [cycling_road] }
         commute: { type: boolean }
+        records_excluded:
+          type: boolean
+          description: The owner excluded this workout from records, personal bests and leaderboards.
         started_at: { $ref: "#/components/schemas/Instant" }
         ended_at: { $ref: "#/components/schemas/Instant" }
         elapsed_time: { type: integer, minimum: 0, description: Seconds from start to end. }
@@ -2572,6 +2575,9 @@ components:
         notes: { type: [string, "null"], maxLength: 500, description: Private notes, never published. }
         sport: { type: string, description: A sport slug from `GET /sports`., examples: [cycling_gravel] }
         commute: { type: boolean }
+        records_excluded:
+          type: boolean
+          description: Exclude this workout from records, personal bests and leaderboards.
         equipment_ids:
           type: array
           description: The workout's equipment, replacing the current list.
@@ -3145,7 +3151,7 @@ components:
         workout: { $ref: "#/components/schemas/WorkoutSummary" }
         changed:
           type: array
-          description: "`title`, `description`, `notes`, `sport`, `commute`, `equipment_ids`. Open enumeration."
+          description: "`title`, `description`, `notes`, `sport`, `commute`, `records_excluded`, `equipment_ids`. Open enumeration."
           items: { type: string }
 
     WorkoutDeletedData:

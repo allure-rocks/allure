@@ -38,4 +38,12 @@ RSpec.describe Segments::PersonalPlaces do
 
     expect(described_class.new(user:, efforts: [ mine ]).call).to eq(mine.id => 1)
   end
+
+  it "skips an effort from a workout its owner excluded from records" do
+    excluded = effort(90, started_at: 4.days.ago)
+    excluded.workout.update!(records_excluded: true)
+    kept = effort(120, started_at: 3.days.ago)
+
+    expect(described_class.new(user:, efforts: [ excluded, kept ]).call).to eq(kept.id => 1)
+  end
 end

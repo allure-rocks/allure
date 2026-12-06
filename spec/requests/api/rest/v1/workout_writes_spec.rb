@@ -22,6 +22,24 @@ RSpec.describe "REST API workout writes (docs/dev/API.md)", type: :request do
       expect(workout.reload).to have_attributes(title: "Col du Galibier", notes: nil, commute: true, sport: cycling)
     end
 
+    it "excludes a workout from records and answers the flag" do
+      patch_workout({ records_excluded: true })
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body).to include("records_excluded" => true)
+      expect(workout.reload).to be_records_excluded
+    end
+
+    it "refuses a non-boolean records exclusion, changing nothing" do
+      patch_workout({ records_excluded: "yes" })
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body["errors"]).to contain_exactly(
+        include("field" => "records_excluded", "code" => "invalid_type")
+      )
+      expect(workout.reload).not_to be_records_excluded
+    end
+
     it "replaces the equipment with the account's own pieces and keeps the totals in step" do
       bike = create(:equipment, user:)
       shoes = create(:equipment, user:)

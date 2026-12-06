@@ -44,7 +44,7 @@ RSpec.describe Segments::Listing do
   def actor_for(user) = user.reload.actor || create(:actor, :local, user:)
 
   def run!(segment, user: athlete, **publication)
-    workout = create(:workout, user:, sport:)
+    workout = create(:workout, user:, sport:, records_excluded: publication.delete(:records_excluded) || false)
     publish(workout, **publication) unless publication.delete(:unpublished)
     create(:segment_effort, segment:, workout:, user:, sport:)
   end
@@ -60,6 +60,14 @@ RSpec.describe Segments::Listing do
     expect(sees?(segment, stranger)).to be(true)
     expect(sees?(segment, owner)).to be(true)
     expect(sees?(segment, athlete)).to be(true)
+  end
+
+  it "keeps a workout its owner excluded from records off every board" do
+    segment = course
+    run!(segment, records_excluded: true)
+
+    expect(sees?(segment, stranger)).to be(false)
+    expect(sees?(segment, athlete)).to be(false)
   end
 
   it "shows a followers publication to the athlete's followers only, whatever the course visibility" do

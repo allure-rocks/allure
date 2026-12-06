@@ -46,6 +46,14 @@ RSpec.describe Participations::CreditRows do
       expect(record.value.to_f).to eq(42_000)
     end
 
+    it "copies the source's records exclusion, so the credit competes for nothing" do
+      source.update!(records_excluded: true)
+      row = described_class.attach(confirmed_credit)
+
+      expect(row).to be_records_excluded
+      expect(Record.find_by(user: participant, sport:, record_type: "FD")).to be_nil
+    end
+
     it "announces a new credit row once, to the participant's webhooks" do
       allow(Webhooks::Events).to receive(:workout_created)
       participation = confirmed_credit

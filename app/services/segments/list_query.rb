@@ -217,6 +217,7 @@ module Segments
     def viewer_best_times
       SegmentEffort
         .where(user_id: @viewer.id)
+        .where(workout_id: Workout.records_eligible.select(:id))
         .group(:segment_id, :sport_id)
         .select("segment_efforts.segment_id AS segment_id", "segment_efforts.sport_id AS sport_id",
                 "MIN(segment_efforts.elapsed_time) AS best_time")

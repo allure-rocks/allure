@@ -228,7 +228,8 @@
       <% if @effort_history.chartable? %>
         <%= render "progress_chart", history: @effort_history, segment: @segment %>
       <% end %>
-      <%= render "efforts", efforts: @efforts.first(10), segment: @segment %>
+      <%= render "efforts", efforts: @efforts.first(10), segment: @segment,
+                            places: @effort_places %>
     </div>
   <% end %>
 </div>

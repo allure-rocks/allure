@@ -2,11 +2,13 @@
     personal best (time, then the earlier start, then the earlier row), so the
     first three of each sport are the record and the second and third best
     time, marked with their trophy (DESIGN.md §10.4). Locals: `efforts`,
-    `segment`. %>
+    `segment`, and the optional `places` (an effort id => personal place map
+    that skips the workouts their owner excluded from records,
+    docs/dev/BEST-EFFORTS.md §1.1); without it the order alone gives the places. %>
 <% if efforts.any? %>
   <% sports = efforts.map(&:sport).uniq %>
   <% seen = Hash.new(0) %>
-  <% places = efforts.to_h { |effort| [ effort.id, seen[effort.sport_id] += 1 ] } %>
+  <% places = local_assigns.fetch(:places) { efforts.to_h { |effort| [ effort.id, seen[effort.sport_id] += 1 ] } } %>
   <% pace_header = sports.one? ? leaderboard_pace_speed_header(sports.first) : t("segments.leaderboard.pace_speed") %>
   <div class="table-responsive d-none d-md-block">
     <table class="table table-sm table-vcenter card-table allure-table-nums">

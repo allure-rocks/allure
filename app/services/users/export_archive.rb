@@ -18,6 +18,7 @@ module Users
       id title sport started_at elapsed_time moving_time distance ascent descent
       average_speed max_speed average_heart_rate max_heart_rate average_cadence
       average_power calories commute origin device places equipment_ids original_file
+      records_excluded
     ].freeze
 
     def initialize(user:, now: Time.current)

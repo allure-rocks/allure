@@ -2487,6 +2487,9 @@ nl:
           body: Nog niet verwerkte activiteiten zijn niet gewijzigd.
     commute:
       badge: Woon-werkrit
+    records_excluded:
+      badge: Geen records
+      badge_hint: Deze activiteit is uitgesloten van records en klassementen.
     dates:
       today: Vandaag
       yesterday: Gisteren
@@ -2799,6 +2802,8 @@ nl:
         personal_best_gap_title: Tijd ten opzichte van mijn record op dit segment
         personal_best_gap_none: Eerste poging op dit segment
         personal_best_margin: Voorsprong op mijn op één na beste tijd
+        personal_best_gap_excluded: "Verschil met het record van je meetellende activiteiten; deze activiteit is uitgesloten van records"
+        personal_best_gap_excluded_none: "Activiteit uitgesloten van records; geen meetellende tijd op dit segment"
       laps:
         title: Analyse
         more: Meer
@@ -2894,6 +2899,8 @@ nl:
       notes_hint: Alleen zichtbaar voor jou, nooit gedeeld
       commute: Woon-werkrit
       commute_hint: Markeer deze activiteit als dagelijkse woon-werkrit. Dit verandert nooit de analyse of de records.
+      records_excluded: Uitsluiten van records
+      records_excluded_hint: Deze activiteit levert geen record op, ook geen persoonlijk beste tijd op een segment, en verschijnt in geen enkel klassement. De analyse en totalen blijven ongewijzigd. Handig voor een Zwift-groepstraining, waarvan de snelheid niet van je wattage afhangt.
       equipment: Gebruikte uitrusting
       equipment_hint: Kies de uitrusting die je voor deze activiteit hebt gebruikt. Inactieve uitrusting kan niet opnieuw worden gekoppeld.
       equipment_inactive: inactief
@@ -3707,6 +3714,7 @@ nl:
         route_hidden: Niet in het klassement
         unpublished: Alleen zichtbaar voor jou
         credited: Niet in het klassement
+        records_excluded: Niet in het klassement
       reach_hint:
         public: Je activiteit is met haar route voor iedereen gepubliceerd.
         followers: Je activiteit is met haar route voor je volgers gepubliceerd; andere leden zien je hier niet.
@@ -3715,6 +3723,7 @@ nl:
         route_hidden: Je activiteit is zonder route gepubliceerd, dus dit segment verraadt je poging niet.
         unpublished: Publiceer de activiteit met haar route om in het klassement te verschijnen.
         credited: Je pogingen komen uit een activiteit die een ander account heeft opgenomen; ze tellen mee voor je records, niet in het klassement.
+        records_excluded: Je activiteit is uitgesloten van records en verschijnt daarom niet in het klassement.
       exclude: Klassement verlaten
       rejoin: Weer meedoen aan het klassement
       create:

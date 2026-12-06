@@ -245,6 +245,7 @@ threshold. Model validations mirror the checks but do not replace them.
 | Import | `source:string`, `source_digest:string`, `import_format:string`, `points_count:integer`, `import_connection_id`, `external_id` |
 | Derived markers | `analysis_version`, `import_detection_version`, `route_image_version`, `heart_rate_version`, `loop_reuse_version`, `route_suggestion_version`, `together_detection_version`, `data_anomalies:jsonb`, `contested_metrics:string[]` |
 | Publication-adjacent | `comments_closed_at:datetime`, `weather_start:jsonb`, `weather_end:jsonb` |
+| Records policy | `records_excluded:boolean` (default `false`) |
 | Audit | Rails timestamps |
 
 Constraints and defaults:
@@ -265,6 +266,9 @@ Constraints and defaults:
   manufacturer, TCX author). It is owner-only by default; a publishing
   profile's `device` setting may include it, bounded to 120 characters, in the
   sanitized representation.
+- `records_excluded` defaults to `false` and its owner sets it. A credit row
+  copies the flag from its source rather than deciding its own
+  (`docs/dev/BEST-EFFORTS.md` §1.1, `docs/dev/SHARED-ACTIVITIES.md`).
 - `User#time_zone` is validated as an IANA zone. The workout does not persist a
   time-zone snapshot: views use the viewer's zone, and fallback titles use the
   importing owner's zone at creation time.
@@ -717,10 +721,11 @@ The device's speed only arbitrates: it never becomes a stored metric or a
 point field the analysis reads. `max_speed`, `distance` and `ascent` impacts
 add `max_speed`/`best_pace`, `distance` and `ascent` to the
 `workouts.contested_metrics` array; `Records::RecomputeService` never lets a
-contested column win its record, so the next workout takes it. A
-standard-distance best effort is dropped when the excess distance inside it
-reaches `1 %` of its length. `max_heart_rate` and `descent` are shown, not
-contested: no record reads them.
+contested column win its record, so the next workout takes it. A workout its
+owner excluded from records is skipped the same way, whatever its columns
+(`docs/dev/BEST-EFFORTS.md` §1.1). A standard-distance best effort is dropped
+when the excess distance inside it reaches `1 %` of its length.
+`max_heart_rate` and `descent` are shown, not contested: no record reads them.
 
 `Allure::Gpx::ElevationConsistency` adds the whole-workout
 `elevation_mismatch` check: it samples the canonical profile every `20 m`,

@@ -162,7 +162,7 @@ class WorkoutsController < ApplicationController
       # A member-typed title is theirs: the summary never proposes another
       # one (docs/dev/AI.md §5).
       @workout.update_columns(title_source: "owner") if @workout.saved_change_to_title?
-      changed.concat(Webhooks::Events.changed_fields(@workout.saved_changes, %w[title description notes commute]))
+      changed.concat(Webhooks::Events.changed_fields(@workout.saved_changes, %w[title description notes commute records_excluded]))
       Equipments::Totals.sync(@workout, workout_params[:equipment_ids])
       changed << "equipment_ids" if @workout.reload.equipment_ids.sort != equipment_before
       Webhooks::Events.workout_updated(@workout, changed)
@@ -519,7 +519,7 @@ class WorkoutsController < ApplicationController
   end
 
   def edit_params
-    params.require(:workout).permit(:title, :description, :notes, :commute)
+    params.require(:workout).permit(:title, :description, :notes, :commute, :records_excluded)
   end
 
   def ensure_publishing_profiles

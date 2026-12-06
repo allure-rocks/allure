@@ -2487,6 +2487,9 @@ es:
           body: Las actividades aún no tratadas no se modificaron.
     commute:
       badge: Trayecto diario
+    records_excluded:
+      badge: Sin récords
+      badge_hint: Esta actividad queda excluida de los récords y de las clasificaciones.
     dates:
       today: Hoy
       yesterday: Ayer
@@ -2799,6 +2802,8 @@ es:
         personal_best_gap_title: Tiempo frente a mi récord en este segmento
         personal_best_gap_none: Primer esfuerzo en este segmento
         personal_best_margin: Margen sobre mi segundo mejor tiempo
+        personal_best_gap_excluded: "Diferencia con el récord de tus actividades válidas; esta actividad está excluida de los récords"
+        personal_best_gap_excluded_none: "Actividad excluida de los récords; ningún tiempo válido en este segmento"
       laps:
         title: Análisis
         more: Más
@@ -2894,6 +2899,8 @@ es:
       notes_hint: Solo las ves tú, nunca se comparten
       commute: Trayecto diario
       commute_hint: Marca esta actividad como un trayecto diario. Nunca cambia el análisis ni los récords.
+      records_excluded: Excluir de los récords
+      records_excluded_hint: Esta actividad no poseerá ningún récord, tampoco un mejor tiempo personal en un segmento, y no aparecerá en las clasificaciones. Su análisis y sus totales no cambian. Útil para un entrenamiento Zwift en grupo, cuya velocidad no depende de tus vatios.
       equipment: Equipo utilizado
       equipment_hint: Selecciona el equipo utilizado en esta actividad. El equipo inactivo no se puede asociar de nuevo.
       equipment_inactive: inactivo
@@ -3707,6 +3714,7 @@ es:
         route_hidden: Fuera de la clasificación
         unpublished: Visible solo para ti
         credited: Fuera de la clasificación
+        records_excluded: Fuera de la clasificación
       reach_hint:
         public: Tu actividad está publicada para todo el mundo con su ruta.
         followers: Tu actividad está publicada para tus seguidores con su ruta; los demás miembros no te ven aquí.
@@ -3715,6 +3723,7 @@ es:
         route_hidden: Tu actividad está publicada sin su ruta, así que este segmento no revela tu paso.
         unpublished: Publica la actividad con su ruta para aparecer en la clasificación.
         credited: Tus pasos proceden de una actividad que grabó otra cuenta; cuentan para tus récords, no en la clasificación.
+        records_excluded: Tu actividad está excluida de los récords, así que no aparece en la clasificación.
       exclude: Salir de la clasificación
       rejoin: Volver a la clasificación
       create:

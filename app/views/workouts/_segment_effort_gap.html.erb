@@ -1,11 +1,24 @@
 <%# The time against the athlete's personal best on the segment: slower
     efforts show the gap to the record, muted; the record shows its margin
-    over the second best time; a first effort has no reference. Locals:
-    `gap` (seconds or nil), `place` (personal place or nil). %>
+    over the second best time; a first effort has no reference. An effort from
+    a workout its owner excluded from records keeps a gap measured against the
+    eligible record but never takes a place (docs/dev/BEST-EFFORTS.md §1.1).
+    Locals: `gap` (seconds or nil), `place` (personal place or nil),
+    `excluded` (the workout is excluded from records, default false). %>
+<% excluded = local_assigns.fetch(:excluded, false) %>
 <% if gap.nil? %>
-  <%= tag.span("—", class: "text-secondary", tabindex: 0,
-                    aria: { label: t("workouts.show.segment_efforts.personal_best_gap_none") },
-                    data: tooltip_data(t("workouts.show.segment_efforts.personal_best_gap_none"))) %>
+  <% if excluded %>
+    <%= tag.span("—", class: "text-secondary", tabindex: 0,
+                      aria: { label: t("workouts.show.segment_efforts.personal_best_gap_excluded_none") },
+                      data: tooltip_data(t("workouts.show.segment_efforts.personal_best_gap_excluded_none"))) %>
+  <% else %>
+    <%= tag.span("—", class: "text-secondary", tabindex: 0,
+                      aria: { label: t("workouts.show.segment_efforts.personal_best_gap_none") },
+                      data: tooltip_data(t("workouts.show.segment_efforts.personal_best_gap_none"))) %>
+  <% end %>
+<% elsif excluded %>
+  <%= tag.span(format_duration_delta(gap), class: "text-secondary", tabindex: 0,
+                                           data: tooltip_data(t("workouts.show.segment_efforts.personal_best_gap_excluded"))) %>
 <% elsif place == 1 %>
   <%= tag.span(format_duration_delta(gap), class: "text-success", tabindex: 0,
                                            data: tooltip_data(t("workouts.show.segment_efforts.personal_best_margin"))) %>

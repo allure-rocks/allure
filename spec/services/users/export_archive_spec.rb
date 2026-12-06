@@ -94,6 +94,7 @@ RSpec.describe Users::ExportArchive do
     expect(json).to include("id" => workout.to_param, "title" => "Morning ride", "distance" => 250.0)
     csv = CSV.parse(entries["workouts/index.csv"], headers: true).first
     expect(csv["id"]).to eq(workout.to_param)
+    expect(csv["records_excluded"]).to eq("false")
     expect(csv["original_file"]).to eq("workouts/originals-001.zip!/2026-08-01_0600_#{workout.to_param}.gpx")
   end
 

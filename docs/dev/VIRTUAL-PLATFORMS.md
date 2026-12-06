@@ -286,6 +286,21 @@ returning to its start produced a phantom climb of the whole jump, which held th
 biggest-climb record. A boundary that is only a pause keeps the profile
 continuous, so a climb that spans a pause stays one climb.
 
+### 7.2 Group workouts
+
+A group workout (and some events) keeps its participants together: the platform
+no longer derives the avatar's speed from the rider's watts, so a segment time
+or a distance effort says nothing about the effort behind it. The FIT file marks
+none of this — no `workout` message, no workout step on the laps — so Allure
+cannot detect it and does not guess. The owner marks such an activity with
+`workouts.records_excluded` (`BEST-EFFORTS.md` §1.1), which keeps its analysis
+and its totals but takes it out of every record, every personal best and every
+board.
+
+Erg mode alone is not a reason: the trainer holds the target power, but the
+avatar's speed still follows the produced watts, the weight, the gradient and
+the draft. A solo structured workout therefore remains eligible.
+
 ## 8. Presentation
 
 A virtual platform's speed is a game output: the draft, the gradient, the bike,

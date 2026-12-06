@@ -60,6 +60,9 @@
                   <% if workout.commute? %>
                     · <i class="ti ti-briefcase" aria-hidden="true"></i> <%= t("workouts.commute.badge") %>
                   <% end %>
+                  <% if workout.records_excluded? %>
+                    · <i class="ti ti-trophy-off" aria-hidden="true"></i> <%= t("workouts.records_excluded.badge") %>
+                  <% end %>
                   <% place_label = workout_place_label(workout) %>
                   <% if place_label.present? %>
                     · <i class="ti ti-map-pin" aria-hidden="true"></i> <%= place_label %>

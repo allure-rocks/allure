@@ -188,6 +188,7 @@ class Workout < ApplicationRecord
   validates :elevation_filter, inclusion: { in: %w[barometric gps dem] }, allow_nil: true
   validates :recorded_elevation, inclusion: { in: [ true, false ] }
   validates :commute, inclusion: { in: [ true, false ] }
+  validates :records_excluded, inclusion: { in: [ true, false ] }
   validates :photo_time_offset_seconds, numericality: { only_integer: true, in: -50_400..50_400 }
   validates :elevation_source, inclusion: { in: ELEVATION_SOURCES }
   validates :elevation_source_requested, inclusion: { in: ELEVATION_SOURCES }, allow_nil: true
@@ -209,6 +210,11 @@ class Workout < ApplicationRecord
   # image, no toponymy and no segment matching.
   scope :positioned, -> { recordings.where.not(start_point: nil) }
   scope :unpositioned, -> { recordings.where(start_point: nil) }
+  # The recordings whose figures compete for records (docs/dev/BEST-EFFORTS.md):
+  # a workout its owner excluded — a Zwift group workout whose speed the game
+  # dictated, a mistagged e-bike ride — keeps its analysis and its totals but
+  # holds no record, no personal best and no board place.
+  scope :records_eligible, -> { where(records_excluded: false) }
   # The workouts a signed-in viewer may discover on a profile: their active
   # public publications for every account, plus followers publications for the
   # owner and accepted local followers while restricted federation is enabled
@@ -232,7 +238,7 @@ class Workout < ApplicationRecord
 
   # Source columns for the seven personal-record types. A change to any of
   # these (or the sport) refreshes the owner's records for the affected scope.
-  RECORD_SOURCE_COLUMNS = %i[started_at average_pace average_speed best_pace distance ascent moving_time max_speed contested_metrics].freeze
+  RECORD_SOURCE_COLUMNS = %i[started_at average_pace average_speed best_pace distance ascent moving_time max_speed contested_metrics records_excluded].freeze
 
   # Records recompute inline (not in a job) so the owner sees correct values
   # on the post-save redirect. A failed recompute reports through Rails.error
@@ -249,6 +255,10 @@ class Workout < ApplicationRecord
   # refreshed after commit (docs/dev/SHARED-ACTIVITIES.md).
   before_destroy :capture_effort_segment_ids, prepend: true
   after_commit :refresh_effort_segments, on: :destroy
+  # Excluding a workout from records moves the personal best of every segment
+  # it ran on (docs/dev/BEST-EFFORTS.md); the flags are stored, so they are
+  # refreshed asynchronously like after a destruction.
+  after_commit :refresh_excluded_effort_segments, on: :update, if: :saved_change_to_records_excluded?
 
   # Credit rows (docs/dev/SHARED-ACTIVITIES.md). A source's change reaches its
   # attached credit rows; deleting a source detaches and keeps them; deleting
@@ -532,6 +542,15 @@ class Workout < ApplicationRecord
     return if @effort_segment_ids.blank?
 
     Segments::RefreshJob.perform_later(@effort_segment_ids)
+  rescue StandardError => error
+    Rails.error.report(error, handled: true, context: { component: self.class.name, workout_id: id })
+  end
+
+  def refresh_excluded_effort_segments
+    segment_ids = segment_efforts.distinct.pluck(:segment_id)
+    return if segment_ids.empty?
+
+    Segments::RefreshJob.perform_later(segment_ids)
   rescue StandardError => error
     Rails.error.report(error, handled: true, context: { component: self.class.name, workout_id: id })
   end

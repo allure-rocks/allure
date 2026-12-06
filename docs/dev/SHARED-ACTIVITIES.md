@@ -163,6 +163,8 @@ columns and copies them from the source: `sport_id`, `started_at`, `duration`,
 `average_pace`, `max_speed`, `best_pace`, `title`, `elevation_filter`,
 `analysis_version` and `contested_metrics` (records must skip a figure the
 source's anomalies contest; never displayed on a credit row), plus
+`records_excluded` (the same traversal competes for nothing, so excluding the
+source excludes the credit, docs/dev/BEST-EFFORTS.md §1.1), and
 `credited_max_climb`, derived as the largest `ascent` of the source's detected
 climbs when the sport records elevation. Nothing else is ever copied.
 
