@@ -61,6 +61,7 @@ module Records
       column = config[:column]
       direction = config[:direction] == :min ? :asc : :desc
       @user.workouts
+        .records_eligible
         .where.not(origin: "manual")
         .where(sport: @sport)
         .where.not(column => nil)
@@ -97,7 +98,7 @@ module Records
     def recorded_max_climb
       climb = DetectedLap
         .joins(:workout)
-        .where(source: "climb", workouts: { user_id: @user.id, sport_id: @sport.id })
+        .where(source: "climb", workouts: { user_id: @user.id, sport_id: @sport.id, records_excluded: false })
         .where.not(ascent: nil)
         .order(ascent: :desc, started_at: :asc, id: :asc)
         .includes(:workout)
@@ -107,6 +108,7 @@ module Records
 
     def credited_max_climb
       credit = @user.workouts.credit_rows_only
+        .records_eligible
         .where(sport: @sport)
         .where.not(credited_max_climb: nil)
         .order(credited_max_climb: :desc, started_at: :asc, id: :asc)
@@ -122,7 +124,7 @@ module Records
 
     def recompute_effort_record(distance_key)
       winner = @user.best_efforts
-        .where(sport: @sport, distance_key:)
+        .where(sport: @sport, distance_key:, workout_id: Workout.records_eligible.select(:id))
         .order(duration_seconds: :asc, started_at: :asc, id: :asc)
         .includes(:workout)
         .first

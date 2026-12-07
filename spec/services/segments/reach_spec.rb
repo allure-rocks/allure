@@ -15,8 +15,8 @@ RSpec.describe Segments::Reach do
     ENV["FEDERATION_RESTRICTED_ENABLED"] = original
   end
 
-  def run!(followers: false, route: true, published: true)
-    workout = create(:workout, user: athlete, sport:)
+  def run!(followers: false, route: true, published: true, records_excluded: false)
+    workout = create(:workout, user: athlete, sport:, records_excluded:)
     if published
       profile = followers ? build(:publishing_profile, :followers, user: athlete) : build(:publishing_profile, user: athlete)
       profile.settings = profile.settings.merge("route" => route)
@@ -62,5 +62,14 @@ RSpec.describe Segments::Reach do
     ENV["FEDERATION_RESTRICTED_ENABLED"] = "false"
 
     expect(reach).to eq("followers")
+  end
+
+  it "says the board does not rank a workout excluded from records" do
+    run!(records_excluded: true)
+
+    expect(reach).to eq("records_excluded")
+
+    run!
+    expect(reach).to eq("public")
   end
 end

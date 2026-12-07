@@ -265,7 +265,7 @@ All paths are relative to `/api/rest/v1`. Scope in brackets.
 
 | method & path | scope | notes |
 |---|---|---|
-| `PATCH /workouts/{id}` | write | `title`, `description`, `notes`, `sport`, `commute`, `equipment_ids` — the web edit form's fields; a sport change marks the import entry `manual` exactly as the web does (`VIRTUAL-PLATFORMS.md`) |
+| `PATCH /workouts/{id}` | write | `title`, `description`, `notes`, `sport`, `commute`, `records_excluded`, `equipment_ids` — the web edit form's fields; a sport change marks the import entry `manual` exactly as the web does (`VIRTUAL-PLATFORMS.md`) |
 | `POST /workouts` | write | a manual entry ([MANUAL-ENTRY.md](MANUAL-ENTRY.md)): `sport`, `started_at` (ISO 8601 with an offset) and `elapsed_time` required, the optional figures in SI, the text fields, `commute`, `equipment_ids`; `Workouts::ManualEntry`, **201** with the workout and a `Location`, `Idempotency-Key` honoured. A manual entry's `PATCH` also takes its figures; a recording's figure is `not_editable` |
 | `DELETE /workouts/{id}` | write | `Workouts::WorkoutDeletion`, the same cascade as the web (live publications are deleted and federated `Delete`s sent; a scheduled one is cancelled). 204 |
 | `POST /imports` | import | multipart `files[]` (GPX, FIT, TCX, KML, ZIP, single-file GZIP, the web limits), optional `fallback_sport`. Creates a `WorkoutImportBatch` with `source: "file"` and the new `trigger: "api"`; answers **202** with the batch and a `Location`. With `source=strava_archive`: exactly one Strava archive `.zip` (2 GB), `fallback_sport` optional, `notes` ignored, run by `Workouts::StravaArchiveImportJob` ([STRAVA-ARCHIVE.md](STRAVA-ARCHIVE.md)) |
@@ -408,7 +408,8 @@ Field lists are normative for v1 and mirrored in `components.schemas`.
 
 ### 7.1 `Workout` (owner)
 
-`id`, `title`, `description`, `notes`, `sport`, `commute`, `started_at`,
+`id`, `title`, `description`, `notes`, `sport`, `commute`, `records_excluded`,
+`started_at`,
 `ended_at`, `distance`, `moving_time`, `elapsed_time`,
 `ascent`, `descent`, `min_elevation`, `max_elevation`, `average_speed`,
 `max_speed`, `average_heart_rate`, `max_heart_rate`, `average_cadence`,
@@ -538,7 +539,7 @@ subscribed to the type: no row is written for an account without webhooks.
 | `ping` | `POST /webhooks/{id}/ping` | `{ webhook_id }` |
 | `workout.created` | `Workouts::Importer` persisted a workout (not for a duplicate) | `WorkoutSummary` |
 | `workout.analyzed` | the import's enrichments settled, judged by the same checks as `Workouts::AutoPublicationReadiness`, once per `analysis_version` | `WorkoutSummary` |
-| `workout.updated` | metadata, sport, commute or equipment changed by the owner (web, API or bulk operation) | `WorkoutSummary`, `changed[]` |
+| `workout.updated` | metadata, sport, commute, records exclusion or equipment changed by the owner (web, API or bulk operation) | `WorkoutSummary`, `changed[]` |
 | `workout.deleted` | the workout is deleted | `{ id }` |
 | `publication.activated` | a publication went live (immediate, scheduled, automatic) | `PublicationSummary` |
 | `publication.withdrawn` | an active publication was deleted, replaced or withdrawn by the operator; a scheduled one was cancelled | `{ id, workout_id, audience, reason }` |

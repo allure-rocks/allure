@@ -43,4 +43,22 @@ RSpec.describe Segments::PersonalBestGaps do
 
     expect(described_class.new(user:, efforts: [ mine ]).call).to eq({})
   end
+
+  it "measures an excluded effort against the eligible record without letting it hold one" do
+    excluded = effort(90, started_at: 4.days.ago)
+    excluded.workout.update!(records_excluded: true)
+    record = effort(120, started_at: 3.days.ago)
+    slow = effort(150, started_at: 2.days.ago)
+
+    gaps = described_class.new(user:, efforts: [ excluded, record, slow ]).call
+
+    expect(gaps).to eq(excluded.id => -30, record.id => -30, slow.id => 30)
+  end
+
+  it "has no gap for an excluded effort when no eligible time exists on its segment" do
+    excluded = effort(90, started_at: 4.days.ago)
+    excluded.workout.update!(records_excluded: true)
+
+    expect(described_class.new(user:, efforts: [ excluded ]).call).to eq({})
+  end
 end

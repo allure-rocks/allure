@@ -198,6 +198,9 @@
       <% if owner ? @workout.commute? : (!participant_metrics_only && publication_view && @display_workout.commute) %>
         <%= render "commute_badge" %>
       <% end %>
+      <% if owner && @workout.records_excluded? %>
+        <%= render "records_excluded_badge" %>
+      <% end %>
       <%# The owner's own recording imported without a GPS position
           (docs/dev/NO-GPS.md). It never appears on a publication: a
           positionless workout is not publishable yet. %>

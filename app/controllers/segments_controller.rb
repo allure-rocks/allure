@@ -69,7 +69,8 @@ class SegmentsController < ApplicationController
     else
       SegmentEffort.none
     end
-    @effort_history = Allure::Segments::EffortHistory.new(@efforts.to_a)
+    @effort_history = Allure::Segments::EffortHistory.new(@efforts.reject { |effort| effort.workout.records_excluded? })
+    @effort_places = Segments::PersonalPlaces.new(user: current_user, efforts: @efforts).call
     @opted_out = current_user && @segment.segment_opt_outs.exists?(user: current_user)
     # The board preview lives on the detail page (top 10 per sport); the full
     # board stays at /segments/:id/leaderboard. Only a shared course has one,

@@ -440,6 +440,22 @@ RSpec.describe "Segments" do
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("segments.progress.gap", time: "0:20")))
     end
 
+    it "keeps an excluded workout's effort out of the progression it feeds" do
+      effort.update!(started_at: 2.months.ago, elapsed_time: 300)
+      later = create(:workout, user:, sport:, title: "Sortie éligible")
+      create(:segment_effort, segment:, workout: later, started_at: 1.week.ago, elapsed_time: 280)
+      excluded = create(:workout, user:, sport:, title: "Sortie hors records", records_excluded: true)
+      create(:segment_effort, segment:, workout: excluded, started_at: 1.month.ago, elapsed_time: 250)
+
+      get segment_path(segment)
+
+      expect(response.body).to include(excluded.title)
+      payload = JSON.parse(Nokogiri::HTML(response.body)
+        .at_css("[data-segment-progress-chart-payload-value]")["data-segment-progress-chart-payload-value"])
+      expect(payload["points"].pluck("y")).to eq([ 300, 280 ])
+      expect(payload["points"].pluck("place")).to eq([ 2, 1 ])
+    end
+
     it "sends the trend once the viewer has three outings" do
       now = Time.current.change(usec: 0)
       effort.update!(started_at: now - 90.days, elapsed_time: 300)

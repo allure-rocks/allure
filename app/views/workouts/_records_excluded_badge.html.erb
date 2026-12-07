@@ -1,0 +1,14 @@
+<%# The records-exclusion marker (docs/dev/BEST-EFFORTS.md): the owner chose
+    that this activity never holds a record or a board place. Owner-only, and
+    never part of a publication — another reader sees the activity as it is.
+    `compact` keeps the icon alone, named by its tooltip (workout cards). %>
+<% if local_assigns.fetch(:compact, false) %>
+  <span class="badge bg-secondary-lt allure-badge-icon" role="img" tabindex="0"
+        aria-label="<%= t("workouts.records_excluded.badge") %>" <%= tag.attributes(data: tooltip_data(t("workouts.records_excluded.badge_hint"))) %>>
+    <i class="ti ti-trophy-off" aria-hidden="true"></i>
+  </span>
+<% else %>
+  <span class="badge bg-secondary-lt" tabindex="0" <%= tag.attributes(data: tooltip_data(t("workouts.records_excluded.badge_hint"))) %>>
+    <i class="ti ti-trophy-off me-1" aria-hidden="true"></i><%= t("workouts.records_excluded.badge") %>
+  </span>
+<% end %>

@@ -46,6 +46,14 @@
         </label>
         <small class="form-text"><%= t("workouts.form.commute_hint") %></small>
       </div>
+
+      <div class="mb-3">
+        <label class="form-check">
+          <%= form.check_box :records_excluded, class: "form-check-input" %>
+          <span class="form-check-label"><%= t("workouts.form.records_excluded") %></span>
+        </label>
+        <small class="form-text"><%= t("workouts.form.records_excluded_hint") %></small>
+      </div>
     </div>
   </div>
 

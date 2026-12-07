@@ -7,8 +7,8 @@ RSpec.describe BestEfforts::PersonalPlaces do
   let(:running) { catalog_sport("running") }
   let(:cycling) { catalog_sport("cycling") }
 
-  def effort(duration, started_at:, sport: running, distance_key: "km5", owner: user)
-    workout = create(:workout, user: owner, sport:, started_at:)
+  def effort(duration, started_at:, sport: running, distance_key: "km5", owner: user, records_excluded: false)
+    workout = create(:workout, user: owner, sport:, started_at:, records_excluded:)
     create(:best_effort, workout:, distance_key:, duration_seconds: duration, started_at:)
   end
 
@@ -51,5 +51,12 @@ RSpec.describe BestEfforts::PersonalPlaces do
 
   it "answers nothing without efforts" do
     expect(described_class.new(user:, best_efforts: []).call).to eq({})
+  end
+
+  it "skips an effort from a workout its owner excluded from records" do
+    excluded = effort(1_100, started_at: 4.days.ago, records_excluded: true)
+    kept = effort(1_300, started_at: 3.days.ago)
+
+    expect(described_class.new(user:, best_efforts: [ excluded, kept ]).call).to eq(kept.id => 1)
   end
 end

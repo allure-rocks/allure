@@ -39,7 +39,7 @@
             <td class="allure-col-extra"><%= format_started_at(effort.started_at) %></td>
             <td class="text-end"><%= format_distance(effort.distance) %></td>
             <td class="text-end"><strong><%= format_duration(effort.elapsed_time) %></strong></td>
-            <td class="text-end"><%= render "workouts/segment_effort_gap", gap: segment_gaps[effort.id], place: segment_places[effort.id] %></td>
+            <td class="text-end"><%= render "workouts/segment_effort_gap", gap: segment_gaps[effort.id], place: segment_places[effort.id], excluded: workout.records_excluded? %></td>
             <td class="text-end"><%= effort_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, average_power: effort.average_power, sport: workout.sport, grade_adjusted_pace: effort.grade_adjusted_pace) %></td>
             <td class="text-end"><%= format_elevation(segment_effort_elevation(effort, :ascent)) %></td>
             <td class="text-end"><%= format_elevation(segment_effort_elevation(effort, :descent)) %></td>
@@ -67,7 +67,7 @@
           <span class="text-nowrap">
             <strong class="allure-table-nums"><%= format_duration(effort.elapsed_time) %></strong>
             <% if segment_gaps.key?(effort.id) %>
-              <small class="allure-table-nums ms-1"><%= render "workouts/segment_effort_gap", gap: segment_gaps[effort.id], place: segment_places[effort.id] %></small>
+              <small class="allure-table-nums ms-1"><%= render "workouts/segment_effort_gap", gap: segment_gaps[effort.id], place: segment_places[effort.id], excluded: workout.records_excluded? %></small>
             <% end %>
           </span>
         </div>

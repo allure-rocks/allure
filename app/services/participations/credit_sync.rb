@@ -11,7 +11,7 @@ module Participations
     SYNCED_COLUMNS = %w[
       sport_id started_at duration moving_time pause_time distance ascent descent
       average_speed average_pace max_speed best_pace title elevation_filter
-      analysis_version contested_metrics
+      analysis_version contested_metrics records_excluded
     ].freeze
 
     def self.attributes_from(source)

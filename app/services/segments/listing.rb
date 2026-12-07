@@ -11,6 +11,7 @@ module Segments
   #   profile snapshot shares the route: a course never reveals a passage
   #   whose publication hides where it went;
   # - the athlete has no `segment_opt_outs` row on that segment;
+  # - the workout is not excluded from records (`Workout.records_eligible`);
   # - no active privacy zone of the athlete intersects the segment corridor.
   #
   # Every condition is an INNER JOIN, an EXISTS or a NOT EXISTS, so a missing
@@ -76,6 +77,7 @@ module Segments
         .where.not(segments: { visibility: "private" })
         .where(segment_id: Segment.visible_to(viewer).select(:id))
         .where(workout_id: qualifying_publication(viewer))
+        .where(workout_id: Workout.records_eligible.select(:id))
         .where(NOT_EXCLUDED)
         .where(NOT_ZONED)
       scope == "following" ? relation.where(user_id: following_user_ids(viewer) + [ viewer.id ]) : relation

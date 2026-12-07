@@ -25,6 +25,39 @@ seven workout-column records, publications or federation.
   elevation, so an analyzer version bump recomputes efforts through
   `Workouts::BackfillRebuildJob` as well as the dedicated backfill below.
 
+### 1.1 Records exclusion
+
+`workouts.records_excluded` is the owner's decision that one activity competes
+for nothing: it holds no record of any type, no standard-distance effort record,
+no biggest climb, no segment personal best and no board place. The switch exists
+for the outings whose figures were not earned by the rider — a Zwift group
+workout, whose speed the game dictates and the FIT file does not distinguish
+from a free ride, or a mistagged e-bike ride. There is no automatic detection.
+
+- The flag is owner-set (workout form and `PATCH /workouts/{id}`) and defaults
+  to `false`. It never enters a publication snapshot and is never federated: it
+  is not a fact about the activity but a policy of its owner.
+- The workout keeps its analysis, its charts, its laps, its efforts and its
+  totals. Only the competitive reads skip it, through `Workout.records_eligible`
+  (`records_excluded: false`).
+- `Records::RecomputeService` filters every winner (`find_winner`,
+  `recorded_max_climb`, `credited_max_climb`, `recompute_effort_record`), so the
+  next eligible workout takes the record. `Segments::Refresh` filters the stored
+  `personal_best` flag the same way, and `Segments::Listing` keeps the effort off
+  every board and out of the participant count.
+- `Segments::PersonalPlaces` and `BestEfforts::PersonalPlaces` rank eligible
+  efforts only: an excluded workout shows no trophy and no place.
+  `Segments::PersonalBestGaps` still measures an excluded effort against the
+  eligible record, so its owner can compare the outing with what counts, but it
+  never holds or takes the record; with no eligible time on the pair it shows no
+  gap, never the first-effort hint.
+- `Participations::CreditSync` copies the flag onto an attached credit row: the
+  credited figures are the same traversal, so excluding the source excludes the
+  credit. An un-exclusion hands the records back through the workout's ordinary
+  `after_commit` recompute and the segment refresh job.
+- The chosen exclusion of an existing publication changes nothing frozen: the
+  snapshot keeps the markers it stored, and a republication carries none.
+
 ## 2. Distance profiles
 
 Distances are metric definitions stored as `distance_meters`; labels are
@@ -175,6 +208,9 @@ publication markers.
   `BestEfforts::PersonalPlaces` (same order as the record: duration, earlier
   start, earlier row). The gold moves the moment another workout steals the
   record. Second and third places are owner-only and are never published.
+  A workout its owner excluded from records keeps its tab and its efforts,
+  with no trophy at all, and carries the « Hors records » marker instead
+  (`DESIGN.md` §10.4).
 - Hovering, focusing or pinning a best-effort row highlights its distance
   window on the elevation chart and the map. The tab draws no persistent
   boundaries or timeline steps: with several overlapping efforts they would
@@ -204,6 +240,8 @@ fills in where detected climbs already exist.
 
 - Notifications or emails for a new record.
 - Federating or publishing best efforts.
+- Detecting automatically that a workout should be excluded from records
+  (§1.1): the owner decides.
 - Efforts bridging a recording pause, or moving-time variants.
 - GAP on each effort, 50 k/100 mile distances, and per-effort rows beyond the
   single winner per distance.

@@ -387,6 +387,7 @@ table above defines the concept; the notes there apply here too. A row's
 | course (a segment, route or loop in general) | Strecke | recorrido | parcours | the §4 kind words when the kind is unknown |
 | catalog / practice place | Katalog / Ort der Ausübung | catálogo / lugar de práctica | catalogus / plek van beoefening | |
 | commute (flag and badge) | Arbeitsweg | trayecto diario | woon-werkrit | « Pendelfahrt », « desplazamiento al trabajo », « woon-werkverkeer » |
+| records exclusion (flag and badge) | Rekordausschluss | exclusión de récords | uitsluiting van records | « Hors records », « Sin récords », « Geen records » |
 | outing (an occasion several people shared) | Tour | salida | tocht | « Ausfahrt » (cycling only) |
 | source activity (of a participation) | Ausgangsaktivität | actividad de origen | oorspronkelijke activiteit | « Quellaktivität » |
 | the instance's operator | Betreiber | operador | beheerder | |
@@ -1619,6 +1620,7 @@ action groups.
 | Rank marker | **The laurel, you against others.** A leaderboard place renders its **numeral**; the top three lead with the laurel of their place (`ti-laurel-wreath-1/2/3`) in the place colour — there is no round disc. Every numeral speaks its rank (`Rang 4`), the top three also carry the `1re place` / `2e place` / `3e place` tooltip, so colour is never the only encoding. With a board size it reads `2 / 12`, the suffix rendered by `rank_medal`, on every surface (board, the segment index's « Mon RP » column, the hub, the workout's segment tab). A **podium stamp** (`rank_stamp`, the same laurel on its tier's disc) marks a top-three standing on a summary tile (§20.6) |
 | Personal place on a segment effort | The trophy pill of the personal place (`RP` gold, `2e` silver, `3e` bronze), then — only for `RP` and only when the board ranks the effort — the laurel rank with the board size beside it (trophy `RP`, then laurel `2 / 12`). The rank never tints the pill, the pill never takes a laurel |
 | Commute | `bg-secondary-lt` with `ti-briefcase` and the translated label; shown wherever the workout (or a publication that shares the flag) is presented |
+| Records exclusion | `bg-secondary-lt` with `ti-trophy-off` and the translated label (« Hors records »), owner-only and tooltipped; shown on the owner's header and cards when the owner excluded the activity from records, personal bests and boards ([BEST-EFFORTS.md](BEST-EFFORTS.md)). The record badge it removes is never rendered beside it, and a publication never carries the flag |
 | Manual entry | « Saisie manuelle » / "Manual entry": `bg-secondary-lt` with `ti-pencil` and the label, on the owner's page header of a workout typed in by hand ([MANUAL-ENTRY.md](MANUAL-ENTRY.md)); its card top states it in place of a route image. Owner-only: a manual entry is never published |
 | Import entry status | `bg-*-lt` with icon: imported / failed / duplicate / cancelled / queued |
 | Equipment state | active / inactive |
@@ -4925,7 +4927,8 @@ The `md` sport tile leads the identity block at the left of the `h1`; only
 another account's workout carries the author line, under the title and in the
 same column as the icon, followed by the sport name and the date. The
 owner-only place line and the badge line (the audience pill, record,
-commute, device) start below at the left margin — not indented under the icon;
+commute, records exclusion, device) start below at the left margin — not
+indented under the icon;
 an empty badge line is not rendered. The tile stays decorative: the translated
 sport name is printed under the title. The owner's actions share the title's
 row at every width: Publish (while unpublished), Edit from `md` and the `⋯`

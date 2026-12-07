@@ -50,6 +50,31 @@ RSpec.describe Segments::Refresh do
     expect { described_class.call(segment) }.not_to raise_error
   end
 
+  describe "records exclusion" do
+    it "never marks an excluded workout's effort as the personal best" do
+      excluded = effort(user: owner, elapsed_time: 60)
+      kept = effort(user: owner, elapsed_time: 90, started_at: Time.zone.parse("2026-08-24 06:00:00"))
+      excluded.workout.update!(records_excluded: true)
+
+      described_class.call(segment)
+
+      expect(kept.reload.personal_best).to be(true)
+      expect(excluded.reload.personal_best).to be(false)
+    end
+
+    it "moves the flag to the next athlete when the holder is excluded" do
+      holder = effort(user: owner, elapsed_time: 60)
+      described_class.call(segment)
+      expect(holder.reload.personal_best).to be(true)
+
+      perform_enqueued_jobs(only: Segments::RefreshJob) do
+        holder.workout.update!(records_excluded: true)
+      end
+
+      expect(holder.reload.personal_best).to be(false)
+    end
+  end
+
   describe "after a workout deletion" do
     it "refreshes the segments the deleted workout had efforts on" do
       kept = effort(user: owner, elapsed_time: 90)

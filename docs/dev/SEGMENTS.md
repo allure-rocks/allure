@@ -509,6 +509,12 @@ only its creator: a shared course is matched against other accounts' workouts.
 The second and third personal places are not stored; `Segments::PersonalPlaces`
 derives them on read with the same order, owner-only.
 
+A workout its owner excluded from records (`workouts.records_excluded`,
+[BEST-EFFORTS.md](BEST-EFFORTS.md) §1.1) never carries the flag:
+`Segments::Refresh` ranks eligible efforts only, so the badge moves to the
+athlete's next best time. `Segments::PersonalPlaces`,
+`Segments::PersonalBestGaps` and the board reads apply the same filter.
+
 Leaderboards partition on the same key: the owner and shared views render one
 ranking section per sport, in catalog order, so a `NULL` sport segment reads as
 several individual boards named `segment (sport)`.
@@ -577,6 +583,8 @@ effort shown to viewer  ⟸  segment.visibility ≠ private
                            may read (WorkoutPublication.visible_to — the
                            feed's rule) whose frozen profile snapshot shares
                            the route (`route: true`, not redacted)
+                        ∧  the workout is not excluded from records
+                           (`Workout.records_eligible`)
                         ∧  effort.user holds no `segment_opt_outs` row
                         ∧  no active privacy zone of the effort's owner
                            intersects the segment corridor
@@ -588,6 +596,12 @@ IN and NOT EXISTS clauses: there is no stored snapshot, no refresh job, and no
 trigger on publication, visibility, follow, exclusion or privacy-zone commits.
 Two viewers may read two different boards, and a rank reads « among the
 athletes you can see ».
+
+A workout its owner excluded from records (`workouts.records_excluded`,
+[BEST-EFFORTS.md](BEST-EFFORTS.md) §1.1) is not eligible: its effort stays on
+the workout's own page and in the owner's own history, but it leaves every
+board and the participant count follows the board. The exclusion is owner-set
+and never published, so a reader never learns it.
 
 Every participant count shown on a shared course follows the same rule: the
 course page's Participants tile, the `Mon rang` denominator and the `Découvrir`
@@ -620,7 +634,8 @@ The board has two views (`?board=`): **everyone** the viewer sees, and
 **following** — the accounts the viewer follows plus the viewer
 (`Listing.following_user_ids`). `Segments::Reach` gives the athlete's own line
 on the course page: who sees them (`public`, `followers`) or the one reason
-nobody does (`opted_out`, `zoned`, `route_hidden`, `unpublished`).
+nobody does (`opted_out`, `zoned`, `records_excluded`, `route_hidden`,
+`unpublished`).
 
 ### 5.3 Privacy zones
 

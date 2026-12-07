@@ -6,11 +6,12 @@ RSpec.describe Records::RecomputeService do
   let(:user) { create(:user) }
   let(:sport) { create(:sport) }
 
-  def create_workout(started_at:, distance:, ascent:, moving:, average_speed:, max_speed:, average_pace:, best_pace:)
+  def create_workout(started_at:, distance:, ascent:, moving:, average_speed:, max_speed:, average_pace:, best_pace:,
+                     records_excluded: false)
     create(:workout, user:, sport:, started_at:,
       distance:, ascent:,
       duration: moving + 100, moving_time: moving, pause_time: 100,
-      average_speed:, max_speed:, average_pace:, best_pace:)
+      average_speed:, max_speed:, average_pace:, best_pace:, records_excluded:)
   end
 
   def record_for(type)
@@ -74,6 +75,63 @@ RSpec.describe Records::RecomputeService do
       described_class.new(user:, sport:).call
 
       expect(Record.where(user:, sport:).pluck(:id, :record_type, :workout_id, :value)).to eq(ids_before)
+    end
+  end
+
+  describe "records exclusion" do
+    it "passes over a workout its owner excluded, keeping its figures out of every type" do
+      kept = create_workout(started_at: Time.zone.parse("2026-01-01 06:00"), distance: 1_000, ascent: 50,
+        moving: 600, average_speed: 5.0, max_speed: 8.0, average_pace: 200, best_pace: 180)
+      excluded = create_workout(started_at: Time.zone.parse("2026-02-01 06:00"), distance: 5_000, ascent: 500,
+        moving: 2_000, average_speed: 6.5, max_speed: 12.0, average_pace: 150, best_pace: 140,
+        records_excluded: true)
+
+      described_class.new(user:, sport:).call
+
+      expect(Record.where(user:, sport:).pluck(:workout_id).uniq).to contain_exactly(kept.id)
+      expect(excluded.records).to be_empty
+    end
+
+    it "hands the record back when the exclusion is lifted" do
+      kept = create_workout(started_at: Time.zone.parse("2026-01-01 06:00"), distance: 1_000, ascent: 50,
+        moving: 600, average_speed: 5.0, max_speed: 8.0, average_pace: 200, best_pace: 180)
+      excluded = create_workout(started_at: Time.zone.parse("2026-02-01 06:00"), distance: 5_000, ascent: 500,
+        moving: 2_000, average_speed: 6.5, max_speed: 12.0, average_pace: 150, best_pace: 140,
+        records_excluded: true)
+      described_class.new(user:, sport:).call
+      expect(record_for("FD").workout).to eq(kept)
+
+      excluded.update!(records_excluded: false)
+
+      expect(record_for("FD")).to have_attributes(workout: excluded, value: 5_000)
+      expect(record_for("HA").workout).to eq(excluded)
+    end
+
+    it "passes over an excluded biggest climb" do
+      running = catalog_sport("running")
+      kept = create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-01-01 06:00"))
+      excluded = create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-02-01 06:00"),
+                        records_excluded: true)
+      create(:detected_lap, :climb, workout: kept, ascent: 90.0)
+      create(:detected_lap, :climb, workout: excluded, ascent: 400.0)
+
+      described_class.new(user:, sport: running).call
+
+      expect(Record.find_by!(user:, sport: running, record_type: "MC")).to have_attributes(workout: kept, value: 90.0)
+    end
+
+    it "passes over an excluded best effort" do
+      running = catalog_sport("running")
+      kept = create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-01-01 06:00"))
+      excluded = create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-02-01 06:00"),
+                        records_excluded: true)
+      create(:best_effort, workout: kept, distance_key: "km5", distance_meters: 5_000, duration_seconds: 1_500)
+      create(:best_effort, workout: excluded, distance_key: "km5", distance_meters: 5_000, duration_seconds: 1_200)
+
+      described_class.new(user:, sport: running).call
+
+      expect(EffortRecord.find_by!(user:, sport: running, distance_key: "km5"))
+        .to have_attributes(workout: kept, duration_seconds: 1_500)
     end
   end
 

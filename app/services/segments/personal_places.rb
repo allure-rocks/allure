@@ -21,6 +21,7 @@ module Segments
 
       ranked = @user.segment_efforts
         .where(segment_id: @efforts.map(&:segment_id).uniq, sport_id: @efforts.map(&:sport_id).uniq)
+        .where(workout_id: Workout.records_eligible.select(:id))
         .select(:id, Arel.sql(<<~SQL.squish))
           ROW_NUMBER() OVER (PARTITION BY segment_id, sport_id
                              ORDER BY elapsed_time ASC, started_at ASC, id ASC) AS place

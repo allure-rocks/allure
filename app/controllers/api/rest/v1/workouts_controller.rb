@@ -17,7 +17,7 @@ module Api
           "ascent" => [ :ascent, :asc ]
         }.freeze
         BOOLEANS = { "true" => true, "false" => false }.freeze
-        EDITABLE = %w[title description notes sport commute equipment_ids].freeze
+        EDITABLE = %w[title description notes sport commute records_excluded equipment_ids].freeze
         TEXT_FIELDS = %w[title description notes].freeze
         # The figures of a manual entry (docs/dev/MANUAL-ENTRY.md), named as the
         # representation names them, with the column each one writes. A
@@ -107,7 +107,7 @@ module Api
           workout.assign_attributes(attributes)
           return render_validation(field_errors(workout)) unless workout.valid?
 
-          changed = Webhooks::Events.changed_fields(workout.changes, TEXT_FIELDS + %w[commute])
+          changed = Webhooks::Events.changed_fields(workout.changes, TEXT_FIELDS + %w[commute records_excluded])
           equipment_before = workout.equipment_ids.sort
           changed << "sport" if sport && sport.id != workout.sport_id
           if sport && sport.id != workout.sport_id
@@ -242,6 +242,13 @@ module Api
               attributes["commute"] = body["commute"]
             else
               errors << { field: "commute", code: "invalid_type", detail: "commute must be a boolean." }
+            end
+          end
+          if body.key?("records_excluded")
+            if [ true, false ].include?(body["records_excluded"])
+              attributes["records_excluded"] = body["records_excluded"]
+            else
+              errors << { field: "records_excluded", code: "invalid_type", detail: "records_excluded must be a boolean." }
             end
           end
           [ attributes, edited_sport(body, errors), edited_equipment_ids(body, errors) ]

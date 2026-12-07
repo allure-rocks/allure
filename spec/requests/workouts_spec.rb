@@ -54,6 +54,15 @@ RSpec.describe "Workouts" do
       expect(response.body).to include("Daily commute", I18n.t("workouts.commute.badge"))
     end
 
+    it "marks a workout excluded from records on its card and row" do
+      create(:workout, user: user, sport: sport, title: "Zwift workout", records_excluded: true)
+      sign_in_user
+
+      get workouts_path
+
+      expect(response.body).to include("Zwift workout", I18n.t("workouts.records_excluded.badge"))
+    end
+
     it "shows the derived place on the owner's cards and table" do
       create(:workout, user: user, sport: sport, title: "Placed ride",
                        places: [ { "name" => "Valmorin", "kind" => "village" }, { "name" => "Rochelune", "kind" => "city" } ])
@@ -441,6 +450,15 @@ RSpec.describe "Workouts" do
       get workout_path(w)
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(w.title)
+    end
+
+    it "marks an excluded activity with its owner-only badge" do
+      w = create(:workout, user: user, sport: sport, title: "Zwift workout", records_excluded: true)
+      sign_in_user
+
+      get workout_path(w)
+
+      expect(response.body).to include(I18n.t("workouts.records_excluded.badge"))
     end
 
     it "shows rowing pace per 500 m and power, never speed, in the summary tiles" do
@@ -1422,6 +1440,38 @@ RSpec.describe "Workouts" do
         expect(margin.text.squish).to eq("−1:12")
       end
 
+      it "measures an excluded workout's effort against the eligible record without giving it a place" do
+        segment = create(:segment, user: user, sport: sport, name: "Col du Test", visibility: "public")
+        best = create(:workout, user: user, sport: sport, started_at: 3.days.ago)
+        create(:segment_effort, segment:, workout: best, user:, sport:, elapsed_time: 100, personal_best: true)
+        w = create(:workout, user: user, sport: sport, started_at: 1.day.ago, records_excluded: true)
+        create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 90)
+        sign_in_user
+
+        get workout_path(w)
+
+        pane = response.parsed_body.at_css("#workout-laps-segments")
+        expect(pane.at_css(".allure-record-badge")).to be_nil
+        gap = pane.css("tbody tr td")[4]
+        expect(gap.text.squish).to eq("−10 s")
+        expect(gap.at_css("[data-bs-title]")["data-bs-title"])
+          .to eq(I18n.t("workouts.show.segment_efforts.personal_best_gap_excluded"))
+      end
+
+      it "does not call an excluded effort the first effort on its segment" do
+        segment = create(:segment, user: user, sport: sport, name: "Col du Test", visibility: "public")
+        w = create(:workout, user: user, sport: sport, records_excluded: true)
+        create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 120)
+        sign_in_user
+
+        get workout_path(w)
+
+        gap = response.parsed_body.css("#workout-laps-segments tbody tr td")[4]
+        expect(gap.text.squish).to eq("—")
+        expect(gap.at_css("[data-bs-title]")["data-bs-title"])
+          .to eq(I18n.t("workouts.show.segment_efforts.personal_best_gap_excluded_none"))
+      end
+
       it "never shows a personal place to another reader of the published workout" do
         segment = create(:segment, user: user, sport: sport, name: "Col du Test", visibility: "public")
         w = create(:workout, user: user, sport: sport)
@@ -1549,6 +1599,18 @@ RSpec.describe "Workouts" do
       patch workout_path(w), params: { workout: { commute: "0" } }
       expect(w.reload).not_to be_commute
     end
+
+    it "toggles the records exclusion" do
+      w = create(:workout, user: user, sport: sport)
+      sign_in_user
+
+      patch workout_path(w), params: { workout: { records_excluded: "1" } }
+      expect(response).to redirect_to(workout_path(w))
+      expect(w.reload).to be_records_excluded
+
+      patch workout_path(w), params: { workout: { records_excluded: "0" } }
+      expect(w.reload).not_to be_records_excluded
+    end
   end
 
   describe "GET /workouts/:id/edit" do
@@ -1591,6 +1653,16 @@ RSpec.describe "Workouts" do
       get edit_workout_path(w)
 
       expect(response.body).to include("workout[commute]", I18n.t("workouts.form.commute"))
+    end
+
+    it "renders the records exclusion checkbox with its hint" do
+      w = create(:workout, user: user, sport: sport)
+      sign_in_user
+
+      get edit_workout_path(w)
+
+      expect(response.body).to include("workout[records_excluded]", I18n.t("workouts.form.records_excluded"),
+                                       ERB::Util.html_escape(I18n.t("workouts.form.records_excluded_hint")))
     end
   end
 

@@ -22,6 +22,7 @@ module Segments
     def viewer_best_by_segment(segment_ids, viewer)
       SegmentEffort
         .where(segment_id: segment_ids, user: viewer)
+        .where(workout_id: Workout.records_eligible.select(:id))
         .includes(:sport)
         .order(:elapsed_time, :started_at, :id)
         .group_by(&:segment_id)

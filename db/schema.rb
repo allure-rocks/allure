@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -1917,6 +1917,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_110000) do
     t.boolean "photos_ordered_by_owner", default: false, null: false
     t.integer "route_suggestion_version", default: 0, null: false
     t.string "title_source", default: "owner", null: false
+    t.boolean "records_excluded", default: false, null: false
     t.index ["analysis_version", "id"], name: "index_workouts_on_analysis_version_and_id"
     t.index ["credited_by_actor_id"], name: "index_workouts_on_credited_by_actor_id"
     t.index ["credited_from_workout_id", "user_id"], name: "index_workouts_on_live_credit", unique: true, where: "(credited_from_workout_id IS NOT NULL)"

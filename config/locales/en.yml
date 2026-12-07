@@ -2451,6 +2451,9 @@ en:
           body: Untreated activities were not changed.
     commute:
       badge: Commute
+    records_excluded:
+      badge: Not for records
+      badge_hint: This activity is excluded from records and leaderboards.
     dates:
       today: Today
       yesterday: Yesterday
@@ -2763,6 +2766,8 @@ en:
         personal_best_gap_title: Time against my best on this segment
         personal_best_gap_none: First effort on this segment
         personal_best_margin: Margin over my second best time
+        personal_best_gap_excluded: "Gap to the record of your eligible activities; this activity is excluded from records"
+        personal_best_gap_excluded_none: "Activity excluded from records; no eligible time on this segment"
       laps:
         title: Analysis
         more: More
@@ -2858,6 +2863,8 @@ en:
       notes_hint: Visible only to you, never shared
       commute: Commute
       commute_hint: Mark this activity as a daily commute. It never changes the analysis or records.
+      records_excluded: Exclude from records
+      records_excluded_hint: This activity holds no record, including a segment personal best, and appears on no leaderboard. Its analysis and totals stay unchanged. Useful for a Zwift group workout, whose speed does not follow your watts.
       equipment: Equipment used
       equipment_hint: Select the gear used for this workout. Inactive gear cannot be newly attached.
       equipment_inactive: inactive
@@ -3671,6 +3678,7 @@ en:
         route_hidden: Not on the leaderboard
         unpublished: Visible to you only
         credited: Not on the leaderboard
+        records_excluded: Not on the leaderboard
       reach_hint:
         public: Your workout is published for everyone with its route.
         followers: Your workout is published for your followers with its route; other members do not see you here.
@@ -3679,6 +3687,7 @@ en:
         route_hidden: Your workout is published without its route, so this segment does not reveal your passage.
         unpublished: Publish the workout with its route to appear on the leaderboard.
         credited: Your passages come from an activity another account recorded; they count for your records, not on the leaderboard.
+        records_excluded: Your workout is excluded from records, so it does not appear on the leaderboard.
       exclude: Leave the leaderboard
       rejoin: Rejoin the leaderboard
       create:

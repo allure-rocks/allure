@@ -10,6 +10,15 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- A workout can be excluded from records ([BEST-EFFORTS.md](docs/dev/BEST-EFFORTS.md)
+  §1.1): it keeps its analysis, its charts, its laps, its efforts and its
+  totals, but holds no record, no standard-distance effort, no biggest climb,
+  no segment personal best and no board place. The owner sets the flag on the
+  activity's edit page or through the REST API; it never enters a publication
+  or a federation payload, and a shared credit row inherits it.
+
 ## [0.10.5] - 2026-12-03
 
 ### Added

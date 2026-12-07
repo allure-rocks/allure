@@ -102,6 +102,36 @@ RSpec.describe Workout do
     end
   end
 
+  describe "records exclusion" do
+    let(:sport) { create(:sport) }
+
+    it "defaults to false and only accepts booleans" do
+      expect(described_class.new.records_excluded).to be(false)
+      expect(build(:workout, records_excluded: true)).to be_valid
+      expect(build(:workout, records_excluded: nil)).not_to be_valid
+    end
+
+    it "is a record source column" do
+      expect(described_class::RECORD_SOURCE_COLUMNS).to include(:records_excluded)
+    end
+
+    it "refreshes the segments its efforts sit on when the flag changes" do
+      workout = create(:workout, sport:)
+      segment = create(:segment, user: workout.user, sport:, visibility: "public")
+      create(:segment_effort, workout:, segment:, elapsed_time: 120)
+
+      expect { workout.update!(records_excluded: true) }
+        .to have_enqueued_job(Segments::RefreshJob).with([ segment.id ])
+    end
+
+    it "enqueues no refresh when the workout holds no effort" do
+      workout = create(:workout, sport:)
+
+      expect { workout.update!(records_excluded: true) }
+        .not_to have_enqueued_job(Segments::RefreshJob)
+    end
+  end
+
   describe "analysis version" do
     it "defaults new application records to the current analyzer version" do
       expect(build(:workout).analysis_version).to eq(Allure::Gpx::Analyzer::VERSION)

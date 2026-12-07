@@ -21,6 +21,7 @@ module BestEfforts
 
       ranked = @user.best_efforts
         .where(sport_id: @best_efforts.map(&:sport_id).uniq, distance_key: @best_efforts.map(&:distance_key).uniq)
+        .where(workout_id: Workout.records_eligible.select(:id))
         .select(:id, Arel.sql(<<~SQL.squish))
           ROW_NUMBER() OVER (PARTITION BY sport_id, distance_key
                              ORDER BY duration_seconds ASC, started_at ASC, id ASC) AS place

@@ -55,6 +55,9 @@ power-duration chart, and notifications or emails for a new power record.
 
 - A power effort is the **highest time-weighted mean power over a standard
   duration** inside one workout.
+- A workout its owner excluded from records (`workouts.records_excluded`,
+  [BEST-EFFORTS.md](BEST-EFFORTS.md) §1.1) yields no power record; its power
+  efforts stay on its page.
 - The reading at point `i` holds from `t_i` to `t_(i+1)`; the last point of a
   run holds nothing. A point without a reading, or with an implausible one
   (§3.1), holds 0 W.

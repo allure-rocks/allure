@@ -14,5 +14,6 @@
 
 <div class="card">
   <div class="card-header"><h3 class="card-title"><%= t("segments.efforts.title") %></h3></div>
-  <%= render "segments/efforts", efforts: @efforts, segment: @segment %>
+  <%= render "segments/efforts", efforts: @efforts, segment: @segment,
+                                 places: Segments::PersonalPlaces.new(user: current_user, efforts: @efforts).call %>
 </div>
