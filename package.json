@@ -14,7 +14,7 @@
     "@hotwired/hotwire-native-bridge": "^1.2.2",
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.23",
-    "@scalar/api-reference": "1.86.1",
+    "@scalar/api-reference": "1.87.0",
     "@tabler/core": "1.8.1",
     "@tabler/icons-webfont": "3.55.0",
     "echarts": "^6.1.0",
