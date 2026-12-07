@@ -127,7 +127,7 @@ RSpec.describe Workouts::ContextPayload do
 
     it "counts an outing where the owner was the other account's participant" do
       create(:workout_participation, workout:, participant_actor: sophie_actor)
-      theirs = create(:workout, user: sophie, sport:, started_at: 20.days.ago)
+      theirs = create(:workout, user: sophie, sport:, started_at: Time.zone.parse("2026-11-07 09:00:00"))
       create(:workout_participation, workout: theirs, participant_actor: owner_actor)
 
       expect(payload[:companions][:people].first).to include(name: "Sophie", previous_together: 1)
