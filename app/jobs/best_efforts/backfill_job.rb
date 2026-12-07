@@ -41,11 +41,13 @@ module BestEfforts
 
     private
 
+    # A sweep announces nothing: it would replay years of old outings on every
+    # member's webhooks (docs/dev/API.md).
     def recompute_records(pairs)
       pairs.uniq.each do |user_id, sport_id|
         user = User.find_by(id: user_id)
         sport = Sport.find_by(id: sport_id)
-        Records::RecomputeService.new(user:, sport:).call if user && sport
+        Records::RecomputeService.new(user:, sport:, announce: false).call if user && sport
       end
     end
   end

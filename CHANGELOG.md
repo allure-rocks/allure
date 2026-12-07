@@ -19,6 +19,19 @@ The developer contracts are published under `docs/dev/`; see
   activity's edit page or through the REST API; it never enters a publication
   or a federation payload, and a shared credit row inherits it.
 
+### Changed
+
+- A virtual ride holds no distance effort and no speed record
+  ([POWER.md](docs/dev/POWER.md) §6.3): the platform's speed is a game output,
+  so standard-distance best efforts and the average/maximum speed records
+  disappear from a power-led virtual sport, while its distance, ascent and
+  moving-time records stay. A data migration deletes the existing rows at
+  upgrade; a later rebuild clears any new one. Virtual runs and rows keep their
+  efforts. Existing publications keep their frozen markers.
+- The record backfills announce nothing: `BestEfforts::BackfillJob` and
+  `Laps::BackfillJob` recompute with `announce: false`, so a sweep never
+  replays years of old outings on a member's webhooks ([API.md](docs/dev/API.md)).
+
 ## [0.10.5] - 2026-12-03
 
 ### Added

@@ -135,6 +135,92 @@ RSpec.describe Records::RecomputeService do
     end
   end
 
+  # A power-led virtual ride's speed is a game output: it holds no
+  # speed-quality record and no standard-distance effort, while its distance
+  # and elevation stay volume records (docs/dev/POWER.md §6.3).
+  describe "power-led virtual sports" do
+    let(:sport) { catalog_sport("cycling_virtual") }
+
+    def create_virtual_ride(started_at: Time.zone.parse("2026-01-01 06:00"))
+      create_workout(started_at:, distance: 5_000, ascent: 80, moving: 900,
+        average_speed: 9.0, max_speed: 14.0, average_pace: nil, best_pace: nil)
+    end
+
+    it "keeps no speed-quality record and deletes the ones it had" do
+      workout = create_virtual_ride
+      %w[AS MS].each do |type|
+        Record.create!(user:, sport:, record_type: type, value: 10.0, workout:, workout_started_at: workout.started_at)
+      end
+
+      described_class.new(user:, sport:).call
+
+      expect(Record.where(user:, sport:, record_type: %w[AS MS])).to be_empty
+    end
+
+    it "keeps the distance, ascent and moving-time records" do
+      workout = create_virtual_ride
+
+      described_class.new(user:, sport:).call
+
+      expect(record_for("FD")).to have_attributes(workout:, value: 5_000)
+      expect(record_for("HA")).to have_attributes(workout:, value: 80.0)
+      expect(record_for("LD")).to have_attributes(workout:, value: 900)
+    end
+
+    it "deletes the standard-distance records even while best efforts still exist" do
+      workout = create_virtual_ride
+      create(:best_effort, workout:, sport:, distance_key: "km5", distance_meters: 5_000, duration_seconds: 900)
+      create(:effort_record, workout:, sport:, distance_key: "km5", distance_meters: 5_000, duration_seconds: 900)
+
+      described_class.new(user:, sport:).call
+
+      expect(EffortRecord.where(user:, sport:)).to be_empty
+    end
+  end
+
+  describe "announcements" do
+    # The workout's own `after_commit` recompute has already written the rows:
+    # clearing them makes the next call a genuine holder change.
+    def prepared_workout
+      workout = create_workout(started_at: Time.zone.parse("2026-01-01 06:00"), distance: 1_000, ascent: 10,
+        moving: 100, average_speed: 5.0, max_speed: 8.0, average_pace: 200, best_pace: 180)
+      Record.where(user:, sport:).delete_all
+      EffortRecord.where(user:, sport:).delete_all
+      workout
+    end
+
+    it "announces a holder change by default" do
+      prepared_workout
+      expect(Webhooks::Events).to receive(:record_achieved).at_least(:once)
+
+      described_class.new(user:, sport:).call
+    end
+
+    it "stays silent when the caller asks it to, as a backfill does" do
+      workout = prepared_workout
+      expect(Webhooks::Events).not_to receive(:record_achieved)
+
+      described_class.new(user:, sport:, announce: false).call
+
+      expect(record_for("FD").workout).to eq(workout)
+    end
+  end
+
+  describe "effort-record pruning" do
+    it "removes a distance that is no longer in the sport's profile" do
+      running = catalog_sport("running")
+      workout = create(:workout, user:, sport: running)
+      create(:best_effort, workout:, sport: running, distance_key: "km5", distance_meters: 5_000, duration_seconds: 1_500)
+      create(:effort_record, workout:, sport: running, distance_key: "km5", distance_meters: 5_000, duration_seconds: 1_500)
+      create(:effort_record, workout:, sport: running, distance_key: "km80", distance_meters: 80_000,
+        duration_seconds: 9_000)
+
+      described_class.new(user:, sport: running).call
+
+      expect(EffortRecord.where(user:, sport: running).pluck(:distance_key)).to eq(%w[km5])
+    end
+  end
+
   describe "ties, zeroes, and nulls" do
     it "breaks a full tie on the earlier row" do
       w1 = create_workout(started_at: Time.zone.parse("2026-01-01 06:00"), distance: 1000, ascent: 10,
