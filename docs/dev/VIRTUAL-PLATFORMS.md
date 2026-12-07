@@ -314,7 +314,9 @@ apart from the other charts'.
 
 The fourth tile stays the elevation gain, which a rendered course still asks of
 the rider and a smart trainer still simulates. Speed keeps its place in the
-secondary metrics, the analysis tables and the chart selector. A virtual run
+secondary metrics, the analysis tables and the chart selector; it is never a
+record, no more than the game's distance is a best effort
+([POWER.md](POWER.md) §6.3). A virtual run
 keeps its pace, and a virtual row keeps its fixed 500 m basis with power as its
 fourth tile. A publication whose profile withholds power, and the credited
 metric set (which has no power), fall back to speed.

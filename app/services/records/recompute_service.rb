@@ -18,10 +18,16 @@ module Records
       "MS" => { column: :max_speed, direction: :max }
     }.freeze
     MAX_CLIMB = "MC"
+    # The two speed-quality types a power-led virtual sport never holds: its
+    # speed is a game output, not the athlete's effort (docs/dev/POWER.md §6.3).
+    SPEED_TYPES = %w[AS MS].freeze
 
-    def initialize(user:, sport:)
+    # `announce: false` keeps a sweep silent: the record backfills must not
+    # announce years of old outings (docs/dev/API.md).
+    def initialize(user:, sport:, announce: true)
       @user = user
       @sport = sport
+      @announce = announce
     end
 
     def call
@@ -45,12 +51,19 @@ module Records
     private
 
     def recompute_type(type, config)
-      winner = find_winner(config)
+      winner = find_winner(config) unless speed_type?(type)
       if winner
         upsert_record(type, winner, value: winner.public_send(config[:column]))
       else
         Record.where(user: @user, sport: @sport, record_type: type).delete_all
       end
+    end
+
+    # A power-led virtual sport keeps no speed-quality record; the read path
+    # hides the type too (`Record.visible_type?`). `FD`, `HA`, `LD` and `MC`
+    # stay: distance and elevation are volume records (docs/dev/POWER.md §6.3).
+    def speed_type?(type)
+      @sport.power_led? && SPEED_TYPES.include?(type)
     end
 
     # A workout whose figure an anomaly contests never holds that record
@@ -75,7 +88,11 @@ module Records
       record.assign_attributes(workout:, workout_started_at: workout.started_at, value:)
       holder_changed = record.new_record? || record.workout_id_changed?
       record.save!
-      Webhooks::Events.record_achieved(record) if holder_changed
+      announce(record) if holder_changed
+    end
+
+    def announce(record)
+      Webhooks::Events.record_achieved(record) if @announce
     end
 
     # The winner is the workout holding the largest detected climb. Detected
@@ -116,10 +133,23 @@ module Records
       [ credit, credit.credited_max_climb ] if credit
     end
 
+    # A power-led virtual sport keeps no distance effort at all: the platform's
+    # speed is a game output (docs/dev/POWER.md §6.3). The rows are deleted
+    # whatever `best_efforts` still holds, so the record disappears even before
+    # the best-efforts rebuild visits the workout. A sport with no effort
+    # profile holds none either, whatever a former profile left behind.
     def recompute_effort_records
-      Allure::Gpx::BestEfforts.distances_for(@sport.slug).each do |distance_key, _meters|
-        recompute_effort_record(distance_key)
-      end
+      return EffortRecord.where(user: @user, sport: @sport).delete_all if @sport.power_led?
+
+      distance_keys = Allure::Gpx::BestEfforts.distances_for(@sport.slug).map(&:first)
+      distance_keys.each { |distance_key| recompute_effort_record(distance_key) }
+      prune_effort_records(distance_keys)
+    end
+
+    def prune_effort_records(distance_keys)
+      scope = EffortRecord.where(user: @user, sport: @sport)
+      scope = distance_keys.empty? ? scope : scope.where.not(distance_key: distance_keys)
+      scope.delete_all
     end
 
     def recompute_effort_record(distance_key)
@@ -138,7 +168,7 @@ module Records
         )
         holder_changed = record.new_record? || record.workout_id_changed?
         record.save!
-        Webhooks::Events.record_achieved(record) if holder_changed
+        announce(record) if holder_changed
       else
         EffortRecord.where(user: @user, sport: @sport, distance_key:).delete_all
       end

@@ -35,10 +35,12 @@ class Record < ApplicationRecord
 
   # Read-time display filtering shared by `/me/records` and the workout badge:
   # a type the sport cannot express is never shown, even though its row exists.
+  # A power-led virtual sport never shows a speed-quality type either: its
+  # speed is a game output (docs/dev/POWER.md §6.3).
   def self.visible_type?(record_type, sport)
     case record_type
     when "HA", "MC" then sport.records_elevation
-    when "AS", "MS" then sport.pace_speed_display != "pace"
+    when "AS", "MS" then !sport.power_led? && sport.pace_speed_display != "pace"
     when "AP", "BP" then sport.pace_speed_display != "speed"
     else true
     end

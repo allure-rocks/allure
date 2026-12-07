@@ -89,4 +89,22 @@ RSpec.describe Record do
       expect { record.sport.destroy! }.to raise_error(ActiveRecord::DeleteRestrictionError)
     end
   end
+
+  describe ".visible_type?" do
+    it "hides the speed-quality types of a power-led virtual sport" do
+      cycling = catalog_sport("cycling_virtual")
+
+      expect(described_class.visible_type?("AS", cycling)).to be(false)
+      expect(described_class.visible_type?("MS", cycling)).to be(false)
+      expect(described_class.visible_type?("FD", cycling)).to be(true)
+      expect(described_class.visible_type?("HA", cycling)).to be(true)
+    end
+
+    it "keeps the speed-quality types of a road ride" do
+      cycling = catalog_sport("cycling")
+
+      expect(described_class.visible_type?("AS", cycling)).to be(true)
+      expect(described_class.visible_type?("MS", cycling)).to be(true)
+    end
+  end
 end

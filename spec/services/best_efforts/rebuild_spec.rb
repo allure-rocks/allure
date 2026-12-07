@@ -87,6 +87,28 @@ RSpec.describe BestEfforts::Rebuild do
     expect(workout.best_efforts.count).to eq(0)
   end
 
+  # A virtual ride's speed is a game output, so it holds no standard-distance
+  # effort (docs/dev/POWER.md §6.3). The sport keeps its profile, so a rebuild
+  # still visits the workout and clears the rows it had.
+  it "persists nothing for a power-led virtual sport and clears the rows it had" do
+    cycling = catalog_sport("cycling_virtual")
+    workout = workout_with_track(cycling, distance: 10_000)
+    create(:best_effort, workout:, sport: cycling, distance_key: "km10", distance_meters: 10_000, duration_seconds: 900)
+
+    described_class.new(workout:).call
+
+    expect(workout.best_efforts.count).to eq(0)
+  end
+
+  it "still persists the efforts of a virtual run, whose treadmill sets the distance" do
+    virtual_run = catalog_sport("running_virtual")
+    workout = workout_with_track(virtual_run)
+
+    described_class.new(workout:).call
+
+    expect(workout.best_efforts.find_by(distance_key: "km5")).to be_present
+  end
+
   it "persists the rowing standard distances" do
     rowing = catalog_sport("rowing")
     workout = workout_with_track(rowing, distance: 6_000)

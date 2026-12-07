@@ -14,11 +14,14 @@ module BestEfforts
       # Pure Ruby over the analyzer's in-memory segment metrics or the stored
       # track segments. Never touches the database. An effort the workout's
       # anomalies contest is left out: its time was never run
-      # (docs/dev/WORKOUT.md).
+      # (docs/dev/WORKOUT.md). A power-led virtual sport yields none: the
+      # platform's speed is a game output, not the athlete's effort
+      # (docs/dev/POWER.md §6.3). The sport keeps its profile in the library so
+      # a rebuild still visits its workouts and `persist([])` clears their rows.
       def compute(sport:, segments:, workout_started_at:, context: "backfill", anomalies: nil)
         measure(:compute, context) do
           distances = Allure::Gpx::BestEfforts.distances_for(sport.slug)
-          next [] if distances.empty? || segments.empty?
+          next [] if distances.empty? || segments.empty? || sport.power_led?
 
           Allure::Gpx::BestEfforts.find(segments:, distances:, workout_started_at:).reject do |effort|
             Allure::Gpx::Anomalies.contested_effort?(anomalies, start_distance: effort.start_offset_meters,

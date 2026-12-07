@@ -55,6 +55,36 @@ RSpec.describe BestEfforts::BackfillJob do
     expect(EffortRecord.find_by(user:, sport: rowing, distance_key: "km2")).to be_present
   end
 
+  # A virtual ride's speed is a game output (docs/dev/POWER.md §6.3): the sweep
+  # clears what the sport used to hold.
+  it "clears the distance efforts of a power-led virtual sport" do
+    user = create(:user)
+    cycling = catalog_sport("cycling_virtual")
+    workout = create(:workout, user:, sport: cycling, distance: 5_000.0)
+    create(:track_segment, workout:, distance: 5_000.0,
+                           points: points_for(distance: 5_000, step: 100, seconds_per_step: 10))
+    create(:best_effort, workout:, sport: cycling, distance_key: "km5", distance_meters: 5_000.0)
+    create(:effort_record, workout:, sport: cycling, distance_key: "km5", distance_meters: 5_000.0)
+
+    described_class.perform_now
+
+    expect(workout.best_efforts.count).to eq(0)
+    expect(EffortRecord.where(user:, sport: cycling)).to be_empty
+  end
+
+  it "announces no record from a sweep" do
+    user = create(:user)
+    running = catalog_sport("running")
+    workout = create(:workout, user:, sport: running, distance: 5_000.0)
+    create(:track_segment, workout:, distance: 5_000.0,
+                           points: points_for(distance: 5_000, step: 100, seconds_per_step: 10))
+    expect(Webhooks::Events).not_to receive(:record_achieved)
+
+    described_class.perform_now
+
+    expect(EffortRecord.find_by(user:, sport: running, distance_key: "km5")).to be_present
+  end
+
   it "narrows the sweep to one sport" do
     user = create(:user)
     running = catalog_sport("running")

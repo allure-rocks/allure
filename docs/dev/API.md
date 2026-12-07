@@ -576,7 +576,9 @@ Event details:
 - `record.achieved` fires from `Records::RecomputeService` when a record's
   holder changes (a new row or another workout), for the classic types and
   the standard distances; a recompute that keeps the holder announces
-  nothing.
+  nothing. The record backfills (`BestEfforts::BackfillJob`,
+  `Laps::BackfillJob`, and the power curve's sweep) pass `announce: false`:
+  a sweep never replays years of old outings on the member's webhooks.
 - `segment_effort.created` fires from `Segments::MatchWorkoutJob` for the
   efforts it creates, only for a workout created in the last 7 days, so a
   matcher upgrade or a backfill does not announce old outings. It carries

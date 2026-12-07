@@ -234,9 +234,12 @@ For a power-led sport (`Sport#power_led?`, `cycling_virtual` today):
   `records_power` is true.
 - `BestEfforts::Rebuild.compute` returns `[]`; the existing rows are deleted
   by the best-efforts backfill (or any re-analysis), because the ride profile
-  still lists `cycling_virtual` and `persist([])` replaces the rows.
-- `Records::RecomputeService` deletes the sport's distance records: each
-  profile key has no winner, so its `EffortRecord` is removed. It also deletes
+  still lists `cycling_virtual` and `persist([])` replaces the rows. The
+  upgrade ships the same cleanup as a data migration
+  (`PurgePowerLedSpeedRecords`, §11), so no row waits for a sweep.
+- `Records::RecomputeService` deletes every `EffortRecord` of a power-led
+  sport whatever `best_efforts` still holds, so a distance record disappears
+  on the first recompute even before the efforts are cleared. It also deletes
   an `EffortRecord` whose key is no longer in the sport's profile, as a safety
   net.
 - `Record.visible_type?` hides `AS` and `MS` when `sport.power_led?`; the
@@ -395,7 +398,7 @@ only where it enumerates the shared figures (D14).
 `record.achieved:<sport>:power:<duration_key>:<workout_uuid>:<average_power>`.
 The classic and distance variants keep their existing key shape.
 
-`Records::RecomputeService` gains `announce:` (default true). The dedicated
+`Records::RecomputeService` carries `announce:` (default true). The dedicated
 record backfills — `BestEfforts::BackfillJob`, `PowerEfforts::BackfillJob` and
 `Laps::BackfillJob` — pass `announce: false`, so a sweep never announces years
 of old outings for any of the three families. A re-analysis of one workout
@@ -426,10 +429,16 @@ keeps announcing, as today. The API contract ([API.md](API.md)) is updated.
   `Metrics::Schema` and mapped in `Metrics::Catalog` (admin: nil), with the
   metrics contract ([METRICS.md](METRICS.md)) updated; the catalog guard spec fails
   otherwise.
-- The release runs `best_efforts:backfill` once for the power-led cleanup and
-  `power_efforts:backfill` once for the curve. The release note says that the
-  distance efforts of virtual rides disappear from `/me/records` and that
-  existing publications keep their frozen markers.
+- The power-led cleanup ships as the data migration
+  `PurgePowerLedSpeedRecords`, not as a release sweep: it deletes the sport's
+  `best_efforts`, its `effort_records` and its `AS`/`MS` rows in one statement
+  per table, on the same condition as `Sport#power_led?` (`virtual` and a
+  `speed` display). No job runs and no webhook fires — these rows are deleted,
+  not recomputed, and nothing derives from them. Every later rebuild keeps
+  them empty (§6.3). The release note says that the distance efforts and the
+  speed records of virtual rides disappear from `/me/records` and that existing
+  publications keep their frozen markers. The release runs
+  `power_efforts:backfill` once for the curve.
 
 ## 12. Testing
 

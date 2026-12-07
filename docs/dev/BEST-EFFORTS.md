@@ -104,6 +104,12 @@ rowing, rowing_virtual (the Concept2 standard set). Every other sport has no
 effort profile. The tables are code constants; extending a profile is a code
 change plus locales.
 
+A **power-led virtual sport** (`Sport#power_led?`, `cycling_virtual`) keeps its
+`ride` profile in the library so a rebuild still visits its workouts and
+`persist([])` clears their rows, but it computes no effort: the platform's speed
+is a game output, not the athlete's effort ([POWER.md](POWER.md) §6.3). A
+virtual run keeps its profile: the treadmill sets the distance.
+
 ## 3. Data model
 
 ### 3.1 `best_efforts`
@@ -169,7 +175,13 @@ climb's `ascent` in metres. Read-time display filtering hides it when
 - `Records::RecomputeService` (one call per `(user, sport)`) now also:
   - upserts one `effort_records` row per profile distance from the user's
     `best_efforts` (fastest duration; tie on the earlier start, then row);
-  - upserts or removes `MC` from the detected climbs.
+  - upserts or removes `MC` from the detected climbs;
+  - prunes any `effort_records` row whose distance is no longer in the sport's
+    profile, and deletes them all for a power-led virtual sport
+    ([POWER.md](POWER.md) §6.3).
+- The service carries `announce:` (default true); a backfill passes
+  `announce: false`, so a sweep emits no `record.achieved`
+  ([API.md](API.md)).
 - Delete: `best_efforts` cascade with the workout; `effort_records.workout_id`
   nullifies, and the workout's destroy callback recomputes the runner-up.
   `Record`'s existing create/update/destroy callbacks already cover the other
@@ -234,7 +246,8 @@ bump — and recomputes the affected records per batch.
 `bin/rails best_efforts:backfill` enqueues it (`AFTER_ID` resumes,
 `SPORT=<slug>` narrows the sweep when a profile gains a distance);
 `bin/rails best_efforts:rebuild WORKOUT=<id>` rebuilds one workout now. `MC`
-fills in where detected climbs already exist.
+fills in where detected climbs already exist. A sweep announces no record: it
+recomputes with `announce: false` ([API.md](API.md)).
 
 ## 7. Out of scope
 

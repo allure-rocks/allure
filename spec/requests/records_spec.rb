@@ -68,6 +68,24 @@ RSpec.describe "Records" do
     expect(response.body).not_to include(I18n.t("records.types.ap"), I18n.t("records.types.bp"))
   end
 
+  # A virtual ride's speed is a game output: even a stale row is never shown
+  # (docs/dev/POWER.md §6.3). Its distance effort is deleted by the recompute
+  # rather than hidden here (`Records::RecomputeService`).
+  it "hides the speed records of a power-led virtual sport" do
+    virtual = catalog_sport("cycling_virtual")
+    workout = create(:workout, user:, sport: virtual, distance: 5_000, average_speed: 9.0, max_speed: 14.0)
+    %w[AS MS].each do |type|
+      Record.create!(user:, sport: virtual, record_type: type, value: 10.0, workout:,
+        workout_started_at: workout.started_at)
+    end
+    sign_in_as
+
+    get records_path
+
+    expect(response.body).to include(I18n.t("records.types.fd"))
+    expect(response.body).not_to include(I18n.t("records.types.as"), I18n.t("records.types.ms"))
+  end
+
   it "renders rowing pace records over 500 m and hides its speed records" do
     create(:workout, user:, sport: catalog_sport("rowing"), average_pace: 233, best_pace: 217)
     sign_in_as
