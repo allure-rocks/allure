@@ -52,7 +52,7 @@
 }
 
 .allure-photo-tile--failed .allure-photo-tile__placeholder {
-  color: var(--danger);
+  color: var(--danger-text);
 }
 
 .allure-photo-drop--compact {
@@ -322,7 +322,7 @@
   }
 
   &--pending { color: var(--secondary); }
-  &--failed { color: var(--danger); }
+  &--failed { color: var(--danger-text); }
 }
 
 .allure-photo-row__body {
@@ -331,7 +331,7 @@
 
 .allure-photo-caption__status {
   min-height: 1.1rem;
-  color: var(--success);
+  color: var(--success-text);
 }
 
 // A drag handle is a pointer affordance: on a touch screen the row menu's

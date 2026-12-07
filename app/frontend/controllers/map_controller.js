@@ -1543,7 +1543,7 @@ export default class extends Controller {
   }
 
   #anomalyColor() {
-    return cssColor("--warning", "#f59f00");
+    return cssColor("--warning", "#a96100");
   }
 
   // Short dashes in the warning colour over the stretch the reading concerns,

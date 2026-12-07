@@ -31,6 +31,14 @@ The developer contracts are published under `docs/dev/`; see
 - The record backfills announce nothing: `BestEfforts::BackfillJob` and
   `Laps::BackfillJob` recompute with `announce: false`, so a sweep never
   replays years of old outings on a member's webhooks ([API.md](docs/dev/API.md)).
+- The interface runs on Tabler 1.8 ([DESIGN.md](docs/dev/DESIGN.md) §5.4). The
+  theme's status colours are darker, and its `warning` is now an amber of its
+  own instead of the yellow: statuses follow the theme, a status colour on text
+  or an icon takes the theme's `-text` shade, and the privacy-zone circle keeps
+  the yellow. The filter sheets refuse the gesture that closes an offcanvas on
+  a swipe, which a sport chip scrolling sideways would otherwise trigger.
+  Tabler leaves Dependabot's JavaScript group, so a theme update is reviewed in
+  a pull request of its own.
 
 ## [0.10.5] - 2026-12-03
 

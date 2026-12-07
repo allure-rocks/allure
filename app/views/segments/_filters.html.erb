@@ -83,8 +83,10 @@
     <% end %>
 
     <% if drawer %>
+      <%# Tabler 1.8 closes an offcanvas on a swipe by default. The sheet holds sport
+          chips that scroll sideways, so the gesture is refused here. %>
       <div class="offcanvas offcanvas-end allure-filter-sheet" id="course-filters" tabindex="-1"
-           aria-labelledby="course-filters-title" data-filter-bar-target="sheet">
+           aria-labelledby="course-filters-title" data-bs-swipe="false" data-filter-bar-target="sheet">
         <div class="offcanvas-header">
           <h2 class="offcanvas-title h3" id="course-filters-title"><%= t("segments.index.filters.toggle") %></h2>
           <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<%= t("close") %>"></button>
