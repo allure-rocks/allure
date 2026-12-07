@@ -6,10 +6,10 @@ import { cssColor } from "../css_color";
 // layer defined: primary first, then green, azure, purple and orange.
 const PALETTE = [
   ["--primary", "#066fd1"],
-  ["--green", "#2fb344"],
-  ["--azure", "#4299e1"],
+  ["--green", "#008424"],
+  ["--azure", "#1877bd"],
   ["--purple", "#ae3ec9"],
-  ["--orange", "#f76707"],
+  ["--orange", "#c14e00"],
 ];
 
 export function chartColors() {

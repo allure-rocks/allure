@@ -220,8 +220,10 @@ body:has(.maplibregl-pseudo-fullscreen) {
   font-size: 0.8rem;
 }
 
+// A status colour on a foreground element takes its `-text` shade
+// (DESIGN.md §5.4): the colour itself has been darker since Tabler 1.8.
 .allure-map__placing--error .allure-map__placing-text {
-  color: var(--danger);
+  color: var(--danger-text);
 }
 
 // Start and finish are MapLibre DOM markers rather than canvas geometry, so
@@ -244,12 +246,13 @@ body:has(.maplibregl-pseudo-fullscreen) {
   background: repeating-conic-gradient(#111827 0% 25%, #ffffff 0% 50%) 50% / 5px 5px;
 }
 
-// Privacy-zone centre: draggable, drawn in the warning colour so the
-// protected area reads as one, not as a route.
+// Privacy-zone centre: draggable, drawn in the theme's yellow like the circle
+// around it, so the protected area reads as one, not as a route. Not the
+// `warning` status, an amber since Tabler 1.8 (DESIGN.md §14.4).
 .allure-map-marker--zone {
   width: 1.125rem;
   height: 1.125rem;
-  background-color: var(--warning);
+  background-color: var(--yellow);
   cursor: grab;
 }
 

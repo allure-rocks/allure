@@ -472,9 +472,10 @@ variables, so `data-bs-theme` swaps them for free.
 | `--allure-text-inverted-muted` | 78 % of `--tblr-text-inverted` | Muted lines **on the inverted surface**: tooltips and the hub's selection callouts (§15.1). The theme's own secondary grey is too weak there. |
 | `--allure-focus` | `--tblr-primary` | Focus ring; never removed, never restyled to invisibility. |
 
-Tabler 1.7's neutral gray scale is the base: `data-bs-theme-base` stays unset,
-and the 1.5 blue-tinted `gray` base is not restored. Contrast (§18.1) is
-validated against this scale.
+Tabler's neutral gray scale (its default since 1.7) is the base:
+`data-bs-theme-base` stays unset, and the 1.5 blue-tinted `gray` base is not
+restored. Contrast (§18.1) is validated against this scale and against the
+theme's 1.8 status colours (§5.4).
 
 The place colours (`--allure-medal-gold`, `--allure-medal-silver`,
 `--allure-medal-bronze`) are the one component-local literal family: they mark
@@ -495,6 +496,16 @@ is no ink token.
 
 **"Not published" is muted, never danger.** An unpublished workout is the normal
 resting state, not a problem.
+
+**The status colours are the theme's.** `success`, `warning`, `danger` and
+`info` are Tabler's own values — darker since its 1.8, so light text reads on
+them — and are never restated here. Since that version `warning` is an amber of
+its own, no longer the theme's yellow: the yellow is not a status, it is the
+colour of the privacy-zone circle (§14.4) and of a starred course (§20.6). A
+status colour on a foreground element — text or an icon — takes the theme's
+`-text` shade of it (`--tblr-success-text` and the like), darker than the
+colour in light mode and lighter in dark mode. The colour itself is for fills,
+borders and markers.
 
 ### 5.5 Elevation and borders
 
@@ -1585,10 +1596,11 @@ rows and card headers, plus the topbar import action below `lg` (§7.3). Minimum
 
 **Flat.** Buttons stay flat: the four levels differ by fill, border and weight
 alone, over the one subtle drop shadow the theme draws under a button with a
-surface. No level carries an inner edge or a gradient. Tabler 1.7 raises the
-filled color variants with a light top edge, a shaded bottom edge and a faint
-white gradient; `components/_buttons.scss` removes them, restoring the treatment
-the theme had before 1.7.
+surface. No level carries an inner edge or a gradient. Tabler, since 1.7,
+raises the filled color variants with a light top edge, a shaded bottom edge
+and a faint white gradient; `components/_buttons.scss` removes them, restoring
+the treatment the theme had before 1.7. Since 1.8 an outline or ghost button
+takes its label from the `-text` shade of its colour (§5.4).
 
 **Action groups.** Every group of decision buttons — a `form-footer`, a
 `modal-footer`, or an `allure-actions` group in a `card-footer` or inline in a
@@ -2784,8 +2796,10 @@ Rules:
   on submit;
 - the radius is a slider **and** a number input, in metres, bounded 1–10 000 to
   match the model;
-- the circle is drawn in the warning colour at low opacity, so it reads as
-  "protected area", not as a route;
+- the circle, at low opacity, and the centre marker are drawn in the theme's
+  yellow (`--tblr-yellow`), so the zone reads as "protected area", not as a
+  route. The yellow is a map colour here, not a status: Tabler's `warning` has
+  been an amber since its 1.8 (§5.4);
 - **no geolocation control.** Asking a user to click "find me" to place a
   privacy zone is exactly the wrong instinct, and [MAPS.md](MAPS.md) already
   excludes `GeolocateControl`;

@@ -17,6 +17,9 @@ updates:
     groups:
       javascript:
         patterns: ["*"]
+        # A theme minor is a visual review of its own, not a dependency bump:
+        # Tabler arrives in a pull request of its own.
+        exclude-patterns: ["@tabler/core"]
 
   - package-ecosystem: npm
     directory: "/docs/site"

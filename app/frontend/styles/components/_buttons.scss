@@ -1,10 +1,11 @@
 // Buttons (DESIGN.md §10.3).
 //
-// Tabler 1.7 raises the filled color variants: a light inner edge along the
-// top, a shaded one along the bottom and a faint white gradient. Allure keeps
-// the flat family it has always had — each level differs by fill, border and
-// weight alone, over the one subtle drop shadow the theme puts on a button with
-// a surface (`--shadow-input`). No level carries an inner edge or a gradient.
+// Tabler, since 1.7, raises the filled color variants: a light inner edge
+// along the top, a shaded one along the bottom and a faint white gradient.
+// Allure keeps the flat family it has always had — each level differs by
+// fill, border and weight alone, over the one subtle drop shadow the theme
+// puts on a button with a surface (`--shadow-input`). No level carries an
+// inner edge or a gradient.
 
 .btn {
   --btn-box-shadow: var(--shadow-input);

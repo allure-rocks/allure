@@ -569,12 +569,14 @@
   font-weight: 600;
   white-space: nowrap;
 
+  // A status colour on a foreground element takes its `-text` shade
+  // (DESIGN.md §5.4): the colour itself has been darker since Tabler 1.8.
   &--up {
-    color: var(--success);
+    color: var(--success-text);
   }
 
   &--down {
-    color: var(--danger);
+    color: var(--danger-text);
   }
 
   &--flat {

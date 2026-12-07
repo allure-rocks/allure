@@ -333,13 +333,13 @@ export default class extends Controller {
         id: CIRCLE_FILL,
         type: "fill",
         source: CIRCLE_SOURCE,
-        paint: { "fill-color": this.#warningColor(), "fill-opacity": 0.2 },
+        paint: { "fill-color": this.#zoneColor(), "fill-opacity": 0.2 },
       }, anchor);
       this.map.addLayer({
         id: CIRCLE_LINE,
         type: "line",
         source: CIRCLE_SOURCE,
-        paint: { "line-color": this.#warningColor(), "line-width": 2 },
+        paint: { "line-color": this.#zoneColor(), "line-width": 2 },
       }, anchor);
     } else {
       this.map.getSource(CIRCLE_SOURCE).setData(data);
@@ -365,8 +365,11 @@ export default class extends Controller {
     return ring;
   }
 
-  #warningColor() {
-    return cssColor("--warning", "#f59f00");
+  // The zone is drawn in the theme's yellow, not in its `warning` status: that
+  // has been a dark amber since Tabler 1.8, and a protected area has to stay
+  // plain to see on the map (DESIGN.md §14.4).
+  #zoneColor() {
+    return cssColor("--yellow", "#f59f00");
   }
 
   #basemapTheme() {

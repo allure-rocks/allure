@@ -284,7 +284,7 @@ behaviours updates its page in every language in the same patch.
 | Server frontend | ERB and Rails helpers |
 | Browser frontend | Turbo Drive, Stimulus, Vite |
 | iOS companion | Swift, UIKit/SwiftUI, Hotwire Native; iOS 17+, separate repository |
-| Theme | Tabler 1.7 on Bootstrap 5.3 |
+| Theme | Tabler 1.8 on Bootstrap 5.3 |
 | Maps/charts | MapLibre GL JS 6, Apache ECharts 6 (SVG renderer) |
 | Pagination | Pagy 43 |
 | Tests | RSpec, FactoryBot, Shoulda Matchers, WebMock, VCR |
