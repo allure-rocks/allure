@@ -116,7 +116,7 @@ group :test do
   gem "shoulda-matchers", "~> 8.0"
   # Federation is tested offline against pinned fixtures captured from real
   # instances — see spec/fixtures/vcr_cassettes and PLAN.md §6 (Tier 1).
-  gem "webmock", "~> 4.2"
+  gem "webmock", "~> 4.3"
   gem "vcr", "~> 6.4"
   # The public REST API's contract tests validate every request and response
   # against docs/openapi/v1.yaml (docs/dev/API.md).
