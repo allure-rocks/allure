@@ -122,6 +122,25 @@
   </div>
 
   <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title"><%= t("settings.data.power_efforts.title") %></h3>
+        <p class="text-secondary"><%= t("settings.data.power_efforts.description") %></p>
+        <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("power_efforts")) %></p>
+        <%= button_to t("settings.data.power_efforts.action"), settings_data_power_efforts_path,
+              class: "btn btn-outline-primary",
+              disabled: counts.fetch("power_efforts").zero?,
+              form: { data: {
+                turbo_frame: "_top",
+                confirm_title: t("settings.data.power_efforts.confirm_title"),
+                confirm_body: t("settings.data.power_efforts.confirm_body", count: counts.fetch("power_efforts")),
+                confirm_verb: t("settings.data.power_efforts.action")
+              } } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
   <div class="card">
     <div class="card-body">
       <h3 class="card-title"><%= t("settings.data.route_suggestions.title") %></h3>

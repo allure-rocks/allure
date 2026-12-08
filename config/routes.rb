@@ -69,6 +69,7 @@ Rails.application.routes.draw do
     post "/jobs/segment_places", to: "jobs#backfill_segment_places", as: :jobs_backfill_segment_places
     post "/jobs/together_detection", to: "jobs#backfill_together_detection", as: :jobs_backfill_together_detection
     post "/jobs/heart_rate", to: "jobs#backfill_heart_rate", as: :jobs_backfill_heart_rate
+    post "/jobs/power_efforts", to: "jobs#backfill_power_efforts", as: :jobs_backfill_power_efforts
     post "/jobs/route_suggestions", to: "jobs#backfill_route_suggestions", as: :jobs_backfill_route_suggestions
     # Federation (docs/dev/ADMIN.md): the former /settings/federation surface,
     # moved into the console and expanded. Every mutation is operator-gated by
@@ -332,6 +333,7 @@ Rails.application.routes.draw do
     post "data/weather", to: "data#weather", as: :data_weather
     post "data/loops", to: "data#loops", as: :data_loops
     post "data/heart_rate", to: "data#heart_rate", as: :data_heart_rate
+    post "data/power_efforts", to: "data#power_efforts", as: :data_power_efforts
     post "data/route_suggestions", to: "data#route_suggestions", as: :data_route_suggestions
     post "data/summaries", to: "data#summaries", as: :data_summaries
     # Heart rate (docs/dev/HEART-RATE.md): the account's maximum, resting

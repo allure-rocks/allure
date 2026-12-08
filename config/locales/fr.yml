@@ -501,6 +501,15 @@ fr:
         action: Calculer la fréquence cardiaque
         confirm_title: Calculer la fréquence cardiaque ?
         confirm_body: "%{count} activité(s) seront relues depuis leurs points enregistrés pour calculer le temps passé à chaque fréquence cardiaque. Rien n'est publié."
+      power_efforts:
+        title: Puissance
+        outdated:
+          one: 1 activité n'a pas encore sa courbe de puissance.
+          other: "%{count} activités n'ont pas encore leur courbe de puissance."
+        current: Toutes les activités mesurant la puissance ont leur courbe.
+        action: Calculer la puissance
+        confirm_title: Calculer la puissance ?
+        confirm_body: "%{count} activité(s) seront relues depuis leurs points enregistrés pour calculer leur meilleure puissance sur 5 s, 1 min, 5 min, 20 min et 60 min. Rien n'est publié."
       route_suggestions:
         title: Itinéraires réguliers
         outdated:
@@ -598,6 +607,10 @@ fr:
           one: "Calcul de la fréquence cardiaque lancé pour 1 activité."
           other: "Calcul de la fréquence cardiaque lancé pour %{count} activités."
         heart_rate_backfill_current: Toutes les activités ont déjà leur fréquence cardiaque calculée.
+        power_efforts_backfill_enqueued:
+          one: "Calcul de la puissance lancé pour 1 activité."
+          other: "Calcul de la puissance lancé pour %{count} activités."
+        power_efforts_backfill_current: Toutes les activités mesurant la puissance ont déjà leur courbe.
         route_suggestions_backfill_enqueued:
           one: "Recherche d'itinéraires réguliers lancée pour 1 activité."
           other: "Recherche d'itinéraires réguliers lancée pour %{count} activités."
@@ -1056,6 +1069,7 @@ fr:
         segment_places_backfill_enqueued: Géocodage des segments lancé
         together_detection_backfill_enqueued: Détection des sorties faites ensemble lancée
         heart_rate_backfill_enqueued: Calcul de la fréquence cardiaque des activités lancé
+        power_efforts_backfill_enqueued: Calcul de la puissance des activités lancé
         route_suggestions_backfill_enqueued: Recherche d'itinéraires réguliers lancée
         summaries_backfill_enqueued: Synthèses des activités lancées
         photo_quota_changed: Quota de stockage des photos modifié
@@ -2874,6 +2888,10 @@ fr:
         power: Puissance moyenne
         partial: Partiel
         empty: Aucun intervalle pour cette activité.
+      power_efforts:
+        title: Puissance
+        duration: Durée
+        power: Puissance
       best_efforts:
         title: Meilleurs efforts
         distance: Distance
@@ -4927,6 +4945,12 @@ fr:
         action: Calculer ma fréquence cardiaque
         confirm_title: Calculer votre fréquence cardiaque ?
         confirm_body: "%{count} activité(s) seront relues depuis leurs points enregistrés. Rien n'est publié."
+      power_efforts:
+        title: Puissance
+        description: "Meilleure puissance sur 5 s, 1 min, 5 min, 20 min et 60 min, calculée depuis les points enregistrés des activités qui mesurent la puissance."
+        action: Calculer ma puissance
+        confirm_title: Calculer votre puissance ?
+        confirm_body: "%{count} activité(s) seront relues depuis leurs points enregistrés. Rien n'est publié."
       route_suggestions:
         title: Itinéraires réguliers
         description: "Parcours complets que vous avez faits au moins trois fois et que vous n'avez pas encore enregistrés."
@@ -4953,6 +4977,8 @@ fr:
         summaries_current: Toutes vos synthèses sont à jour.
         heart_rate: "Calcul de la fréquence cardiaque lancé pour %{count} activité(s)."
         heart_rate_current: Votre fréquence cardiaque est déjà calculée.
+        power_efforts: "Calcul de la puissance lancé pour %{count} activité(s)."
+        power_efforts_current: Votre puissance est déjà calculée.
         route_suggestions: "Recherche d'itinéraires réguliers lancée pour %{count} activité(s)."
         route_suggestions_current: Aucune activité à comparer.
     federation:
@@ -5041,6 +5067,8 @@ fr:
     personal_place:
       second: "2e meilleur temps : %{record}"
       third: "3e meilleur temps : %{record}"
+      power_second: "2e meilleure puissance : %{record}"
+      power_third: "3e meilleure puissance : %{record}"
     personal_place_short:
       first: Record
       second: 2e
@@ -5067,6 +5095,20 @@ fr:
       ld: Plus longue durée
       ms: Vitesse maximale
       mc: Plus grande ascension
+    power:
+      title: Puissance
+      duration: Durée
+      s5: Puissance 5 s
+      min1: Puissance 1 min
+      min5: Puissance 5 min
+      min20: Puissance 20 min
+      min60: Puissance 60 min
+    power_durations:
+      s5: 5 s
+      min1: 1 min
+      min5: 5 min
+      min20: 20 min
+      min60: 60 min
     efforts:
       title: Meilleurs efforts
       distance: Distance

@@ -396,4 +396,81 @@ RSpec.describe Records::RecomputeService do
       expect(EffortRecord.where(user:, sport: rowing, distance_key: "marathon")).to be_empty
     end
   end
+  describe "power records" do
+    let(:sport) { catalog_sport("cycling") }
+
+    def power_effort(workout, watts, duration_key: "min5", duration_seconds: 300, started_at: nil)
+      create(:power_effort, workout:, user:, sport:, duration_key:, duration_seconds:,
+                            average_power: watts, started_at: started_at || workout.started_at)
+    end
+
+    def power_record_for(duration_key)
+      PowerRecord.find_by(user:, sport:, duration_key:)
+    end
+
+    it "keeps the highest average power per duration" do
+      slow = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-01-01 06:00"))
+      fast = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-02-01 06:00"))
+      power_effort(slow, 300)
+      power_effort(fast, 350)
+
+      described_class.new(user:, sport:).call
+
+      expect(power_record_for("min5")).to have_attributes(workout: fast, average_power: 350, duration_seconds: 300)
+    end
+
+    it "breaks a tie on the earlier start" do
+      early = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-01-01 06:00"))
+      late = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-02-01 06:00"))
+      power_effort(early, 300)
+      power_effort(late, 300)
+
+      described_class.new(user:, sport:).call
+
+      expect(power_record_for("min5").workout).to eq(early)
+    end
+
+    it "skips a workout its owner excluded from records" do
+      kept = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-01-01 06:00"))
+      excluded = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-02-01 06:00"), records_excluded: true)
+      power_effort(kept, 300)
+      power_effort(excluded, 500)
+
+      described_class.new(user:, sport:).call
+
+      expect(power_record_for("min5").workout).to eq(kept)
+    end
+
+    it "removes a duration with no candidate" do
+      workout = create(:workout, user:, sport:)
+      create(:power_record, user:, sport:, workout:, duration_key: "min60", duration_seconds: 3_600, average_power: 250)
+
+      described_class.new(user:, sport:).call
+
+      expect(PowerRecord.where(user:, sport:)).to be_empty
+    end
+
+    it "keeps no power record for a sport that does not record power" do
+      running = catalog_sport("running")
+      workout = create(:workout, user:, sport: running)
+      create(:power_record, user:, sport: running, workout:, duration_key: "min5",
+                            duration_seconds: 300, average_power: 250)
+
+      described_class.new(user:, sport: running).call
+
+      expect(PowerRecord.where(user:, sport: running)).to be_empty
+    end
+
+    it "re-points to the runner-up when the winning workout is deleted" do
+      winner = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-01-01 06:00"))
+      runner_up = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-02-01 06:00"))
+      power_effort(winner, 400)
+      power_effort(runner_up, 300)
+      described_class.new(user:, sport:).call
+
+      winner.destroy!
+
+      expect(power_record_for("min5").workout).to eq(runner_up)
+    end
+  end
 end

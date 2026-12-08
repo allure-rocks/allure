@@ -57,7 +57,7 @@ module CatalogSports
       pace_basis_metres: 500,
       cadence_unit: nil,
       records_elevation: false,
-      records_power: false,
+      records_power: true,
       virtual: true
     },
     "hiking" => {

@@ -109,6 +109,9 @@ module Metrics
       { name: :best_efforts_rebuild_duration_seconds, tags: %i[phase context],
         buckets: [ 0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60 ],
         comment: "Best-efforts rebuild duration; phase is compute or persist, context import, reanalysis, backfill, or credit." },
+      { name: :power_efforts_rebuild_duration_seconds, tags: %i[phase context],
+        buckets: [ 0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60 ],
+        comment: "Power-efforts rebuild duration; phase is compute or persist, context import, reanalysis, or backfill." },
       { name: :ai_request_duration_seconds, tags: %i[kind],
         buckets: [ 1, 2.5, 5, 10, 20, 30, 60, 120, 300 ],
         comment: "Assistant provider call duration, by kind." }

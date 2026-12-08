@@ -500,6 +500,15 @@ nl:
         action: Hartslag berekenen
         confirm_title: Hartslag berekenen?
         confirm_body: "%{count} activiteit(en) worden uit hun opgeslagen punten gelezen om de tijd per hartslag te berekenen. Er wordt niets gepubliceerd."
+      power_efforts:
+        title: Vermogen
+        outdated:
+          one: 1 activiteit heeft nog geen vermogenscurve.
+          other: "%{count} activiteiten hebben nog geen vermogenscurve."
+        current: Elke activiteit die vermogen meet, heeft haar curve.
+        action: Vermogen berekenen
+        confirm_title: Vermogen berekenen?
+        confirm_body: "%{count} activiteit(en) worden opnieuw gelezen uit hun opgeslagen punten om hun beste vermogen over 5 s, 1 min, 5 min, 20 min en 60 min te berekenen. Niets wordt gepubliceerd."
       route_suggestions:
         title: Terugkerende routes
         outdated:
@@ -597,6 +606,10 @@ nl:
           one: "Hartslagberekening gestart voor 1 activiteit."
           other: "Hartslagberekening gestart voor %{count} activiteiten."
         heart_rate_backfill_current: Voor alle activiteiten is de hartslag al berekend.
+        power_efforts_backfill_enqueued:
+          one: "Vermogensberekening gestart voor 1 activiteit."
+          other: "Vermogensberekening gestart voor %{count} activiteiten."
+        power_efforts_backfill_current: Elke activiteit die vermogen meet, heeft al haar curve.
         route_suggestions_backfill_enqueued:
           one: "Zoektocht naar terugkerende routes gestart voor 1 activiteit."
           other: "Zoektocht naar terugkerende routes gestart voor %{count} activiteiten."
@@ -1055,6 +1068,7 @@ nl:
         segment_places_backfill_enqueued: Geocodering van segmenten ingepland
         together_detection_backfill_enqueued: Herkenning van samen gedane activiteiten ingepland
         heart_rate_backfill_enqueued: Hartslagberekening van activiteiten ingepland
+        power_efforts_backfill_enqueued: Vermogensberekening van activiteiten gestart
         route_suggestions_backfill_enqueued: Zoektocht naar terugkerende routes ingepland
         summaries_backfill_enqueued: Samenvattingen van activiteiten gestart
         photo_quota_changed: Opslagquotum voor foto's gewijzigd
@@ -2873,6 +2887,10 @@ nl:
         power: Gemiddeld vermogen
         partial: Onvolledig
         empty: Geen tussentijden voor deze activiteit.
+      power_efforts:
+        title: Vermogen
+        duration: Duur
+        power: Vermogen
       best_efforts:
         title: Beste prestaties
         distance: Afstand
@@ -4926,6 +4944,12 @@ nl:
         action: Mijn hartslag berekenen
         confirm_title: Je hartslag berekenen?
         confirm_body: "%{count} activiteit(en) worden gelezen uit hun opgenomen punten. Er wordt niets gepubliceerd."
+      power_efforts:
+        title: Vermogen
+        description: "Beste vermogen over 5 s, 1 min, 5 min, 20 min en 60 min, berekend uit de opgeslagen punten van de activiteiten die vermogen meten."
+        action: Mijn vermogen berekenen
+        confirm_title: Je vermogen berekenen?
+        confirm_body: "%{count} activiteit(en) worden opnieuw gelezen uit hun opgeslagen punten. Niets wordt gepubliceerd."
       route_suggestions:
         title: Terugkerende routes
         description: "Complete routes die je minstens drie keer hebt gedaan en nog niet hebt opgeslagen."
@@ -4952,6 +4976,8 @@ nl:
         summaries_current: Al je samenvattingen zijn up-to-date.
         heart_rate: "Hartslagberekening gestart voor %{count} activiteit(en)."
         heart_rate_current: Je hartslag is al berekend.
+        power_efforts: "Vermogensberekening gestart voor %{count} activiteit(en)."
+        power_efforts_current: Je vermogen is al berekend.
         route_suggestions: "Zoektocht naar terugkerende routes gestart voor %{count} activiteit(en)."
         route_suggestions_current: Geen activiteiten om te vergelijken.
     federation:
@@ -5040,6 +5066,8 @@ nl:
     personal_place:
       second: "Op één na beste tijd: %{record}"
       third: "Op twee na beste tijd: %{record}"
+      power_second: "Op één na beste vermogen: %{record}"
+      power_third: "Op twee na beste vermogen: %{record}"
     personal_place_short:
       first: Record
       second: 2e
@@ -5066,6 +5094,20 @@ nl:
       ld: Langste duur
       ms: Topsnelheid
       mc: Grootste klim
+    power:
+      title: Vermogen
+      duration: Duur
+      s5: Vermogen 5 s
+      min1: Vermogen 1 min
+      min5: Vermogen 5 min
+      min20: Vermogen 20 min
+      min60: Vermogen 60 min
+    power_durations:
+      s5: 5 s
+      min1: 1 min
+      min5: 5 min
+      min20: 20 min
+      min60: 60 min
     efforts:
       title: Beste prestaties
       distance: Afstand

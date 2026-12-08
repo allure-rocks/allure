@@ -464,6 +464,15 @@ en:
         action: Compute heart rate
         confirm_title: Compute heart rate?
         confirm_body: "%{count} workout(s) will be read from their stored points to compute the time spent at each heart rate. Nothing is published."
+      power_efforts:
+        title: Power
+        outdated:
+          one: 1 workout does not have its power curve yet.
+          other: "%{count} workouts do not have their power curve yet."
+        current: Every workout that records power has its curve.
+        action: Compute power
+        confirm_title: Compute power?
+        confirm_body: "%{count} workout(s) will be read from their stored points to compute their best power over 5 s, 1 min, 5 min, 20 min and 60 min. Nothing is published."
       route_suggestions:
         title: Recurring routes
         outdated:
@@ -561,6 +570,10 @@ en:
           one: "Heart-rate computation started for 1 workout."
           other: "Heart-rate computation started for %{count} workouts."
         heart_rate_backfill_current: Every workout already has its heart rate computed.
+        power_efforts_backfill_enqueued:
+          one: "Power computation started for 1 workout."
+          other: "Power computation started for %{count} workouts."
+        power_efforts_backfill_current: Every workout that records power already has its curve.
         route_suggestions_backfill_enqueued:
           one: "Recurring-route search started for 1 activity."
           other: "Recurring-route search started for %{count} activities."
@@ -1019,6 +1032,7 @@ en:
         segment_places_backfill_enqueued: Segment geocoding enqueued
         together_detection_backfill_enqueued: Detection of outings done together enqueued
         heart_rate_backfill_enqueued: Workout heart-rate computation enqueued
+        power_efforts_backfill_enqueued: Workout power computation enqueued
         route_suggestions_backfill_enqueued: Recurring-route search enqueued
         summaries_backfill_enqueued: Workout summaries enqueued
         photo_quota_changed: Photo storage quota changed
@@ -2837,6 +2851,10 @@ en:
         power: Average power
         partial: Partial
         empty: No splits for this workout.
+      power_efforts:
+        title: Power
+        duration: Duration
+        power: Power
       best_efforts:
         title: Best efforts
         distance: Distance
@@ -4890,6 +4908,12 @@ en:
         action: Compute my heart rate
         confirm_title: Compute your heart rate?
         confirm_body: "%{count} workout(s) will be read from their recorded points. Nothing is published."
+      power_efforts:
+        title: Power
+        description: "Best power over 5 s, 1 min, 5 min, 20 min and 60 min, computed from the stored points of the workouts that record power."
+        action: Compute my power
+        confirm_title: Compute your power?
+        confirm_body: "%{count} workout(s) will be read from their stored points. Nothing is published."
       route_suggestions:
         title: Recurring routes
         description: "Complete routes you have done at least three times and have not saved yet."
@@ -4916,6 +4940,8 @@ en:
         summaries_current: All your summaries are up to date.
         heart_rate: "Heart-rate computation started for %{count} workout(s)."
         heart_rate_current: Your heart rate is already computed.
+        power_efforts: "Power computation started for %{count} workout(s)."
+        power_efforts_current: Your power is already computed.
         route_suggestions: "Recurring-route search started for %{count} workout(s)."
         route_suggestions_current: No activity to compare.
     federation:
@@ -5004,6 +5030,8 @@ en:
     personal_place:
       second: "2nd best time: %{record}"
       third: "3rd best time: %{record}"
+      power_second: "2nd best power: %{record}"
+      power_third: "3rd best power: %{record}"
     personal_place_short:
       first: Record
       second: 2nd
@@ -5030,6 +5058,20 @@ en:
       ld: Longest duration
       ms: Max speed
       mc: Biggest climb
+    power:
+      title: Power
+      duration: Duration
+      s5: Power 5 s
+      min1: Power 1 min
+      min5: Power 5 min
+      min20: Power 20 min
+      min60: Power 60 min
+    power_durations:
+      s5: 5 s
+      min1: 1 min
+      min5: 5 min
+      min20: 20 min
+      min60: 60 min
     efforts:
       title: Best efforts
       distance: Distance

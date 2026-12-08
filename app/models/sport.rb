@@ -56,6 +56,8 @@ class Sport < ApplicationRecord
   has_many :records, dependent: :restrict_with_exception
   has_many :best_efforts, dependent: :restrict_with_exception
   has_many :effort_records, dependent: :restrict_with_exception
+  has_many :power_efforts, dependent: :restrict_with_exception
+  has_many :power_records, dependent: :restrict_with_exception
 
   scope :catalog_order, -> { order(:position) }
   scope :active, -> { where(active: true) }

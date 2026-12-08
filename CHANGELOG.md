@@ -12,6 +12,12 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Added
 
+- A power-duration curve and power records ([POWER.md](docs/dev/POWER.md)): a
+  recording of a sport that measures power now holds its best time-weighted mean
+  power over 5 s, 1 min, 5 min, 20 min and 60 min, shown in the analysis card's
+  « Meilleurs efforts » tab, on `/me/records` and on the hub. Records are
+  computed at import and re-analysis; run `bin/rails power_efforts:backfill`
+  (or `/admin/jobs`) once after the upgrade to fill the existing recordings.
 - A workout can be excluded from records ([BEST-EFFORTS.md](docs/dev/BEST-EFFORTS.md)
   §1.1): it keeps its analysis, its charts, its laps, its efforts and its
   totals, but holds no record, no standard-distance effort, no biggest climb,
@@ -21,6 +27,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- Rowing now records power (`rowing`, `rowing_virtual`); the two electric bike
+  sports no longer do, because a recorded figure may include the motor's
+  assistance ([POWER.md](docs/dev/POWER.md) §6.3). `db:seed` applies it.
 - A virtual ride holds no distance effort and no speed record
   ([POWER.md](docs/dev/POWER.md) §6.3): the platform's speed is a game output,
   so standard-distance best efforts and the average/maximum speed records

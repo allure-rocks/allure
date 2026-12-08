@@ -30,6 +30,7 @@ module Settings
     def weather = enqueue("weather")
     def loops = enqueue("loops")
     def heart_rate = enqueue("heart_rate")
+    def power_efforts = enqueue("power_efforts")
     def route_suggestions = enqueue("route_suggestions")
     def summaries = enqueue("summaries")
 

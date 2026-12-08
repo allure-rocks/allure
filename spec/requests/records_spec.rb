@@ -35,6 +35,19 @@ RSpec.describe "Records" do
     expect(response.body).not_to include("9.0 km", "9,0 km")
   end
 
+  it "shows the power-duration records beside the classic and distance tables" do
+    cycling = catalog_sport("cycling")
+    workout = create(:workout, user:, sport: cycling)
+    create(:power_record, workout:, user:, sport: cycling, duration_key: "min5",
+                          duration_seconds: 300, average_power: 260)
+    sign_in_as
+
+    get records_path
+
+    expect(response.body).to include(I18n.t("records.power.title"))
+    expect(response.body).to include(I18n.t("records.power_durations.min5"), "260 W", workout_path(workout))
+  end
+
   it "groups records by sport with values and set-on dates" do
     running = catalog_sport("running")
     workout = create(:workout, user:, sport: running, distance: 5000)

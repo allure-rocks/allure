@@ -5,6 +5,8 @@ module RecordsHelper
   def record_label(record)
     if record.is_a?(EffortRecord)
       t("records.distances.#{record.distance_key}")
+    elsif record.is_a?(PowerRecord)
+      t("records.power.#{record.duration_key}")
     else
       t("records.types.#{record.record_type.downcase}")
     end
@@ -13,6 +15,7 @@ module RecordsHelper
   # Formats a stored SI record value in the viewer's unit system.
   def format_record_value(record)
     return format_duration(record.duration_seconds) if record.is_a?(EffortRecord)
+    return format_power(record.average_power) if record.is_a?(PowerRecord)
 
     case record.record_type
     when "AP", "BP" then format_pace(record.value, sport: record.sport)

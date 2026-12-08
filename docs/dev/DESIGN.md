@@ -357,6 +357,7 @@ table above defines the concept; the notes there apply here too. A row's
 | split | Zwischenzeit | parcial | tussentijd | |
 | record | Rekord | récord | record | |
 | best effort | Bestzeit | mejor esfuerzo | beste prestatie | de « Bestleistung » |
+| best power (over a duration) | Bestleistung | mejor potencia | beste vermogen | « Puissance 5 min », « Leistung 5 min », « Potencia 5 min », « Vermogen 5 min » |
 | equipment | Ausrüstung | equipo | uitrusting | |
 | device | Gerät | dispositivo | apparaat | |
 | leaderboard category (Women / Men / Not specified) | Bestenlisten-Kategorie (Frauen / Männer / Keine Angabe) | categoría de clasificación (Mujeres / Hombres / Sin especificar) | klassementscategorie (Vrouwen / Mannen / Niet opgegeven) | « Geschlecht », « sexo », « geslacht » |
@@ -1628,7 +1629,7 @@ action groups.
 | Catalog | A course that belongs to an instance catalog ([CATALOGS.md](CATALOGS.md) §9): the catalog's name, `SegmentsHelper#catalog_badge`, `bg-azure-lt` + `ti-books`, the same responsive rule as the audience badge; `fit: :icon` on the workout's efforts table. It replaces « À moi » and the sharing state on such a row, and the page header shows it with the catalog's attribution where a member's course names its author |
 | Mine | The viewer's own item: « À moi » on a course of theirs in the Segments list, « Vous » on their own publication in the feed. `BadgesHelper#mine_badge`, `bg-primary-lt` + `ti-user-circle`, the same responsive rule as the audience badge (label from `md` up, icon and tooltip below) |
 | Together | An activity done with someone (§10.18): « Avec @X » on the participant's page, the source's header and card for its owner, the linked recording's header and card, and the credit row's header and card. One badge per workout: every confirmed participant and linked source joins it (« Avec Eva », « Avec Eva et Joan », « Avec Eva et 2 autres », the tooltip naming everyone). `BadgesHelper#together_badge`, `bg-primary-lt` + `ti-users`, a link to the source while it exists and the badge names that single source, never a link to a profile, `bg-secondary-lt` « Avec @X · activité source supprimée » once it is deleted; responsive on headers, icon-only on cards |
-| Personal place (record) | **The trophy, you against yourself** (`ti-trophy`, `MedalsHelper#personal_place_*`). Gold is the record (« Record : 10 km »); silver and bronze are the owner's second and third best time (« 2e meilleur temps : 10 km »), shown only on best efforts and on one's own segment efforts, never published. Three sizes, the same everywhere: the **pill** (`bg-secondary-lt`, `personal_place_badge`) holding the trophy and its short label (`Record`, `RP`, `2e`, `3e`) in badge rows — the header and card record pill is gold only and its tooltip names every record held, classic types and best-effort distances; the **bare trophy** (`personal_place_icon`) beside a label — secondary metrics, best-effort rows, climbs, own efforts, the hub's personal column; the **stamp** (`personal_place_stamp`) on a primary metric tile (§10.2). A list made only of records (`/me/records`, the hub's latest-records card) carries no trophy: every row already is one. The trophy never marks a section, a tab or an empty state in a place colour |
+| Personal place (record) | **The trophy, you against yourself** (`ti-trophy`, `MedalsHelper#personal_place_*`). Gold is the record (« Record : 10 km »); silver and bronze are the owner's second and third best time (« 2e meilleur temps : 10 km »), shown only on best efforts and on one's own segment efforts, never published. A power-duration row uses the same trophy with its own wording (« 2e meilleure puissance : 5 min »). Three sizes, the same everywhere: the **pill** (`bg-secondary-lt`, `personal_place_badge`) holding the trophy and its short label (`Record`, `RP`, `2e`, `3e`) in badge rows — the header and card record pill is gold only and its tooltip names every record held, classic types, best-effort distances and power durations; the **bare trophy** (`personal_place_icon`) beside a label — secondary metrics, best-effort rows, climbs, own efforts, the hub's personal column; the **stamp** (`personal_place_stamp`) on a primary metric tile (§10.2). A list made only of records (`/me/records`, the hub's latest-records card) carries no trophy: every row already is one. The trophy never marks a section, a tab or an empty state in a place colour |
 | Rank marker | **The laurel, you against others.** A leaderboard place renders its **numeral**; the top three lead with the laurel of their place (`ti-laurel-wreath-1/2/3`) in the place colour — there is no round disc. Every numeral speaks its rank (`Rang 4`), the top three also carry the `1re place` / `2e place` / `3e place` tooltip, so colour is never the only encoding. With a board size it reads `2 / 12`, the suffix rendered by `rank_medal`, on every surface (board, the segment index's « Mon RP » column, the hub, the workout's segment tab). A **podium stamp** (`rank_stamp`, the same laurel on its tier's disc) marks a top-three standing on a summary tile (§20.6) |
 | Personal place on a segment effort | The trophy pill of the personal place (`RP` gold, `2e` silver, `3e` bronze), then — only for `RP` and only when the board ranks the effort — the laurel rank with the board size beside it (trophy `RP`, then laurel `2 / 12`). The rank never tints the pill, the pill never takes a laurel |
 | Commute | `bg-secondary-lt` with `ti-briefcase` and the translated label; shown wherever the workout (or a publication that shares the flag) is presented |
@@ -4851,6 +4852,9 @@ lists it as a metric.
               Segments · Tours détectés · Montées · Descentes · Arrêts ·
               Efforts · Tours enregistrés · Intervalles · Météo ·
               Meilleurs efforts · Qualité des données (§15.5)
+              Meilleurs efforts opens on the power section when the workout
+              holds a curve (POWER.md §7.1), then the standard-distance
+              section; a power-led ride has only the power section
               Météo: the start, each whole hour and the finish (heure,
               conditions with a static icon, température, ressenti, vent,
               rafales, pluie);
@@ -5486,7 +5490,9 @@ directory.
 │   42,2 km · 12 avr. →    │   25:00 · 12 avr. →           │
 │ Durée la plus longue     │ 10 km                         │
 │   4:12:33 · 12 avr. →    │   52:10 · 3 mars →            │
-│ …                        │ …                             │
+│ …                        │ Puissance                     │
+│                          │ 5 min                         │
+│                          │   260 W · 12 avr. →           │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -5498,9 +5504,10 @@ the selected sport's height, so a short sport leaves no blank space under its
 rows; no autoplay or programmatic animation, and vertical page scrolling stays
 native. The selected pill follows a completed swipe, a polite status names the
 sport, and only the selected page is keyboard/screen-reader accessible. A page
-carries the sport heading, then its classic records and its best efforts side
-by side once the page is wide enough and stacked on a phone; a sport with no
-best efforts shows the classic table alone. A single sport has no selector or
+carries the sport heading, then its classic records, its best efforts and its
+power durations side by side once the page is wide enough and stacked on a
+phone; a sport with no best efforts or no power records shows only the tables
+it has (docs/dev/POWER.md §7.2). A single sport has no selector or
 swipe hint. Without JavaScript every page remains readable in sequence; Turbo
 teardown releases the resize observer and the pending scroll callback and
 restores that baseline before caching.

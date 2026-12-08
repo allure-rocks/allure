@@ -1845,6 +1845,50 @@ RSpec.describe "Workouts" do
       expect(response.body).to include(I18n.t("medals.personal_place.second", record: I18n.t("records.distances.km5")))
     end
 
+    it "renders the power curve with its trophy and hover range" do
+      cycling = catalog_sport("cycling")
+      workout = create(:workout, user:, sport: cycling)
+      create(:power_effort, workout:, user:, sport: cycling, duration_key: "min5", duration_seconds: 300,
+                            average_power: 260, started_at: workout.started_at,
+                            start_offset_meters: 0.0, end_offset_meters: 1_300.0)
+      create(:power_record, workout:, user:, sport: cycling, duration_key: "min5",
+                            duration_seconds: 300, average_power: 260)
+      sign_in_user
+
+      get workout_path(workout)
+
+      expect(response.body).to include(I18n.t("workouts.show.laps.tabs.best_efforts"))
+      expect(response.body).to include(I18n.t("records.power_durations.min5"), "260 W")
+      expect(response.body).to include(I18n.t("medals.record", record: I18n.t("records.power_durations.min5")))
+      expect(response.body).to include("data-analysis-range", "data-start-distance=\"0.0\"", "data-end-distance=\"1300.0\"")
+    end
+
+    it "renders a power-led ride without any distance effort" do
+      virtual = catalog_sport("cycling_virtual")
+      workout = create(:workout, user:, sport: virtual)
+      create(:power_effort, workout:, user:, sport: virtual, duration_key: "s5", duration_seconds: 5,
+                            average_power: 800, started_at: workout.started_at)
+      sign_in_user
+
+      get workout_path(workout)
+
+      expect(response.body).to include(%(id="workout-laps-tab-best_efforts"))
+      expect(response.body).to include(I18n.t("records.power_durations.s5"), "800 W")
+    end
+
+    it "carries the elapsed range when the workout records no distance" do
+      cycling = catalog_sport("cycling")
+      workout = create(:workout, user:, sport: cycling)
+      create(:power_effort, workout:, user:, sport: cycling, duration_key: "min1", duration_seconds: 60,
+                            average_power: 300, started_at: workout.started_at + 30,
+                            start_offset_meters: nil, end_offset_meters: nil)
+      sign_in_user
+
+      get workout_path(workout)
+
+      expect(response.body).to include("data-start-elapsed=\"30.0\"", "data-end-elapsed=\"90.0\"")
+    end
+
     it "hides the best-efforts tab when the workout has none" do
       sign_in_user
       workout = create(:workout, user:, sport:)

@@ -26,6 +26,9 @@ module Workouts
   # - `heart_rate`: recordings whose heart-rate histogram is missing or older
   #   than the current version (docs/dev/HEART-RATE.md), rebuilt inline from
   #   the stored points;
+  # - `power_efforts`: recordings of a sport that records power whose
+  #   power-duration curve is missing or older than the current version
+  #   (docs/dev/POWER.md), rebuilt inline from the stored points;
   # - `route_suggestions`: recordings the recurring-route detector has not
   #   examined yet (docs/dev/SEGMENTS.md); the account sweep walks them newest
   #   first, so this kind enqueues it once instead of dispatching per record.
@@ -37,7 +40,7 @@ module Workouts
   # current code and catalogue already define.
   class UserBackfillJob < ApplicationJob
     BATCH_SIZE = 25
-    KINDS = %w[rebuild route_images segment_images places elevation weather loops heart_rate route_suggestions summaries].freeze
+    KINDS = %w[rebuild route_images segment_images places elevation weather loops heart_rate power_efforts route_suggestions summaries].freeze
 
     queue_as :default
     limits_concurrency key: ->(user_id, kind, **) { "user-backfill-#{user_id}-#{kind}" }, duration: 30.minutes
@@ -57,6 +60,7 @@ module Workouts
         when "weather" then weather_scope(user)
         when "loops" then loop_scope(user)
         when "heart_rate" then HeartRates::BackfillJob.pending_scope.where(user_id: user.id)
+        when "power_efforts" then PowerEfforts::BackfillJob.pending_scope.where(workouts: { user_id: user.id })
         when "route_suggestions" then Segments::RouteSuggestionSweepJob.pending_scope.where(user_id: user.id)
         when "summaries" then BackfillSummariesJob.pending_scope.where(workouts: { user_id: user.id })
         else raise ArgumentError, "unknown user backfill kind: #{kind.inspect}"
@@ -163,6 +167,7 @@ module Workouts
       when "weather" then WeatherRefresh.new(workout: record).call
       when "loops" then Segments::MatchWorkoutJob.perform_later(record)
       when "heart_rate" then HeartRates::Rebuild.new(workout: record).call
+      when "power_efforts" then PowerEfforts::Rebuild.new(workout: record).call
       when "summaries" then SummaryRefresh.schedule(record)
       end
     end

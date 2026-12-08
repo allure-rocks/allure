@@ -13,13 +13,15 @@ class RecordsController < ApplicationController
   def index
     records = Record.where(user: current_user).includes(:sport, :workout).to_a
     effort_records = EffortRecord.where(user: current_user).includes(:sport, :workout).to_a
+    power_records = PowerRecord.where(user: current_user).includes(:sport, :workout).to_a
 
     @records_by_sport = records
       .select { |record| Record.visible_type?(record.record_type, record.sport) }
       .group_by(&:sport)
       .transform_values { |rows| rows.sort_by { |record| Record::TYPES.index(record.record_type) } }
     @effort_records_by_sport = effort_records.group_by(&:sport).transform_values { |rows| ordered_efforts(rows) }
-    @sports = (@records_by_sport.keys | @effort_records_by_sport.keys)
+    @power_records_by_sport = power_records.group_by(&:sport).transform_values { |rows| ordered_power_records(rows) }
+    @sports = (@records_by_sport.keys | @effort_records_by_sport.keys | @power_records_by_sport.keys)
       .sort_by { |sport| [ -practised_counts.fetch(sport.id, 0), sport.position ] }
     @selected_sport = @sports.find { |sport| sport.id.to_s == params[:sport_id].to_s } || @sports.first
   end
@@ -30,6 +32,12 @@ class RecordsController < ApplicationController
   # sport pills use (DESIGN.md §10.6).
   def practised_counts
     @practised_counts ||= current_user.workouts.group(:sport_id).count
+  end
+
+  # Power durations list in the frozen table order, not by performance.
+  def ordered_power_records(power_records)
+    order = Allure::Power::Efforts::DURATIONS.map(&:key)
+    power_records.sort_by { |record| order.index(record.duration_key) || order.length }
   end
 
   # Standard distances list in course order, not by performance.

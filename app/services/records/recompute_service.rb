@@ -2,11 +2,12 @@
 
 module Records
   # Recomputes the personal records for one (user, sport) scope: the seven
-  # workout-column records, the biggest detected climb (`MC`), and the
-  # standard-distance effort records. Winners are index-backed single-row
-  # reads; a re-run is a no-op. NULL never wins (a type with no candidate keeps
-  # no row); a genuine zero is a valid winner. Ties break on the earlier start,
-  # then the earlier row, so the outcome is deterministic.
+  # workout-column records, the biggest detected climb (`MC`), the
+  # standard-distance effort records and the power-duration records. Winners
+  # are index-backed single-row reads; a re-run is a no-op. NULL never wins (a
+  # type with no candidate keeps no row); a genuine zero is a valid winner.
+  # Ties break on the earlier start, then the earlier row, so the outcome is
+  # deterministic.
   class RecomputeService
     TYPES = {
       "AP" => { column: :average_pace, direction: :min },
@@ -45,6 +46,7 @@ module Records
         end
         recompute_max_climb
         recompute_effort_records
+        recompute_power_records
       end
     end
 
@@ -150,6 +152,39 @@ module Records
       scope = EffortRecord.where(user: @user, sport: @sport)
       scope = distance_keys.empty? ? scope : scope.where.not(distance_key: distance_keys)
       scope.delete_all
+    end
+
+    # A power record is the highest average power over one standard duration
+    # among the athlete's power efforts (docs/dev/POWER.md §6.2). A workout its
+    # owner excluded from records never holds one; a sport that does not record
+    # power keeps no row at all.
+    def recompute_power_records
+      return PowerRecord.where(user: @user, sport: @sport).delete_all unless @sport.records_power
+
+      Allure::Power::Efforts::DURATIONS.each { |duration| recompute_power_record(duration) }
+    end
+
+    def recompute_power_record(duration)
+      winner = @user.power_efforts
+        .where(sport: @sport, duration_key: duration.key)
+        .where(workout_id: Workout.records_eligible.select(:id))
+        .order(average_power: :desc, started_at: :asc, id: :asc)
+        .includes(:workout)
+        .first
+      if winner
+        record = PowerRecord.find_or_initialize_by(user: @user, sport: @sport, duration_key: duration.key)
+        record.assign_attributes(
+          workout: winner.workout,
+          workout_started_at: winner.workout.started_at,
+          duration_seconds: winner.duration_seconds,
+          average_power: winner.average_power
+        )
+        # No webhook yet: the `kind` discriminator ships with the API batch
+        # (docs/dev/POWER.md §10).
+        record.save!
+      else
+        PowerRecord.where(user: @user, sport: @sport, duration_key: duration.key).delete_all
+      end
     end
 
     def recompute_effort_record(distance_key)

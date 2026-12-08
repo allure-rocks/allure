@@ -111,6 +111,8 @@ class User < ApplicationRecord
   has_many :records, dependent: :destroy
   has_many :best_efforts, dependent: :destroy
   has_many :effort_records, dependent: :destroy
+  has_many :power_efforts, dependent: :destroy
+  has_many :power_records, dependent: :destroy
   has_many :equipments, dependent: :destroy
   has_many :publishing_profiles, dependent: :destroy, inverse_of: :user
   has_many :privacy_zones, dependent: :destroy, inverse_of: :user
