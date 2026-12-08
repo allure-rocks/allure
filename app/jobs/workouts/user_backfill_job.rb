@@ -151,11 +151,21 @@ module Workouts
         .to_a
 
       records.each { |record| dispatch(kind, record) }
+      recompute_power_records(user, records) if kind == "power_efforts"
 
       self.class.perform_later(user_id, kind, after_id: records.last.id) if records.length == BATCH_SIZE
     end
 
     private
+
+    # The curve alone leaves `/me/records` empty: the account sweep owns the
+    # record recompute the admin job and the rake task already do, once per
+    # touched sport, and a sweep announces nothing (docs/dev/POWER.md §11).
+    def recompute_power_records(user, workouts)
+      Sport.where(id: workouts.map(&:sport_id).uniq).find_each do |sport|
+        Records::RecomputeService.new(user:, sport:, announce: false).call
+      end
+    end
 
     def dispatch(kind, record)
       case kind

@@ -116,6 +116,28 @@ RSpec.describe Allure::Power::Efforts do
       expect(find([ segment(rows) ], durations: [ described_class::DURATIONS[0] ]).first.average_power).to eq(1_200)
     end
 
+    it "rejects an isolated burst opening the workout" do
+      # There is no reading before the first point: the last reading of the
+      # workout must not stand in for that missing neighbour.
+      rows = steady(60, 200)
+      rows[0] = [ 0, 1_500 ]
+      rows[-1] = [ 60, 1_500 ]
+      efforts = find([ segment(rows) ], durations: [ described_class::DURATIONS[0] ])
+
+      expect(efforts.first.average_power).to eq(200)
+    end
+
+    it "keeps the implausible readings of a later run at 0 W" do
+      # The flagged indexes are those of the whole workout; slicing the points
+      # into runs must not shift them onto another run's readings.
+      rows = steady(60, 100) + steady(60, 100, from: 100).map do |seconds, watts|
+        [ seconds, (119..120).cover?(seconds) ? 1_200 : watts ]
+      end
+      efforts = find([ segment(rows) ], durations: [ described_class::DURATIONS[0] ])
+
+      expect(efforts.first.average_power).to eq(100)
+    end
+
     it "stores no effort for an all-zero power stream" do
       expect(find([ segment(steady(120, 0)) ])).to be_empty
     end

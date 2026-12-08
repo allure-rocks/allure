@@ -98,9 +98,15 @@ power-duration chart, and notifications or emails for a new power record.
   the median of ±15 points) flags real sprints as well; that is a separate
   data-quality defect, out of scope here.
 
-Calibration on the local corpus (1 522 cycling and rowing FIT files, 2.46
-million readings): the rule flags 15 readings, and changes one 5 s best — an
-indoor trainer writing 47 kW. No real sprint was removed from a curve.
+Calibration on the local corpus (1 505 cycling and rowing FIT files, 4.0
+million points of which 2.45 million carry a reading): the rule flags **15
+readings in 6 files**, 11 at or above the ceiling and 4 in an isolated burst.
+The ceiling is what changes a curve there: without it, a faulty head unit
+would keep a 5 s best of 17 386 W instead of 388 W, and an indoor trainer
+would keep every duration from a 47 kW reading — 5 s 15 848 W instead of
+429 W, 60 min 296 W instead of 254 W. The burst rule changed no best on the
+corpus: its four readings never shaped one. No real sprint was removed from a
+curve.
 
 ### 3.2 Why both ends
 
@@ -128,9 +134,10 @@ Keys avoid the metre collision of the distance table (`m400` is 400 m):
 
 `Allure::Power::Efforts::DURATIONS` holds the frozen ordered table, each row
 carrying its key, seconds and `max_interval`; `VERSION = 1` stamps
-`workouts.power_efforts_version`. On the same corpus, the cap costs the 5 s
-effort of 2 files out of 394 smart recordings (points more than 2 s apart); no
-other duration loses one. A duration is a code change plus five locale
+`workouts.power_efforts_version`. On the same corpus, 1 184 files hold at least
+one interval over 2 s. The cap removes the 5 s effort of 3 files, lowers it in
+19 more and lowers the 1 min effort in 5; no other duration loses one, because
+a gap over 30 s already ends a run. A duration is a code change plus five locale
 labels plus a backfill run, exactly like a best-effort distance. The bare
 duration is `records.power_durations.<key>`; the qualified label used beside
 distances is `records.power.<key>` (« Puissance 5 min » / "Power 5 min").
@@ -436,7 +443,9 @@ keeps announcing, as today. The API contract ([API.md](API.md)) is updated.
   with the flash and confirm copy in five languages.
 - The account's own sweep is a `power_efforts` kind on `/settings/data`
   (`Workouts::UserBackfillJob::KINDS`, `pending_scope`, `dispatch`, counts and
-  locale labels); it rebuilds inline from the stored points.
+  locale labels); it rebuilds inline from the stored points and recomputes the
+  affected `(user, sport)` records once per batch with `announce: false`, so the
+  sweep leaves `/me/records` current, not only the workout pages.
 - `allure_power_efforts_rebuild_duration_seconds{phase,context}` is declared in
   `Metrics::Schema` and mapped in `Metrics::Catalog` (admin: nil), with the
   metrics contract ([METRICS.md](METRICS.md)) updated; the catalog guard spec fails

@@ -17,7 +17,8 @@ The developer contracts are published under `docs/dev/`; see
   power over 5 s, 1 min, 5 min, 20 min and 60 min, shown in the analysis card's
   « Meilleurs efforts » tab, on `/me/records` and on the hub. Records are
   computed at import and re-analysis; run `bin/rails power_efforts:backfill`
-  (or `/admin/jobs`) once after the upgrade to fill the existing recordings.
+  (or `/admin/jobs`, or the account's own sweep on `/settings/data`) once after
+  the upgrade to fill the existing recordings and their records.
 - A workout can be excluded from records ([BEST-EFFORTS.md](docs/dev/BEST-EFFORTS.md)
   §1.1): it keeps its analysis, its charts, its laps, its efforts and its
   totals, but holds no record, no standard-distance effort, no biggest climb,

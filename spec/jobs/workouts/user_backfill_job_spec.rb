@@ -78,6 +78,19 @@ RSpec.describe Workouts::UserBackfillJob do
     expect(Segments::MatchWorkoutJob).to have_been_enqueued.exactly(:once)
   end
 
+  it "recomputes the account's power records after rebuilding a curve" do
+    sport = catalog_sport("cycling")
+    workout = create(:workout, user:, sport:, power_efforts_version: 0)
+    create(:track_segment, workout:, distance: 2_000, geom: nil,
+                           points: (0..400).map { |second| { "t" => second, "d" => second * 5.0, "pw" => 240 } })
+
+    described_class.perform_now(user.id, "power_efforts")
+
+    expect(workout.power_efforts.count).to be_positive
+    expect(PowerRecord.find_by(user:, sport:, duration_key: "min5"))
+      .to have_attributes(workout:, average_power: 240)
+  end
+
   it "dispatches place assembly and geocoding repairs to their jobs" do
     assembly = create(:workout, user:)
     create(:workout_toponymy, workout: assembly, status: "ready")

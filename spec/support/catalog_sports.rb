@@ -112,7 +112,7 @@ module CatalogSports
       pace_speed_display: "speed",
       cadence_unit: "rpm",
       records_elevation: true,
-      records_power: true
+      records_power: false
     },
     "skiing_alpine" => {
       label: "Skiing (Alpine)",
@@ -131,7 +131,7 @@ module CatalogSports
       pace_basis_metres: 500,
       cadence_unit: nil,
       records_elevation: false,
-      records_power: false
+      records_power: true
     },
     # The duration-only indoor catch-all (docs/dev/NO-GPS.md), the Allure
     # equivalent of a bare FIT `fitness_equipment` session.

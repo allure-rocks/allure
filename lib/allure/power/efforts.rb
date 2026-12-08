@@ -99,10 +99,12 @@ module Allure
       # Indexes of the points whose power reading holds 0 W: at or above the
       # ceiling, or held by an isolated implausible burst (§3.1). Computed from
       # the points, never from the stored anomaly findings, which are merged
-      # and capped and would ignore a real sprint next to a spike.
+      # and capped and would ignore a real sprint next to a spike. The key is
+      # the point's own index in the whole workout, which survives the slicing
+      # into runs and sub-runs.
       def implausible_indexes(points)
         flagged = {}
-        points.each_with_index { |point, index| flagged[index] = true if point.power.to_i >= IMPLAUSIBLE_CEILING_WATTS }
+        points.each { |point| flagged[point.index] = true if point.power.to_i >= IMPLAUSIBLE_CEILING_WATTS }
 
         readings = points.each_index.select { |index| !points[index].power.nil? }
         position = 0
@@ -124,13 +126,16 @@ module Allure
 
       # Flags the burst `readings[first..last]` when it is at most
       # IMPLAUSIBLE_BURST_READINGS long and every existing neighbouring reading
-      # is at most IMPLAUSIBLE_BURST_RATIO smaller than its smallest one.
+      # is at most IMPLAUSIBLE_BURST_RATIO smaller than its smallest one. A
+      # burst opening the workout has no reading before it; `readings[-1]`
+      # would name the last one, not a missing neighbour.
       def flag_burst(flagged, points, readings, first, last)
         return if last < first || last - first + 1 > IMPLAUSIBLE_BURST_READINGS
 
         burst = readings[first..last]
         smallest = burst.map { |index| points[index].power.to_i }.min
-        neighbours = [ readings[first - 1], readings[last + 1] ].compact
+        before = first.zero? ? nil : readings[first - 1]
+        neighbours = [ before, readings[last + 1] ].compact
         return unless neighbours.all? { |index| points[index].power.to_i <= smallest.to_f / IMPLAUSIBLE_BURST_RATIO }
 
         burst.each { |index| flagged[index] = true }
@@ -138,15 +143,17 @@ module Allure
 
       # The best window of one duration inside one run, checking both anchored
       # passes: a start on a recorded point with the end interpolated, and an
-      # end on a recorded point with the start interpolated (§3.2).
+      # end on a recorded point with the start interpolated (§3.2). `flagged`
+      # is keyed by the point's index in the whole workout, never by its
+      # position in this run.
       def best_window(points, duration, flagged)
         return nil if points.length < 2
 
         times = points.map { |point| point.time.to_f }
         return nil if times.last - times.first < duration.seconds
 
-        powers = points.each_with_index.map do |point, index|
-          flagged[index] || point.power.nil? ? 0.0 : point.power.to_f
+        powers = points.map do |point|
+          flagged[point.index] || point.power.nil? ? 0.0 : point.power.to_f
         end
         energy = cumulative_energy(times, powers)
         offsets = distance_offsets(points)
