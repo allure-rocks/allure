@@ -405,9 +405,10 @@ export default class extends Controller {
   #focusArea() {
     // A heart-rate zone shades every stretch where it was ridden.
     const ranges = this.focusRange ? (this.focusRange.ranges ?? [ this.focusRange ]) : [];
+    const timeAxis = this.focusRange?.axis === "time";
     const data = ranges.flatMap(({ start, end }) => {
-      const x = start / this.distanceDivisor;
-      const x2 = end / this.distanceDivisor;
+      const x = timeAxis ? start : start / this.distanceDivisor;
+      const x2 = timeAxis ? end : end / this.distanceDivisor;
       return Number.isFinite(x) && Number.isFinite(x2) && x2 > x ? [[{ xAxis: x }, { xAxis: x2 }]] : [];
     });
     if (!data.length) return { data: [] };
@@ -584,9 +585,18 @@ export default class extends Controller {
   analysisHighlightChanged(event) {
     const start = Number(event.detail?.startDistance);
     const end = Number(event.detail?.endDistance);
-    const clear = event.detail?.clear || !Number.isFinite(start) || !Number.isFinite(end) || end <= start;
+    const startElapsed = Number(event.detail?.startElapsed);
+    const endElapsed = Number(event.detail?.endElapsed);
+    // A duration-only session has no distance row: its range arrives in
+    // seconds and is shaded on the time axis, in minutes (POWER.md §7.1).
+    const timeAxis = event.detail?.axis === "time" && Number.isFinite(startElapsed) && Number.isFinite(endElapsed) &&
+      endElapsed > startElapsed;
+    const clear = event.detail?.clear || (!timeAxis &&
+      (!Number.isFinite(start) || !Number.isFinite(end) || end <= start));
     const ranges = Array.isArray(event.detail?.ranges) ? event.detail.ranges : null;
-    this.focusRange = clear ? null : { start, end, ranges };
+    this.focusRange = clear
+      ? null
+      : timeAxis ? { start: startElapsed / 60, end: endElapsed / 60, axis: "time" } : { start, end, ranges };
     this.focusSource = clear ? null : (event.detail?.source ?? null);
     this.focusLabel = clear ? null : (event.detail?.label ?? null);
     this.#redrawAnnotations();

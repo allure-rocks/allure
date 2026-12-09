@@ -14,6 +14,7 @@ module MedalsHelper
   MEDAL_TIERS = { 1 => "gold", 2 => "silver", 3 => "bronze" }.freeze
   PLACE_KEYS = { "gold" => "medals.first", "silver" => "medals.second", "bronze" => "medals.third" }.freeze
   PERSONAL_PLACE_KEYS = { 1 => "medals.record", 2 => "medals.personal_place.second", 3 => "medals.personal_place.third" }.freeze
+  PERSONAL_PLACE_POWER_KEYS = { 2 => "medals.personal_place.power_second", 3 => "medals.personal_place.power_third" }.freeze
   PERSONAL_PLACE_SHORT_KEYS = {
     1 => "medals.personal_place_short.first",
     2 => "medals.personal_place_short.second",
@@ -53,16 +54,16 @@ module MedalsHelper
 
   # The complete sentence for a personal place: « Record : 10 km »,
   # « 2e meilleur temps : 10 km ». Nil outside the top three.
-  def personal_place_label(place, subject)
-    key = PERSONAL_PLACE_KEYS[place]
+  def personal_place_label(place, subject, family: :time)
+    key = family == :power && place > 1 ? PERSONAL_PLACE_POWER_KEYS[place] : PERSONAL_PLACE_KEYS[place]
     key && t(key, record: subject)
   end
 
   # A personal place beside the value it qualifies (a secondary metric, a
   # best-effort row, a climb, an own segment effort): the bare trophy in the
   # place's colour. Nil outside the top three.
-  def personal_place_icon(place, subject, extra_classes: nil)
-    tooltip = personal_place_label(place, subject)
+  def personal_place_icon(place, subject, extra_classes: nil, family: :time)
+    tooltip = personal_place_label(place, subject, family:)
     return nil unless tooltip
 
     tag.span(class: extra_classes, data: tooltip_data(tooltip)) do

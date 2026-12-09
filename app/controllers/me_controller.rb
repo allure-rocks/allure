@@ -323,20 +323,28 @@ class MeController < ApplicationController
     @unfiltered_buckets[granularity] ||= Stats::Aggregates.new(user: current_user).by_time(granularity:)
   end
 
-  # The most recently set records, classic types and best-effort distances
-  # together, newest workout first. Types the sport cannot express are hidden
-  # exactly as on /me/records.
+  # The most recently set records, classic types, best-effort distances and
+  # power durations together, newest workout first. Types the sport cannot
+  # express are hidden exactly as on /me/records. A workout holding several
+  # power records adds one line, for the longest duration it holds
+  # (docs/dev/POWER.md §7.3).
   def latest_records
     records = current_user.records
     efforts = current_user.effort_records
+    powers = current_user.power_records
     if @filter_sport
       records = records.where(sport_id: @filter_sport.id)
       efforts = efforts.where(sport_id: @filter_sport.id)
+      powers = powers.where(sport_id: @filter_sport.id)
     end
     records = records.includes(:sport, :workout).order(workout_started_at: :desc, id: :desc).to_a
       .select { |record| Record.visible_type?(record.record_type, record.sport) }
     efforts = efforts.includes(:sport, :workout).order(workout_started_at: :desc, id: :desc).limit(RECORD_LIMIT).to_a
-    (records.first(RECORD_LIMIT) + efforts).max_by(RECORD_LIMIT, &:workout_started_at)
+    powers = powers.includes(:sport, :workout).to_a
+      .group_by(&:workout_id)
+      .values
+      .map { |rows| rows.max_by(&:duration_seconds) }
+    (records.first(RECORD_LIMIT) + efforts + powers).max_by(RECORD_LIMIT, &:workout_started_at)
   end
 
   # The latest efforts on every local course the viewer ran; a rank is only
@@ -414,7 +422,7 @@ class MeController < ApplicationController
   def recent_workouts
     scope = current_user.workouts
     scope = scope.where(sport_id: @filter_sport.id) if @filter_sport
-    scope.includes(:sport, :active_publications, :scheduled_publications, :records, :effort_records,
+    scope.includes(:sport, :active_publications, :scheduled_publications, :records, :effort_records, :power_records,
                    :credited_by, :credited_from, participant_links: { workout: :user },
                    workout_participations: { participant_actor: :user },
                    route_image_attachment: :blob)

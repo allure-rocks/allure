@@ -1,0 +1,52 @@
+<%# The workout's power-duration curve (docs/dev/POWER.md §7.1): the best
+    time-weighted mean power over each standard duration. Owner-only, never
+    part of a publication or a federation payload. Each row carries the trophy
+    of its personal place among the athlete's own efforts over that duration
+    and previews its window on the elevation chart and the map while hovered,
+    focused, or pinned. On a duration-only session the row carries its elapsed
+    range, which the chart's time axis understands. Locals: `power_efforts`,
+    `power_places` (id => place), `workout`. %>
+<% power_efforts = local_assigns.fetch(:power_efforts, []) %>
+<% power_places = local_assigns.fetch(:power_places, {}) %>
+<% if power_efforts.any? %>
+  <h4 class="h6 px-3 pt-3 mb-1 text-secondary"><%= t("workouts.show.power_efforts.title") %></h4>
+  <div class="table-responsive allure-analysis-table">
+    <table class="table table-sm table-vcenter card-table allure-table-nums">
+      <caption class="visually-hidden"><%= t("workouts.show.power_efforts.title") %></caption>
+      <thead>
+        <tr>
+          <th scope="col"><%= t("workouts.show.power_efforts.duration") %></th>
+          <th scope="col" class="text-end"><%= t("workouts.show.power_efforts.power") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% power_efforts.each do |effort| %>
+          <% label = t("records.power_durations.#{effort.duration_key}") %>
+          <% range = power_effort_range(effort, workout, label) %>
+          <tr <%= tag.attributes(range) %>>
+            <td>
+              <%= label %>
+              <%= render "workouts/record_trophy", label:, place: power_places[effort.id], power: true if power_places[effort.id] %>
+            </td>
+            <td class="text-end"><strong><%= format_power(effort.average_power) %></strong></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <ul class="list-group list-group-flush allure-card-list allure-analysis-list">
+    <% power_efforts.each do |effort| %>
+      <% label = t("records.power_durations.#{effort.duration_key}") %>
+      <% range = power_effort_range(effort, workout, label) %>
+      <li class="list-group-item" <%= tag.attributes(range) %>>
+        <div class="d-flex justify-content-between align-items-baseline gap-3">
+          <span class="allure-card-title">
+            <%= label %>
+            <%= render "workouts/record_trophy", label:, place: power_places[effort.id], power: true if power_places[effort.id] %>
+          </span>
+          <strong class="allure-table-nums"><%= format_power(effort.average_power) %></strong>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

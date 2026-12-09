@@ -54,6 +54,8 @@ accept `AFTER_ID=` to resume after the last id they reported.
 | `segments:places` | `AFTER_ID` | Place names of courses (needs `GEOCODING_BASE_URL`). |
 | `best_efforts:backfill` | `AFTER_ID`, `SPORT` | Best efforts of every activity, or of one sport. |
 | `best_efforts:rebuild` | `WORKOUT` | Best efforts of one activity, at once. |
+| `power_efforts:backfill` | `AFTER_ID`, `SPORT` | Power-duration curve of every activity of a sport that measures power, or of one sport. |
+| `power_efforts:rebuild` | `WORKOUT` | Power-duration curve of one activity, at once. |
 | `laps:backfill` | `AFTER_ID` | Detected laps of every activity. |
 | `laps:rebuild` | `WORKOUT` | Detected laps of one activity, at once. |
 

@@ -60,6 +60,11 @@ class Workout < ApplicationRecord
   # recompute (workout_id nullify), mirroring `Record`.
   has_many :best_efforts, dependent: :destroy, inverse_of: :workout
   has_many :effort_records, dependent: :nullify, inverse_of: :workout
+  # Power-duration efforts (docs/dev/POWER.md), rebuilt on import and
+  # reanalysis; power records survive their source workout through a
+  # recompute (workout_id nullify), mirroring `EffortRecord`.
+  has_many :power_efforts, dependent: :destroy, inverse_of: :workout
+  has_many :power_records, dependent: :nullify, inverse_of: :workout
   has_many :records, dependent: :nullify, inverse_of: :workout
   has_many :laps,
            -> { order(:number) },

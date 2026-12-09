@@ -500,6 +500,15 @@ de:
         action: Herzfrequenz berechnen
         confirm_title: Herzfrequenz berechnen?
         confirm_body: "%{count} Aktivität(en) werden aus ihren gespeicherten Punkten gelesen, um die Zeit bei jeder Herzfrequenz zu berechnen. Nichts wird veröffentlicht."
+      power_efforts:
+        title: Leistung
+        outdated:
+          one: 1 Aktivität hat noch keine Leistungskurve.
+          other: "%{count} Aktivitäten haben noch keine Leistungskurve."
+        current: Alle Aktivitäten mit Leistungsmessung haben ihre Kurve.
+        action: Leistung berechnen
+        confirm_title: Leistung berechnen?
+        confirm_body: "%{count} Aktivität(en) werden aus ihren gespeicherten Punkten neu gelesen, um die beste Leistung über 5 s, 1 min, 5 min, 20 min und 60 min zu berechnen. Nichts wird veröffentlicht."
       route_suggestions:
         title: Regelmäßige Strecken
         outdated:
@@ -597,6 +606,10 @@ de:
           one: "Herzfrequenzberechnung für 1 Aktivität gestartet."
           other: "Herzfrequenzberechnung für %{count} Aktivitäten gestartet."
         heart_rate_backfill_current: Für alle Aktivitäten ist die Herzfrequenz bereits berechnet.
+        power_efforts_backfill_enqueued:
+          one: "Leistungsberechnung für 1 Aktivität gestartet."
+          other: "Leistungsberechnung für %{count} Aktivitäten gestartet."
+        power_efforts_backfill_current: Alle Aktivitäten mit Leistungsmessung haben bereits ihre Kurve.
         route_suggestions_backfill_enqueued:
           one: "Suche nach regelmäßigen Strecken für 1 Aktivität gestartet."
           other: "Suche nach regelmäßigen Strecken für %{count} Aktivitäten gestartet."
@@ -1055,6 +1068,7 @@ de:
         segment_places_backfill_enqueued: Geokodierung der Segmente eingeplant
         together_detection_backfill_enqueued: Erkennung gemeinsamer Touren eingeplant
         heart_rate_backfill_enqueued: Herzfrequenzberechnung der Aktivitäten eingeplant
+        power_efforts_backfill_enqueued: Leistungsberechnung der Aktivitäten gestartet
         route_suggestions_backfill_enqueued: Suche nach regelmäßigen Strecken eingeplant
         summaries_backfill_enqueued: Aktivitätszusammenfassungen gestartet
         photo_quota_changed: Fotospeicher-Kontingent geändert
@@ -2873,6 +2887,10 @@ de:
         power: Durchschnittsleistung
         partial: Teilstück
         empty: Keine Zwischenzeiten für diese Aktivität.
+      power_efforts:
+        title: Leistung
+        duration: Dauer
+        power: Leistung
       best_efforts:
         title: Bestzeiten
         distance: Distanz
@@ -4926,6 +4944,12 @@ de:
         action: Meine Herzfrequenz berechnen
         confirm_title: Deine Herzfrequenz berechnen?
         confirm_body: "%{count} Aktivität(en) werden aus ihren aufgezeichneten Punkten gelesen. Nichts wird veröffentlicht."
+      power_efforts:
+        title: Leistung
+        description: "Beste Leistung über 5 s, 1 min, 5 min, 20 min und 60 min, berechnet aus den gespeicherten Punkten der Aktivitäten, die Leistung messen."
+        action: Meine Leistung berechnen
+        confirm_title: Ihre Leistung berechnen?
+        confirm_body: "%{count} Aktivität(en) werden aus ihren gespeicherten Punkten neu gelesen. Nichts wird veröffentlicht."
       route_suggestions:
         title: Regelmäßige Strecken
         description: "Komplette Strecken, die du mindestens dreimal zurückgelegt hast und noch nicht gespeichert hast."
@@ -4952,6 +4976,8 @@ de:
         summaries_current: Alle deine Zusammenfassungen sind aktuell.
         heart_rate: "Herzfrequenzberechnung für %{count} Aktivität(en) gestartet."
         heart_rate_current: Deine Herzfrequenz ist bereits berechnet.
+        power_efforts: "Leistungsberechnung für %{count} Aktivität(en) gestartet."
+        power_efforts_current: Ihre Leistung ist bereits berechnet.
         route_suggestions: "Suche nach regelmäßigen Strecken für %{count} Aktivität(en) gestartet."
         route_suggestions_current: Keine Aktivität zu vergleichen.
     federation:
@@ -5040,6 +5066,8 @@ de:
     personal_place:
       second: "Zweitbeste Zeit: %{record}"
       third: "Drittbeste Zeit: %{record}"
+      power_second: "Zweitbeste Leistung: %{record}"
+      power_third: "Drittbeste Leistung: %{record}"
     personal_place_short:
       first: Rekord
       second: "2."
@@ -5066,6 +5094,20 @@ de:
       ld: Längste Dauer
       ms: Höchstgeschwindigkeit
       mc: Größter Anstieg
+    power:
+      title: Leistung
+      duration: Dauer
+      s5: Leistung 5 s
+      min1: Leistung 1 min
+      min5: Leistung 5 min
+      min20: Leistung 20 min
+      min60: Leistung 60 min
+    power_durations:
+      s5: 5 s
+      min1: 1 min
+      min5: 5 min
+      min20: 20 min
+      min60: 60 min
     efforts:
       title: Bestzeiten
       distance: Distanz

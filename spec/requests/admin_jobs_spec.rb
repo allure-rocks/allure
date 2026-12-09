@@ -667,6 +667,47 @@ RSpec.describe "Admin jobs" do
     end
   end
 
+  describe "power-effort backfill" do
+    let(:sport) { catalog_sport("cycling") }
+
+    before do
+      sign_in_as(operator)
+      ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+    end
+
+    it "enqueues the sweep and audits the count" do
+      create(:workout, user: member, sport:, power_efforts_version: 0)
+      create(:workout, user: member, sport:, power_efforts_version: Allure::Power::Efforts::VERSION)
+
+      get admin_jobs_path
+      expect(response.body).to include(I18n.t("admin.jobs.power_efforts.action"))
+
+      post admin_jobs_backfill_power_efforts_path
+
+      expect(response).to redirect_to(admin_jobs_path)
+      expect(PowerEfforts::BackfillJob).to have_been_enqueued
+      expect(AdminEvent.last).to have_attributes(action: "power_efforts_backfill_enqueued", user: operator)
+      expect(AdminEvent.last.metadata["count"]).to eq(1)
+    end
+
+    it "does nothing once every curve is current" do
+      create(:workout, user: member, sport:, power_efforts_version: Allure::Power::Efforts::VERSION)
+
+      post admin_jobs_backfill_power_efforts_path
+
+      expect(PowerEfforts::BackfillJob).not_to have_been_enqueued
+      expect(response).to redirect_to(admin_jobs_path)
+    end
+
+    it "refuses anyone but the operator" do
+      sign_in_as(member)
+
+      post admin_jobs_backfill_power_efforts_path
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe "route suggestion backfill" do
     before do
       sign_in_as(operator)

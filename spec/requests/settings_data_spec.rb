@@ -42,6 +42,19 @@ RSpec.describe "Settings data" do
       expect(response.headers["Cache-Control"]).to eq("no-store")
     end
 
+    it "counts and enqueues the power-effort curve" do
+      sport = catalog_sport("cycling")
+      create(:workout, user:, sport:, power_efforts_version: 0)
+
+      get settings_data_path
+      expect(response.body).to include(I18n.t("settings.data.power_efforts.action"))
+
+      post settings_data_power_efforts_path
+
+      expect(response).to redirect_to(settings_data_path)
+      expect(Workouts::UserBackfillJob).to have_been_enqueued.with(user.id, "power_efforts")
+    end
+
     it "enqueues a rebuild for the account" do
       with_original_file(create(:workout, user:, import_detection_version: 0))
 

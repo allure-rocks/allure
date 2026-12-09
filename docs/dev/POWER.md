@@ -98,6 +98,16 @@ power-duration chart, and notifications or emails for a new power record.
   the median of ±15 points) flags real sprints as well; that is a separate
   data-quality defect, out of scope here.
 
+Calibration on the local corpus (1 505 cycling and rowing FIT files, 4.0
+million points of which 2.45 million carry a reading): the rule flags **15
+readings in 6 files**, 11 at or above the ceiling and 4 in an isolated burst.
+The ceiling is what changes a curve there: without it, a faulty head unit
+would keep a 5 s best of 17 386 W instead of 388 W, and an indoor trainer
+would keep every duration from a 47 kW reading — 5 s 15 848 W instead of
+429 W, 60 min 296 W instead of 254 W. The burst rule changed no best on the
+corpus: its four readings never shaped one. No real sprint was removed from a
+curve.
+
 ### 3.2 Why both ends
 
 100 W at 0 s, 200 W at 3 s, 0 W at 6 s, run to 20 s, `D = 5 s`:
@@ -124,7 +134,10 @@ Keys avoid the metre collision of the distance table (`m400` is 400 m):
 
 `Allure::Power::Efforts::DURATIONS` holds the frozen ordered table, each row
 carrying its key, seconds and `max_interval`; `VERSION = 1` stamps
-`workouts.power_efforts_version`. A duration is a code change plus five locale
+`workouts.power_efforts_version`. On the same corpus, 1 184 files hold at least
+one interval over 2 s. The cap removes the 5 s effort of 3 files, lowers it in
+19 more and lowers the 1 min effort in 5; no other duration loses one, because
+a gap over 30 s already ends a run. A duration is a code change plus five locale
 labels plus a backfill run, exactly like a best-effort distance. The bare
 duration is `records.power_durations.<key>`; the qualified label used beside
 distances is `records.power.<key>` (« Puissance 5 min » / "Power 5 min").
@@ -252,6 +265,12 @@ For a power-led sport (`Sport#power_led?`, `cycling_virtual` today):
 `running_virtual` is untouched: a treadmill sets the distance, not a game
 engine. Rowing keeps its distance efforts and gains the power curve; it gets no
 power intervals because `Allure::Laps::Profiles` has no `swim` power profile.
+
+The seed gives `records_power: true` to `rowing` and `rowing_virtual`, and
+`false` to `cycling_electric` and `mountain_biking_electric`: depending on the
+sensor, an e-bike's recorded power may include the motor's assistance, and the
+two records would then compare incomparable efforts. A deployment re-runs
+`db:seed`, so an existing instance receives the change without a migration.
 
 ### 6.4 Credit rows and manual entries
 
@@ -424,7 +443,9 @@ keeps announcing, as today. The API contract ([API.md](API.md)) is updated.
   with the flash and confirm copy in five languages.
 - The account's own sweep is a `power_efforts` kind on `/settings/data`
   (`Workouts::UserBackfillJob::KINDS`, `pending_scope`, `dispatch`, counts and
-  locale labels); it rebuilds inline from the stored points.
+  locale labels); it rebuilds inline from the stored points and recomputes the
+  affected `(user, sport)` records once per batch with `announce: false`, so the
+  sweep leaves `/me/records` current, not only the workout pages.
 - `allure_power_efforts_rebuild_duration_seconds{phase,context}` is declared in
   `Metrics::Schema` and mapped in `Metrics::Catalog` (admin: nil), with the
   metrics contract ([METRICS.md](METRICS.md)) updated; the catalog guard spec fails
@@ -481,3 +502,22 @@ keeps announcing, as today. The API contract ([API.md](API.md)) is updated.
 - A "best average power of the workout" or "max power" record.
 - The existing display-only `AP`/`BP` rows of a speed sport on the REST and
   webhook paths; this contract only removes `AS`/`MS` for a power-led sport.
+
+## 14. Delivery status
+
+Batch A ships the pure library, the two tables, the import and re-analysis
+rebuild, the records and personal places, the backfill job and its rake tasks,
+the `/admin/jobs` and `/settings/data` sweeps, the workout tab, the owner badge
+labels, `/me/records` and the hub line.
+
+Still to ship, in the order of the contract:
+
+- **Batch C** — the REST API (`/records`, `/workouts/{id}/power_efforts`), the
+  MCP tools, the export, the `kind` discriminator of `record.achieved` (§10) and
+  the shared-profile projection (§7.6).
+- **Batch D** — the `record_durations` publication marker and its federation
+  tag (§8).
+
+Until §10 ships, a power record change emits **no** `record.achieved` webhook;
+`Records::RecomputeService` announces the classic and distance variants as
+before.

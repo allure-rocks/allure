@@ -143,6 +143,7 @@ module Metrics
     # Declared by Metrics::Schema; technical timings with no console panel.
     HISTOGRAMS = [
       Entry.new(family: "allure_best_efforts_rebuild_duration_seconds", kind: :histogram, admin: nil),
+      Entry.new(family: "allure_power_efforts_rebuild_duration_seconds", kind: :histogram, admin: nil),
       Entry.new(family: "allure_ai_request_duration_seconds", kind: :histogram, admin: nil)
     ].freeze
 

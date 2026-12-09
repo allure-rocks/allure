@@ -44,6 +44,12 @@ module Workouts
         anomalies: metrics.anomalies
       )
       heart_rate = HeartRates::Rebuild.compute(segments: metrics.segments)
+      power_efforts = PowerEfforts::Rebuild.compute(
+        sport: @workout.sport,
+        segments: metrics.segments,
+        workout_started_at: metrics.started_at,
+        context: "reanalysis"
+      )
 
       places_stale = false
       Workout.transaction do
@@ -57,6 +63,7 @@ module Workouts
           replace_laps(track.laps)
           BestEfforts::Rebuild.new(workout: @workout, context: "reanalysis").persist(efforts)
           HeartRates::Rebuild.new(workout: @workout).persist(heart_rate)
+          PowerEfforts::Rebuild.new(workout: @workout, context: "reanalysis").persist(power_efforts)
         end
       end
 

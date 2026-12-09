@@ -40,6 +40,7 @@
       <% @sports.each do |sport| %>
         <% records = @records_by_sport[sport] || [] %>
         <% efforts = @effort_records_by_sport[sport] || [] %>
+        <% powers = @power_records_by_sport[sport] || [] %>
         <section class="paged-panels__panel" id="records-<%= sport.slug %>"
                  aria-labelledby="records-name-<%= sport.slug %>" data-paged-panels-target="panel">
           <h2 class="h4 px-3 pt-3 mb-2" id="records-name-<%= sport.slug %>">
@@ -95,6 +96,37 @@
                       <tr>
                         <td><%= distance_label %></td>
                         <td class="text-end text-nowrap"><strong><%= format_duration(record.duration_seconds) %></strong></td>
+                        <td class="text-end text-nowrap">
+                          <% if record.workout %>
+                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout) %>
+                          <% else %>
+                            <%= l(record.workout_started_at.to_date) %>
+                          <% end %>
+                        </td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </section>
+            <% end %>
+            <% if powers.any? %>
+              <section class="records-panel__table" aria-labelledby="records-power-<%= sport.slug %>">
+                <h3 class="h5 px-3 mb-1 text-secondary" id="records-power-<%= sport.slug %>"><%= t("records.power.title") %></h3>
+                <table class="table table-sm table-vcenter card-table allure-table-nums mb-0">
+                  <caption class="visually-hidden"><%= sport_display_name(sport) %> — <%= t("records.power.title") %></caption>
+                  <thead>
+                    <tr>
+                      <th scope="col"><%= t("records.power.duration") %></th>
+                      <th scope="col" class="text-end"><%= t("records.index.value") %></th>
+                      <th scope="col" class="text-end"><%= t("records.index.set_on") %></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% powers.each do |record| %>
+                      <% duration_label = t("records.power_durations.#{record.duration_key}") %>
+                      <tr>
+                        <td><%= duration_label %></td>
+                        <td class="text-end text-nowrap"><strong><%= format_power(record.average_power) %></strong></td>
                         <td class="text-end text-nowrap">
                           <% if record.workout %>
                             <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout) %>

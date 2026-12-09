@@ -336,18 +336,27 @@ export default class extends Controller {
     const row = preview ? null : (this.activeRow ?? this.pinnedRow);
     const start = preview ? Number(preview.startDistance) : row ? Number(row.dataset.startDistance) : null;
     const end = preview ? Number(preview.endDistance) : row ? Number(row.dataset.endDistance) : null;
+    // A duration-only session has no distance: its row carries the elapsed
+    // range instead, and the chart's time axis shades it (POWER.md §7.1).
+    const startElapsed = preview ? null : row ? Number(row.dataset.startElapsed) : null;
+    const endElapsed = preview ? null : row ? Number(row.dataset.endElapsed) : null;
     const source = preview ? (preview.source ?? null) : (row?.dataset?.analysisSource || null);
     const label = preview ? (preview.label ?? null) : (row?.dataset?.analysisLabel || null);
     // A heart-rate zone is ridden in many places: its row carries every
     // stretch, which the profile and the map shade together.
     const ranges = preview ? null : this.#ranges(row);
-    const key = start !== null && end !== null && Number.isFinite(start) && Number.isFinite(end)
+    const distanceRange = start !== null && end !== null && Number.isFinite(start) && Number.isFinite(end);
+    const elapsedRange = startElapsed !== null && endElapsed !== null &&
+      Number.isFinite(startElapsed) && Number.isFinite(endElapsed);
+    const key = distanceRange
       ? `${start}-${end}-${source}-${label}`
-      : null;
+      : elapsedRange ? `t${startElapsed}-${endElapsed}-${source}-${label}` : null;
     if (key === this.publishedKey) return;
 
     this.publishedKey = key;
-    const detail = { startDistance: start, endDistance: end, source, label };
+    const detail = distanceRange
+      ? { startDistance: start, endDistance: end, source, label }
+      : elapsedRange ? { startElapsed, endElapsed, axis: "time", source, label } : { clear: true };
     if (ranges) detail.ranges = ranges;
     window.dispatchEvent(new CustomEvent(ANALYSIS_HIGHLIGHT, { detail: key ? detail : { clear: true } }));
   }

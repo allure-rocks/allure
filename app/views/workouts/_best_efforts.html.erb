@@ -4,8 +4,13 @@
     (the badge in the header names the same set), silver and bronze for the
     second and third best time (DESIGN.md §10.4) — and previews its window on
     the elevation chart and the map while hovered, focused, or pinned.
-    `places` maps a best-effort id to its place. %>
+    `places` maps a best-effort id to its place. The power curve renders first,
+    in the same tab (docs/dev/POWER.md §7.1): a power-led sport has only that
+    section. %>
 <% places = local_assigns.fetch(:places, {}) %>
+<%= render "workouts/power_efforts", power_efforts: local_assigns.fetch(:power_efforts, []),
+                                     power_places: local_assigns.fetch(:power_places, {}),
+                                     workout: local_assigns.fetch(:workout) %>
 <% if best_efforts.any? %>
   <div class="table-responsive allure-analysis-table">
     <table class="table table-sm table-vcenter card-table allure-table-nums">

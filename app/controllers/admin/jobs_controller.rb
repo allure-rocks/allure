@@ -23,6 +23,7 @@ module Admin
         @segment_places_backfill_count = segment_places_backfill_count
         @together_detection_backfill_count = Together::BackfillDetectionJob.pending_scope.count
         @heart_rate_backfill_count = HeartRates::BackfillJob.pending_scope.count
+        @power_efforts_backfill_count = PowerEfforts::BackfillJob.pending_scope.count
         @route_suggestions_backfill_count = Segments::RouteSuggestionSweepJob.pending_scope.count
         @summaries_backfill_count = Workouts::BackfillSummariesJob.pending_scope.count
         return
@@ -286,6 +287,19 @@ module Admin
         redirect_to admin_jobs_path, notice: t("admin.jobs.flash.heart_rate_backfill_enqueued", count:)
       else
         redirect_to admin_jobs_path, notice: t("admin.jobs.flash.heart_rate_backfill_current")
+      end
+    end
+
+    # Computes the power-duration curve of every recording the current version
+    # has not seen, from the stored points (docs/dev/POWER.md §11).
+    def backfill_power_efforts
+      count = PowerEfforts::BackfillJob.pending_scope.count
+      if count.positive?
+        PowerEfforts::BackfillJob.perform_later
+        audit(:power_efforts_backfill_enqueued, count:)
+        redirect_to admin_jobs_path, notice: t("admin.jobs.flash.power_efforts_backfill_enqueued", count:)
+      else
+        redirect_to admin_jobs_path, notice: t("admin.jobs.flash.power_efforts_backfill_current")
       end
     end
 

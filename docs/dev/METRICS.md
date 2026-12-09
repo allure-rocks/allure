@@ -210,6 +210,7 @@ labels are closed vocabularies like every other family here.
 | Metric | Type | Labels | Meaning |
 |---|---|---|---|
 | `allure_best_efforts_rebuild_duration_seconds` | histogram | `phase`, `context` | duration of one `BestEfforts::Rebuild` phase |
+| `allure_power_efforts_rebuild_duration_seconds` | histogram | `phase`, `context` | duration of one `PowerEfforts::Rebuild` phase |
 
 - `phase` is `compute` (pure Ruby over the track points, run before the
   caller's transaction) or `persist` (the row replacement inside it);
@@ -372,7 +373,8 @@ so a new gauge cannot land without deciding what it corresponds to.
   identifying; the console remains the place to read them.
 - **Not shown in the console**: HTTP request metrics (`rails_*`), Ruby
   process/GC (`allure_process_*`, `allure_gc_*`), the best-efforts rebuild
-  histogram (`allure_best_efforts_rebuild_duration_seconds`), the outbox split
+  histograms (`allure_best_efforts_rebuild_duration_seconds`,
+  `allure_power_efforts_rebuild_duration_seconds`), the outbox split
   by activity type, and active-user windows of 24 h/30 d. They are technical or
   detailed views with no panel counterpart.
 - **Unknown queues** are displayed as-is by the jobs panel but folded into

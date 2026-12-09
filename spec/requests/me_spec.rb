@@ -619,6 +619,22 @@ RSpec.describe "Me hub" do
       expect(card.text).not_to include(I18n.t("records.types.as"))
     end
 
+    it "lists one power line per workout, for the longest duration it holds" do
+      create(:workout, user:, sport: cycling, started_at: 5.days.ago)
+      workout = create(:workout, user:, sport: cycling, started_at: 1.day.ago)
+      create(:power_record, workout:, user:, sport: cycling, duration_key: "min5",
+                            duration_seconds: 300, average_power: 260)
+      create(:power_record, workout:, user:, sport: cycling, duration_key: "min1",
+                            duration_seconds: 60, average_power: 400)
+      sign_in_as(user)
+
+      get me_path
+
+      card = Nokogiri::HTML(response.body).css(".card").find { |node| node.text.include?("Derniers records") }
+      expect(card.text).to include(I18n.t("records.power.min5"), "260 W")
+      expect(card.text).not_to include(I18n.t("records.power.min1"))
+    end
+
     it "opens the records page on the sport the hub is filtered to" do
       create(:workout, user:, sport: running)
       sign_in_as(user)

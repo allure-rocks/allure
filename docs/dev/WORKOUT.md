@@ -243,7 +243,7 @@ threshold. Model validations mirror the checks but do not replace them.
 | Physiological | `average_heart_rate:integer`, `max_heart_rate:integer`, `average_cadence:integer`, `max_cadence:integer`, `average_power:integer`, `max_power:integer`, `calories:integer` |
 | Geo | `start_point:geography(Point,4326)`, `bounds:float[]`, `places:jsonb` |
 | Import | `source:string`, `source_digest:string`, `import_format:string`, `points_count:integer`, `import_connection_id`, `external_id` |
-| Derived markers | `analysis_version`, `import_detection_version`, `route_image_version`, `heart_rate_version`, `loop_reuse_version`, `route_suggestion_version`, `together_detection_version`, `data_anomalies:jsonb`, `contested_metrics:string[]` |
+| Derived markers | `analysis_version`, `import_detection_version`, `route_image_version`, `heart_rate_version`, `power_efforts_version`, `loop_reuse_version`, `route_suggestion_version`, `together_detection_version`, `data_anomalies:jsonb`, `contested_metrics:string[]` |
 | Publication-adjacent | `comments_closed_at:datetime`, `weather_start:jsonb`, `weather_end:jsonb` |
 | Records policy | `records_excluded:boolean` (default `false`) |
 | Audit | Rails timestamps |

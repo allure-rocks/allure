@@ -322,6 +322,27 @@
 
 <div class="card mt-3">
   <div class="card-header">
+    <h2 class="card-title"><%= t("admin.jobs.power_efforts.title") %></h2>
+  </div>
+  <div class="card-body">
+    <% if @power_efforts_backfill_count.positive? %>
+      <p class="mb-3"><%= t("admin.jobs.power_efforts.outdated", count: @power_efforts_backfill_count) %></p>
+      <%= button_to t("admin.jobs.power_efforts.action"), admin_jobs_backfill_power_efforts_path,
+            class: "btn btn-outline-primary",
+            form: { data: {
+              turbo_frame: "_top",
+              confirm_title: t("admin.jobs.power_efforts.confirm_title"),
+              confirm_body: t("admin.jobs.power_efforts.confirm_body", count: @power_efforts_backfill_count),
+              confirm_verb: t("admin.jobs.power_efforts.action")
+            } } %>
+    <% else %>
+      <p class="mb-0 text-secondary"><%= t("admin.jobs.power_efforts.current") %></p>
+    <% end %>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-header">
     <h2 class="card-title"><%= t("admin.jobs.heart_rate.title") %></h2>
   </div>
   <div class="card-body">

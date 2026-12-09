@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -106,7 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
     t.index ["action"], name: "index_admin_events_on_action"
     t.index ["subject_type", "subject_id"], name: "index_admin_events_on_subject_type_and_subject_id"
     t.index ["user_id"], name: "index_admin_events_on_user_id"
-    t.check_constraint "action::text = ANY (ARRAY['domain_blocked'::character varying, 'domain_unblocked'::character varying, 'actor_blocked'::character varying, 'actor_unblocked'::character varying, 'peer_policy_set'::character varying, 'peer_policy_removed'::character varying, 'media_retried'::character varying, 'job_retried'::character varying, 'job_discarded'::character varying, 'jobs_retried'::character varying, 'jobs_discarded'::character varying, 'queue_paused'::character varying, 'queue_resumed'::character varying, 'analysis_backfill_enqueued'::character varying, 'elevation_backfill_enqueued'::character varying, 'places_backfill_enqueued'::character varying, 'toponymy_backfill_enqueued'::character varying, 'import_redetection_enqueued'::character varying, 'workouts_rebuild_enqueued'::character varying, 'route_images_backfill_enqueued'::character varying, 'segment_route_images_backfill_enqueued'::character varying, 'loop_reuse_backfill_enqueued'::character varying, 'elevation_profiles_backfill_enqueued'::character varying, 'publication_withdrawn'::character varying, 'publication_schedule_cancelled'::character varying, 'account_suspended'::character varying, 'account_reinstated'::character varying, 'invitation_created'::character varying, 'invitation_revoked'::character varying, 'second_factor_reset'::character varying, 'password_setup_sent'::character varying, 'import_connection_revoked'::character varying, 'api_token_revoked'::character varying, 'webhook_endpoint_disabled'::character varying, 'segment_places_backfill_enqueued'::character varying, 'together_detection_backfill_enqueued'::character varying, 'account_deletion_scheduled'::character varying, 'account_deletion_cancelled'::character varying, 'account_deleted'::character varying, 'weather_backfill_enqueued'::character varying, 'segment_terrain_elevation_backfill_enqueued'::character varying, 'heart_rate_backfill_enqueued'::character varying, 'photo_quota_changed'::character varying, 'funding_granted'::character varying, 'funding_revoked'::character varying, 'funding_attached'::character varying, 'route_suggestions_backfill_enqueued'::character varying, 'summaries_backfill_enqueued'::character varying, 'catalog_created'::character varying, 'catalog_updated'::character varying, 'catalog_enabled'::character varying, 'catalog_disabled'::character varying, 'catalog_deleted'::character varying, 'catalog_imported'::character varying, 'catalog_course_updated'::character varying, 'catalog_course_removed'::character varying]::text[])", name: "admin_events_action"
+    t.check_constraint "action::text = ANY (ARRAY['domain_blocked'::character varying, 'domain_unblocked'::character varying, 'actor_blocked'::character varying, 'actor_unblocked'::character varying, 'peer_policy_set'::character varying, 'peer_policy_removed'::character varying, 'media_retried'::character varying, 'job_retried'::character varying, 'job_discarded'::character varying, 'jobs_retried'::character varying, 'jobs_discarded'::character varying, 'queue_paused'::character varying, 'queue_resumed'::character varying, 'analysis_backfill_enqueued'::character varying, 'elevation_backfill_enqueued'::character varying, 'places_backfill_enqueued'::character varying, 'toponymy_backfill_enqueued'::character varying, 'import_redetection_enqueued'::character varying, 'workouts_rebuild_enqueued'::character varying, 'route_images_backfill_enqueued'::character varying, 'segment_route_images_backfill_enqueued'::character varying, 'loop_reuse_backfill_enqueued'::character varying, 'elevation_profiles_backfill_enqueued'::character varying, 'publication_withdrawn'::character varying, 'publication_schedule_cancelled'::character varying, 'account_suspended'::character varying, 'account_reinstated'::character varying, 'invitation_created'::character varying, 'invitation_revoked'::character varying, 'second_factor_reset'::character varying, 'password_setup_sent'::character varying, 'import_connection_revoked'::character varying, 'api_token_revoked'::character varying, 'webhook_endpoint_disabled'::character varying, 'segment_places_backfill_enqueued'::character varying, 'together_detection_backfill_enqueued'::character varying, 'account_deletion_scheduled'::character varying, 'account_deletion_cancelled'::character varying, 'account_deleted'::character varying, 'weather_backfill_enqueued'::character varying, 'segment_terrain_elevation_backfill_enqueued'::character varying, 'heart_rate_backfill_enqueued'::character varying, 'route_suggestions_backfill_enqueued'::character varying, 'summaries_backfill_enqueued'::character varying, 'photo_quota_changed'::character varying, 'funding_granted'::character varying, 'funding_revoked'::character varying, 'funding_attached'::character varying, 'catalog_created'::character varying, 'catalog_updated'::character varying, 'catalog_enabled'::character varying, 'catalog_disabled'::character varying, 'catalog_deleted'::character varying, 'catalog_imported'::character varying, 'catalog_course_updated'::character varying, 'catalog_course_removed'::character varying, 'power_efforts_backfill_enqueued'::character varying]::text[])", name: "admin_events_action"
     t.check_constraint "jsonb_typeof(metadata) = 'object'::text", name: "admin_events_metadata_object"
   end
 
@@ -655,6 +655,45 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
     t.index ["actor_id"], name: "index_people_suggestion_dismissals_on_actor_id"
     t.index ["user_id", "actor_id"], name: "index_people_suggestion_dismissals_on_user_id_and_actor_id", unique: true
     t.index ["user_id"], name: "index_people_suggestion_dismissals_on_user_id"
+  end
+
+  create_table "power_efforts", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "sport_id", null: false
+    t.bigint "workout_id", null: false
+    t.string "duration_key", null: false
+    t.integer "duration_seconds", null: false
+    t.integer "average_power", null: false
+    t.datetime "started_at", null: false
+    t.decimal "start_offset_meters", precision: 14, scale: 3
+    t.decimal "end_offset_meters", precision: 14, scale: 3
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sport_id"], name: "index_power_efforts_on_sport_id"
+    t.index ["user_id", "sport_id", "duration_key", "average_power"], name: "index_power_efforts_on_user_sport_duration_power"
+    t.index ["user_id"], name: "index_power_efforts_on_user_id"
+    t.index ["workout_id", "duration_key"], name: "index_power_efforts_on_workout_id_and_duration_key", unique: true
+    t.index ["workout_id"], name: "index_power_efforts_on_workout_id"
+    t.check_constraint "(start_offset_meters IS NULL OR start_offset_meters >= 0::numeric) AND (end_offset_meters IS NULL OR end_offset_meters >= 0::numeric)", name: "power_efforts_offsets"
+    t.check_constraint "duration_seconds > 0 AND average_power > 0", name: "power_efforts_positive_metrics"
+    t.check_constraint "start_offset_meters IS NULL OR end_offset_meters IS NULL OR end_offset_meters >= start_offset_meters", name: "power_efforts_end_offset"
+  end
+
+  create_table "power_records", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "sport_id", null: false
+    t.bigint "workout_id"
+    t.string "duration_key", null: false
+    t.integer "duration_seconds", null: false
+    t.integer "average_power", null: false
+    t.datetime "workout_started_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["sport_id"], name: "index_power_records_on_sport_id"
+    t.index ["user_id", "sport_id", "duration_key"], name: "index_power_records_on_user_sport_duration", unique: true
+    t.index ["user_id"], name: "index_power_records_on_user_id"
+    t.index ["workout_id"], name: "index_power_records_on_workout_id"
+    t.check_constraint "duration_seconds > 0 AND average_power > 0", name: "power_records_positive_metrics"
   end
 
   create_table "privacy_zones", force: :cascade do |t|
@@ -1918,6 +1957,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
     t.integer "route_suggestion_version", default: 0, null: false
     t.string "title_source", default: "owner", null: false
     t.boolean "records_excluded", default: false, null: false
+    t.integer "power_efforts_version", default: 0, null: false
     t.index ["analysis_version", "id"], name: "index_workouts_on_analysis_version_and_id"
     t.index ["credited_by_actor_id"], name: "index_workouts_on_credited_by_actor_id"
     t.index ["credited_from_workout_id", "user_id"], name: "index_workouts_on_live_credit", unique: true, where: "(credited_from_workout_id IS NOT NULL)"
@@ -2023,6 +2063,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
   add_foreign_key "notifications", "users", on_delete: :cascade
   add_foreign_key "people_suggestion_dismissals", "actors", on_delete: :cascade
   add_foreign_key "people_suggestion_dismissals", "users", on_delete: :cascade
+  add_foreign_key "power_efforts", "sports"
+  add_foreign_key "power_efforts", "users", on_delete: :cascade
+  add_foreign_key "power_efforts", "workouts", on_delete: :cascade
+  add_foreign_key "power_records", "sports"
+  add_foreign_key "power_records", "users", on_delete: :cascade
+  add_foreign_key "power_records", "workouts", on_delete: :nullify
   add_foreign_key "privacy_zones", "users"
   add_foreign_key "publishing_profiles", "users"
   add_foreign_key "push_subscriptions", "sessions", on_delete: :cascade

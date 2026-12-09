@@ -500,6 +500,15 @@ es:
         action: Calcular la frecuencia cardíaca
         confirm_title: ¿Calcular la frecuencia cardíaca?
         confirm_body: "%{count} actividad(es) se leerán desde sus puntos guardados para calcular el tiempo pasado en cada frecuencia cardíaca. No se publica nada."
+      power_efforts:
+        title: Potencia
+        outdated:
+          one: 1 actividad aún no tiene su curva de potencia.
+          other: "%{count} actividades aún no tienen su curva de potencia."
+        current: Todas las actividades que miden potencia tienen su curva.
+        action: Calcular la potencia
+        confirm_title: ¿Calcular la potencia?
+        confirm_body: "%{count} actividad(es) se leerán desde sus puntos guardados para calcular su mejor potencia en 5 s, 1 min, 5 min, 20 min y 60 min. No se publica nada."
       route_suggestions:
         title: Rutas recurrentes
         outdated:
@@ -597,6 +606,10 @@ es:
           one: "Cálculo de la frecuencia cardíaca iniciado para 1 actividad."
           other: "Cálculo de la frecuencia cardíaca iniciado para %{count} actividades."
         heart_rate_backfill_current: Todas las actividades ya tienen su frecuencia cardíaca calculada.
+        power_efforts_backfill_enqueued:
+          one: "Cálculo de la potencia iniciado para 1 actividad."
+          other: "Cálculo de la potencia iniciado para %{count} actividades."
+        power_efforts_backfill_current: Todas las actividades que miden potencia ya tienen su curva.
         route_suggestions_backfill_enqueued:
           one: "Búsqueda de rutas recurrentes iniciada para 1 actividad."
           other: "Búsqueda de rutas recurrentes iniciada para %{count} actividades."
@@ -1055,6 +1068,7 @@ es:
         segment_places_backfill_enqueued: Geocodificación de segmentos puesta en cola
         together_detection_backfill_enqueued: Detección de salidas en compañía puesta en cola
         heart_rate_backfill_enqueued: Cálculo de frecuencia cardíaca de actividades puesto en cola
+        power_efforts_backfill_enqueued: Cálculo de la potencia de las actividades iniciado
         route_suggestions_backfill_enqueued: Búsqueda de rutas recurrentes puesta en cola
         summaries_backfill_enqueued: Resúmenes de actividades iniciados
         photo_quota_changed: Cuota de almacenamiento de fotos modificada
@@ -2873,6 +2887,10 @@ es:
         power: Potencia media
         partial: Incompleto
         empty: No hay parciales para esta actividad.
+      power_efforts:
+        title: Potencia
+        duration: Duración
+        power: Potencia
       best_efforts:
         title: Mejores esfuerzos
         distance: Distancia
@@ -4926,6 +4944,12 @@ es:
         action: Calcular mi frecuencia cardíaca
         confirm_title: ¿Calcular tu frecuencia cardíaca?
         confirm_body: "Se leerán %{count} actividad(es) a partir de sus puntos grabados. No se publica nada."
+      power_efforts:
+        title: Potencia
+        description: "Mejor potencia en 5 s, 1 min, 5 min, 20 min y 60 min, calculada desde los puntos guardados de las actividades que miden potencia."
+        action: Calcular mi potencia
+        confirm_title: ¿Calcular tu potencia?
+        confirm_body: "%{count} actividad(es) se leerán desde sus puntos guardados. No se publica nada."
       route_suggestions:
         title: Rutas recurrentes
         description: "Rutas completas que has hecho al menos tres veces y que aún no has guardado."
@@ -4952,6 +4976,8 @@ es:
         summaries_current: Todos tus resúmenes están al día.
         heart_rate: "Cálculo de la frecuencia cardíaca iniciado para %{count} actividad(es)."
         heart_rate_current: Tu frecuencia cardíaca ya está calculada.
+        power_efforts: "Cálculo de la potencia iniciado para %{count} actividad(es)."
+        power_efforts_current: Tu potencia ya está calculada.
         route_suggestions: "Búsqueda de rutas recurrentes iniciada para %{count} actividad(es)."
         route_suggestions_current: No hay actividades que comparar.
     federation:
@@ -5040,6 +5066,8 @@ es:
     personal_place:
       second: "Segundo mejor tiempo: %{record}"
       third: "Tercer mejor tiempo: %{record}"
+      power_second: "Segunda mejor potencia: %{record}"
+      power_third: "Tercera mejor potencia: %{record}"
     personal_place_short:
       first: Récord
       second: 2.º
@@ -5066,6 +5094,20 @@ es:
       ld: Duración más larga
       ms: Velocidad máxima
       mc: Mayor subida
+    power:
+      title: Potencia
+      duration: Duración
+      s5: Potencia 5 s
+      min1: Potencia 1 min
+      min5: Potencia 5 min
+      min20: Potencia 20 min
+      min60: Potencia 60 min
+    power_durations:
+      s5: 5 s
+      min1: 1 min
+      min5: 5 min
+      min20: 20 min
+      min60: 60 min
     efforts:
       title: Mejores esfuerzos
       distance: Distancia

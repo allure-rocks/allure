@@ -412,7 +412,7 @@ module WorkoutsHelper
   # the card always opens on the first tab that has data. Elevation tabs carry
   # chart pictogram markers, stops carry stop panels; the older tabs carry
   # dashed boundaries.
-  def workout_lap_tabs(workout:, efforts:, recorded:, laps:, climbs:, descents:, stops:, intervals:, splits:, best_efforts: [], best_effort_places: {}, max_climb_lap: nil, segment_ranks: {}, segment_places: {}, segment_gaps: {}, anomalies: [])
+  def workout_lap_tabs(workout:, efforts:, recorded:, laps:, climbs:, descents:, stops:, intervals:, splits:, best_efforts: [], best_effort_places: {}, power_efforts: [], power_effort_places: {}, max_climb_lap: nil, segment_ranks: {}, segment_places: {}, segment_gaps: {}, anomalies: [])
     tabs = []
     if efforts.any?
       tabs << lap_tab("segments", "route", "segment_efforts", { efforts:, workout:, segment_ranks:, segment_places:, segment_gaps: },
@@ -460,17 +460,24 @@ module WorkoutsHelper
       tabs << lap_tab("weather", "temperature-sun", "weather_hours", { rows: weather_rows, distances: },
                       count: weather_rows.length, markers: weather_analysis_markers(workout, weather_rows, distances))
     end
-    if best_efforts.any?
+    if best_efforts.any? || power_efforts.any?
       tabs << lap_tab("best_efforts", "stopwatch", "best_efforts",
                       { best_efforts: ordered_best_efforts(workout, best_efforts), sport: workout.sport,
-                        places: best_effort_places },
-                      count: best_efforts.length)
+                        places: best_effort_places, workout:,
+                        power_efforts: ordered_power_efforts(power_efforts), power_places: power_effort_places },
+                      count: best_efforts.length + power_efforts.length)
     end
     if anomalies.any?
       tabs << lap_tab("anomalies", "alert-triangle", "anomalies", { workout:, anomalies: },
                       count: anomaly_flagged_count(workout, anomalies))
     end
     tabs
+  end
+
+  # Power durations follow the frozen table, not the row order.
+  def ordered_power_efforts(power_efforts)
+    order = Allure::Power::Efforts::DURATIONS.map(&:key)
+    power_efforts.sort_by { |effort| order.index(effort.duration_key) || order.length }
   end
 
   # The tab lists standard distances in their course order, not by duration.
@@ -489,11 +496,13 @@ module WorkoutsHelper
   end
 
   # Every visible record the workout currently holds, in badge order: the
-  # classic types first, then the best-effort distances.
-  def held_record_labels(records, effort_records, sport:)
+  # classic types first, then the best-effort distances, then the power
+  # durations (docs/dev/POWER.md §7.4).
+  def held_record_labels(records, effort_records, sport:, power_records: [])
     labels = records.select { |record| Record.visible_type?(record.record_type, sport) }
       .map { |record| t("records.types.#{record.record_type.downcase}") }
-    labels + effort_records.map { |record| t("records.distances.#{record.distance_key}") }
+    labels + effort_records.map { |record| t("records.distances.#{record.distance_key}") } +
+      Array(power_records).map { |record| t("records.power.#{record.duration_key}") }
   end
 
   # Labels for a published snapshot payload. The publisher already filtered the
@@ -546,17 +555,34 @@ module WorkoutsHelper
   # range on the elevation chart and the map while the row is hovered, focused,
   # or pinned. `source` and `label` drive the stop panels. Applied to both the
   # desktop table row and its mobile card list item.
-  def analysis_row_attributes(start_distance, end_distance, source: nil, label: nil)
-    {
-      tabindex: 0,
-      data: {
-        analysis_range: "",
-        start_distance: start_distance.to_f,
-        end_distance: end_distance.to_f,
-        analysis_source: source,
-        analysis_label: label
-      }
-    }
+  # A duration-only session has no distance to highlight: its row carries the
+  # elapsed range instead, which the chart's time axis understands
+  # (docs/dev/POWER.md §7.1).
+  def analysis_row_attributes(start_distance, end_distance, source: nil, label: nil, start_elapsed: nil, end_elapsed: nil)
+    data = { analysis_range: "", analysis_source: source, analysis_label: label }
+    if start_distance && end_distance
+      data[:start_distance] = start_distance.to_f
+      data[:end_distance] = end_distance.to_f
+    end
+    if start_elapsed && end_elapsed
+      data[:start_elapsed] = start_elapsed.to_f
+      data[:end_elapsed] = end_elapsed.to_f
+    end
+    { tabindex: 0, data: }
+  end
+
+  # A power row highlights its window by distance when the workout recorded
+  # one, and by elapsed time otherwise (docs/dev/POWER.md §7.1).
+  def power_effort_range(effort, workout, label)
+    if effort.start_offset_meters && effort.end_offset_meters
+      analysis_row_attributes(effort.start_offset_meters, effort.end_offset_meters, source: "power_effort", label:)
+    elsif workout&.started_at
+      start_elapsed = (effort.started_at - workout.started_at).round
+      analysis_row_attributes(nil, nil, source: "power_effort", label:,
+                                        start_elapsed:, end_elapsed: start_elapsed + effort.duration_seconds)
+    else
+      {}
+    end
   end
 
   # Aligned with `laps`; cumulative lap distances map onto the workout total

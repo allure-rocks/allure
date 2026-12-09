@@ -26,7 +26,7 @@ class WorkoutsController < ApplicationController
   def index
     @practiced_sports = practiced_sports
     scope = current_user.workouts
-      .includes(:sport, :user, :active_publications, :scheduled_publications, :records, :effort_records,
+      .includes(:sport, :user, :active_publications, :scheduled_publications, :records, :effort_records, :power_records,
                 :credited_by, :credited_from, participant_links: { workout: :user },
                 workout_participations: { participant_actor: :user },
                 route_image_attachment: :blob)
@@ -103,11 +103,16 @@ class WorkoutsController < ApplicationController
     @stops = owner ? @workout.detected_laps.stops.chronological.to_a : []
     @intervals = owner ? @workout.detected_laps.efforts.chronological.to_a : []
     @best_efforts = owner ? @workout.best_efforts.order(:duration_seconds).to_a : []
+    # The power curve is owner-only and never part of a publication or a
+    # federation payload (docs/dev/POWER.md §7.1).
+    @power_efforts = owner ? @workout.power_efforts.order(:duration_seconds).to_a : []
+    @power_records_held = owner ? @workout.power_records.to_a : []
     @effort_records_held = owner ? @workout.effort_records.to_a : []
     # Owner-only personal places (record, second and third best time) of this
     # workout's best efforts and segment efforts, derived on read
     # (DESIGN.md §10.4); never part of a publication.
     @best_effort_places = owner ? best_effort_places : {}
+    @power_effort_places = owner ? PowerEfforts::PersonalPlaces.new(user: current_user, efforts: @power_efforts).call : {}
     @segment_effort_places = owner ? Segments::PersonalPlaces.new(user: current_user, efforts: @segment_efforts).call : {}
     @segment_effort_gaps = owner ? Segments::PersonalBestGaps.new(user: current_user, efforts: @segment_efforts).call : {}
     @records_held = owner ? Record.where(user: current_user, workout: @workout).to_a : []

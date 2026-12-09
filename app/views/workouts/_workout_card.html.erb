@@ -91,7 +91,7 @@
             reader, the owner on the public profile included, the markers
             frozen in the publication (DESIGN.md §8.3). %>
         <% record_labels = if owner_view
-                             linked ? held_record_labels(workout.records, workout.effort_records, sport: workout.sport) : []
+                             linked ? held_record_labels(workout.records, workout.effort_records, sport: workout.sport, power_records: workout.power_records) : []
                            else
                              snapshot_record_labels(display.record_types, display.record_distances)
                            end %>

@@ -254,6 +254,12 @@ module Workouts
         anomalies: metrics.anomalies
       )
       heart_rate = HeartRates::Rebuild.compute(segments: metrics.segments)
+      power_efforts = PowerEfforts::Rebuild.compute(
+        sport:,
+        segments: metrics.segments,
+        workout_started_at: metrics.started_at,
+        context: "import"
+      )
       title, title_source = resolved_title(metrics, track, sport)
 
       Workout.transaction do
@@ -335,6 +341,7 @@ module Workouts
         persist_laps(workout, track)
         BestEfforts::Rebuild.new(workout:, context: "import").persist(efforts)
         HeartRates::Rebuild.new(workout:).persist(heart_rate)
+        PowerEfforts::Rebuild.new(workout:, context: "import").persist(power_efforts)
         Equipments::Totals.sync(workout, @equipment_ids)
 
         workout.original_file.attach(blob)
