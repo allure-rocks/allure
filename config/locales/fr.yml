@@ -4326,7 +4326,7 @@ fr:
         statistics: Statistiques générales par sport
         statistics_hint: Nombre d'activités, distance, durée en mouvement et dénivelé positif, sur tout votre carnet.
         records: Records personnels
-        records_hint: Records classiques et meilleurs temps sur les distances standard, regroupés par sport.
+        records_hint: Records classiques, meilleurs temps sur les distances standard et meilleures puissances sur les durées standard, regroupés par sport.
         privacy: "Ces chiffres portent sur tout votre carnet, y compris vos activités non publiées. Pour chaque bloc, vous choisissez qui peut le voir : vos abonnés acceptés ou tous les membres de cette instance. Aucun titre, date, lien ni parcours d'activité n'est partagé. Ces chiffres ne sont pas envoyés aux autres instances. « Ne pas partager » retire le bloc de votre profil."
         audiences:
           none: Ne pas partager

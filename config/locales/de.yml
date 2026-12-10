@@ -4325,7 +4325,7 @@ de:
         statistics: Allgemeine Statistiken nach Sportart
         statistics_hint: Anzahl der Aktivitäten, Distanz, Bewegungszeit und Höhenmeter aus allen deinen Aktivitäten.
         records: Persönliche Rekorde
-        records_hint: Klassische Rekorde und Bestzeiten über Standarddistanzen, nach Sportart gruppiert.
+        records_hint: Klassische Rekorde, Bestzeiten über Standarddistanzen und beste Leistungen über Standarddauern, nach Sportart gruppiert.
         privacy: "Diese Zahlen umfassen alle deine Aktivitäten, auch unveröffentlichte. Für jeden Abschnitt wählst du, wer ihn sehen kann: deine bestätigten Follower oder alle Mitglieder dieser Instanz. Titel, Datum, Link oder Route einer Aktivität werden nicht geteilt. Diese Zahlen werden nicht an andere Instanzen gesendet. Mit „Nicht teilen“ entfernst du den Abschnitt aus deinem Profil."
         audiences:
           none: Nicht teilen

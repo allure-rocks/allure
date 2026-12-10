@@ -4325,7 +4325,7 @@ nl:
         statistics: Algemene statistieken per sport
         statistics_hint: Aantal activiteiten, afstand, beweegtijd en hoogtemeters uit je volledige activiteitengeschiedenis.
         records: Persoonlijke records
-        records_hint: Klassieke records en beste tijden over standaardafstanden, gegroepeerd per sport.
+        records_hint: Klassieke records, beste tijden over standaardafstanden en beste vermogens over standaardduren, gegroepeerd per sport.
         privacy: "Deze cijfers omvatten je volledige activiteitengeschiedenis, inclusief niet-gepubliceerde activiteiten. Voor elk onderdeel kies je wie het kan zien: je geaccepteerde volgers of alle leden van deze instantie. Er worden geen titels, datums, links of routes van activiteiten gedeeld. Deze cijfers worden niet naar andere instanties gestuurd. Met ‘Niet delen’ verwijder je het onderdeel uit je profiel."
         audiences:
           none: Niet delen

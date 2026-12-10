@@ -4289,7 +4289,7 @@ en:
         statistics: General statistics by sport
         statistics_hint: Workout count, distance, moving time and elevation gain from the whole workout history.
         records: Personal records
-        records_hint: Classic records and fastest times over standard distances, grouped by sport.
+        records_hint: Classic records, fastest times over standard distances and best powers over standard durations, grouped by sport.
         privacy: "These figures cover your whole workout history, including unpublished workouts. For each section, choose who can see it: your accepted followers or every member of this instance. No workout title, date, link or route is shared. These figures are not sent to other instances. ‘Do not share’ removes the section from your profile."
         audiences:
           none: Do not share

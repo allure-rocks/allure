@@ -4325,7 +4325,7 @@ es:
         statistics: Estadísticas generales por deporte
         statistics_hint: Número de actividades, distancia, tiempo en movimiento y desnivel positivo de todo tu historial.
         records: Récords personales
-        records_hint: Récords clásicos y mejores tiempos en distancias estándar, agrupados por deporte.
+        records_hint: Récords clásicos, mejores tiempos en distancias estándar y mejores potencias en duraciones estándar, agrupados por deporte.
         privacy: "Estas cifras abarcan todo tu historial, incluidas las actividades no publicadas. Para cada sección, eliges quién puede verla: tus seguidores aceptados o todos los miembros de esta instancia. No se comparte ningún título, fecha, enlace ni recorrido de actividad. Estas cifras no se envían a otras instancias. «No compartir» retira la sección de tu perfil."
         audiences:
           none: No compartir
