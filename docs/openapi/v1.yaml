@@ -506,6 +506,29 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "429": { $ref: "#/components/responses/RateLimited" }
 
+  /workouts/{id}/power_efforts:
+    parameters:
+      - $ref: "#/components/parameters/WorkoutId"
+    get:
+      operationId: listWorkoutPowerEfforts
+      tags: [Workouts]
+      summary: List a workout's power-duration efforts
+      description: "The best time-weighted mean power over each standard duration (5 s, 1 min, 5 min, 20 min, 60 min) within the workout, with its personal place among all your efforts over that sport and duration (1 is the record). Owner-only; empty on a workout that holds no power effort."
+      x-allure-scope: read
+      security:
+        - bearerAuth: [read]
+      responses:
+        "200":
+          description: OK.
+          content:
+            application/json:
+              schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/PowerEffort" } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
   /workouts/{id}/segment_efforts:
     parameters:
       - $ref: "#/components/parameters/WorkoutId"
@@ -534,7 +557,7 @@ paths:
       operationId: listRecords
       tags: [Records]
       summary: List personal records
-      description: "Your records per sport, as « Mes records » shows them: the classic records (`AP` average pace, `AS` average speed, `BP` best pace, `FD` farthest distance, `HA` highest ascent, `LD` longest moving time, `MS` maximum speed, `MC` biggest climb; SI values) and the best-effort records per standard distance."
+      description: "Your records per sport, as « Mes records » shows them: the classic records (`AP` average pace, `AS` average speed, `BP` best pace, `FD` farthest distance, `HA` highest ascent, `LD` longest moving time, `MS` maximum speed, `MC` biggest climb; SI values), the best-effort records per standard distance, and the power records per standard duration (5 s, 1 min, 5 min, 20 min, 60 min)."
       x-allure-scope: read
       security:
         - bearerAuth: [read]
@@ -2707,7 +2730,7 @@ components:
       type: object
       required: [distance_key, distance, elapsed_time, started_at, start_distance, end_distance, sport, personal_place]
       properties:
-        distance_key: { type: string, examples: [5k] }
+        distance_key: { type: string, examples: [km5] }
         distance: { type: number, description: Metres. }
         elapsed_time: { type: integer, minimum: 0 }
         started_at: { $ref: "#/components/schemas/Instant" }
@@ -2717,6 +2740,21 @@ components:
         personal_place:
           type: [integer, "null"]
           description: 1 for your record, 2 and 3 for your second and third best time; otherwise null.
+
+    PowerEffort:
+      type: object
+      required: [duration_key, duration, average_power, started_at, start_distance, end_distance, sport, personal_place]
+      properties:
+        duration_key: { type: string, examples: [min5] }
+        duration: { type: integer, minimum: 1, description: Seconds. }
+        average_power: { type: integer, minimum: 1, description: Watts. }
+        started_at: { $ref: "#/components/schemas/Instant" }
+        start_distance: { type: [number, "null"], description: "Metres; null on a duration-only session." }
+        end_distance: { type: [number, "null"] }
+        sport: { type: string }
+        personal_place:
+          type: [integer, "null"]
+          description: 1 for your record, 2 and 3 for your second and third best power; otherwise null.
 
     SegmentEffort:
       type: object
@@ -2761,7 +2799,7 @@ components:
 
     Records:
       type: object
-      required: [records, best_efforts]
+      required: [records, best_efforts, power_records]
       properties:
         records:
           type: array
@@ -2781,9 +2819,21 @@ components:
             required: [sport, distance_key, distance, elapsed_time, workout_id, achieved_at]
             properties:
               sport: { type: string }
-              distance_key: { type: string }
+              distance_key: { type: string, examples: [km10] }
               distance: { type: number }
               elapsed_time: { type: integer }
+              workout_id: { oneOf: [{ $ref: "#/components/schemas/Id" }, { type: "null" }] }
+              achieved_at: { $ref: "#/components/schemas/Instant" }
+        power_records:
+          type: array
+          items:
+            type: object
+            required: [sport, duration_key, duration, average_power, workout_id, achieved_at]
+            properties:
+              sport: { type: string }
+              duration_key: { type: string, description: "The standard duration.", examples: [min5] }
+              duration: { type: integer, description: Seconds. }
+              average_power: { type: integer, description: Watts. }
               workout_id: { oneOf: [{ $ref: "#/components/schemas/Id" }, { type: "null" }] }
               achieved_at: { $ref: "#/components/schemas/Instant" }
 

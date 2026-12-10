@@ -88,6 +88,21 @@ module Api
           }
         end
 
+        # A power-duration effort (docs/dev/POWER.md §9): the window's start and
+        # its interpolated distances, null on a duration-only session.
+        def power_effort(effort, place)
+          {
+            duration_key: effort.duration_key,
+            duration: effort.duration_seconds,
+            average_power: effort.average_power,
+            started_at: Formats.time(effort.started_at),
+            start_distance: Formats.number(effort.start_offset_meters),
+            end_distance: Formats.number(effort.end_offset_meters),
+            sport: effort.sport.slug,
+            personal_place: place
+          }
+        end
+
         def segment_effort(effort, place, standing)
           segment = effort.segment
           {
