@@ -25,6 +25,11 @@ The developer contracts are published under `docs/dev/`; see
   no segment personal best and no board place. The owner sets the flag on the
   activity's edit page or through the REST API; it never enters a publication
   or a federation payload, and a shared credit row inherits it.
+- The power curve reaches the other surfaces ([POWER.md](docs/dev/POWER.md) §9):
+  `GET /workouts/{id}/power_efforts`, the `power_records` of `GET /records`
+  (with their OpenAPI schema), the `power_efforts` and `records_set` of the
+  `get_workout_context` MCP tool, the two new lists of the export's
+  `records.json`, and the third sub-table of the shared profile.
 
 ### Changed
 
@@ -38,9 +43,15 @@ The developer contracts are published under `docs/dev/`; see
   moving-time records stay. A data migration deletes the existing rows at
   upgrade; a later rebuild clears any new one. Virtual runs and rows keep their
   efforts. Existing publications keep their frozen markers.
-- The record backfills announce nothing: `BestEfforts::BackfillJob` and
-  `Laps::BackfillJob` recompute with `announce: false`, so a sweep never
-  replays years of old outings on a member's webhooks ([API.md](docs/dev/API.md)).
+- The record backfills announce nothing: `BestEfforts::BackfillJob`,
+  `Laps::BackfillJob` and `PowerEfforts::BackfillJob` recompute with
+  `announce: false`, so a sweep never replays years of old outings on a
+  member's webhooks ([API.md](docs/dev/API.md)).
+- `record.achieved` carries a `kind` discriminator (`classic`, `distance`,
+  `power`); a power record adds `duration_key`, `duration` and `average_power`
+  ([API.md](docs/dev/API.md)). A receiver reading the existing fields is
+  unaffected. `GET /records` now filters its classic rows like `/me/records`
+  does, so a type the sport cannot express no longer leaves the API.
 - The interface runs on Tabler 1.8 ([DESIGN.md](docs/dev/DESIGN.md) §5.4). The
   theme's status colours are darker, and its `warning` is now an amber of its
   own instead of the yellow: statuses follow the theme, a status colour on text

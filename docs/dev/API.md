@@ -256,8 +256,9 @@ All paths are relative to `/api/rest/v1`. Scope in brackets.
 | `GET /workouts/{id}/laps` | read | recorded laps and detected laps, each with `source` |
 | `GET /workouts/{id}/splits` | read | `?distance=` metres (default 1000) |
 | `GET /workouts/{id}/best_efforts` | read | |
+| `GET /workouts/{id}/power_efforts` | read | the power-duration curve (5 s, 1 min, 5 min, 20 min, 60 min) with the viewer's personal place; empty on a credit row or a manual entry |
 | `GET /workouts/{id}/segment_efforts` | read | with the viewer's personal place and leaderboard rank |
-| `GET /records` | read | classic records and best-effort records per sport |
+| `GET /records` | read | classic records, best-effort records and power records per sport; a type the sport cannot express is filtered out like `/me/records` does |
 | `GET /equipment`, `GET /equipment/{id}` | read | |
 | `GET /publishing_profiles` | read | id, name, audience, delay, automatic, publishable |
 
