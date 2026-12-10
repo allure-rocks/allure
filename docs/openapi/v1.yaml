@@ -3199,15 +3199,22 @@ components:
 
     RecordAchievedData:
       type: object
-      required: [workout_id, sport]
+      required: [kind, workout_id, sport]
       properties:
+        kind:
+          type: string
+          enum: [classic, distance, power]
+          description: "The record family: `classic` is a workout-column type, `distance` a standard-distance best effort, `power` a best power over a standard duration."
         workout_id: { $ref: "#/components/schemas/Id" }
         sport: { type: string }
         record_type: { type: string, description: "A classic record: `AP`, `AS`, `BP`, `FD`, `HA`, `LD`, `MS`, `MC`." }
         value: { type: number, description: The record's value in SI units. }
-        distance_key: { type: string, description: "A best-effort record: the standard distance.", examples: [10k] }
+        distance_key: { type: string, description: "A distance record: the standard distance.", examples: [km10] }
         distance: { type: number, description: Metres. }
         elapsed_time: { type: integer, description: Seconds. }
+        duration_key: { type: string, description: "A power record: the standard duration.", examples: [min5] }
+        duration: { type: integer, description: Seconds. }
+        average_power: { type: integer, description: Watts. }
 
     SegmentEffortCreatedData:
       type: object

@@ -66,22 +66,32 @@ module Webhooks
     end
 
     # A record changed holder to `workout`. `record` is a Record (a classic
-    # type) or an EffortRecord (a standard distance).
+    # type), an EffortRecord (a standard distance) or a PowerRecord (a standard
+    # duration); `kind` discriminates the three variants (docs/dev/API.md,
+    # docs/dev/POWER.md §10). The classic and distance keys keep their shape;
+    # a power key carries `power:` so `min1` never reads as a distance.
     def record_achieved(record)
       workout = record.workout
       return unless workout
 
       data = { workout_id: workout.to_param, sport: record.sport.slug }
-      key = if record.is_a?(EffortRecord)
-        data.merge!(distance_key: record.distance_key, distance: Api::Rest::V1::Formats.number(record.distance_meters),
+      key, amount = case record
+      when PowerRecord
+        data.merge!(kind: "power", duration_key: record.duration_key, duration: record.duration_seconds,
+                    average_power: record.average_power)
+        [ "power:#{record.duration_key}", record.average_power ]
+      when EffortRecord
+        data.merge!(kind: "distance", distance_key: record.distance_key,
+                    distance: Api::Rest::V1::Formats.number(record.distance_meters),
                     elapsed_time: record.duration_seconds)
-        record.distance_key
+        [ record.distance_key, record.duration_seconds ]
       else
-        data.merge!(record_type: record.record_type, value: Api::Rest::V1::Formats.number(record.value))
-        record.record_type
+        data.merge!(kind: "classic", record_type: record.record_type,
+                    value: Api::Rest::V1::Formats.number(record.value))
+        [ record.record_type, data[:value] ]
       end
       emit(workout.user, "record.achieved",
-           "record.achieved:#{record.sport.slug}:#{key}:#{workout.uuid}:#{data[:value] || data[:elapsed_time]}") { data }
+           "record.achieved:#{record.sport.slug}:#{key}:#{workout.uuid}:#{amount}") { data }
     end
 
     # Recent workouts only: a matcher upgrade re-creates every effort, and a
