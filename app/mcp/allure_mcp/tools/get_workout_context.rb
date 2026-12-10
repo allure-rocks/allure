@@ -18,10 +18,12 @@ module AllureMcp
         local), every recorded metric with average pace, device, places, owner notes, data-quality findings
         (faulty GPS, heart-rate or power readings and the plausible value of each contested figure),
         recorded laps, detected sections (climbs, descents, stops, pauses, loops, speed and power
-        intervals), splits, best efforts over standard distances with personal places, segment efforts
-        with leaderboard rank and the athlete's own history on each segment, records set, equipment, and
-        the training of the four weeks before. Optionally adds a measurement series over distance and
-        time, and the track geometry when the token allows it.
+        intervals), splits, best efforts over standard distances with personal places, best powers
+        over the standard durations (5 s, 1 min, 5 min, 20 min, 60 min) with their personal places,
+        segment efforts with leaderboard rank and the athlete's own history on each segment, records
+        set (classic, distance and power), equipment, and the training of the four weeks before.
+        Optionally adds a measurement series over distance and time, and the track geometry when the
+        token allows it.
       TEXT
       annotations(**READ_ONLY, title: "Get workout context")
       input_schema(
@@ -33,7 +35,7 @@ module AllureMcp
             type: "integer", minimum: 100, maximum: 100_000,
             description: "Split length in metres; default 1 km (500 m for rowing), longer for long workouts."
           },
-          include_efforts: { type: "boolean", description: "Best efforts and segment efforts (default true)." },
+          include_efforts: { type: "boolean", description: "Best efforts, power efforts and segment efforts (default true)." },
           include_training: { type: "boolean", description: "The four weeks of training before (default true)." },
           include_series: { type: "boolean", description: "A measurement series over distance and time (default false)." },
           series_points: {

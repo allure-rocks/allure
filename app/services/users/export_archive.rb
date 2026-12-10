@@ -239,6 +239,28 @@ module Users
             workout_id: it.workout&.to_param,
             workout_started_at: time(it.workout_started_at)
           }
+        end,
+        power_efforts: @user.power_efforts.includes(:sport, :workout).order(:id).map do
+          {
+            sport: it.sport.slug,
+            duration_key: it.duration_key,
+            duration: it.duration_seconds,
+            average_power: it.average_power,
+            started_at: time(it.started_at),
+            start_distance: serializers::Formats.number(it.start_offset_meters),
+            end_distance: serializers::Formats.number(it.end_offset_meters),
+            workout_id: it.workout&.to_param
+          }
+        end,
+        power_records: @user.power_records.includes(:sport, :workout).order(:id).map do
+          {
+            sport: it.sport.slug,
+            duration_key: it.duration_key,
+            duration: it.duration_seconds,
+            average_power: it.average_power,
+            workout_id: it.workout&.to_param,
+            workout_started_at: time(it.workout_started_at)
+          }
         end
       }
     end

@@ -38,6 +38,21 @@ RSpec.describe Users::ExportArchive do
     expect(JSON.parse(entries["sessions.json"]).sole).to include("ip_address" => "192.0.2.10", "device" => "Firefox")
   end
 
+  it "exports the power curve and the power records" do
+    workout = recording(Time.utc(2026, 8, 1, 6))
+    create(:power_effort, workout:, user:, sport: workout.sport, duration_key: "min5", duration_seconds: 300,
+                          average_power: 320)
+    create(:power_record, user:, sport: workout.sport, workout:, duration_key: "min5", duration_seconds: 300,
+                          average_power: 320, workout_started_at: workout.started_at)
+
+    described_class.new(user:, now:).write(path)
+
+    records = JSON.parse(entries["records.json"])
+    expect(records["power_efforts"].sole).to include("duration_key" => "min5", "duration" => 300,
+                                                     "average_power" => 320, "workout_id" => workout.to_param)
+    expect(records["power_records"].sole).to include("duration_key" => "min5", "average_power" => 320)
+  end
+
   it "exports the contribution history and preferences without provider payloads" do
     create(:funding_contribution, user:, metadata: { "private_provider_field" => "not exported" })
     user.update!(funding_badge_hidden: true, funding_badge_color: "teal")

@@ -146,6 +146,7 @@ RSpec.describe "MCP endpoint (docs/dev/MCP.md)", type: :request do
       create(:detected_lap, workout:, source: "climb", name: "Col", ascent: 12)
       workout.best_efforts.create!(user:, sport: running, distance_key: "km1", distance_meters: 1_000, duration_seconds: 400,
                                    started_at: workout.started_at)
+      create(:power_effort, workout:, user:, sport: running, duration_key: "min5", duration_seconds: 300, average_power: 300)
       earlier = create(:workout, user:, sport: running, started_at: workout.started_at - 3.days, distance: 5_000)
       create(:workout, user:, sport: cycling, started_at: workout.started_at - 2.days, distance: 20_000)
 
@@ -158,6 +159,8 @@ RSpec.describe "MCP endpoint (docs/dev/MCP.md)", type: :request do
       expect(answer.dig("laps", "detected", "climb").first).to include("name" => "Col", "ascent" => 12)
       expect(answer["splits"]["rows"].size).to eq(1)
       expect(answer["best_efforts"].first).to include("distance_key" => "km1", "personal_place" => 1)
+      expect(answer["power_efforts"].sole).to include("duration_key" => "min5", "average_power" => 300, "personal_place" => 1)
+      expect(answer["records_set"]).to have_key("power_records")
       expect(answer["training"]["same_sport"]).to include("workouts" => 1, "distance" => 5_000)
       expect(answer["training"]["all_sports"]).to include("workouts" => 2)
       expect(answer["training"]["recent_same_sport"].pluck("id")).to eq([ earlier.to_param ])
