@@ -396,7 +396,8 @@ only where it enumerates the shared figures (D14).
 
 - `GET /api/rest/v1/records` gains `power_records` (sport, duration key,
   duration in seconds, watts, workout id, achieved at). The existing
-  `records` and `best_efforts` arrays keep their shape.
+  `records` and `best_efforts` arrays keep their shape; `records` now filters
+  its classic rows through `Record.visible_type?`, as `/me/records` always did.
 - `GET /api/rest/v1/workouts/{id}/power_efforts` returns the workout's curve
   with its personal place: `duration_key`, `duration`, `average_power`,
   `started_at`, `start_distance`, `end_distance`, `sport`, `personal_place`.
@@ -405,14 +406,14 @@ only where it enumerates the shared figures (D14).
 - `get_workout_context` (MCP) gains `power_efforts` under `include_efforts`,
   and `records_set` gains `power_records`. The tool description and the server
   instructions name power-duration bests.
-- `docs/openapi/v1.yaml` gains `PowerEffort`, `PowerRecord`, the `Records`
-  field and the `RecordAchievedData` fields; the distance examples are fixed
-  from `5k`/`10k` to `km5`/`km10`. The contract specs follow.
+- `docs/openapi/v1.yaml` gains `PowerEffort`, the `power_records` array in
+  `Records` and the `RecordAchievedData` fields; the distance examples are
+  fixed from `5k`/`10k` to `km5`/`km10`. The contract specs follow.
 
 ## 10. Webhooks
 
-`record.achieved` gains a `kind` discriminator (`classic`, `distance`,
-`power`) for every variant. A power record carries `duration_key`, `duration`
+`record.achieved` carries a `kind` discriminator (`classic`, `distance`,
+`power`) on every variant. A power record carries `duration_key`, `duration`
 (seconds) and `average_power` (watts), and its idempotency key is
 `record.achieved:<sport>:power:<duration_key>:<workout_uuid>:<average_power>`.
 The classic and distance variants keep their existing key shape.
@@ -510,14 +511,13 @@ rebuild, the records and personal places, the backfill job and its rake tasks,
 the `/admin/jobs` and `/settings/data` sweeps, the workout tab, the owner badge
 labels, `/me/records` and the hub line.
 
-Still to ship, in the order of the contract:
+Batch C ships the REST API (`/records` with `power_records`,
+`/workouts/{id}/power_efforts`), `get_workout_context`'s `power_efforts` and
+`records_set.power_records`, the export's two new lists, the `kind`
+discriminator of `record.achieved` (§10) and the shared-profile projection
+(§7.6) with its hint in five languages.
 
-- **Batch C** — the REST API (`/records`, `/workouts/{id}/power_efforts`), the
-  MCP tools, the export, the `kind` discriminator of `record.achieved` (§10) and
-  the shared-profile projection (§7.6).
+Still to ship:
+
 - **Batch D** — the `record_durations` publication marker and its federation
   tag (§8).
-
-Until §10 ships, a power record change emits **no** `record.achieved` webhook;
-`Records::RecomputeService` announces the classic and distance variants as
-before.

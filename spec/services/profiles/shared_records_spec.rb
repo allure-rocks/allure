@@ -53,6 +53,22 @@ RSpec.describe Profiles::SharedRecords do
     expect(described_class.new(user:, viewer:).call).to be_empty
   end
 
+  it "shares the power records in duration order without their source" do
+    cycling = catalog_sport("cycling")
+    workout = create(:workout, user:, sport: cycling)
+    %w[min5 s5 min20].each_with_index do |key, index|
+      duration = Allure::Power::Efforts::DURATIONS.find { it.key == key }
+      create(:power_record, user:, sport: cycling, workout:, duration_key: key,
+                            duration_seconds: duration.seconds, average_power: 250 + index)
+    end
+
+    group = described_class.new(user:, viewer:).call.sole
+
+    expect(group.power_records.map(&:duration_key)).to eq(%w[s5 min5 min20])
+    expect(group.power_records.first.attributes.keys)
+      .to match_array(%w[id sport_id duration_key duration_seconds average_power])
+  end
+
   it "does not share records from a deactivated account" do
     user.deletion_scheduled_at = 7.days.from_now
     expect(user).not_to receive(:records)

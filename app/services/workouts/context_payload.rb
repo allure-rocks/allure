@@ -112,6 +112,7 @@ module Workouts
       body[:splits] = splits(split_distance) if include_splits
       if include_efforts
         body[:best_efforts] = best_efforts
+        body[:power_efforts] = power_efforts
         body[:segment_efforts] = segment_efforts
       end
       body[:training] = training if include_training
@@ -143,8 +144,9 @@ module Workouts
     end
 
     # The records this workout holds today: classic records (value in the SI
-    # unit of `metric`; a pace is seconds per kilometre) and best-effort
-    # records per standard distance.
+    # unit of `metric`; a pace is seconds per kilometre), best-effort records
+    # per standard distance and power records per standard duration
+    # (docs/dev/POWER.md §9).
     def records_set
       classic = workout.records.includes(:sport).order(:record_type).map do |record|
         { sport: record.sport.slug, type: record.record_type, metric: Record::METRIC_KEYS[record.record_type],
@@ -154,7 +156,11 @@ module Workouts
         { sport: record.sport.slug, distance_key: record.distance_key, distance: number(record.distance_meters),
           elapsed_time: record.duration_seconds }
       end
-      { records: classic, best_effort_records: efforts }
+      powers = workout.power_records.includes(:sport).order(:duration_seconds).map do |record|
+        { sport: record.sport.slug, duration_key: record.duration_key, duration: record.duration_seconds,
+          average_power: record.average_power }
+      end
+      { records: classic, best_effort_records: efforts, power_records: powers }
     end
 
     def laps
@@ -190,6 +196,14 @@ module Workouts
       efforts = workout.best_efforts.includes(:sport).order(:distance_meters).to_a
       places = BestEfforts::PersonalPlaces.new(user:, best_efforts: efforts).call
       efforts.map { Api::Rest::V1::LapSerializers.best_effort(it, places[it.id]) }
+    end
+
+    # The workout's power-duration curve (docs/dev/POWER.md §9), with its
+    # personal place, in the frozen duration order.
+    def power_efforts
+      efforts = workout.power_efforts.includes(:sport).order(:duration_seconds).to_a
+      places = PowerEfforts::PersonalPlaces.new(user:, efforts:).call
+      efforts.map { Api::Rest::V1::LapSerializers.power_effort(it, places[it.id]) }
     end
 
     def segment_efforts

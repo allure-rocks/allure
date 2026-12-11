@@ -143,10 +143,11 @@ Answer:
 |---|---|
 | `workout` | the REST owner `Workout` (`API.md`, detail form) without its REST links, plus `web_url`, `local_start`, `sport_details` (slug, English name, family, virtual, pace basis, pace-or-speed display), `average_pace`, `elevation_filter` |
 | `equipment` | the REST `Equipment` of each attached item, with its totals |
-| `records_set` | the classic records this workout holds (`type`, `metric`, SI value; a pace record is seconds per kilometre) and its best-effort records |
+| `records_set` | the classic records this workout holds (`type`, `metric`, SI value; a pace record is seconds per kilometre), its best-effort records and its power records (`duration_key`, `duration`, `average_power`) |
 | `laps` | `recorded` laps, `detected` sections grouped by source (climb, descent, stop, pause, loop, route, speed and power intervals; at most 50 per source, `truncated_sources`), null fields dropped |
 | `splits` | rows over `split_distance`, defaulting to the pace basis, multiplied by five until at most 60 rows; `grade_adjusted_pace` in s/km where the sport has it |
 | `best_efforts` | standard-distance efforts with the owner's personal place |
+| `power_efforts` | best powers over the standard durations (5 s, 1 min, 5 min, 20 min, 60 min) with the owner's personal place, the window's start and its distances (null on a duration-only session) |
 | `segment_efforts` | the REST `SegmentEffort` plus `own_history`: attempts, best and median own time, this effort's rank among the athlete's own efforts, the previous attempt |
 | `training` | the 28 days before: totals for the sport and for every sport, and the last five workouts of the sport as list rows |
 | `series` | optional, as §5.3 |

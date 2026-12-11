@@ -433,6 +433,7 @@ Rails.application.routes.draw do
             get :laps
             get :splits
             get :best_efforts
+            get :power_efforts
             get :segment_efforts
           end
           resources :publications, only: %i[index create]

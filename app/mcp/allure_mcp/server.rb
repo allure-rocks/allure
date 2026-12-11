@@ -17,9 +17,10 @@ module AllureMcp
       Start with list_workouts to find a workout (newest first, filterable by
       sport, dates, place or text), then call get_workout_context with its id
       for the full picture: metrics, data-quality findings, laps, climbs,
-      intervals, splits, best efforts, segment efforts and the last weeks of
-      training. Use get_workout_series to look at heart rate, speed, power,
-      cadence or elevation over a distance or time range.
+      intervals, splits, best efforts, best powers over the standard durations,
+      segment efforts and the last weeks of training. Use get_workout_series to
+      look at heart rate, speed, power, cadence or elevation over a distance or
+      time range.
 
       Every value is in SI units (metres, seconds, metres per second) unless
       its name says otherwise; `units` in each answer lists them. Timestamps

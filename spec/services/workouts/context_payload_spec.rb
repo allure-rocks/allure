@@ -12,7 +12,7 @@ RSpec.describe Workouts::ContextPayload do
 
   it "builds the owner-only sections in order" do
     expect(payload.keys).to eq(
-      %i[account units workout equipment records_set laps splits best_efforts segment_efforts training]
+      %i[account units workout equipment records_set laps splits best_efforts power_efforts segment_efforts training]
     )
     expect(payload[:account]).to eq(unit_system: "metric", time_zone: "Europe/Paris", week_start: "monday")
     expect(payload[:units]).to eq(described_class::UNITS)
@@ -21,6 +21,19 @@ RSpec.describe Workouts::ContextPayload do
     expect(payload[:splits]).to include(:distance, :rows, :truncated)
     expect(payload[:training]).to include(:window_days, :same_sport, :all_sports, :recent_same_sport)
     expect(payload[:training][:window_days]).to eq(28)
+  end
+
+  context "with power efforts and power records" do
+    it "lists the curve with its personal place and the records the workout holds" do
+      create(:power_effort, workout:, user:, sport:, duration_key: "min5", duration_seconds: 300, average_power: 320)
+      create(:power_record, user:, sport:, workout:, duration_key: "min5", duration_seconds: 300, average_power: 320,
+                            workout_started_at: workout.started_at)
+
+      expect(payload[:power_efforts].sole).to include(duration_key: "min5", duration: 300, average_power: 320,
+                                                      sport: "cycling", personal_place: 1)
+      expect(payload[:records_set][:power_records].sole).to include(sport: "cycling", duration_key: "min5",
+                                                                    duration: 300, average_power: 320)
+    end
   end
 
   context "when the optional sections are switched off" do

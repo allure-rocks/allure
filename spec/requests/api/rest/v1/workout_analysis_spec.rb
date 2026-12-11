@@ -61,6 +61,44 @@ RSpec.describe "REST API workout analysis and records (docs/dev/API.md)", type: 
     expect(response.parsed_body["data"].first["segment"]).to include("id" => effort.segment.to_param)
   end
 
+  it "lists power-duration efforts with their personal place" do
+    create(:power_effort, workout:, user:, sport: cycling, duration_key: "min5", duration_seconds: 300, average_power: 320)
+
+    get "/api/rest/v1/workouts/#{workout.to_param}/power_efforts", headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["data"].sole).to include("duration_key" => "min5", "duration" => 300,
+                                                         "average_power" => 320, "personal_place" => 1)
+  end
+
+  it "leaves the window distances empty on a duration-only session" do
+    create(:power_effort, workout:, user:, sport: cycling, duration_key: "min1", duration_seconds: 60, average_power: 250,
+                          start_offset_meters: nil, end_offset_meters: nil)
+
+    get "/api/rest/v1/workouts/#{workout.to_param}/power_efforts", headers: headers
+
+    expect(response.parsed_body["data"].sole).to include("start_distance" => nil, "end_distance" => nil)
+  end
+
+  # A credit row's points are the source rider's: the participant never gets a
+  # curve of somebody else's watts (docs/dev/POWER.md §6.4).
+  it "returns no power effort for a shared credit row" do
+    owner = create(:user)
+    create(:local_actor, user: owner)
+    source = create(:workout, user: owner, sport: cycling)
+    create(:power_effort, workout: source, user: owner, sport: cycling, duration_key: "min5", duration_seconds: 300,
+                          average_power: 320, started_at: source.started_at)
+    participation = create(:workout_participation, workout: source, participant_actor: create(:local_actor, user:))
+    credit = Participations::CreditRows.attach(participation)
+
+    get "/api/rest/v1/workouts/#{credit.to_param}/power_efforts", headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["data"]).to be_empty
+  end
+
   it "lists the account's records only" do
     workout.update!(distance: 42_000)
     other = create(:workout, sport: cycling, distance: 99_000)
@@ -75,10 +113,31 @@ RSpec.describe "REST API workout analysis and records (docs/dev/API.md)", type: 
     expect(records.pluck("workout_id")).not_to include(other.to_param)
   end
 
+  it "lists the power records and hides a type the sport cannot express" do
+    create(:power_record, user:, sport: cycling, workout:, duration_key: "min5", duration_seconds: 300, average_power: 320,
+                          workout_started_at: workout.started_at)
+    # A row an older build left on a power-led sport: the read path hides it
+    # whatever the table still holds (docs/dev/POWER.md §6.3).
+    virtual = catalog_sport("cycling_virtual")
+    ride = create(:workout, user:, sport: virtual)
+    now = Time.current
+    Record.insert_all([ { user_id: user.id, sport_id: virtual.id, workout_id: ride.id, record_type: "MS", value: 12.0,
+                          workout_started_at: ride.started_at, created_at: now, updated_at: now } ])
+
+    get "/api/rest/v1/records", headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["power_records"].sole).to include("sport" => "cycling", "duration_key" => "min5",
+                                                                  "duration" => 300, "average_power" => 320,
+                                                                  "workout_id" => workout.to_param)
+    expect(response.parsed_body["records"]).not_to include(include("sport" => "cycling_virtual", "type" => "MS"))
+  end
+
   it "keeps the analysis owner-only" do
     other = create(:workout)
 
-    %w[laps splits best_efforts segment_efforts].each do |name|
+    %w[laps splits best_efforts power_efforts segment_efforts].each do |name|
       get "/api/rest/v1/workouts/#{other.to_param}/#{name}", headers: headers
       expect(response).to have_http_status(:not_found), name
     end

@@ -155,6 +155,15 @@ module Api
           render json: { data: efforts.map { LapSerializers.best_effort(it, places[it.id]) } }
         end
 
+        # The power-duration curve (docs/dev/POWER.md §9). A credit row or a
+        # manual entry holds none: the array is empty, not a 404.
+        def power_efforts
+          workout = owned_workout
+          efforts = workout.power_efforts.includes(:sport).order(:duration_seconds).to_a
+          places = PowerEfforts::PersonalPlaces.new(user: current_user, efforts:).call
+          render json: { data: efforts.map { LapSerializers.power_effort(it, places[it.id]) } }
+        end
+
         def segment_efforts
           workout = owned_workout
           efforts = workout.segment_efforts.on_listed_courses.includes(:segment, :sport).order(:started_at, :segment_id, :occurrence_index).to_a

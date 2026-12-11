@@ -42,7 +42,7 @@ RSpec.describe "Optional profile statistics and records" do
   end
 
   def expect_no_private_queries(queries)
-    expect(queries).not_to include(a_string_matching(/SUM\(/), a_string_matching(/FROM "(?:records|effort_records)"/))
+    expect(queries).not_to include(a_string_matching(/SUM\(/), a_string_matching(/FROM "(?:records|effort_records|power_records)"/))
   end
 
   it "shows neither block by default, even to the owner, and does not query private aggregates" do
@@ -54,7 +54,7 @@ RSpec.describe "Optional profile statistics and records" do
 
     expect(statistics_card).to be_nil
     expect(records_card).to be_nil
-    expect(queries).not_to include(a_string_matching(/SUM\(/), a_string_matching(/FROM "(?:records|effort_records)"/))
+    expect(queries).not_to include(a_string_matching(/SUM\(/), a_string_matching(/FROM "(?:records|effort_records|power_records)"/))
   end
 
   it "shares full-history volumes with every member without sharing the activity or its records" do
@@ -81,6 +81,21 @@ RSpec.describe "Optional profile statistics and records" do
     expect(statistics_card).to be_nil
     expect(records_card.text).to include(sport.translated_name, I18n.t("records.types.fd"), I18n.t("records.distances.km5"), "20:34")
     expect(records_card.css(".ti-trophy, .allure-record-badge")).to be_empty
+    expect_no_source_details(records_card)
+  end
+
+  it "shares the power records without date, source or link" do
+    owner.update!(profile_records_audience: "members")
+    %w[min5 s5].each do |key|
+      duration = Allure::Power::Efforts::DURATIONS.find { it.key == key }
+      create(:power_record, user: owner, sport:, workout:, duration_key: key, duration_seconds: duration.seconds,
+                            average_power: 250, workout_started_at: workout.started_at)
+    end
+
+    get profile_path(owner.username)
+
+    expect(records_card.text).to include(I18n.t("workouts.show.power_efforts.title"),
+                                         I18n.t("records.power.s5"), I18n.t("records.power.min5"))
     expect_no_source_details(records_card)
   end
 

@@ -100,7 +100,7 @@ past-due exports `expired` and purges their archive.
 | `workouts/index.csv`, `workouts/index.json` | one row per workout: the REST `Workout` detail representation (`API.md`) |
 | `assistant.json` | the account's assistant summaries ([AI.md](AI.md)): per workout its locale, proposed title, sentences, model and date — never the facts snapshot |
 | `workouts/originals-NNN.zip` | the original files, 1 000 per archive, named `<date>_<id>.<ext>` |
-| `records.json` | the seven classic records, best efforts and effort records |
+| `records.json` | the seven classic records, best efforts, effort records, power efforts and power records |
 | `segments.json`, `segments.geojson` | the account's own segments, with their elevation profile |
 | `segment_favorites.json` | the starred courses and their dates (private, re-importable nowhere) |
 | `equipment.json`, `publishing_profiles.json` | catalog representations |

@@ -179,9 +179,12 @@ module Records
           duration_seconds: winner.duration_seconds,
           average_power: winner.average_power
         )
-        # No webhook yet: the `kind` discriminator ships with the API batch
+        # A holder change announces `record.achieved` with its `kind` and
+        # duration, exactly as the classic and distance families do
         # (docs/dev/POWER.md §10).
+        holder_changed = record.new_record? || record.workout_id_changed?
         record.save!
+        announce(record) if holder_changed
       else
         PowerRecord.where(user: @user, sport: @sport, duration_key: duration.key).delete_all
       end

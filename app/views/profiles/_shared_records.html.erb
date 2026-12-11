@@ -59,6 +59,15 @@
                 </tr>
               <% end %>
             <% end %>
+            <% if group.power_records.any? %>
+              <tr><th colspan="2" class="text-secondary fw-medium"><%= t("workouts.show.power_efforts.title") %></th></tr>
+              <% group.power_records.each do |record| %>
+                <tr>
+                  <th scope="row" class="fw-normal"><%= record_label(record) %></th>
+                  <td class="text-end text-nowrap"><strong><%= format_record_value(record) %></strong></td>
+                </tr>
+              <% end %>
+            <% end %>
           </tbody>
         </table>
       </section>

@@ -62,9 +62,41 @@ RSpec.describe "Records, segments, social and connection webhook events (docs/de
     2.times { Records::RecomputeService.new(user:, sport: workout.sport).call }
 
     record_event = events("record.achieved").find { it.payload["record_type"] == "FD" }
-    expect(record_event.payload).to include("workout_id" => workout.to_param, "value" => 42_000)
+    expect(record_event.payload).to include("workout_id" => workout.to_param, "value" => 42_000, "kind" => "classic")
     expect(events("record.achieved").where("payload ->> 'record_type' = 'FD'").count).to eq(1)
     expect_valid(record_event)
+  end
+
+  it "announces a best-effort record with its distance variant" do
+    sport = catalog_sport("running")
+    run = create(:workout, user:, sport:)
+    create(:best_effort, workout: run, user:, sport:, distance_key: "km5", distance_meters: 5_000, duration_seconds: 1_500)
+    EffortRecord.where(user:).delete_all
+    WebhookEvent.delete_all
+
+    Records::RecomputeService.new(user:, sport:).call
+
+    event = events("record.achieved").find { it.payload["distance_key"] == "km5" }
+    expect(event.payload).to include("kind" => "distance", "workout_id" => run.to_param, "distance" => 5_000,
+                                     "elapsed_time" => 1_500)
+    expect(event.dedupe_key).to eq("record.achieved:running:km5:#{run.uuid}:1500")
+    expect_valid(event)
+  end
+
+  it "announces a power record with its duration and watts" do
+    sport = catalog_sport("cycling")
+    ride = create(:workout, user:, sport:)
+    create(:power_effort, workout: ride, user:, sport:, duration_key: "min5", duration_seconds: 300, average_power: 320)
+    PowerRecord.where(user:).delete_all
+    WebhookEvent.delete_all
+
+    Records::RecomputeService.new(user:, sport:).call
+
+    event = events("record.achieved").find { it.payload["duration_key"] == "min5" }
+    expect(event.payload).to include("kind" => "power", "workout_id" => ride.to_param, "sport" => "cycling",
+                                     "duration" => 300, "average_power" => 320)
+    expect(event.dedupe_key).to eq("record.achieved:cycling:power:min5:#{ride.uuid}:320")
+    expect_valid(event)
   end
 
   it "announces segment efforts of recent workouts only" do

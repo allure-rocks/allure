@@ -472,5 +472,23 @@ RSpec.describe Records::RecomputeService do
 
       expect(power_record_for("min5").workout).to eq(runner_up)
     end
+
+    it "announces a new power holder" do
+      workout = create(:workout, user:, sport:)
+      power_effort(workout, 320)
+      expect(Webhooks::Events).to receive(:record_achieved).with(an_instance_of(PowerRecord)).once
+
+      described_class.new(user:, sport:).call
+    end
+
+    it "stays silent when the power holder does not change" do
+      workout = create(:workout, user:, sport:)
+      power_effort(workout, 320)
+      described_class.new(user:, sport:).call
+
+      expect(Webhooks::Events).not_to receive(:record_achieved)
+
+      described_class.new(user:, sport:).call
+    end
   end
 end

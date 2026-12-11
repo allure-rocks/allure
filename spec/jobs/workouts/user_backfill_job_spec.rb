@@ -78,11 +78,14 @@ RSpec.describe Workouts::UserBackfillJob do
     expect(Segments::MatchWorkoutJob).to have_been_enqueued.exactly(:once)
   end
 
-  it "recomputes the account's power records after rebuilding a curve" do
+  it "recomputes the account's power records after rebuilding a curve, silently" do
     sport = catalog_sport("cycling")
     workout = create(:workout, user:, sport:, power_efforts_version: 0)
     create(:track_segment, workout:, distance: 2_000, geom: nil,
                            points: (0..400).map { |second| { "t" => second, "d" => second * 5.0, "pw" => 240 } })
+    # The account sweep announces nothing, as the operator backfill does
+    # (docs/dev/POWER.md §11).
+    expect(Webhooks::Events).not_to receive(:record_achieved)
 
     described_class.perform_now(user.id, "power_efforts")
 

@@ -5674,7 +5674,9 @@ Deactivated owners and viewers expose neither block.
   Its hint says these are whole-history totals across all years, unaffected by
   journal filters.
 - **Personal records:** reuse the personal record labels, values and sport
-  presentation from `/me/records`, including standard-distance best times.
+  presentation from `/me/records`, including standard-distance best times and
+  the best powers over the standard durations — a third sub-table under the
+  other two, in the frozen duration order ([POWER.md](POWER.md) §7.6).
   Read the existing winners and sport-specific filtering, never recalculate a
   separate public ranking. Show only **label and value**, never the achievement
   date, source title, workout link, identifier or location. One sport is shown
