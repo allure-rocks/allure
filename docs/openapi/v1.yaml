@@ -3251,10 +3251,7 @@ components:
       type: object
       required: [kind, workout_id, sport]
       properties:
-        kind:
-          type: string
-          enum: [classic, distance, power]
-          description: "The record family: `classic` is a workout-column type, `distance` a standard-distance best effort, `power` a best power over a standard duration."
+        kind: { type: string, description: "The record family: `classic` is a workout-column type, `distance` a standard-distance best effort, `power` a best power over a standard duration. Open enumeration." }
         workout_id: { $ref: "#/components/schemas/Id" }
         sport: { type: string }
         record_type: { type: string, description: "A classic record: `AP`, `AS`, `BP`, `FD`, `HA`, `LD`, `MS`, `MC`." }

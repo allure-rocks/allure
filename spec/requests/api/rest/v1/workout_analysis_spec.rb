@@ -81,6 +81,24 @@ RSpec.describe "REST API workout analysis and records (docs/dev/API.md)", type: 
     expect(response.parsed_body["data"].sole).to include("start_distance" => nil, "end_distance" => nil)
   end
 
+  # A credit row's points are the source rider's: the participant never gets a
+  # curve of somebody else's watts (docs/dev/POWER.md §6.4).
+  it "returns no power effort for a shared credit row" do
+    owner = create(:user)
+    create(:local_actor, user: owner)
+    source = create(:workout, user: owner, sport: cycling)
+    create(:power_effort, workout: source, user: owner, sport: cycling, duration_key: "min5", duration_seconds: 300,
+                          average_power: 320, started_at: source.started_at)
+    participation = create(:workout_participation, workout: source, participant_actor: create(:local_actor, user:))
+    credit = Participations::CreditRows.attach(participation)
+
+    get "/api/rest/v1/workouts/#{credit.to_param}/power_efforts", headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["data"]).to be_empty
+  end
+
   it "lists the account's records only" do
     workout.update!(distance: 42_000)
     other = create(:workout, sport: cycling, distance: 99_000)
