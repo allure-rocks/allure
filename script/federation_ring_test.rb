@@ -123,6 +123,7 @@ class FederationRingTest
       user:, uploaded_file: upload, sport: Sport.find_by!(slug: "cycling"), title:
     ).call!
     ensure_shared_record(workout)
+    ensure_shared_power_record(workout)
     ensure_weather(workout)
     workout.update!(commute: true)
     Workouts::Publisher.new(user:, workout:, profile:).call!
@@ -165,6 +166,23 @@ class FederationRingTest
     EffortRecord.create!(
       user:, sport: workout.sport, workout:, distance_key:, distance_meters:,
       duration_seconds: 1_800, workout_started_at: workout.started_at
+    )
+  end
+
+  # The same first-holder rule for a power record: the curve and the record are
+  # fabricated on the workout that holds the distance record, so the duration
+  # marker travels in the same publication (docs/dev/POWER.md §8).
+  def ensure_shared_power_record(workout)
+    duration_key = "min5"
+    return if PowerRecord.exists?(user:, sport: workout.sport, duration_key:)
+
+    PowerEffort.create!(
+      user:, sport: workout.sport, workout:, duration_key:, duration_seconds: 300,
+      average_power: 250, started_at: workout.started_at
+    )
+    PowerRecord.create!(
+      user:, sport: workout.sport, workout:, duration_key:, duration_seconds: 300,
+      average_power: 250, workout_started_at: workout.started_at
     )
   end
 
@@ -248,6 +266,11 @@ class FederationRingTest
     # must have been parsed into the representation.
     record_distances = Array(note.representation["record_distances"])
     assert(record_distances.include?("mi5"), "received note has no best-effort record marker")
+
+    # The held power durations travel as their own Note tag, beside the distance
+    # markers, and must have been parsed into the representation.
+    record_durations = Array(note.representation["record_durations"])
+    assert(record_durations.include?("min5"), "received note has no power record marker")
 
     # The profile shares the recording device: the imported GPX creator travels
     # as a dedicated Note tag and must have been parsed into the representation.
