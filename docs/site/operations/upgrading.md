@@ -93,6 +93,25 @@ the migration. A rebuild is idempotent, so retrying it is safe.
 
 ## Release notes for operators
 
+### After 0.10.6: the power curve of the existing recordings
+
+0.10.6 gives every recording of a sport that measures power a power-duration
+curve. The import computes it; a recording imported before the release carries
+a version marker at zero, so it counts as outdated: **Administration → Jobs →
+Power** shows the pending count and queues one sweep, a member rebuilds their
+own from **Settings → Data and rebuilds**, and the whole instance in one
+command:
+
+```sh
+allure run --rm rails bin/rails power_efforts:backfill
+```
+
+The backfill reads the stored points, never the original file, and recomputes
+the records with no announcement, so no webhook fires. It is resumable, it
+processes the recordings in batches of 100, and a fresh installation queues
+nothing. Publications keep the snapshot they were made with: republishing an
+activity adds the durations it holds.
+
 ### After 0.8.7: the storage volume moves to `/rails/storage`
 
 Up to 0.8.7, `docker-compose.production.yml` mounted the `allure_storage`
