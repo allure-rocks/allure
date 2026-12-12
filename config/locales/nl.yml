@@ -2151,7 +2151,7 @@ nl:
       route_hint: "Deelt de track van de activiteit. Daardoor verschijnen je pogingen ook in de segmentklassementen van deze instantie, voor de mensen die de publicatie zien; zonder de route verraadt geen enkel segment je poging. Klassementen worden nooit gefedereerd en je kunt elk klassement verlaten via de pagina ervan."
       gpx: GPX-bestand
       records: Records
-      records_hint: "Toont de records die deze activiteit heeft (langste afstand, beste prestaties…), zonder hun waarde. Alleen records waarvan de meetwaarde hierboven wordt gedeeld, worden gepubliceerd; je op één na en op twee na beste tijden blijven privé."
+      records_hint: "Toont de records die deze activiteit heeft (langste afstand, beste prestaties, beste vermogens…), zonder hun waarde. Alleen records waarvan de meetwaarde hierboven wordt gedeeld, worden gepubliceerd; je op één na en op twee na beste tijden en vermogens blijven privé. Beste vermogens worden alleen gepubliceerd als het gemiddelde vermogen hierboven wordt gedeeld."
       device: Apparaat
       device_hint: "Toont het apparaat of de software waarmee het bestand is opgenomen, precies zoals het in het originele bestand staat."
       commute: Woon-werkrit

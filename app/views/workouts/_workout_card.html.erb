@@ -93,7 +93,7 @@
         <% record_labels = if owner_view
                              linked ? held_record_labels(workout.records, workout.effort_records, sport: workout.sport, power_records: workout.power_records) : []
                            else
-                             snapshot_record_labels(display.record_types, display.record_distances)
+                             snapshot_record_labels(display.record_types, display.record_distances, display.record_durations)
                            end %>
         <% publication_badges = if owner_view
                                   workout_publication_badges(workout, fit: :icon, unpublished: false)

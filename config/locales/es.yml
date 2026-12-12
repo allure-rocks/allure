@@ -2151,7 +2151,7 @@ es:
       route_hint: "Comparte el track de la actividad. También hace que tus esfuerzos aparezcan en las clasificaciones de segmentos de esta instancia, para las personas que ven la publicación; sin la ruta, ningún segmento revela tu esfuerzo. Las clasificaciones nunca se federan y puedes salir de cada una desde su página."
       gpx: Archivo GPX
       records: Récords
-      records_hint: "Muestra los récords que tiene esta actividad (mayor distancia, mejores esfuerzos…), sin su valor. Solo se publican los récords cuya métrica se comparte arriba; tus segundos y terceros mejores tiempos siguen siendo privados."
+      records_hint: "Muestra los récords que tiene esta actividad (mayor distancia, mejores esfuerzos, mejores potencias…), sin su valor. Solo se publican los récords cuya métrica se comparte arriba; tus segundos y terceros mejores tiempos y potencias siguen siendo privados. Las mejores potencias solo se publican si la potencia media se comparte arriba."
       device: Dispositivo
       device_hint: "Muestra el dispositivo o el software que grabó el archivo, tal como aparece en el archivo original."
       commute: Trayecto diario

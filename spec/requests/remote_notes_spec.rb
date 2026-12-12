@@ -82,6 +82,17 @@ RSpec.describe "Remote notes" do
     expect(response.body).to include(I18n.t("medals.record", record: I18n.t("records.types.fd")))
   end
 
+  it "names the shared power durations to a signed-in viewer" do
+    marked = create(:remote_note, actor: author, sport_label: "Cycling",
+                                  representation: representation.merge("record_durations" => %w[min5]))
+    sign_in_as(viewer)
+
+    get remote_note_path(marked)
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(I18n.t("records.power.min5"))
+  end
+
   it "shows the shared recording device to a signed-in viewer" do
     with_device = create(:remote_note, actor: author, sport_label: "Hiking",
                                        representation: representation.merge("device" => "Garmin Edge 530"))

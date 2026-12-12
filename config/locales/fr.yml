@@ -2152,7 +2152,7 @@ fr:
       route_hint: "Partage le tracé de l'activité. Il fait aussi apparaître vos passages dans les classements de segments de cette instance, pour les personnes qui voient la publication ; sans parcours, aucun segment ne révèle votre passage. Les classements ne sont jamais fédérés et vous pouvez quitter chacun depuis sa page."
       gpx: Fichier GPX
       records: Records
-      records_hint: "Indique les records que cette activité détient (plus grande distance, meilleurs efforts…), sans leur valeur. Seuls les records dont la métrique est partagée ci-dessus sont publiés ; vos 2e et 3e meilleurs temps restent privés."
+      records_hint: "Indique les records que cette activité détient (plus grande distance, meilleurs efforts, meilleures puissances…), sans leur valeur. Seuls les records dont la métrique est partagée ci-dessus sont publiés ; vos 2e et 3e meilleurs temps et meilleures puissances restent privés. Les meilleures puissances ne sont publiées que si la puissance moyenne est partagée ci-dessus."
       device: Appareil
       device_hint: "Affiche l'appareil ou le logiciel qui a enregistré le fichier, tel qu'inscrit dans le fichier d'origine."
       commute: Trajet

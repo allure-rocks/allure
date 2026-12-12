@@ -192,7 +192,8 @@
          elsif participant_metrics_only
            []
          else
-           snapshot_record_labels(@display_workout.record_types, @display_workout.record_distances)
+           snapshot_record_labels(@display_workout.record_types, @display_workout.record_distances,
+                                  @display_workout.record_durations)
          end %>
       <%= render "record_badge", labels: held_labels %>
       <% if owner ? @workout.commute? : (!participant_metrics_only && publication_view && @display_workout.commute) %>
