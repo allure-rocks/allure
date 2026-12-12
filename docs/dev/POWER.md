@@ -370,8 +370,11 @@ only where it enumerates the shared figures (D14).
 
 - The snapshot gains **`record_durations`**, an array of the duration keys the
   workout holds, ordered by `DURATIONS`, capped at `MAX_RECORD_MARKERS` (32).
-  It is emitted only when the profile's `records` setting is on **and** the
-  profile shares `average_power`; it carries no value.
+  It is emitted only when the profile's `records` setting is on, the profile
+  shares `average_power` **and** the sport records power (`sports.records_power`);
+  it carries no value. The sport condition is a second guard: a recompute
+  already removes a sport's power records, but a publication made before that
+  recompute must not carry a stale marker.
 - `WorkoutPublication` adds the key to its allowed representation keys and
   validates the tokens against `Allure::Power::Efforts::DURATIONS.keys`.
 - `Federation::Serializers::WorkoutNote` emits a third marker tag beside
@@ -384,8 +387,9 @@ only where it enumerates the shared figures (D14).
   `Federation::Inbox::Create` carries it into the stored representation;
   `Federation::RemoteNoteView`, `Workouts::PublicationView`, the feed card and
   the remote note page render the labels.
-- `docs/openapi/v1.yaml` gains the field in the remote-note schema; the
-  federation contract ([FEDERATION.md](FEDERATION.md)) gains the tag row and its rules.
+- The social REST reads carry the list (`SocialSerializers::SHARED_LISTS`),
+  `docs/openapi/v1.yaml` documents it on `SharedWorkout`, and the federation
+  contract ([FEDERATION.md](FEDERATION.md)) gains the tag row and its rules.
 - `dip fed_test` fabricates a `min5` power effort and record on the ring
   workout (as it already fabricates the `mi5` best effort) and asserts the tag
   and its remote parse. The public profile shares `average_power` by default.
@@ -517,7 +521,7 @@ Batch C ships the REST API (`/records` with `power_records`,
 discriminator of `record.achieved` (§10) and the shared-profile projection
 (§7.6) with its hint in five languages.
 
-Still to ship:
-
-- **Batch D** — the `record_durations` publication marker and its federation
-  tag (§8).
+Batch D ships the `record_durations` publication marker and its federated tag
+(§8), the social REST field, the badge labels in five languages and the ring's
+assertion. The contract has no section left to ship; a later change to the
+curve goes through `Allure::Power::Efforts::VERSION` and the backfill (§11).

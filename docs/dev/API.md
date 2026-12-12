@@ -436,7 +436,7 @@ object without `description`, `notes`, `analysis_version`, `data_anomalies`,
 Built from the snapshot only: `id`, `audience`, `published_at`, `author`
 (handle, display name, avatar URL), `sport`, `title`, `description` and the
 metrics the profile shared, `device` / `commute` / `record_types` /
-`record_distances` when shared, `comments_open`, `reaction_counts`, and
+`record_distances` / `record_durations` when shared, `comments_open`, `reaction_counts`, and
 `links` (`web`, and `track` / `route_image` only when the snapshot carries
 them, as application endpoints the token may fetch). A field the profile did
 not share is **absent**, not `null`, so a client never mistakes "hidden" for
