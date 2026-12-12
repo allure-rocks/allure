@@ -271,18 +271,22 @@ module Workouts
       end.compact
     end
 
-    # Markers only: which classic record types and best-effort distances this
-    # workout holds. A type is published when the sport can express it and its
-    # metric is enabled in the profile; distances carry no numeric value, so
-    # they need no metric gate. Empty when the setting is off.
+    # Markers only: which classic record types, best-effort distances and power
+    # durations this workout holds. A type is published when the sport can
+    # express it and its metric is enabled in the profile; distances carry no
+    # numeric value, so they need no metric gate; a power duration is published
+    # only with the shared average power and a sport that records power
+    # (docs/dev/POWER.md §8). Empty when the setting is off.
     def record_payload
       return {} unless @profile.settings["records"] == true
 
       payload = {}
       types = ordered_record_types
       distances = ordered_distance_keys
+      durations = ordered_duration_keys
       payload["record_types"] = types if types.any?
       payload["record_distances"] = distances if distances.any?
+      payload["record_durations"] = durations if durations.any?
       payload
     end
 
@@ -295,13 +299,25 @@ module Workouts
 
     def metric_shared?(record_type)
       metric = Record::METRIC_KEYS[record_type]
-      metric.nil? || Array(@profile.settings["metrics"]).map(&:to_s).include?(metric)
+      metric.nil? || metric_enabled?(metric)
+    end
+
+    def metric_enabled?(metric)
+      Array(@profile.settings["metrics"]).map(&:to_s).include?(metric)
     end
 
     def ordered_distance_keys
       keys = @workout.effort_records.map(&:distance_key).uniq
       profile = Allure::Gpx::BestEfforts.profile_for(@workout.sport.slug)
       order = profile ? Allure::Gpx::BestEfforts::PROFILES.fetch(profile) : keys
+      keys.sort_by { |key| order.index(key) || order.length }.first(MAX_RECORD_MARKERS)
+    end
+
+    def ordered_duration_keys
+      return [] unless @workout.sport.records_power && metric_enabled?("average_power")
+
+      keys = @workout.power_records.map(&:duration_key).uniq
+      order = Allure::Power::Efforts::DURATIONS.map(&:key)
       keys.sort_by { |key| order.index(key) || order.length }.first(MAX_RECORD_MARKERS)
     end
 

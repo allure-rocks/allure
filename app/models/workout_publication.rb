@@ -350,7 +350,7 @@ class WorkoutPublication < ApplicationRecord
 
     allowed_keys = %w[
       title description metrics track chart location sport_slug started_at redacted record_types record_distances
-      device commute weather comments_closed photos
+      record_durations device commute weather comments_closed photos
     ]
     errors.add(:representation, :invalid) unless representation.keys.map(&:to_s).all? { |key| allowed_keys.include?(key) }
     errors.add(:representation, :invalid) unless representation["sport_slug"].is_a?(String) && representation["sport_slug"].present?
@@ -368,6 +368,7 @@ class WorkoutPublication < ApplicationRecord
 
     validate_record_tokens(representation["record_types"], Record::TYPES)
     validate_record_tokens(representation["record_distances"], Allure::Gpx::BestEfforts::DISTANCES.keys)
+    validate_record_tokens(representation["record_durations"], Allure::Power::Efforts::DURATIONS.map(&:key))
     validate_device(representation["device"])
     validate_commute(representation["commute"])
     errors.add(:representation, :invalid) if representation.key?("weather") && !Allure::Weather::Summary.valid?(representation["weather"])

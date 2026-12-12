@@ -214,6 +214,37 @@ RSpec.describe Workouts::Publisher do
     expect(publication.representation["record_distances"]).to eq([ "km5" ])
   end
 
+  it "publishes the held power durations in table order when records and average power are shared" do
+    workout.update!(sport: catalog_sport("cycling"))
+    create(:power_record, workout:, duration_key: "min20", duration_seconds: 1_200, average_power: 210)
+    create(:power_record, workout:, duration_key: "s5", duration_seconds: 5, average_power: 900)
+    profile.update!(settings: profile.settings.merge("records" => true, "metrics" => %w[average_power]))
+
+    publication = publish
+
+    expect(publication.representation["record_durations"]).to eq(%w[s5 min20])
+  end
+
+  it "withholds the power durations while the average power is not shared" do
+    workout.update!(sport: catalog_sport("cycling"))
+    create(:power_record, workout:, duration_key: "min5", duration_seconds: 300, average_power: 250)
+    profile.update!(settings: profile.settings.merge("records" => true, "metrics" => %w[distance]))
+
+    publication = publish
+
+    expect(publication.representation).not_to have_key("record_durations")
+  end
+
+  it "publishes no power duration for a sport that does not record power" do
+    workout.update!(sport: catalog_sport("running"))
+    create(:power_record, workout:, duration_key: "min5", duration_seconds: 300, average_power: 250)
+    profile.update!(settings: profile.settings.merge("records" => true, "metrics" => %w[average_power]))
+
+    publication = publish
+
+    expect(publication.representation).not_to have_key("record_durations")
+  end
+
   it "publishes the built-in followers profile while restricted federation is on" do
     allow(Allure::Federation::Config).to receive(:restricted_enabled?).and_return(true)
     followers = create(:publishing_profile, :followers, :without_endpoint_masks, user:)

@@ -45,6 +45,7 @@ module Workouts
 
     def record_types = Array(@representation["record_types"])
     def record_distances = Array(@representation["record_distances"])
+    def record_durations = Array(@representation["record_durations"])
 
     def device = @representation["device"]
 
