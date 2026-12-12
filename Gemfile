@@ -3,7 +3,7 @@ source "https://rubygems.org"
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.4"
 # Use postgresql as the database for Active Record
-gem "pg", "~> 1.1"
+gem "pg", "~> 1.7"
 
 # PostGIS. Tracks are stored as geography(LineString,4326) / geography(Point,4326),
 # so the spatial adapter is a hard requirement, not an add-on.
@@ -64,7 +64,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 # image_processing 2 no longer depends on its backends; libvips is the only one
 # in use (avatars, the tile-less route image renderer, Active Storage).
 gem "ruby-vips", "~> 2.3"
@@ -116,7 +116,7 @@ group :test do
   gem "shoulda-matchers", "~> 8.0"
   # Federation is tested offline against pinned fixtures captured from real
   # instances — see spec/fixtures/vcr_cassettes and PLAN.md §6 (Tier 1).
-  gem "webmock", "~> 4.2"
+  gem "webmock", "~> 4.4"
   gem "vcr", "~> 6.4"
   # The public REST API's contract tests validate every request and response
   # against docs/openapi/v1.yaml (docs/dev/API.md).
