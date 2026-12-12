@@ -3033,6 +3033,10 @@ components:
           type: array
           description: The best-effort records it holds, by distance (no values).
           items: { type: string }
+        record_durations:
+          type: array
+          description: The power records it holds, by standard duration (no values); shared only with the average power.
+          items: { type: string }
         metrics:
           type: object
           description: The metrics shared, in SI units, keyed as in `PublishingProfile` metrics (`distance`, `duration`, …).

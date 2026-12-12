@@ -11,7 +11,7 @@ RSpec.describe "REST API social reads (docs/dev/API.md)", type: :request do
 
   # A publication frozen at creation, as the publisher does: its snapshot is
   # read-only afterwards. `title: nil` publishes no title.
-  def publication_of(user, *traits, title: "Col du Galibier", notes: "Private note", settings: {})
+  def publication_of(user, *traits, title: "Col du Galibier", notes: "Private note", settings: {}, extra: {})
     workout = create(:workout, user:, title: title || "Untitled", notes:)
     actor = Federation::ActorProvisioner.new(user:).call!
     profile = if traits.include?(:with_followers)
@@ -31,6 +31,7 @@ RSpec.describe "REST API social reads (docs/dev/API.md)", type: :request do
       ] }
     }
     representation["title"] = title if title
+    representation.merge!(extra)
     create(:workout_publication, *(traits - [ :with_followers ]), workout:, actor:, publishing_profile: profile, representation:)
   end
 
@@ -118,6 +119,16 @@ RSpec.describe "REST API social reads (docs/dev/API.md)", type: :request do
       expect(body).not_to have_key("title")
       expect(body["links"]).to have_key("track")
       expect(response.body).not_to include("Private note", author.email_address)
+    end
+
+    it "shares the held power durations as a list of keys" do
+      publication = publication_of(author, title: nil, extra: { "record_durations" => %w[min5] })
+
+      get_json "/publications/#{publication.to_param}"
+
+      expect(response).to have_http_status(:ok)
+      expect_api_contract
+      expect(response.parsed_body).to include("record_durations" => %w[min5])
     end
 
     it "serves a followers publication to an accepted follower only, whatever restricted federation says" do
