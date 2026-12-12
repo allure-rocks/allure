@@ -45,7 +45,7 @@ A profile controls the permitted representation:
 | `route_image` | share the sanitized route image on cards | on |
 | `basemap` | load third-party tiles on the published map and route image | on |
 | `gpx` | offer the sanitized GPX download | off |
-| `records` | share the held record markers, without values | off |
+| `records` | share the held record markers, without values; the power durations only with the shared average power | off |
 | `device` | share the recording device or software name | off |
 | `commute` | share the commute flag | off |
 | `weather` | share the frozen weather summary | off |

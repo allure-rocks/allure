@@ -82,6 +82,27 @@ RSpec.describe WorkoutPublication do
       expect(publication.errors[:representation]).to be_present
     end
 
+    it "accepts known power duration markers and rejects unknown or repeated ones" do
+      workout = create(:workout)
+      actor = create(:local_actor, user: workout.user)
+      profile = create(:publishing_profile, user: workout.user)
+      base = build(:workout_publication).representation
+
+      durations = build(:workout_publication, workout:, actor:, publishing_profile: profile,
+                        representation: base.merge("record_durations" => %w[s5 min60]))
+      expect(durations).to be_valid
+
+      unknown = build(:workout_publication, workout:, actor:, publishing_profile: profile,
+                      representation: base.merge("record_durations" => %w[min7]))
+      unknown.valid?
+      expect(unknown.errors[:representation]).to be_present
+
+      repeated = build(:workout_publication, workout:, actor:, publishing_profile: profile,
+                       representation: base.merge("record_durations" => %w[s5 s5]))
+      repeated.valid?
+      expect(repeated.errors[:representation]).to be_present
+    end
+
     it "accepts a bounded shared device and rejects malformed ones" do
       workout = create(:workout)
       actor = create(:local_actor, user: workout.user)

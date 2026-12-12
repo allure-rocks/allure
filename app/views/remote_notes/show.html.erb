@@ -21,7 +21,7 @@
         <% end %>
       </div>
       <div class="mt-1 d-flex flex-wrap align-items-center gap-2">
-        <%= render "workouts/record_badge", labels: snapshot_record_labels(@view.record_types, @view.record_distances) %>
+        <%= render "workouts/record_badge", labels: snapshot_record_labels(@view.record_types, @view.record_distances, @view.record_durations) %>
         <% if @view.commute %>
           <%= render "workouts/commute_badge" %>
         <% end %>

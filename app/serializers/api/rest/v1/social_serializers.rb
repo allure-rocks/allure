@@ -11,7 +11,7 @@ module Api
       module SocialSerializers
         # Snapshot keys copied when shared.
         SHARED_TEXT = %w[title description device].freeze
-        SHARED_LISTS = %w[record_types record_distances].freeze
+        SHARED_LISTS = %w[record_types record_distances record_durations].freeze
 
         module_function
 

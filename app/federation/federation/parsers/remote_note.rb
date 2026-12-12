@@ -85,7 +85,7 @@ module Federation
       Value = Data.define(
         :object_uri, :attributed_to, :title, :description, :content_html,
         :sport_label, :started_at, :published_at, :location, :metrics,
-        :record_types, :record_distances, :device, :commute, :weather, :comments_closed,
+        :record_types, :record_distances, :record_durations, :device, :commute, :weather, :comments_closed,
         :warnings, :attachments, :audience, :raw
       )
 
@@ -133,6 +133,7 @@ module Federation
         metrics = parse_metrics
         record_types = parse_record_tokens("record_types", Record::TYPES)
         record_distances = parse_record_tokens("record_distances", Allure::Gpx::BestEfforts::DISTANCES.keys)
+        record_durations = parse_record_tokens("record_durations", Allure::Power::Efforts::DURATIONS.map(&:key))
         device = parse_device
         commute = parse_commute
         weather = parse_weather
@@ -155,6 +156,7 @@ module Federation
           metrics:,
           record_types:,
           record_distances:,
+          record_durations:,
           device:,
           commute:,
           weather:,
@@ -166,7 +168,7 @@ module Federation
         )
       end
 
-      # Record markers are two dedicated Note tags with a comma-separated token
+      # Record markers are dedicated Note tags with a comma-separated token
       # list, not metrics. Unknown or oversized tokens are skipped with a
       # warning; the first occurrence of a token wins.
       def parse_record_tokens(name, allowlist)

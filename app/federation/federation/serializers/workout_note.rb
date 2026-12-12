@@ -130,12 +130,13 @@ module Federation
         end
       end
 
-      # Record markers travel as two comma-separated token lists, not metrics:
-      # they carry no numeric value, only what the workout held at publish time.
+      # Record markers travel as comma-separated token lists, not metrics: they
+      # carry no numeric value, only what the workout held at publish time.
       def record_tags
         [
           [ "record_types", Array(@representation["record_types"]) ],
-          [ "record_distances", Array(@representation["record_distances"]) ]
+          [ "record_distances", Array(@representation["record_distances"]) ],
+          [ "record_durations", Array(@representation["record_durations"]) ]
         ].filter_map do |name, tokens|
           tokens = tokens.select { |token| token.is_a?(String) && token.present? }
           next if tokens.empty?

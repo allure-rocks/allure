@@ -2151,7 +2151,7 @@ de:
       route_hint: "Teilt den Track der Aktivität. Außerdem erscheinen deine Durchgänge dadurch in den Segment-Bestenlisten dieser Instanz, für die Personen, die die Veröffentlichung sehen; ohne Route verrät kein Segment deinen Durchgang. Bestenlisten werden nie föderiert, und du kannst jede einzelne auf ihrer Seite verlassen."
       gpx: GPX-Datei
       records: Rekorde
-      records_hint: "Zeigt die Rekorde, die diese Aktivität hält (weiteste Distanz, Bestzeiten …), ohne ihren Wert. Veröffentlicht werden nur Rekorde, deren Messwert oben geteilt wird; deine zweit- und drittbesten Zeiten bleiben privat."
+      records_hint: "Zeigt die Rekorde, die diese Aktivität hält (weiteste Distanz, Bestzeiten, Bestleistungen …), ohne ihren Wert. Veröffentlicht werden nur Rekorde, deren Messwert oben geteilt wird; deine zweit- und drittbesten Zeiten und Leistungen bleiben privat. Bestleistungen werden nur veröffentlicht, wenn die durchschnittliche Leistung oben geteilt wird."
       device: Gerät
       device_hint: "Zeigt das Gerät oder die Software, mit der die Datei aufgezeichnet wurde, genau so, wie es in der Originaldatei steht."
       commute: Arbeitsweg

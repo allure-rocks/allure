@@ -45,11 +45,13 @@ RSpec.describe Federation::Inbox::Create do
   it "stores record markers in the remote representation" do
     activity["object"]["tag"] << { "type" => "Note", "name" => "record_types", "content" => "FD,HA" }
     activity["object"]["tag"] << { "type" => "Note", "name" => "record_distances", "content" => "km5" }
+    activity["object"]["tag"] << { "type" => "Note", "name" => "record_durations", "content" => "min5" }
 
     note = process
 
     expect(note.representation.fetch("record_types")).to eq(%w[FD HA])
     expect(note.representation.fetch("record_distances")).to eq(%w[km5])
+    expect(note.representation.fetch("record_durations")).to eq(%w[min5])
   end
 
   it "stores the shared recording device in the remote representation" do

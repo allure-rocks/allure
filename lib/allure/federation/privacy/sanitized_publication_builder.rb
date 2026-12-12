@@ -47,7 +47,7 @@ module Allure
           result[:track] = @track if enabled?("route")
           result[:gpx] = @gpx if enabled?("gpx")
           result[:route_image] = @route_image if enabled?("route_image")
-          result.merge!(@records.slice("record_types", "record_distances")) if enabled?("records")
+          result.merge!(@records.slice("record_types", "record_distances", "record_durations")) if enabled?("records")
           result[:device] = bounded_device if enabled?("device")
           # Commute is emitted only when the profile shares it and the workout
           # actually is one: absence is the false value on the wire.

@@ -232,8 +232,9 @@ publication markers.
   `medals.records` and `medals.personal_place.*`.
 - A publication shares the held markers — gold only, never a second or third
   place — only when the profile's `records` setting is on (off by default): the
-  snapshot carries `record_types` and `record_distances`, and federated Notes
-  deliver them as dedicated tags ([FEDERATION.md](FEDERATION.md)). The snapshot is
+  snapshot carries `record_types`, `record_distances` and `record_durations` (the
+  power durations also need the shared average power, [POWER.md](POWER.md) §8),
+  and federated Notes deliver them as dedicated tags ([FEDERATION.md](FEDERATION.md)). The snapshot is
   immutable, so a later record change stays invisible until the owner
   republishes.
 

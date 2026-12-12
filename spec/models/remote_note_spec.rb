@@ -49,6 +49,12 @@ RSpec.describe RemoteNote do
 
     note.representation = { "record_types" => %w[FD], "record_distances" => %w[km5] }
     expect(note).to be_valid
+
+    note.representation = { "record_durations" => %w[min7] }
+    expect(note).not_to be_valid
+
+    note.representation = { "record_durations" => %w[min5 s5] }
+    expect(note).to be_valid
   end
 
   it "validates the commute flag as a boolean" do

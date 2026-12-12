@@ -2115,7 +2115,7 @@ en:
       route_hint: "Shares the workout's track. It also makes your passages appear on this instance's segment leaderboards, for the people who see the publication; without the route, no segment reveals your passage. Leaderboards are never federated and you can leave each one from its page."
       gpx: GPX file
       records: Records
-      records_hint: "Shows the records this activity holds (farthest distance, best efforts...), without their value. Only records whose metric is shared above are published; your 2nd and 3rd best times stay private."
+      records_hint: "Shows the records this activity holds (farthest distance, best efforts, best powers...), without their value. Only records whose metric is shared above are published; your 2nd and 3rd best times and powers stay private. Best powers are published only when the average power is shared above."
       device: Device
       device_hint: "Shows the device or software that recorded the file, exactly as written in the original file."
       commute: Commute

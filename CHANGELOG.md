@@ -30,6 +30,15 @@ The developer contracts are published under `docs/dev/`; see
   (with their OpenAPI schema), the `power_efforts` and `records_set` of the
   `get_workout_context` MCP tool, the two new lists of the export's
   `records.json`, and the third sub-table of the shared profile.
+- A publication shares the power durations it holds as `record_durations`
+  ([POWER.md](docs/dev/POWER.md) §8): the standard durations, without their watts,
+  when the profile shares records and the average power, for a sport that records
+  power. The marker is frozen in the snapshot: a publication made before this
+  version carries none, and republishing adds it. Federated Notes carry it in a
+  `record_durations` tag, and the social REST reads carry the list. An instance
+  that predates the tag keeps it in the stored object and ignores it; a receiving
+  instance shows the markers once it runs this version, so the order of upgrades
+  does not matter.
 
 ### Changed
 

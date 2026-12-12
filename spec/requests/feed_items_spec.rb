@@ -164,6 +164,16 @@ RSpec.describe "Feed items" do
       expect(card.at_css(".allure-metric-tile .visually-hidden").text).to include(I18n.t("records.types.fd"))
       expect(card.at_css(".feed-item__lift .allure-record-badge")["aria-label"]).to include(I18n.t("records.types.fd"))
     end
+
+    it "names the shared power durations in the badge" do
+      local_item(representation: { "metrics" => { "distance" => 12_000 }, "record_durations" => [ "min5" ] })
+      sign_in_as(viewer)
+
+      get feed_path(public: 1)
+
+      expect(cards.first.at_css(".feed-item__lift .allure-record-badge")["aria-label"])
+        .to include(I18n.t("records.power.min5"))
+    end
   end
 
   describe "published content" do

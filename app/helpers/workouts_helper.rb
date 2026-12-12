@@ -507,10 +507,12 @@ module WorkoutsHelper
 
   # Labels for a published snapshot payload. The publisher already filtered the
   # tokens by the sport's readable types and the enabled metrics, so they render
-  # as-is.
-  def snapshot_record_labels(record_types, record_distances)
+  # as-is. Power durations carry the same qualified label as the owner's badge
+  # (docs/dev/POWER.md §7.4).
+  def snapshot_record_labels(record_types, record_distances, record_durations = [])
     Array(record_types).map { |type| t("records.types.#{type.downcase}") } +
-      Array(record_distances).map { |key| t("records.distances.#{key}") }
+      Array(record_distances).map { |key| t("records.distances.#{key}") } +
+      Array(record_durations).map { |key| t("records.power.#{key}") }
   end
 
   # Metric key => trophy label for the summary tiles whose value is a record.

@@ -221,6 +221,7 @@ representation itself is `PUBLISHING.md`; the wire adds the `tag[]` dialect.
 | `calories` | `calories` | kcal | plain numeric |
 | `record_types` | `record_types` | string | comma-separated canonical record types |
 | `record_distances` | `record_distances` | string | comma-separated best-effort distance keys |
+| `record_durations` | `record_durations` | string | comma-separated power duration keys (`s5`, `min1`, `min5`, `min20`, `min60`); shared only with the average power |
 | `device` | `device` | string | recording device or software, bounded to 120 characters |
 | `commute` | `commute` | boolean | presence flag; `true`/`false`/`1`/`0` understood |
 | `comments` | `comments_closed` | boolean | presence flag; `closed` stores `true` |
@@ -584,7 +585,7 @@ Rules:
   cleanup.
 - `representation` mirrors the local publication shape but is a separate
   remote-only value: `title`, `description`, `sport_label`, `started_at`,
-  `metrics`, optional `record_types`, `record_distances`, `device`, `commute`,
+  `metrics`, optional `record_types`, `record_distances`, `record_durations`, `device`, `commute`,
   `comments_closed`, `location`, `track`, `chart`, and an explicit `redacted`
   marker after cleanup.
 
