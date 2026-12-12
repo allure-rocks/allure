@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.10.6] - 2026-12-12
+
 ### Added
 
 - A power-duration curve and power records ([POWER.md](docs/dev/POWER.md)): a

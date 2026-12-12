@@ -7,6 +7,13 @@
 # One locale root, one exact Allure::VERSION key per release, a list of short
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
+  "0.10.6":
+    - "Une courbe de puissance apparaît : pour chaque activité qui mesure la puissance, Allure retient votre meilleure puissance moyenne sur 5 s, 1 min, 5 min, 20 min et 60 min, dans l'onglet « Meilleurs efforts », sur la page Records et sur le hub."
+    - "Les activités importées avant cette version obtiennent leur courbe au prochain rattrapage, lancé par l'instance ou depuis Réglages › Données et recalculs."
+    - "Une activité peut être exclue des records depuis sa page de modification : elle garde son analyse, ses graphiques et ses totaux, mais ne détient plus de record, de meilleur effort, d'ascension ni de place de classement."
+    - "Une publication partage les durées de puissance qu'elle détient — 5 s, 1 min, 5 min, 20 min, 60 min — sans les watts, si le profil partage les records et la puissance moyenne."
+    - "L'aviron enregistre désormais la puissance ; les deux sports de vélo électrique ne le font plus, car la mesure peut inclure l'assistance du moteur."
+    - "Une sortie virtuelle ne détient plus d'effort de distance ni de record de vitesse : la vitesse de la plateforme est une donnée du jeu."
   "0.10.5":
     - "Les catalogues de parcours arrivent : l'opérateur de l'instance active des collections de segments et d'itinéraires, comme celles de Zwift, et Allure y retrouve vos passages, avec un classement par sport."
     - "La rubrique Segments devient Parcours. « Mes parcours » réunit vos segments, itinéraires et boucles, un filtre de type les sépare, et la page Mes itinéraires disparaît."
@@ -276,6 +283,13 @@ fr:
     - "Le badge de record de l'en-tête couvre désormais tous les records détenus par l'activité : types classiques, meilleurs efforts et plus grande ascension. Les tuiles de résumé portent le même trophée."
     - "Un nouveau réglage « records » des profils de publication, désactivé par défaut, partage ces marqueurs avec vos abonnés. Aucun chiffre n'est publié, et les marqueurs ne se mettent à jour qu'à la republication."
 en:
+  "0.10.6":
+    - "A power curve arrives: for every activity that measures power, Allure keeps your best average power over 5 s, 1 min, 5 min, 20 min and 60 min, in the ‘Best efforts’ tab, on the Records page and on the hub."
+    - "Activities imported before this release get their curve at the next backfill, run by the instance or from Settings › Data and rebuilds."
+    - "An activity can be excluded from records on its edit page: it keeps its analysis, its charts and its totals, but holds no record, no best effort, no biggest climb and no leaderboard place."
+    - "A publication shares the power durations it holds — 5 s, 1 min, 5 min, 20 min, 60 min — without the watts, when the profile shares records and average power."
+    - "Rowing now records power; the two electric-bike sports no longer do, because the figure may include the motor's assistance."
+    - "A virtual ride no longer holds a distance effort or a speed record: the platform's speed is a game output."
   "0.10.5":
     - "Course catalogs arrive: the instance operator enables collections of segments and routes, such as Zwift's, and Allure finds your efforts on them, with a leaderboard per sport."
     - "The Segments section becomes Courses. My courses gathers your segments, routes and loops, a type filter tells them apart, and the My routes page is gone."
@@ -547,6 +561,13 @@ en:
 # Release 0.9.4 adds native notes for the remaining supported locales; older
 # releases continue to use the English fallback when no translation exists.
 de:
+  "0.10.6":
+    - "Eine Leistungskurve erscheint: Für jede Aktivität, die Leistung misst, merkt sich Allure deine beste Durchschnittsleistung über 5 s, 1 min, 5 min, 20 min und 60 min – im Tab „Bestzeiten“ und auf der Seite Rekorde."
+    - "Aktivitäten, die vor dieser Version importiert wurden, erhalten ihre Kurve beim nächsten Nachlauf, gestartet von der Instanz oder unter Einstellungen › Daten und Neuberechnungen."
+    - "Eine Aktivität lässt sich auf ihrer Bearbeitungsseite von den Rekorden ausschließen: Sie behält ihre Analyse, ihre Diagramme und ihre Summen, hält aber keinen Rekord, keine Bestzeit, keine größte Steigung und keinen Listenplatz mehr."
+    - "Eine Veröffentlichung teilt die Leistungsdauern, die sie hält – 5 s, 1 min, 5 min, 20 min, 60 min –, ohne die Watt, wenn das Profil Rekorde und Durchschnittsleistung teilt."
+    - "Rudern zeichnet jetzt Leistung auf; die beiden E-Bike-Sportarten nicht mehr, weil der Wert die Motorunterstützung enthalten kann."
+    - "Eine virtuelle Ausfahrt hält keinen Distanzversuch und keinen Geschwindigkeitsrekord mehr: Die Geschwindigkeit der Plattform ist eine Ausgabe des Spiels."
   "0.10.5":
     - "Streckenkataloge sind da: Der Betreiber der Instanz aktiviert Sammlungen von Segmenten und Routen, etwa die von Zwift, und Allure findet deine Durchgänge darauf, mit einer Bestenliste pro Sportart."
     - "Der Bereich Segmente heißt jetzt Strecken. „Meine Strecken“ vereint deine Segmente, Routen und Rundkurse, ein Typfilter trennt sie, und die Seite Meine Routen entfällt."
@@ -613,6 +634,13 @@ de:
     - "Eine vollständige Runde reicht jetzt aus, um einen bekannten Rundkurs wiederzuerkennen, auch nach einem Anlaufweg. Für einen neuen Rundkurs sind weiterhin zwei Runden nötig."
     - "Ältere Aktivitäten werden im Hintergrund neu berechnet: Doppelte Rundkurse werden zusammengeführt, ihr Name und ihr Verlauf bleiben erhalten. Deine Veröffentlichungen ändern sich nicht."
 es:
+  "0.10.6":
+    - "Llega una curva de potencia: en cada actividad que mide potencia, Allure guarda tu mejor potencia media en 5 s, 1 min, 5 min, 20 min y 60 min, en la pestaña «Mejores esfuerzos» y en la página Récords."
+    - "Las actividades importadas antes de esta versión reciben su curva en el siguiente recálculo, lanzado por la instancia o desde Ajustes › Datos y recálculos."
+    - "Una actividad puede excluirse de los récords desde su página de edición: conserva su análisis, sus gráficos y sus totales, pero no tiene récord, ni mejor esfuerzo, ni mayor ascenso, ni puesto en la clasificación."
+    - "Una publicación comparte las duraciones de potencia que tiene —5 s, 1 min, 5 min, 20 min y 60 min— sin los vatios, si el perfil comparte los récords y la potencia media."
+    - "El remo ya registra potencia; los dos deportes de bici eléctrica dejan de hacerlo, porque la cifra puede incluir la ayuda del motor."
+    - "Una salida virtual ya no tiene esfuerzo de distancia ni récord de velocidad: la velocidad de la plataforma es un dato del juego."
   "0.10.5":
     - "Llegan los catálogos de recorridos: el operador de la instancia activa colecciones de segmentos y rutas, como las de Zwift, y Allure encuentra en ellas tus esfuerzos, con una clasificación por deporte."
     - "La sección Segmentos pasa a llamarse Recorridos. «Mis recorridos» reúne tus segmentos, rutas y circuitos, un filtro de tipo los separa y la página Mis rutas desaparece."
@@ -679,6 +707,13 @@ es:
     - "Una vuelta completa ya basta para reconocer un circuito conocido, incluso tras un tramo de aproximación. Para descubrir un circuito nuevo siguen haciendo falta dos vueltas."
     - "Las actividades antiguas se recalculan en segundo plano: los circuitos duplicados se agrupan conservando su nombre y su historial. Tus publicaciones no cambian."
 nl:
+  "0.10.6":
+    - "Een vermogenscurve verschijnt: voor elke activiteit die vermogen meet, onthoudt Allure je beste gemiddelde vermogen over 5 s, 1 min, 5 min, 20 min en 60 min, in het tabblad „Beste prestaties” en op de pagina Records."
+    - "Activiteiten die vóór deze versie zijn geïmporteerd, krijgen hun curve bij de volgende herberekening, gestart door de instantie of via Instellingen › Gegevens en herberekeningen."
+    - "Een activiteit kan op haar bewerkingspagina van de records worden uitgesloten: ze houdt haar analyse, haar grafieken en haar totalen, maar heeft geen record, geen beste prestatie, geen grootste klim en geen klassementsplaats meer."
+    - "Een publicatie deelt de vermogensduren die ze heeft — 5 s, 1 min, 5 min, 20 min, 60 min — zonder de watts, als het profiel records en gemiddeld vermogen deelt."
+    - "Roeien registreert nu vermogen; de twee e-bikesporten niet meer, omdat het cijfer de ondersteuning van de motor kan bevatten."
+    - "Een virtuele rit heeft geen afstandspoging en geen snelheidsrecord meer: de snelheid van het platform is speluitvoer."
   "0.10.5":
     - "Parcourscatalogi zijn er: de beheerder van de instantie activeert verzamelingen segmenten en routes, zoals die van Zwift, en Allure vindt je pogingen erop terug, met een klassement per sport."
     - "De sectie Segmenten heet nu Parcoursen. ‘Mijn parcoursen’ verzamelt je segmenten, routes en lussen, een soortfilter scheidt ze en de pagina Mijn routes verdwijnt."
