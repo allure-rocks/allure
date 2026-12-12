@@ -11,7 +11,7 @@ class RemoteNote < ApplicationRecord
   AUDIENCES = %w[public followers].freeze
   REPRESENTATION_KEYS = %w[
     title description sport_label started_at metrics record_types record_distances
-    device commute weather comments_closed track chart location redacted
+    record_durations device commute weather comments_closed track chart location redacted
   ].freeze
   AUDIT_KEYS = %w[title description sport_label started_at metrics].freeze
 
@@ -168,6 +168,7 @@ class RemoteNote < ApplicationRecord
 
     validate_record_tokens(representation["record_types"], Record::TYPES)
     validate_record_tokens(representation["record_distances"], Allure::Gpx::BestEfforts::DISTANCES.keys)
+    validate_record_tokens(representation["record_durations"], Allure::Power::Efforts::DURATIONS.map(&:key))
     validate_device(representation["device"])
     validate_commute(representation["commute"])
     errors.add(:representation, :invalid) if representation.key?("weather") && !Allure::Weather::Summary.valid?(representation["weather"])

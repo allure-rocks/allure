@@ -138,6 +138,7 @@ module Federation
           "metrics" => value.metrics,
           "record_types" => value.record_types.presence,
           "record_distances" => value.record_distances.presence,
+          "record_durations" => value.record_durations.presence,
           "device" => value.device,
           "commute" => value.commute,
           "weather" => value.weather,

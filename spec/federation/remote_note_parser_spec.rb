@@ -94,6 +94,16 @@ RSpec.describe Federation::Parsers::RemoteNote do
     expect(parse(activity).record_types).to eq([])
   end
 
+  it "parses the power duration tag with allowlisted tokens" do
+    activity = note_activity
+    activity["object"]["tag"] << { "type" => "Note", "name" => "record_durations", "content" => "min5, s5 ,min7" }
+
+    value = parse(activity)
+
+    expect(value.record_durations).to eq(%w[min5 s5])
+    expect(value.warnings.join).to match(/invalid record_durations token/)
+  end
+
   it "parses the recording device tag and bounds an oversized value" do
     activity = note_activity
     activity["object"]["tag"] << { "type" => "Note", "name" => "device", "content" => "  Garmin Edge 530  " }

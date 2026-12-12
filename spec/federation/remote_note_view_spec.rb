@@ -42,13 +42,14 @@ RSpec.describe Federation::RemoteNoteView do
 
   it "exposes published record markers" do
     marked = create(:remote_note, representation: representation.merge(
-      "record_types" => %w[FD HA], "record_distances" => %w[km5]
+      "record_types" => %w[FD HA], "record_distances" => %w[km5], "record_durations" => %w[min5]
     ))
 
     view = described_class.new(marked)
 
     expect(view.record_types).to eq(%w[FD HA])
     expect(view.record_distances).to eq(%w[km5])
+    expect(view.record_durations).to eq(%w[min5])
   end
 
   it "exposes the shared recording device when present" do

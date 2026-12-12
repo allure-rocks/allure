@@ -115,6 +115,24 @@ RSpec.describe Federation::Serializers::WorkoutNote do
     expect(note["tag"]).not_to include(include("name" => "device"))
   end
 
+  it "carries the held power durations as one dedicated tag" do
+    workout.update!(sport: catalog_sport("cycling"))
+    create(:power_record, workout:, duration_key: "min5", duration_seconds: 300, average_power: 250)
+    profile = create(
+      :publishing_profile,
+      :without_endpoint_masks,
+      user:,
+      settings: PublishingProfile::DEFAULT_SETTINGS.merge(
+        "records" => true, "mask_start" => false, "mask_finish" => false
+      )
+    )
+    publication = publish_workout!(user:, workout:, profile:)
+
+    note = described_class.new(publication:, actor_uri: user.actor_uri).call
+
+    expect(note["tag"]).to include(include("name" => "record_durations", "content" => "min5"))
+  end
+
   it "carries a shared commute as one presence tag" do
     workout.update!(commute: true)
     profile = create(
