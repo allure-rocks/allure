@@ -17,8 +17,8 @@ namespace :catalogs do
   #   dip rails catalogs:zwift
   desc "Download the pinned zwift-data package and rewrite the bundled Zwift catalog"
   task zwift: :environment do
-    version = "2.1.2"
-    sha256 = "728ec89c491b52bb211a92d81b1c79d014c300b1b8717012130f28f32a4f7414"
+    version = "2.2.1"
+    sha256 = "a885505f64f146289ce834aa818547446c34e074b7e7db850ca6fcb32f0eb63d"
     uri = URI("https://registry.npmjs.org/zwift-data/-/zwift-data-#{version}.tgz")
 
     response = Net::HTTP.get_response(uri)
