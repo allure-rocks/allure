@@ -3,7 +3,9 @@
 module Settings
   # Per-account sport defaults (docs/dev/WORKOUT.md): the variant used when an
   # import detects a generic sport (`cycling`, `running`, `walking`). Nil keeps
-  # the detected generic; an explicit detection is never overridden.
+  # the detected generic; an explicit detection is never overridden. The same
+  # page carries the totals preference for a game's own distance
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
   class SportsController < ApplicationController
     def show
       @user = current_user
@@ -21,7 +23,7 @@ module Settings
     private
 
     def sport_default_params
-      params.require(:user).permit(*User::SPORT_DEFAULT_KEYS.values.map { :"#{it}_id" })
+      params.require(:user).permit(*User::SPORT_DEFAULT_KEYS.values.map { :"#{it}_id" }, :count_game_distance)
     end
   end
 end

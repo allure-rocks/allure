@@ -241,7 +241,9 @@ stores them as nil when the workout records no distance.
 
 ### 6.3 Virtual sports and cleanup
 
-For a power-led sport (`Sport#power_led?`, `cycling_virtual` today):
+For a power-led *workout* (`Workout#power_led?`: `Sport#power_led?`, which is
+`cycling_virtual` today, or a virtual recording whose owner marked the distance
+as the game's own output, docs/dev/VIRTUAL-PLATFORMS.md §7.3):
 
 - `PowerEfforts::Rebuild.compute` returns the curve; the sport's
   `records_power` is true.
@@ -265,6 +267,14 @@ For a power-led sport (`Sport#power_led?`, `cycling_virtual` today):
 `running_virtual` is untouched: a treadmill sets the distance, not a game
 engine. Rowing keeps its distance efforts and gains the power curve; it gets no
 power intervals because `Allure::Laps::Profiles` has no `swim` power profile.
+
+A game-distance recording is power-led at the recording level even when its
+sport is not (`rowing_virtual` in a cycling game): `BestEfforts::Rebuild.compute`
+yields no standard-distance effort, `Records::RecomputeService` gives it no
+distance, pace, speed, elevation or climb record, and its power efforts and
+power records stay in the sport the owner chose. Its distance and elevation join
+the account's totals only when the account asked for it (§6.3 is unchanged for
+those surfaces; docs/dev/VIRTUAL-PLATFORMS.md §7.3).
 
 The seed gives `records_power: true` to `rowing` and `rowing_virtual`, and
 `false` to `cycling_electric` and `mountain_biking_electric`: depending on the

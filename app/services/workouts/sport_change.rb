@@ -39,6 +39,10 @@ module Workouts
       previous_sport = @workout.sport
       begin
         Workout.transaction do
+          # The game-distance mark only exists on a rendered course; leaving
+          # the virtual boundary clears it with the sport
+          # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+          @workout.game_distance = false unless @sport.virtual?
           @workout.update!(sport: @sport)
           Reanalyzer.new(workout: @workout, force: true, track: @track).call!
         end
@@ -66,6 +70,7 @@ module Workouts
     # (docs/dev/MANUAL-ENTRY.md). A figure the new sport does not measure (an
     # ascent, a power) is refused rather than silently dropped.
     def change_manual_entry
+      @workout.game_distance = false unless @sport.virtual?
       return @workout if @workout.update(sport: @sport)
 
       message = @workout.errors.full_messages.to_sentence

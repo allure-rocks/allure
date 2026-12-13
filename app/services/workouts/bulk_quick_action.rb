@@ -1,16 +1,16 @@
 # frozen_string_literal: true
 
 module Workouts
-  # The synchronous bulk actions (docs/dev/BULK-ACTIONS.md): the commute flag
-  # and equipment links. Each call touches only the owner's rows, counts only
-  # actual changes, and refreshes equipment totals once per equipment — never
-  # per workout.
+  # The synchronous bulk actions (docs/dev/BULK-ACTIONS.md): the commute flag,
+  # the game-distance mark and equipment links. Each call touches only the
+  # owner's rows, counts only actual changes, and refreshes equipment totals
+  # once per equipment — never per workout.
   class BulkQuickAction
     class InvalidAction < StandardError; end
 
     Result = Data.define(:action, :affected_count)
 
-    ACTION = /\A(commute_on|commute_off|equipment_add|equipment_remove)(?::(\d+))?\z/
+    ACTION = /\A(commute_on|commute_off|game_distance_on|game_distance_off|equipment_add|equipment_remove)(?::(\d+))?\z/
 
     def initialize(user:, workout_ids:, action:)
       @user = user
@@ -26,6 +26,8 @@ module Workouts
       count = case name
       when "commute_on" then commute(true)
       when "commute_off" then commute(false)
+      when "game_distance_on" then game_distance(true)
+      when "game_distance_off" then game_distance(false)
       when "equipment_add" then equipment(equipment_id, add: true)
       when "equipment_remove" then equipment(equipment_id, add: false)
       end
@@ -40,6 +42,23 @@ module Workouts
       count = scope.update_all(commute: value, updated_at: Time.current)
       announce(ids, "commute")
       count
+    end
+
+    # Only a virtual sport can carry the mark; clearing it never needs the
+    # sport. Each row goes through the model, so the records, the standard
+    # distance efforts and the segments follow
+    # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+    def game_distance(value)
+      scope = @user.workouts.where(id: @workout_ids).where.not(game_distance: value)
+      scope = scope.joins(:sport).where(sports: { virtual: true }) if value
+      ids = scope.pluck(:id)
+      return 0 if ids.empty?
+
+      Workout.where(id: ids).includes(:sport).find_each do |workout|
+        workout.update!(game_distance: value)
+        Webhooks::Events.workout_updated(workout, [ "game_distance" ])
+      end
+      ids.length
     end
 
     # One `workout.updated` per workout changed (docs/dev/API.md).

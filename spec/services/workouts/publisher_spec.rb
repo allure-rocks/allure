@@ -364,4 +364,24 @@ RSpec.describe Workouts::Publisher do
     expect(Workouts::ActivateScheduledPublicationJob).not_to have_been_enqueued
     expect(Federation::ExpandOutboxEventJob).not_to have_been_enqueued
   end
+
+  it "freezes no pace, speed or elevation for a game-distance workout and keeps the mark locally" do
+    rowing = create(:sport, virtual: true, pace_speed_display: "pace", records_power: true, records_elevation: false)
+    marked = create(:workout, user:, sport: rowing, game_distance: true, ascent: 120,
+                              average_pace: 240, average_speed: 4.16, average_power: 210)
+    create(:track_segment, workout: marked)
+
+    publication = described_class.new(user:, workout: marked, profile:).call!
+
+    expect(publication.representation["metrics"]).to include("distance", "average_power")
+    expect(publication.representation["metrics"]).not_to include("average_pace", "average_speed", "ascent")
+    expect(publication.representation).not_to have_key("game_distance")
+    expect(publication).to be_game_distance
+
+    view = Workouts::PublicationView.new(publication)
+    expect(view).to be_power_led
+    expect(view).to be_game_distance
+    expect(view.metric_visible?(:average_power)).to be(true)
+    expect(view.metric_visible?(:average_pace)).to be(false)
+  end
 end

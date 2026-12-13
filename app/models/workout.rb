@@ -194,6 +194,7 @@ class Workout < ApplicationRecord
   validates :recorded_elevation, inclusion: { in: [ true, false ] }
   validates :commute, inclusion: { in: [ true, false ] }
   validates :records_excluded, inclusion: { in: [ true, false ] }
+  validates :game_distance, inclusion: { in: [ true, false ] }
   validates :photo_time_offset_seconds, numericality: { only_integer: true, in: -50_400..50_400 }
   validates :elevation_source, inclusion: { in: ELEVATION_SOURCES }
   validates :elevation_source_requested, inclusion: { in: ELEVATION_SOURCES }, allow_nil: true
@@ -202,6 +203,7 @@ class Workout < ApplicationRecord
   validate :geometry_columns_are_consistent, if: :recording?
   validate :places_are_an_array
   validate :manual_figures_are_plausible, if: :manual?
+  validate :game_distance_requires_virtual_sport
 
   scope :newest_first, -> { order(started_at: :desc, id: :desc) }
   scope :recordings, -> { where(origin: "import") }
@@ -220,6 +222,12 @@ class Workout < ApplicationRecord
   # dictated, a mistagged e-bike ride — keeps its analysis and its totals but
   # holds no record, no personal best and no board place.
   scope :records_eligible, -> { where(records_excluded: false) }
+  # The recordings whose distance and elevation compete for a record: a
+  # virtual workout marked as carrying the game's own distance keeps none of
+  # those, its numbers describing the game's model rather than the effort
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3). Duration records and power records
+  # still count, so they read `records_eligible`.
+  scope :distance_records_eligible, -> { records_eligible.where(game_distance: false) }
   # The workouts a signed-in viewer may discover on a profile: their active
   # public publications for every account, plus followers publications for the
   # owner and accepted local followers while restricted federation is enabled
@@ -243,7 +251,7 @@ class Workout < ApplicationRecord
 
   # Source columns for the seven personal-record types. A change to any of
   # these (or the sport) refreshes the owner's records for the affected scope.
-  RECORD_SOURCE_COLUMNS = %i[started_at average_pace average_speed best_pace distance ascent moving_time max_speed contested_metrics records_excluded].freeze
+  RECORD_SOURCE_COLUMNS = %i[started_at average_pace average_speed best_pace distance ascent moving_time max_speed contested_metrics records_excluded game_distance].freeze
 
   # Records recompute inline (not in a job) so the owner sees correct values
   # on the post-save redirect. A failed recompute reports through Rails.error
@@ -262,8 +270,13 @@ class Workout < ApplicationRecord
   after_commit :refresh_effort_segments, on: :destroy
   # Excluding a workout from records moves the personal best of every segment
   # it ran on (docs/dev/BEST-EFFORTS.md); the flags are stored, so they are
-  # refreshed asynchronously like after a destruction.
-  after_commit :refresh_excluded_effort_segments, on: :update, if: :saved_change_to_records_excluded?
+  # refreshed asynchronously like after a destruction. Marking the distance as
+  # the game's own output moves them too (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  after_commit :refresh_excluded_effort_segments, on: :update,
+    if: -> { saved_change_to_records_excluded? || saved_change_to_game_distance? }
+  # Marking the distance as the game's own output drops the workout's standard
+  # distance efforts; clearing the mark rebuilds them from the stored track.
+  after_commit :settle_game_distance_efforts, on: :update, if: :saved_change_to_game_distance?
 
   # Credit rows (docs/dev/SHARED-ACTIVITIES.md). A source's change reaches its
   # attached credit rows; deleting a source detaches and keeps them; deleting
@@ -279,7 +292,7 @@ class Workout < ApplicationRecord
   # tell (docs/dev/NOTIFICATIONS.md).
   after_destroy :withdraw_reaction_digest
   after_commit :diff_equipment_totals, on: :update,
-    if: -> { saved_change_to_distance? || saved_change_to_moving_time? }
+    if: -> { saved_change_to_distance? || saved_change_to_moving_time? || saved_change_to_game_distance? }
 
   # Workouts a viewer may see: their own plus active public publications.
   # Viewing requires an account (docs/dev/ACCESS.md), so `nil` sees nothing.
@@ -357,6 +370,17 @@ class Workout < ApplicationRecord
   DISTANCE_METRIC_KEYS = %i[
     distance average_speed max_speed average_pace best_pace grade_adjusted_pace
   ].freeze
+  # A virtual workout whose distance was computed by the game's own model of
+  # another machine (a rowing ergometer file written by a cycling game) keeps
+  # its distance, marked as the game's, but shows nothing derived from it: the
+  # speed, the pace and the elevation describe the game, not the athlete
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  GAME_DISTANCE_HIDDEN_METRIC_KEYS = %i[
+    average_speed max_speed average_pace best_pace grade_adjusted_pace
+    ascent descent min_elevation max_elevation
+  ].freeze
+  # The metrics a totals query may filter through `counted_metric_node`.
+  COUNTED_METRICS = %w[distance ascent descent average_speed average_pace].freeze
 
   # A manual entry shows what its owner typed in and nothing an analysis
   # derives: no maximum speed, best pace, descent or elevation range.
@@ -369,10 +393,48 @@ class Workout < ApplicationRecord
   def metric_visible?(key)
     key = key.to_sym
     return manual_metric_visible?(key) if manual?
+    return false if game_distance? && GAME_DISTANCE_HIDDEN_METRIC_KEYS.include?(key)
     return grade_adjusted_pace.present? if key == :grade_adjusted_pace
     return false if positionless? && ELEVATION_METRIC_KEYS.include?(key)
 
     !(positionless? && !distance_recorded? && DISTANCE_METRIC_KEYS.include?(key))
+  end
+
+  # Whether the effort is read on its watts rather than on the game's speed: a
+  # power-led virtual sport (cycling virtual), and any virtual recording whose
+  # owner marked the distance as the game's own output
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  def power_led? = sport.power_led? || (game_distance? && sport.virtual?)
+
+  # The distance and the elevation the owner's totals count: a game's own
+  # figures are left out unless the account asked to count them
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  def counted_distance = game_distance? && !user.count_game_distance? ? 0 : distance
+  def counted_ascent = game_distance? && !user.count_game_distance? ? 0 : ascent
+
+  # The column a totals query aggregates for one metric: the bare column when
+  # the account counts game-computed figures, NULL for the ones it does not,
+  # so SUM skips them and AVG does not read them as a zero
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3). An Arel node, never a string, so no
+  # caller can splice it into SQL.
+  def self.counted_metric_node(metric, user)
+    metric = metric.to_s
+    raise ArgumentError, "unknown counted metric: #{metric.inspect}" unless COUNTED_METRICS.include?(metric)
+
+    column = arel_table[metric]
+    return column if user&.count_game_distance?
+
+    Arel::Nodes::Case.new
+      .when(arel_table[:game_distance])
+      .then(Arel.sql("NULL"))
+      .else(column)
+  end
+
+  # The SUM a totals query selects for one counted metric, coalesced to zero:
+  # the aggregate the summary surfaces read.
+  def self.counted_sum_node(metric, user)
+    sum = Arel::Nodes::NamedFunction.new("SUM", [ counted_metric_node(metric, user) ])
+    Arel::Nodes::NamedFunction.new("COALESCE", [ sum, 0 ])
   end
 
   # A recording imported without any position (docs/dev/NO-GPS.md).
@@ -419,6 +481,15 @@ class Workout < ApplicationRecord
     end
     errors.add(:started_at, :in_future) if started_at && started_at > Time.current + 5.minutes
     errors.add(:ascent, :not_for_sport) if sport && ascent.to_f.positive? && !sport.records_elevation
+  end
+
+  # Only a rendered course can carry a game's own distance: a real ride's
+  # distance is measured, and there is no game behind it
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  def game_distance_requires_virtual_sport
+    return if !game_distance? || sport.nil? || sport.virtual?
+
+    errors.add(:game_distance, :not_virtual)
   end
 
   def duration_components_are_consistent
@@ -560,6 +631,19 @@ class Workout < ApplicationRecord
     Rails.error.report(error, handled: true, context: { component: self.class.name, workout_id: id })
   end
 
+  # A marked workout yields no standard distance effort; an unmarked one has
+  # them rebuilt from its stored track, then its records refreshed
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  def settle_game_distance_efforts
+    if game_distance?
+      best_efforts.delete_all
+    else
+      BestEfforts::RebuildWorkoutJob.perform_later(self)
+    end
+  rescue StandardError => error
+    Rails.error.report(error, handled: true, context: { component: self.class.name, workout_id: id })
+  end
+
   def decrement_equipment_totals
     equipments.find_each do |equipment|
       Equipments::Totals.decrement(equipment, self)
@@ -571,6 +655,13 @@ class Workout < ApplicationRecord
   def diff_equipment_totals
     old_distance, new_distance = saved_change_to_distance || [ distance, distance ]
     old_moving, new_moving = saved_change_to_moving_time || [ moving_time, moving_time ]
+    # A distance the owner's totals do not count never reaches the equipment
+    # totals, and toggling that mark moves it in or out
+    # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+    old_game, new_game = saved_change_to_game_distance || [ game_distance, game_distance ]
+    counts = user.count_game_distance?
+    old_distance = 0 if old_game && !counts
+    new_distance = 0 if new_game && !counts
     equipments.find_each do |equipment|
       Equipments::Totals.diff(equipment, old_distance:, old_moving:, new_distance:, new_moving:)
     end

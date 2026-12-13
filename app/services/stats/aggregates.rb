@@ -35,17 +35,17 @@ module Stats
           period.as("period"),
           :sport_id,
           "COUNT(*) AS total_workouts",
-          "COALESCE(SUM(distance), 0) AS total_distance",
-          "AVG(distance) AS average_distance",
+          counted("SUM", :distance, "total_distance"),
+          counted("AVG", :distance, "average_distance"),
           "COALESCE(SUM(moving_time), 0) AS total_duration",
           "AVG(moving_time) AS average_duration",
-          "COALESCE(SUM(ascent), 0) AS total_ascent",
-          "AVG(ascent) AS average_ascent",
-          "COALESCE(SUM(descent), 0) AS total_descent",
-          "AVG(descent) AS average_descent",
+          counted("SUM", :ascent, "total_ascent"),
+          counted("AVG", :ascent, "average_ascent"),
+          counted("SUM", :descent, "total_descent"),
+          counted("AVG", :descent, "average_descent"),
           "COALESCE(SUM(calories), 0) AS total_calories",
-          "AVG(average_speed) AS average_speed",
-          "AVG(average_pace) AS average_pace",
+          counted("AVG", :average_speed, "average_speed"),
+          counted("AVG", :average_pace, "average_pace"),
           "(ARRAY_AGG(uuid))[1] AS first_uuid"
         )
       rows.map { |row| serialize_row(row, include_period: true) }
@@ -60,22 +60,33 @@ module Stats
         .select(
           :sport_id,
           "COUNT(*) AS total_workouts",
-          "COALESCE(SUM(distance), 0) AS total_distance",
-          "AVG(distance) AS average_distance",
+          counted("SUM", :distance, "total_distance"),
+          counted("AVG", :distance, "average_distance"),
           "COALESCE(SUM(moving_time), 0) AS total_duration",
           "AVG(moving_time) AS average_duration",
-          "COALESCE(SUM(ascent), 0) AS total_ascent",
-          "AVG(ascent) AS average_ascent",
-          "COALESCE(SUM(descent), 0) AS total_descent",
-          "AVG(descent) AS average_descent",
+          counted("SUM", :ascent, "total_ascent"),
+          counted("AVG", :ascent, "average_ascent"),
+          counted("SUM", :descent, "total_descent"),
+          counted("AVG", :descent, "average_descent"),
           "COALESCE(SUM(calories), 0) AS total_calories",
-          "AVG(average_speed) AS average_speed",
-          "AVG(average_pace) AS average_pace"
+          counted("AVG", :average_speed, "average_speed"),
+          counted("AVG", :average_pace, "average_pace")
         )
       rows.map { |row| serialize_row(row, include_period: false) }
     end
 
     private
+
+    # One aggregate over a metric whose game-computed figures the account may
+    # leave out of its totals (docs/dev/VIRTUAL-PLATFORMS.md §7.3): the
+    # filtered expression replaces the bare column inside SUM or AVG. Sums keep
+    # the zero the surfaces already read; averages stay nil when nothing is
+    # countable.
+    def counted(aggregate, metric, alias_name)
+      inner = Arel::Nodes::NamedFunction.new(aggregate, [ Workout.counted_metric_node(metric, @user) ])
+      total = aggregate == "SUM" ? Arel::Nodes::NamedFunction.new("COALESCE", [ inner, 0 ]) : inner
+      Arel::Nodes::As.new(total, Arel.sql(alias_name))
+    end
 
     def recent_workouts(limit = RECENT_LIMIT)
       recent = @user.workouts.order(started_at: :desc, id: :desc).limit(limit)

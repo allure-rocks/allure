@@ -2199,7 +2199,7 @@ components:
     WorkoutSummary:
       type: object
       description: A workout as listed. SI units; a measurement the file did not record is `null`.
-      required: [id, title, sport, commute, records_excluded, started_at, ended_at, elapsed_time, moving_time, pause_time, distance,
+      required: [id, title, sport, commute, records_excluded, game_distance, started_at, ended_at, elapsed_time, moving_time, pause_time, distance,
                  ascent, descent, min_elevation, max_elevation, average_speed, max_speed, average_heart_rate,
                  max_heart_rate, average_cadence, max_cadence, average_power, max_power, calories, device, places,
                  equipment_ids, import_format, elevation_source, contested_metrics, origin, positioned, credit,
@@ -2212,6 +2212,9 @@ components:
         records_excluded:
           type: boolean
           description: The owner excluded this workout from records, personal bests and leaderboards.
+        game_distance:
+          type: boolean
+          description: The owner marked this virtual workout's distance as computed by the game with another machine's model. Its power still counts; its distance-derived figures and records do not.
         started_at: { $ref: "#/components/schemas/Instant" }
         ended_at: { $ref: "#/components/schemas/Instant" }
         elapsed_time: { type: integer, minimum: 0, description: Seconds from start to end. }
@@ -2601,6 +2604,9 @@ components:
         records_excluded:
           type: boolean
           description: Exclude this workout from records, personal bests and leaderboards.
+        game_distance:
+          type: boolean
+          description: Mark this virtual workout's distance as computed by the game with another machine's model. Refused with `not_virtual` on a non-virtual sport.
         equipment_ids:
           type: array
           description: The workout's equipment, replacing the current list.
@@ -3205,7 +3211,7 @@ components:
         workout: { $ref: "#/components/schemas/WorkoutSummary" }
         changed:
           type: array
-          description: "`title`, `description`, `notes`, `sport`, `commute`, `records_excluded`, `equipment_ids`. Open enumeration."
+          description: "`title`, `description`, `notes`, `sport`, `commute`, `records_excluded`, `game_distance`, `equipment_ids`. Open enumeration."
           items: { type: string }
 
     WorkoutDeletedData:

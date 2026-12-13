@@ -1225,6 +1225,7 @@ en:
           below_average: cannot be lower than the average.
           in_future: cannot be in the future.
           not_for_sport: does not apply to this sport.
+          not_virtual: only applies to a virtual sport.
           attributes:
             moving_time:
               less_than_or_equal_to: cannot exceed the duration.
@@ -2343,10 +2344,13 @@ en:
         apply: Apply
         groups:
           commute: Commute
+          game_distance: Game distance
           equipment_add: Add equipment
           equipment_remove: Remove equipment
         commute_on: Mark as commute
         commute_off: No longer a commute
+        game_distance_on: Mark the distance as computed by the game
+        game_distance_off: The distance is no longer the game's
         equipment_add: "Add: %{label}"
         equipment_remove: "Remove: %{label}"
         sport: Change sport…
@@ -2360,6 +2364,14 @@ en:
           none: No activity to change.
           one: 1 activity is no longer a commute.
           other: "%{count} activities are no longer commutes."
+        game_distance_on:
+          none: No activity to change.
+          one: 1 activity marked as game distance.
+          other: "%{count} activities marked as game distance."
+        game_distance_off:
+          none: No activity to change.
+          one: 1 activity no longer carries the game's distance.
+          other: "%{count} activities no longer carry the game's distance."
         equipment_add:
           none: Equipment already linked to these activities.
           one: Equipment added to 1 activity.
@@ -2468,6 +2480,9 @@ en:
     records_excluded:
       badge: Not for records
       badge_hint: This activity is excluded from records and leaderboards.
+    game_distance:
+      badge: Game distance
+      badge_hint: "This activity's distance was computed by the game with another machine's model. It stays visible but counts in no record, no board place and, by default, no distance total."
     dates:
       today: Today
       yesterday: Yesterday
@@ -2883,6 +2898,8 @@ en:
       commute_hint: Mark this activity as a daily commute. It never changes the analysis or records.
       records_excluded: Exclude from records
       records_excluded_hint: This activity holds no record, including a segment personal best, and appears on no leaderboard. Its analysis and totals stay unchanged. Useful for a Zwift group workout, whose speed does not follow your watts.
+      game_distance: Distance computed by the game
+      game_distance_hint: "The game converted your effort with another machine's model: the distance, the speed and the elevation describe the game, not your effort. Power, duration and heart rate stay your own measurements; pace and elevation are hidden, and the distance stays visible, marked. Useful for rowing in a cycling game."
       equipment: Equipment used
       equipment_hint: Select the gear used for this workout. Inactive gear cannot be newly attached.
       equipment_inactive: inactive
@@ -3697,6 +3714,7 @@ en:
         unpublished: Visible to you only
         credited: Not on the leaderboard
         records_excluded: Not on the leaderboard
+        game_distance: Not on the leaderboard
       reach_hint:
         public: Your workout is published for everyone with its route.
         followers: Your workout is published for your followers with its route; other members do not see you here.
@@ -3706,6 +3724,7 @@ en:
         unpublished: Publish the workout with its route to appear on the leaderboard.
         credited: Your passages come from an activity another account recorded; they count for your records, not on the leaderboard.
         records_excluded: Your workout is excluded from records, so it does not appear on the leaderboard.
+        game_distance: "Your activity's distance was computed by the game with another machine's model: it does not appear on the leaderboard."
       exclude: Leave the leaderboard
       rejoin: Rejoin the leaderboard
       create:
@@ -4396,6 +4415,9 @@ en:
       save: Save changes
       update:
         success: Default sports updated.
+      game_distance_title: Totals and game distance
+      count_game_distance: Count the distance computed by games in my totals
+      count_game_distance_hint: "A virtual activity whose distance you marked as computed by the game keeps its duration and session count in your totals. Its distance and elevation join them only when this box is ticked. Off by default."
     connections:
       title: Connected services
       pretitle: Account

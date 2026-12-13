@@ -1261,6 +1261,7 @@ de:
           below_average: darf nicht unter dem Durchschnitt liegen.
           in_future: darf nicht in der Zukunft liegen.
           not_for_sport: gilt nicht für diese Sportart.
+          not_virtual: gilt nur für eine virtuelle Sportart.
           attributes:
             moving_time:
               less_than_or_equal_to: darf die Dauer nicht überschreiten.
@@ -2379,10 +2380,13 @@ de:
         apply: Anwenden
         groups:
           commute: Arbeitsweg
+          game_distance: Spieldistanz
           equipment_add: Ausrüstung hinzufügen
           equipment_remove: Ausrüstung entfernen
         commute_on: Als Arbeitsweg markieren
         commute_off: Kein Arbeitsweg mehr
+        game_distance_on: Distanz als vom Spiel berechnet markieren
+        game_distance_off: Die Distanz ist nicht mehr die des Spiels
         equipment_add: "Hinzufügen: %{label}"
         equipment_remove: "Entfernen: %{label}"
         sport: Sportart ändern …
@@ -2396,6 +2400,14 @@ de:
           none: Keine Aktivität zu ändern.
           one: 1 Aktivität ist kein Arbeitsweg mehr.
           other: "%{count} Aktivitäten sind keine Arbeitswege mehr."
+        game_distance_on:
+          none: Keine Aktivität zu ändern.
+          one: 1 Aktivität als Spieldistanz markiert.
+          other: "%{count} Aktivitäten als Spieldistanz markiert."
+        game_distance_off:
+          none: Keine Aktivität zu ändern.
+          one: 1 Aktivität trägt die Spieldistanz nicht mehr.
+          other: "%{count} Aktivitäten tragen die Spieldistanz nicht mehr."
         equipment_add:
           none: Die Ausrüstung ist mit diesen Aktivitäten bereits verknüpft.
           one: Ausrüstung zu 1 Aktivität hinzugefügt.
@@ -2504,6 +2516,9 @@ de:
     records_excluded:
       badge: Ohne Rekorde
       badge_hint: Diese Aktivität ist von Rekorden und Bestenlisten ausgeschlossen.
+    game_distance:
+      badge: Spieldistanz
+      badge_hint: "Die Distanz dieser Aktivität wurde vom Spiel mit dem Modell einer anderen Maschine berechnet. Sie bleibt sichtbar, zählt aber in keinem Rekord, keinem Ranking und standardmäßig in keiner Distanzsumme."
     dates:
       today: Heute
       yesterday: Gestern
@@ -2919,6 +2934,8 @@ de:
       commute_hint: Markiere diese Aktivität als täglichen Arbeitsweg. Das ändert nie die Analyse oder die Rekorde.
       records_excluded: Von Rekorden ausschließen
       records_excluded_hint: Diese Aktivität hält keinen Rekord, auch keinen persönlichen Bestwert auf einem Segment, und erscheint in keiner Bestenliste. Analyse und Summen bleiben unverändert. Nützlich für ein Zwift-Gruppentraining, dessen Geschwindigkeit nicht von deinen Watt abhängt.
+      game_distance: Vom Spiel berechnete Distanz
+      game_distance_hint: "Das Spiel hat deine Leistung mit dem Modell einer anderen Maschine umgerechnet: Distanz, Geschwindigkeit und Höhenmeter beschreiben das Spiel, nicht deine Leistung. Leistung, Dauer und Herzfrequenz bleiben deine Messwerte; Pace und Höhenmeter werden ausgeblendet, die Distanz bleibt sichtbar und markiert. Nützlich für Rudern in einem Radspiel."
       equipment: Verwendete Ausrüstung
       equipment_hint: Wähle die für diese Aktivität verwendete Ausrüstung. Inaktive Ausrüstung kann nicht neu zugeordnet werden.
       equipment_inactive: inaktiv
@@ -3733,6 +3750,7 @@ de:
         unpublished: Nur für dich sichtbar
         credited: Nicht in der Bestenliste
         records_excluded: Nicht in der Bestenliste
+        game_distance: Nicht im Ranking
       reach_hint:
         public: Deine Aktivität ist mit ihrer Route für alle veröffentlicht.
         followers: Deine Aktivität ist mit ihrer Route für deine Follower veröffentlicht; andere Mitglieder sehen dich hier nicht.
@@ -3742,6 +3760,7 @@ de:
         unpublished: Veröffentliche die Aktivität mit ihrer Route, um in der Bestenliste zu erscheinen.
         credited: Deine Durchgänge stammen aus einer Aktivität, die ein anderes Konto aufgezeichnet hat; sie zählen für deine Rekorde, nicht in der Bestenliste.
         records_excluded: Deine Aktivität ist von Rekorden ausgeschlossen und erscheint deshalb nicht in der Bestenliste.
+        game_distance: "Die Distanz deiner Aktivität wurde vom Spiel mit dem Modell einer anderen Maschine berechnet: sie erscheint nicht im Ranking."
       exclude: Bestenliste verlassen
       rejoin: Wieder in die Bestenliste
       create:
@@ -4432,6 +4451,9 @@ de:
       save: Änderungen speichern
       update:
         success: Standardsportarten aktualisiert.
+      game_distance_title: Summen und Spieldistanz
+      count_game_distance: Die vom Spiel berechnete Distanz in meinen Summen zählen
+      count_game_distance_hint: "Eine virtuelle Aktivität, deren Distanz du als vom Spiel berechnet markiert hast, behält Dauer und Anzahl in deinen Summen. Distanz und Höhenmeter kommen nur hinzu, wenn dieses Kästchen gesetzt ist. Standardmäßig aus."
     connections:
       title: Verbundene Dienste
       pretitle: Konto

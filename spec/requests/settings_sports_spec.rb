@@ -92,4 +92,16 @@ RSpec.describe "Settings sports" do
     get settings_profile_path
     expect(response.body).to include(%(href="#{settings_sports_path}"))
   end
+
+  it "shows and saves the game-distance totals preference, off by default" do
+    get settings_sports_path
+
+    expect(response.body).to include(I18n.t("settings.sports.count_game_distance"))
+    expect(user.reload).not_to be_count_game_distance
+
+    patch settings_sports_path, params: { user: { count_game_distance: "1" } }
+
+    expect(response).to redirect_to(settings_sports_path)
+    expect(user.reload).to be_count_game_distance
+  end
 end

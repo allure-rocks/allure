@@ -143,4 +143,14 @@ RSpec.describe Workouts::SportChange do
     expect(workout.reload.sport).to eq(cycling)
     expect(Segments::MatchWorkoutJob).not_to have_been_enqueued
   end
+
+  it "clears the game-distance mark when the sport leaves the virtual boundary" do
+    workout = imported_exr
+    expect(workout.sport).to be_virtual
+    workout.update!(game_distance: true)
+
+    described_class.new(workout:, sport: cycling).call!
+
+    expect(workout.reload).to have_attributes(sport: cycling, game_distance: false)
+  end
 end

@@ -41,7 +41,8 @@ module Workouts
         segments: metrics.segments,
         workout_started_at: metrics.started_at,
         context: "reanalysis",
-        anomalies: metrics.anomalies
+        anomalies: metrics.anomalies,
+        game_distance: @workout.game_distance?
       )
       heart_rate = HeartRates::Rebuild.compute(segments: metrics.segments)
       power_efforts = PowerEfforts::Rebuild.compute(

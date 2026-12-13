@@ -87,6 +87,7 @@
             link whenever it holds a badge, like the feed card. %>
         <% card_commute = owner_view ? workout.commute? : display.commute %>
         <% card_records_excluded = owner_view && workout.records_excluded? %>
+        <% card_game_distance = display.respond_to?(:game_distance?) && display.game_distance? %>
         <%# The owner reads the records the workout holds now; every other
             reader, the owner on the public profile included, the markers
             frozen in the publication (DESIGN.md §8.3). %>
@@ -101,13 +102,16 @@
                                   publication_badge(display.publication.audience, fit: :icon)
                                 end %>
         <% together = owner_view ? owner_together_badges(workout, fit: :icon) : "" %>
-        <% if card_commute || card_records_excluded || record_labels.any? || publication_badges.present? || together.present? %>
+        <% if card_commute || card_records_excluded || card_game_distance || record_labels.any? || publication_badges.present? || together.present? %>
           <div class="ms-auto workout-card__badges workout-card__lift">
             <% if card_commute %>
               <%= render "workouts/commute_badge", compact: true %>
             <% end %>
             <% if card_records_excluded %>
               <%= render "workouts/records_excluded_badge", compact: true %>
+            <% end %>
+            <% if card_game_distance %>
+              <%= render "workouts/game_distance_badge", compact: true %>
             <% end %>
             <%= render "workouts/record_badge", labels: record_labels, compact: true %>
             <%= together %>
@@ -132,7 +136,7 @@
               (docs/dev/VIRTUAL-PLATFORMS.md). A publication that withholds power keeps
               the speed. A duration-only session recorded no distance to
               divide: its card names no pace or speed (docs/dev/NO-GPS.md). %>
-          <% if display.sport&.power_led? && display.metric_visible?(:average_power) && display.average_power.present? %>
+          <% if display.power_led? && display.metric_visible?(:average_power) && display.average_power.present? %>
             <% facts << format_power(display.average_power) %>
           <% elsif display.metric_visible?(:average_speed) || display.metric_visible?(:average_pace) %>
             <% facts << primary if primary %>

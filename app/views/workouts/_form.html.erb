@@ -15,7 +15,8 @@
       <div class="mb-3">
         <%= form.label :sport_id, t("workouts.form.sport"), class: "form-label required" %>
         <%= form.select :sport_id, sport_options_for_select, {},
-                        class: "form-select#{' is-invalid' if form.object.errors[:sport].present?}" %>
+                        class: "form-select#{' is-invalid' if form.object.errors[:sport].present?}",
+                        data: { workout_form_target: "sport", action: "change->workout-form#toggle" } %>
         <small class="form-text"><%= t("workouts.form.sport_change_hint") %></small>
         <% if form.object.errors[:sport].present? %>
           <div class="invalid-feedback d-block"><%= form.object.errors[:sport].join(", ") %></div>
@@ -53,6 +54,17 @@
           <span class="form-check-label"><%= t("workouts.form.records_excluded") %></span>
         </label>
         <small class="form-text"><%= t("workouts.form.records_excluded_hint") %></small>
+      </div>
+
+      <%# A virtual recording whose distance is the game's own output
+          (docs/dev/VIRTUAL-PLATFORMS.md §7.3). The controller hides it for a
+          real sport; the model refuses the mark there. %>
+      <div class="mb-3" data-workout-form-target="gameDistance" <%= "hidden" unless form.object.sport&.virtual? %>>
+        <label class="form-check">
+          <%= form.check_box :game_distance, class: "form-check-input" %>
+          <span class="form-check-label"><%= t("workouts.form.game_distance") %></span>
+        </label>
+        <small class="form-text"><%= t("workouts.form.game_distance_hint") %></small>
       </div>
     </div>
   </div>

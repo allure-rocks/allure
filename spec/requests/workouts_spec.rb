@@ -461,6 +461,18 @@ RSpec.describe "Workouts" do
       expect(response.body).to include(I18n.t("workouts.records_excluded.badge"))
     end
 
+    it "marks a game-distance activity with its badge and hides the game's pace" do
+      rowing = catalog_sport("rowing_virtual")
+      w = create(:workout, user:, sport: rowing, title: "Rowing in MyWhoosh",
+                           game_distance: true, average_pace: 240, average_speed: 4.16, average_power: 210)
+      sign_in_user
+
+      get workout_path(w)
+
+      expect(response.body).to include(I18n.t("workouts.game_distance.badge"))
+      expect(response.body).to include(I18n.t("workouts.show.metrics.average_power"))
+    end
+
     it "shows rowing pace per 500 m and power, never speed, in the summary tiles" do
       rowing = catalog_sport("rowing")
       w = create(:workout, user:, sport: rowing, average_pace: 240, average_speed: 4.16,
@@ -1610,6 +1622,30 @@ RSpec.describe "Workouts" do
 
       patch workout_path(w), params: { workout: { records_excluded: "0" } }
       expect(w.reload).not_to be_records_excluded
+    end
+
+    it "marks and clears a virtual workout's game distance" do
+      rowing = catalog_sport("rowing_virtual")
+      w = create(:workout, user:, sport: rowing)
+      sign_in_user
+
+      patch workout_path(w), params: { workout: { game_distance: "1" } }
+      expect(response).to redirect_to(workout_path(w))
+      expect(w.reload).to be_game_distance
+
+      patch workout_path(w), params: { workout: { game_distance: "0" } }
+      expect(w.reload).not_to be_game_distance
+    end
+
+    it "refuses the game-distance mark on a real sport" do
+      w = create(:workout, user:, sport:)
+      sign_in_user
+
+      patch workout_path(w), params: { workout: { game_distance: "1" } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(w.reload).not_to be_game_distance
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t("activerecord.errors.models.workout.not_virtual")))
     end
   end
 

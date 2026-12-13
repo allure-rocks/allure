@@ -264,12 +264,13 @@ module WorkoutsHelper
     safe_join(parts, " ")
   end
 
-  # The effort column of the analysis tables. A power-led virtual ride reads
-  # its watts first, with the speed as a quiet second line, exactly like its
-  # summary tiles (docs/dev/VIRTUAL-PLATFORMS.md); every other sport keeps the pace/speed
-  # cell.
-  def effort_cell(average_pace:, average_speed:, average_power:, sport:, grade_adjusted_pace: nil)
-    unless sport&.power_led? && average_power.present?
+  # The effort column of the analysis tables. A power-led workout reads its
+  # watts first, with the speed as a quiet second line, exactly like its
+  # summary tiles (docs/dev/VIRTUAL-PLATFORMS.md); every other sport keeps the
+  # pace/speed cell.
+  def effort_cell(average_pace:, average_speed:, average_power:, sport:, grade_adjusted_pace: nil, power_led: nil)
+    power_led = sport&.power_led? if power_led.nil?
+    unless power_led && average_power.present?
       return pace_speed_cell(average_pace:, average_speed:, sport:, grade_adjusted_pace:)
     end
 
@@ -279,9 +280,10 @@ module WorkoutsHelper
   end
 
   # The effort column's header follows what its cells print: the pace, the
-  # speed, or the watts of a power-led virtual ride.
-  def effort_column_label(sport, scope:)
-    key = if sport&.power_led?
+  # speed, or the watts of a power-led workout.
+  def effort_column_label(sport, scope:, power_led: nil)
+    power_led = sport&.power_led? if power_led.nil?
+    key = if power_led
       "power"
     elsif sport&.pace_speed_display == "speed"
       "speed"
@@ -419,11 +421,11 @@ module WorkoutsHelper
                       count: efforts.length, steps: segment_effort_steps(workout, efforts))
     end
     if laps.any?
-      tabs << lap_tab("detected", "repeat", "detected_laps", { detected_laps: laps, sport: workout.sport },
+      tabs << lap_tab("detected", "repeat", "detected_laps", { detected_laps: laps, sport: workout.sport, power_led: workout.power_led? },
                       count: laps.length, boundaries: analysis_boundaries(laps), steps: detected_lap_steps(laps))
     end
     if climbs.any?
-      tabs << lap_tab("climbs", "mountain", "climbs", { climbs:, sport: workout.sport, max_climb_lap: },
+      tabs << lap_tab("climbs", "mountain", "climbs", { climbs:, sport: workout.sport, max_climb_lap:, power_led: workout.power_led? },
                       count: climbs.length, markers: analysis_markers(climbs, "mountain"), steps: climb_steps(climbs))
     end
     if descents.any?
@@ -436,18 +438,18 @@ module WorkoutsHelper
                       count: stops.length, markers: stop_analysis_markers(stops), steps: stop_steps(stops))
     end
     if intervals.any?
-      tabs << lap_tab("intervals", "bolt", "intervals", { intervals:, sport: workout.sport },
+      tabs << lap_tab("intervals", "bolt", "intervals", { intervals:, sport: workout.sport, power_led: workout.power_led? },
                       count: intervals.length, boundaries: analysis_boundaries(intervals))
     end
     if recorded.any?
       tabs << lap_tab("recorded", "list-numbers", "recorded_laps",
-                      { laps: recorded, total_distance: workout.distance, sport: workout.sport },
+                      { laps: recorded, total_distance: workout.distance, sport: workout.sport, power_led: workout.power_led? },
                       count: recorded.length, boundaries: recorded_lap_boundaries(recorded, workout.distance),
                       steps: recorded_lap_steps(recorded, workout.distance))
     end
     if splits.any?
       tabs << lap_tab("splits", "ruler-measure", "splits",
-                      { splits:, sport: workout.sport, winds: workout_split_winds(workout, splits) },
+                      { splits:, sport: workout.sport, winds: workout_split_winds(workout, splits), power_led: workout.power_led? },
                       count: splits.length, boundaries: split_boundaries(splits))
     end
     if (heart_rate = workout_heart_rate_zones(workout))
@@ -681,7 +683,7 @@ module WorkoutsHelper
   end
 
   def sport_options_for_select
-    Sport.alphabetical.map { |sport| [ sport_display_name(sport), sport.id ] }
+    Sport.alphabetical.map { |sport| [ sport_display_name(sport), sport.id, { data: { virtual: sport.virtual? } } ] }
   end
 
   # A manual entry field's own refusals, under the field (docs/dev/MANUAL-ENTRY.md).
@@ -764,6 +766,11 @@ module WorkoutsHelper
     workout.is_a?(Workout) ? workout.distance_recorded? : workout.distance.to_f.positive?
   end
 
+  # The distance is the game's own output rather than a measured one
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3). A workout and its publication carry
+  # the mark; a remote note and a course chart carry none.
+  def workout_game_distance?(workout) = workout.respond_to?(:game_distance?) && workout.game_distance?
+
   # A positionless recording with no distance plots elapsed time: there is no
   # kilometre to place a point at (docs/dev/NO-GPS.md).
   def workout_time_axis?(workout) = workout_positionless?(workout) && !workout_distance_recorded?(workout)
@@ -831,12 +838,13 @@ module WorkoutsHelper
   # The primary tile keys, in reading order. A fixed-basis sport (rowing)
   # prefers average power as its fourth tile when the file recorded it and
   # falls back to ascent otherwise; its speed tiles are dropped entirely, as
-  # km/h is not a rowing metric. A power-led virtual sport (cycling virtual,
-  # docs/dev/VIRTUAL-PLATFORMS.md) leads with average power in place of its speed when
-  # the recording carries it: the platform's speed is a game output, the watts
-  # are the athlete's effort. A positionless recording promotes the channels it
-  # did record — power, heart rate, calories — because its elevation tiles
-  # never exist and a duration-only session has no distance.
+  # km/h is not a rowing metric. A power-led workout (cycling virtual, or a
+  # virtual recording whose distance the game computed,
+  # docs/dev/VIRTUAL-PLATFORMS.md) leads with average power in place of its
+  # speed when the recording carries it: the game's speed is not the athlete's
+  # effort. A positionless recording promotes the channels it did record —
+  # power, heart rate, calories — because its elevation tiles never exist and
+  # a duration-only session has no distance.
   #
   # `available:` names the keys the caller may show. The credited metric set
   # carries no power, so a participant falls back to the speed rather than
@@ -859,8 +867,14 @@ module WorkoutsHelper
       return (base + extras).first(4)
     end
     unless workout_positionless?(workout)
-      fourth_key = sport.pace_basis_metres.present? && workout.average_power.present? ? :average_power : :ascent
-      return [ :distance, :moving_time, preferred_average, fourth_key ]
+      fourth_key = if sport.pace_basis_metres.present? && workout.average_power.present?
+        # A rowing recording already reads its watts in the average tile when
+        # the game computed the distance; the fourth tile takes another channel.
+        preferred_average == :average_power ? fourth_channel_key(workout, preferred_average) : :average_power
+      else
+        :ascent
+      end
+      return [ :distance, :moving_time, preferred_average, fourth_key ].compact
     end
 
     unless workout_distance_recorded?(workout)
@@ -872,11 +886,19 @@ module WorkoutsHelper
     [ :distance, :moving_time, preferred_average, fourth_key ].compact
   end
 
-  # Whether the workout leads with its watts: a power-led virtual sport whose
+  # The next channel a summary tile can read once power and the distance are
+  # already taken: heart rate, then calories.
+  def fourth_channel_key(workout, preferred_average)
+    %i[average_heart_rate calories]
+      .excluding(preferred_average)
+      .find { |key| workout.public_send(key).present? } || :ascent
+  end
+
+  # Whether the workout leads with its watts: a power-led workout whose
   # recording carries average power the caller may show. A publication whose
   # profile withholds power, and the credited metric set, fall back to speed.
   def power_led_primary?(workout, available)
-    return false unless workout.sport&.power_led?
+    return false unless workout.power_led?
     return false if available && !available.include?(:average_power)
 
     workout.average_power.present?
@@ -946,8 +968,11 @@ module WorkoutsHelper
   def workout_chart_display_series(workout, available_series)
     available = available_series.map(&:to_sym)
     display = []
-    display << :elevation if available.include?(:elevation)
-    display << :power if available.include?(:power) && workout.sport&.power_led?
+    # A game-distance recording's elevation is the game's route, not the
+    # athlete's (docs/dev/VIRTUAL-PLATFORMS.md §7.3); a course chart keeps its
+    # profile, as a course has no mark of its own.
+    display << :elevation if available.include?(:elevation) && !workout_game_distance?(workout)
+    display << :power if available.include?(:power) && workout.power_led?
     if available.include?(:speed)
       display << :pace if %w[pace pace_and_speed].include?(workout.sport.pace_speed_display)
       display << :speed if %w[speed pace_and_speed].include?(workout.sport.pace_speed_display)

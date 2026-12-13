@@ -452,4 +452,46 @@ RSpec.describe Workout do
       expect(workout.errors).to include(:places)
     end
   end
+
+  describe "game distance" do
+    it "is accepted only on a virtual sport" do
+      real = build(:workout, game_distance: true)
+      expect(real).not_to be_valid
+      expect(real.errors[:game_distance]).to be_present
+
+      expect(build(:workout, :game_distance)).to be_valid
+    end
+
+    it "reads as power-led and hides the figures the game computed" do
+      workout = create(:workout, :game_distance)
+
+      expect(workout).to be_power_led
+      expect(workout.metric_visible?(:distance)).to be(true)
+      expect(workout.metric_visible?(:average_power)).to be(true)
+      %i[average_speed max_speed average_pace best_pace grade_adjusted_pace
+         ascent descent min_elevation max_elevation].each do |key|
+        expect(workout.metric_visible?(key)).to be(false)
+      end
+    end
+
+    it "counts its distance and elevation only when the account asks" do
+      user = create(:user)
+      workout = create(:workout, :game_distance, user:, distance: 5_000, ascent: 120, descent: 30)
+
+      expect(workout.counted_distance).to eq(0)
+      expect(workout.counted_ascent).to eq(0)
+      expect(Workout.counted_sum_node(:distance, user).to_sql).to include("CASE WHEN")
+
+      user.update!(count_game_distance: true)
+
+      expect(workout.reload.counted_distance).to eq(5_000)
+      expect(workout.counted_ascent).to eq(120)
+      expect(Workout.counted_sum_node(:distance, user).to_sql)
+        .to eq('COALESCE(SUM("workouts"."distance"), 0)')
+    end
+
+    it "refuses a metric it does not know" do
+      expect { Workout.counted_metric_node(:moving_time, build(:user)) }.to raise_error(ArgumentError)
+    end
+  end
 end

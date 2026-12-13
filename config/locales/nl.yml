@@ -1261,6 +1261,7 @@ nl:
           below_average: kan niet lager zijn dan het gemiddelde.
           in_future: kan niet in de toekomst liggen.
           not_for_sport: is niet van toepassing op deze sport.
+          not_virtual: geldt alleen voor een virtuele sport.
           attributes:
             moving_time:
               less_than_or_equal_to: kan niet langer zijn dan de duur.
@@ -2379,10 +2380,13 @@ nl:
         apply: Toepassen
         groups:
           commute: Woon-werkrit
+          game_distance: Spelafstand
           equipment_add: Uitrusting toevoegen
           equipment_remove: Uitrusting verwijderen
         commute_on: Markeren als woon-werkrit
         commute_off: Niet langer een woon-werkrit
+        game_distance_on: Afstand markeren als door het spel berekend
+        game_distance_off: De afstand is niet meer die van het spel
         equipment_add: "Toevoegen: %{label}"
         equipment_remove: "Verwijderen: %{label}"
         sport: Sport wijzigen…
@@ -2396,6 +2400,14 @@ nl:
           none: Geen activiteit om te wijzigen.
           one: 1 activiteit is niet langer een woon-werkrit.
           other: "%{count} activiteiten zijn niet langer woon-werkritten."
+        game_distance_on:
+          none: Geen activiteit om te wijzigen.
+          one: 1 activiteit als spelafstand gemarkeerd.
+          other: "%{count} activiteiten als spelafstand gemarkeerd."
+        game_distance_off:
+          none: Geen activiteit om te wijzigen.
+          one: 1 activiteit heeft de spelafstand niet meer.
+          other: "%{count} activiteiten hebben de spelafstand niet meer."
         equipment_add:
           none: De uitrusting is al aan deze activiteiten gekoppeld.
           one: Uitrusting toegevoegd aan 1 activiteit.
@@ -2504,6 +2516,9 @@ nl:
     records_excluded:
       badge: Geen records
       badge_hint: Deze activiteit is uitgesloten van records en klassementen.
+    game_distance:
+      badge: Spelafstand
+      badge_hint: "De afstand van deze activiteit is door het spel berekend met het model van een andere machine. Hij blijft zichtbaar maar telt in geen record, geen klassement en standaard in geen afstandstotaal."
     dates:
       today: Vandaag
       yesterday: Gisteren
@@ -2919,6 +2934,8 @@ nl:
       commute_hint: Markeer deze activiteit als dagelijkse woon-werkrit. Dit verandert nooit de analyse of de records.
       records_excluded: Uitsluiten van records
       records_excluded_hint: Deze activiteit levert geen record op, ook geen persoonlijk beste tijd op een segment, en verschijnt in geen enkel klassement. De analyse en totalen blijven ongewijzigd. Handig voor een Zwift-groepstraining, waarvan de snelheid niet van je wattage afhangt.
+      game_distance: Door het spel berekende afstand
+      game_distance_hint: "Het spel heeft je inspanning omgerekend met het model van een andere machine: de afstand, de snelheid en het hoogteverschil beschrijven het spel, niet je inspanning. Vermogen, duur en hartslag blijven je eigen metingen; tempo en hoogteverschil worden verborgen, de afstand blijft zichtbaar en gemarkeerd. Handig voor roeien in een wielerspel."
       equipment: Gebruikte uitrusting
       equipment_hint: Kies de uitrusting die je voor deze activiteit hebt gebruikt. Inactieve uitrusting kan niet opnieuw worden gekoppeld.
       equipment_inactive: inactief
@@ -3733,6 +3750,7 @@ nl:
         unpublished: Alleen zichtbaar voor jou
         credited: Niet in het klassement
         records_excluded: Niet in het klassement
+        game_distance: Niet in het klassement
       reach_hint:
         public: Je activiteit is met haar route voor iedereen gepubliceerd.
         followers: Je activiteit is met haar route voor je volgers gepubliceerd; andere leden zien je hier niet.
@@ -3742,6 +3760,7 @@ nl:
         unpublished: Publiceer de activiteit met haar route om in het klassement te verschijnen.
         credited: Je pogingen komen uit een activiteit die een ander account heeft opgenomen; ze tellen mee voor je records, niet in het klassement.
         records_excluded: Je activiteit is uitgesloten van records en verschijnt daarom niet in het klassement.
+        game_distance: "De afstand van je activiteit is door het spel berekend met het model van een andere machine: hij verschijnt niet in het klassement."
       exclude: Klassement verlaten
       rejoin: Weer meedoen aan het klassement
       create:
@@ -4432,6 +4451,9 @@ nl:
       save: Wijzigingen opslaan
       update:
         success: Standaardsporten bijgewerkt.
+      game_distance_title: Totalen en spelafstand
+      count_game_distance: De door spellen berekende afstand in mijn totalen meetellen
+      count_game_distance_hint: "Een virtuele activiteit waarvan je de afstand als door het spel berekend hebt gemarkeerd, houdt duur en aantal in je totalen. Afstand en hoogteverschil komen er alleen bij als dit vakje aan staat. Standaard uit."
     connections:
       title: Gekoppelde diensten
       pretitle: Account

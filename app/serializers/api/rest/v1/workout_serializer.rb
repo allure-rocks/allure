@@ -20,6 +20,7 @@ module Api
             sport: workout.sport.slug,
             commute: workout.commute,
             records_excluded: workout.records_excluded,
+            game_distance: workout.game_distance,
             started_at: Formats.time(workout.started_at),
             ended_at: Formats.time(workout.started_at + workout.duration),
             elapsed_time: workout.duration,

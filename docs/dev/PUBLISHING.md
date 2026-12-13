@@ -154,7 +154,11 @@ integer database identifiers, or a secret. Health data, photos, weather,
 device, commute and GPX are shared only when their setting says so. A metric
 the sport cannot express is never frozen either: pace for a ride, speed for
 a run (`Sport.metric_visible?`, the same channel rule as records) — whatever
-the file recorded and the profile allows.
+the file recorded and the profile allows. A workout whose owner marked the
+distance as the game's own output freezes no pace, no speed and no elevation
+either (`Workout.metric_visible?`, [VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md)
+§7.3); the distance stays, and the mark itself lives on the publication row, out
+of the representation, so the federated payload does not change.
 
 ## 6. Audiences and readers
 

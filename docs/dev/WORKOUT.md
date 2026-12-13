@@ -132,7 +132,7 @@ Additional seed behavior:
   `mountain_biking`, `mountain_biking_electric`, `halfbike`, `pool_swimming`,
   `open_water_swimming`.
 - `cadence_unit: spm`: `hiking`, `mountaineering`, `snowshoes`, `running`,
-  `running_virtual`, `trail`, `walking`.
+  `running_virtual`, `trail`, `walking`, `rowing`, `rowing_virtual`.
 - `records_power: true`: `cycling`, `cycling_road`, `cycling_gravel`,
   `cycling_electric`, `cycling_trekking`, `cycling_virtual`,
   `mountain_biking`, `mountain_biking_electric`, `halfbike`.
@@ -245,7 +245,7 @@ threshold. Model validations mirror the checks but do not replace them.
 | Import | `source:string`, `source_digest:string`, `import_format:string`, `points_count:integer`, `import_connection_id`, `external_id` |
 | Derived markers | `analysis_version`, `import_detection_version`, `route_image_version`, `heart_rate_version`, `power_efforts_version`, `loop_reuse_version`, `route_suggestion_version`, `together_detection_version`, `data_anomalies:jsonb`, `contested_metrics:string[]` |
 | Publication-adjacent | `comments_closed_at:datetime`, `weather_start:jsonb`, `weather_end:jsonb` |
-| Records policy | `records_excluded:boolean` (default `false`) |
+| Records policy | `records_excluded:boolean` (default `false`), `game_distance:boolean` (default `false`, virtual sports only) |
 | Audit | Rails timestamps |
 
 Constraints and defaults:
@@ -269,6 +269,11 @@ Constraints and defaults:
 - `records_excluded` defaults to `false` and its owner sets it. A credit row
   copies the flag from its source rather than deciding its own
   (`docs/dev/BEST-EFFORTS.md` §1.1, `docs/dev/SHARED-ACTIVITIES.md`).
+- `game_distance` defaults to `false` and its owner sets it, only on a virtual
+  sport; a credit row copies it from its source too. It marks the distance and
+  the elevation as the game's own output, computed with another machine's
+  model: the recording reads as power-led, keeps its power records and holds no
+  distance-derived record or board place (`docs/dev/VIRTUAL-PLATFORMS.md` §7.3).
 - `User#time_zone` is validated as an IANA zone. The workout does not persist a
   time-zone snapshot: views use the viewer's zone, and fallback titles use the
   importing owner's zone at creation time.

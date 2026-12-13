@@ -39,6 +39,9 @@ module Federation
     def metrics_present? = METRIC_KEYS.any? { |key| metric_visible?(key) }
     def points_count = nil
 
+    # A course carries the course's figures, never a power-led effort channel.
+    def power_led? = false
+
     def track = @representation["track"]
     def map_visible? = track.is_a?(Hash) && Array(track["features"]).any?
 

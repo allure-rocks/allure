@@ -9,6 +9,7 @@ or federation rule is reimplemented here.
 | Operation | Kind | Service reused |
 |---|---|---|
 | Trajet on/off | quick, synchronous | plain column update |
+| Game distance on/off | quick, synchronous | plain column update + records/effort rebuild (`VIRTUAL-PLATFORMS.md` §7.3) |
 | Equipment add/remove | quick, synchronous | join rows + `Equipments::Totals.refresh` |
 | Sport change | reviewable, background | `Workouts::SportChange` |
 | Deletion | reviewable, background | `Workouts::WorkoutDeletion` |

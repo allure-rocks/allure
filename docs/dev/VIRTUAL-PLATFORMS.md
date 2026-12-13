@@ -301,20 +301,86 @@ Erg mode alone is not a reason: the trainer holds the target power, but the
 avatar's speed still follows the produced watts, the weight, the gradient and
 the draft. A solo structured workout therefore remains eligible.
 
+### 7.3 Game distance
+
+A virtual platform may be used for an effort its physics model does not
+simulate: a rowing ergometer feeding a cycling game, for instance. MyWhoosh
+converts the watts with a bike model — weight, gradient, draft — so the
+distance, the speed and the elevation describe the game's bicycle, not the
+athlete's machine. The sport alone cannot say this: the same game hosts real
+cycling and rowing, and neither Allure nor the platform catalogue can tell which
+machine fed it. The **owner** decides, once per recording.
+
+`workouts.game_distance` is that decision. It is a boolean, default false,
+accepted only on a virtual sport (`game_distance_requires_virtual_sport`);
+leaving the virtual boundary through `Workouts::SportChange` clears it with the
+sport. It is editable from the activity's edit form (the field appears only for
+a virtual sport), from the REST API (`game_distance`, `PATCH /workouts/{id}`,
+`not_virtual` when the target sport is not virtual), from the bulk bar
+(`game_distance_on` / `game_distance_off`) and it is exported with the account
+archive. A credit row copies the mark from its source recording
+(`SHARED-ACTIVITIES.md`).
+
+A marked recording reads as a **power-led workout**: `Workout#power_led?` is
+true, and every rule that already existed for `Sport#power_led?` follows at the
+activity level.
+
+- **Display.** Power first, then duration, heart rate and cadence. The distance
+  stays visible but the pace, the speed, the ascent, the descent and the
+  elevation range are hidden (`Workout#metric_visible?`); the badge « Distance
+  du jeu » names what the distance is, on the owner's pages and on the frozen
+  publication.
+- **Records.** No classic distance, pace, speed, elevation or biggest-climb
+  record (`AP AS BP FD HA MS MC`); `LD` (longest duration) stays, and the
+  power-duration records stay in the sport the owner chose. No standard-distance
+  best effort is computed; segment efforts stay visible on the activity but
+  place nobody on a board (`Workout.distance_records_eligible`,
+  `BEST-EFFORTS.md` §1.1, `SEGMENTS.md` §11). Power efforts and power records
+  are untouched.
+- **Totals.** The distance and the elevation join the account's totals only when
+  the account asks (`users.count_game_distance`, off by default, in
+  `/settings/sports`): `Workout.counted_metric_node` reads them as NULL otherwise.
+  Duration, session count and training load always count.
+- **Publication.** The snapshot freezes no pace, no speed and no elevation for
+  the workout; the distance stays, and the owner's mark is kept on the
+  publication row (`workout_publications.game_distance`) for the badge. The
+  representation itself is unchanged, so the federated payload stays
+  byte-identical.
+- **Map and world.** Nothing changes: MyWhoosh carries no world map, and a
+  catalogued world still replaces the basemap.
+
+The change is not an analysis generation: the track and the stored metrics are
+untouched. Toggling the mark rebuilds the standard-distance efforts (they are
+dropped when set, rebuilt from the stored track when cleared), recomputes the
+records inline (`Records::RecomputeService`) and refreshes the segments the
+workout ran on.
+
+### 7.4 Combining the two marks
+
+`records_excluded` and `game_distance` answer different questions.
+`records_excluded` withdraws the whole recording from competition, watts
+included; `game_distance` withdraws only what the game computed from another
+machine's model, and keeps the power. A group workout that is also a game
+distance carries both marks, and the exclusion wins.
+
+
 ## 8. Presentation
 
 A virtual platform's speed is a game output: the draft, the gradient, the bike,
 the rider's weight and the course all feed it, while the watts are the athlete's
 own effort. A virtual ride therefore leads with average power when the recording
-carries it. `Sport#power_led?` — `virtual?` and a `speed` pace/speed display,
-which is `cycling_virtual` alone in the catalog — puts average power in the
-third summary tile in place of the speed, on the activity card, and as the
-chart's default secondary line; the chart keeps its own stored selector choice,
-apart from the other charts'.
+carries it. `Workout#power_led?` — `Sport#power_led?` (`virtual?` and a `speed`
+pace/speed display, which is `cycling_virtual` alone in the catalog) or the
+owner's game-distance mark (§7.3) — puts average power in the third summary
+tile in place of the speed, on the activity card, and as the chart's default
+secondary line; the chart keeps its own stored selector choice, apart from the
+other charts'.
 
 The fourth tile stays the elevation gain, which a rendered course still asks of
-the rider and a smart trainer still simulates. Speed keeps its place in the
-secondary metrics, the analysis tables and the chart selector; it is never a
+the rider and a smart trainer still simulates. A game-distance recording reads
+its watts in the third tile and heart rate, then calories, in the fourth, since
+neither its speed nor its elevation is the athlete's. Speed keeps its place in
+the secondary metrics, the analysis tables and the chart selector; it is never a
 record, no more than the game's distance is a best effort
 ([POWER.md](POWER.md) §6.3). A virtual run
 keeps its pace, and a virtual row keeps its fixed 500 m basis with power as its
@@ -371,5 +437,11 @@ body weight, are later contracts.
 - `spec/jobs/workouts/rebuild_job_spec.rb` proves the facts reconciliation rules,
   the manual guard, the single parse and the unreadable-file path;
   `backfill_rebuild_job_spec.rb` proves the cursor and the two markers.
+- `spec/models/workout_spec.rb` proves the game-distance validation (a virtual
+  sport only), `Workout#power_led?`, the hidden metrics and the counted figures;
+  `spec/services/records/recompute_service_spec.rb` proves that a marked
+  recording holds no distance, pace, speed, elevation or climb record and keeps
+  its duration and power records; `spec/services/best_efforts/rebuild_spec.rb`
+  proves it yields no standard-distance effort.
 - Importer, toponymy controller, enricher, place-namer and admin specs prove the
   virtual guards and the audited action.

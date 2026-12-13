@@ -1262,6 +1262,7 @@ fr:
           below_average: ne peut pas être inférieure à la moyenne.
           in_future: ne peut pas être dans le futur.
           not_for_sport: ne s'applique pas à ce sport.
+          not_virtual: ne s'applique qu'à un sport virtuel.
           attributes:
             moving_time:
               less_than_or_equal_to: ne peut pas dépasser la durée.
@@ -2380,10 +2381,13 @@ fr:
         apply: Appliquer
         groups:
           commute: Trajet
+          game_distance: Distance du jeu
           equipment_add: Ajouter un équipement
           equipment_remove: Retirer un équipement
         commute_on: Marquer comme trajet
         commute_off: Ne plus marquer comme trajet
+        game_distance_on: Marquer la distance comme calculée par le jeu
+        game_distance_off: La distance n'est plus celle du jeu
         equipment_add: "Ajouter : %{label}"
         equipment_remove: "Retirer : %{label}"
         sport: Changer le sport…
@@ -2397,6 +2401,14 @@ fr:
           none: Aucune activité à modifier.
           one: 1 activité n'est plus un trajet.
           other: "%{count} activités ne sont plus des trajets."
+        game_distance_on:
+          none: Aucune activité à modifier.
+          one: 1 activité marquée comme distance du jeu.
+          other: "%{count} activités marquées comme distance du jeu."
+        game_distance_off:
+          none: Aucune activité à modifier.
+          one: 1 activité n'a plus la distance du jeu.
+          other: "%{count} activités n'ont plus la distance du jeu."
         equipment_add:
           none: Équipement déjà associé à ces activités.
           one: Équipement ajouté à 1 activité.
@@ -2505,6 +2517,9 @@ fr:
     records_excluded:
       badge: Hors records
       badge_hint: Cette activité est exclue des records et des classements.
+    game_distance:
+      badge: Distance du jeu
+      badge_hint: "La distance de cette activité a été calculée par le jeu avec le modèle d'une autre machine. Elle reste visible mais ne compte ni dans les records, ni dans les classements, ni dans vos totaux de distance par défaut."
     dates:
       today: Aujourd'hui
       yesterday: Hier
@@ -2920,6 +2935,8 @@ fr:
       commute_hint: Marquez cette activité comme un trajet quotidien. Cela ne change ni l'analyse ni les records.
       records_excluded: Exclure des records
       records_excluded_hint: Cette activité ne détiendra aucun record, y compris un record personnel sur un segment, et n'apparaîtra pas dans les classements. Son analyse et ses totaux restent inchangés. Utile pour un entraînement Zwift en groupe, dont la vitesse ne dépend pas de vos watts.
+      game_distance: Distance calculée par le jeu
+      game_distance_hint: "Le jeu a converti votre effort avec le modèle d'une autre machine : la distance, la vitesse et le dénivelé décrivent le jeu, pas votre effort. La puissance, la durée et le cœur restent vos mesures ; l'allure et le dénivelé sont masqués, la distance reste visible et marquée. Utile pour du rameur fait dans un jeu de vélo."
       equipment: Équipement utilisé
       equipment_hint: Sélectionnez le matériel utilisé pour cette activité. Un matériel inactif ne peut pas être nouvellement associé.
       equipment_inactive: inactif
@@ -3734,6 +3751,7 @@ fr:
         unpublished: Visible par vous seul
         credited: Absent du classement
         records_excluded: Absent du classement
+        game_distance: Absent du classement
       reach_hint:
         public: Votre activité est publiée pour tous avec son parcours.
         followers: Votre activité est publiée pour vos abonnés avec son parcours ; les autres membres ne vous voient pas ici.
@@ -3743,6 +3761,7 @@ fr:
         unpublished: Publiez l'activité avec son parcours pour apparaître au classement.
         credited: Vos passages viennent d'une activité enregistrée par un autre compte ; ils comptent pour vos records, pas au classement.
         records_excluded: "Votre activité est exclue des records : elle ne figure pas au classement."
+        game_distance: "La distance de votre activité a été calculée par le jeu avec le modèle d'une autre machine : elle ne figure pas au classement."
       exclude: Ne plus figurer au classement
       rejoin: Revenir au classement
       create:
@@ -4433,6 +4452,9 @@ fr:
       save: Enregistrer les modifications
       update:
         success: Sports par défaut mis à jour.
+      game_distance_title: Totaux et distance des jeux
+      count_game_distance: Compter la distance calculée par les jeux dans mes totaux
+      count_game_distance_hint: "Une activité virtuelle dont vous avez marqué la distance comme calculée par le jeu garde sa durée et ses séances dans vos totaux. Sa distance et son dénivelé n'y entrent que si cette case est cochée. Désactivée par défaut."
     connections:
       title: Services connectés
       pretitle: Compte

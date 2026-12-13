@@ -16,12 +16,14 @@ module BestEfforts
       # anomalies contest is left out: its time was never run
       # (docs/dev/WORKOUT.md). A power-led virtual sport yields none: the
       # platform's speed is a game output, not the athlete's effort
-      # (docs/dev/POWER.md §6.3). The sport keeps its profile in the library so
-      # a rebuild still visits its workouts and `persist([])` clears their rows.
-      def compute(sport:, segments:, workout_started_at:, context: "backfill", anomalies: nil)
+      # (docs/dev/POWER.md §6.3), and so does a recording whose owner marked the
+      # distance as the game's own (docs/dev/VIRTUAL-PLATFORMS.md §7.3). The
+      # sport keeps its profile in the library so a rebuild still visits its
+      # workouts and `persist([])` clears their rows.
+      def compute(sport:, segments:, workout_started_at:, context: "backfill", anomalies: nil, game_distance: false)
         measure(:compute, context) do
           distances = Allure::Gpx::BestEfforts.distances_for(sport.slug)
-          next [] if distances.empty? || segments.empty? || sport.power_led?
+          next [] if distances.empty? || segments.empty? || sport.power_led? || game_distance
 
           Allure::Gpx::BestEfforts.find(segments:, distances:, workout_started_at:).reject do |effort|
             Allure::Gpx::Anomalies.contested_effort?(anomalies, start_distance: effort.start_offset_meters,
@@ -68,7 +70,8 @@ module BestEfforts
         segments: track.track_segments.reload,
         workout_started_at: track.started_at,
         context: @context,
-        anomalies: track.data_anomalies
+        anomalies: track.data_anomalies,
+        game_distance: track.game_distance?
       )
       persist(efforts)
       efforts

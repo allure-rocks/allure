@@ -57,6 +57,15 @@ from a free ride, or a mistagged e-bike ride. There is no automatic detection.
   `after_commit` recompute and the segment refresh job.
 - The chosen exclusion of an existing publication changes nothing frozen: the
   snapshot keeps the markers it stored, and a republication carries none.
+- A second owner-set mark, `workouts.game_distance`, answers a narrower
+  question: the distance and the elevation were computed by the game with
+  another machine's model, while the watts are the athlete's own. It removes
+  the classic distance, pace, speed, elevation and biggest-climb records and
+  every standard-distance effort, keeps the duration record and the power
+  records, and places no segment effort on a board. The competitive reads
+  therefore use `Workout.distance_records_eligible` (eligible and not marked),
+  and the duration and power families keep `records_eligible`
+  (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
 
 ## 2. Distance profiles
 

@@ -31,13 +31,6 @@ class MeController < ApplicationController
   RECENT_LIMIT = 12
   TRAINING_LOAD_DAYS = 90
 
-  SUMMARY_COLUMNS = [
-    Arel.sql("COUNT(*)"),
-    Arel.sql("COALESCE(SUM(distance), 0)"),
-    Arel.sql("COALESCE(SUM(ascent), 0)"),
-    Arel.sql("COALESCE(SUM(moving_time), 0)")
-  ].freeze
-
   def show
     @period = PERIODS.include?(params[:period]) ? params[:period] : DEFAULT_PERIOD
     @filter_sport = find_filter_sport
@@ -205,8 +198,20 @@ class MeController < ApplicationController
   end
 
   def summary_from_sql
-    workouts, distance, ascent, duration = filtered_workouts.pick(*SUMMARY_COLUMNS)
+    workouts, distance, ascent, duration = filtered_workouts.pick(*summary_columns)
     { workouts: workouts.to_i, distance: distance.to_f, ascent: ascent.to_f, duration: duration.to_i }
+  end
+
+  # The all-time summary follows the account's choice of counting a game's own
+  # distance (docs/dev/VIRTUAL-PLATFORMS.md §7.3): an excluded figure sums as
+  # NULL, which the coalesce turns back into zero.
+  def summary_columns
+    [
+      Arel.sql("COUNT(*)"),
+      Workout.counted_sum_node(:distance, current_user),
+      Workout.counted_sum_node(:ascent, current_user),
+      Arel.sql("COALESCE(SUM(moving_time), 0)")
+    ]
   end
 
   def comparison
@@ -285,9 +290,9 @@ class MeController < ApplicationController
     current_user.workouts.group(:sport_id).pluck(
       :sport_id,
       Arel.sql("COUNT(*)"),
-      Arel.sql("COALESCE(SUM(distance), 0)"),
+      Workout.counted_sum_node(:distance, current_user),
       Arel.sql("COALESCE(SUM(moving_time), 0)"),
-      Arel.sql("COALESCE(SUM(ascent), 0)")
+      Workout.counted_sum_node(:ascent, current_user)
     ).to_h do |sport_id, workouts, distance, duration, ascent|
       [ sport_id, { workouts: workouts.to_i, distance: distance.to_f, duration: duration.to_i, ascent: ascent.to_f } ]
     end
@@ -352,7 +357,7 @@ class MeController < ApplicationController
   # lookup is limited to those rows.
   def recent_segments
     scope = current_user.segment_efforts.on_listed_courses
-      .where(workout_id: Workout.records_eligible.select(:id))
+      .where(workout_id: Workout.distance_records_eligible.select(:id))
       .includes(segment: :sport)
     scope = scope.where(sport_id: @filter_sport.id) if @filter_sport
     efforts = scope.order(started_at: :desc, id: :desc).limit(SEGMENT_LIMIT).to_a
@@ -376,7 +381,7 @@ class MeController < ApplicationController
   def personal_rankings_for(efforts)
     current_user.segment_efforts
       .where(segment_id: efforts.map(&:segment_id).uniq)
-      .where(workout_id: Workout.records_eligible.select(:id))
+      .where(workout_id: Workout.distance_records_eligible.select(:id))
       .order(:elapsed_time, :started_at, :id)
       .pluck(:segment_id, :sport_id, :id)
       .group_by { |segment_id, sport_id, _id| [ segment_id, sport_id ] }

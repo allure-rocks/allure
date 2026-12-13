@@ -261,8 +261,10 @@ module Workouts
     def workout_metrics
       PublishingProfile::METRIC_KEYS.index_with do |key|
         # A figure the sport cannot express is never frozen into the snapshot
-        # (Sport.metric_visible?): pace for a ride, speed for a run.
-        next unless Sport.metric_visible?(@workout.sport, key)
+        # (Sport.metric_visible?): pace for a ride, speed for a run. A distance
+        # the game computed leaves out what derives from it
+        # (Workout#metric_visible?, docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+        next unless Sport.metric_visible?(@workout.sport, key) && @workout.metric_visible?(key)
 
         value = @workout.public_send(key)
         next if value.nil?
@@ -325,6 +327,8 @@ module Workouts
       allowed = Array(@profile.settings["metrics"]).map(&:to_s)
       return [] if allowed.empty?
 
+      elevation_allowed = @workout.metric_visible?(:min_elevation) &&
+        allowed.any? { |metric| %w[min_elevation max_elevation].include?(metric) }
       Allure::Gpx::ChartSeries.new(
         workout_started_at: @workout.started_at,
         segments: @workout.track_segments
@@ -332,7 +336,7 @@ module Workouts
         point.slice(:distance, :elapsed_time, :elevation).select do |key, _value|
           key == :distance && allowed.include?("distance") ||
             key == :elapsed_time && allowed.include?("duration") ||
-            key == :elevation && allowed.any? { |metric| %w[min_elevation max_elevation].include?(metric) }
+            key == :elevation && elevation_allowed
         end
       end
     end

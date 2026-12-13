@@ -18,7 +18,8 @@
                             url: workout_path(@workout), method: :patch,
                             submit_label: t("workouts.edit.submit"), cancel_path: workout_path(@workout) %>
 <% else %>
-  <%= form_with model: @workout, url: workout_path(@workout), method: :patch, class: "workout-form" do |form| %>
+  <%= form_with model: @workout, url: workout_path(@workout), method: :patch, class: "workout-form",
+                data: { controller: "workout-form" } do |form| %>
     <%= render "form", form: form %>
   <% end %>
 <% end %>

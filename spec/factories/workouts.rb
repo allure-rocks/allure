@@ -87,5 +87,13 @@ FactoryBot.define do
     trait :records_excluded do
       records_excluded { true }
     end
+
+    # A virtual recording whose distance the game computed with another
+    # machine's model (docs/dev/VIRTUAL-PLATFORMS.md §7.3): rowing in a cycling
+    # game. The sport is virtual because the mark requires it.
+    trait :game_distance do
+      game_distance { true }
+      sport { association(:sport, virtual: true) }
+    end
   end
 end

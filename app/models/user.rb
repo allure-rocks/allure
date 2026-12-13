@@ -175,6 +175,9 @@ class User < ApplicationRecord
   validates :track_smoothing_level, inclusion: { in: TRACK_SMOOTHING_LEVELS }
   validates :leaderboard_category, inclusion: { in: LEADERBOARD_CATEGORIES }
   validates :smooth_tracks, inclusion: { in: [ true, false ] }
+  # Whether the account counts a game's own distance and elevation in its
+  # totals (docs/dev/VIRTUAL-PLATFORMS.md §7.3). Off by default.
+  validates :count_game_distance, inclusion: { in: [ true, false ] }
   validates :gravatar_opt_in, inclusion: { in: [ true, false ] }
   validates :profile_statistics_audience, :profile_records_audience, inclusion: { in: PROFILE_SHARING_AUDIENCES }
   validates :discoverable, inclusion: { in: DISCOVERABILITY }

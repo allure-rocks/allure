@@ -18,7 +18,7 @@ module Users
       id title sport started_at elapsed_time moving_time distance ascent descent
       average_speed max_speed average_heart_rate max_heart_rate average_cadence
       average_power calories commute origin device places equipment_ids original_file
-      records_excluded
+      records_excluded game_distance
     ].freeze
 
     def initialize(user:, now: Time.current)
@@ -101,6 +101,7 @@ module Users
           discoverable: @user.discoverable,
           elevation_enrichment_enabled: @user.elevation_enrichment_enabled,
           together_detection_enabled: @user.together_detection_enabled,
+          count_game_distance: @user.count_game_distance,
           leaderboard_category: @user.leaderboard_category,
           funding_badge_hidden: @user.funding_badge_hidden,
           funding_badge_color: @user.funding_badge_color,

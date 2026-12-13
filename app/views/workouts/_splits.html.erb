@@ -1,3 +1,4 @@
+<% power_led = local_assigns.fetch(:power_led) { sport.power_led? } %>
 <% ranges = split_ranges(splits) %>
 <%# The wind faced on each split, when the owner's workout has weather
     (docs/dev/WEATHER.md). %>
@@ -11,7 +12,7 @@
           <th scope="col"><%= t("workouts.show.splits.split") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.splits.distance") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.splits.time") %></th>
-          <th scope="col" class="text-end"><%= effort_column_label(sport, scope: "workouts.show.splits") %></th>
+          <th scope="col" class="text-end"><%= effort_column_label(sport, scope: "workouts.show.splits", power_led:) %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.gain") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.loss") %></th>
           <% if winds.any? %>
@@ -31,7 +32,7 @@
             </td>
             <td class="text-end"><%= format_distance(split.distance) %></td>
             <td class="text-end"><strong><%= format_duration(split.elapsed_time) %></strong></td>
-            <td class="text-end"><%= effort_cell(average_pace: pace, average_speed: speed, average_power: split.average_power, sport: sport, grade_adjusted_pace: split.grade_adjusted_pace) %></td>
+            <td class="text-end"><%= effort_cell(average_pace: pace, average_speed: speed, average_power: split.average_power, sport: sport, grade_adjusted_pace: split.grade_adjusted_pace, power_led:) %></td>
             <td class="text-end"><%= format_elevation(split.ascent) %></td>
             <td class="text-end"><%= format_elevation(split.descent) %></td>
             <% if winds.any? %>
@@ -56,7 +57,7 @@
           <strong class="allure-table-nums"><%= format_duration(split.elapsed_time) %></strong>
         </div>
         <div class="text-secondary small allure-table-nums">
-          <%= format_distance(split.distance) %> · <%= effort_cell(average_pace: pace, average_speed: speed, average_power: split.average_power, sport: sport, grade_adjusted_pace: split.grade_adjusted_pace) %>
+          <%= format_distance(split.distance) %> · <%= effort_cell(average_pace: pace, average_speed: speed, average_power: split.average_power, sport: sport, grade_adjusted_pace: split.grade_adjusted_pace, power_led:) %>
         </div>
         <div class="text-secondary small allure-table-nums">
           <%= elevation_change(ascent: split.ascent, descent: split.descent) %>

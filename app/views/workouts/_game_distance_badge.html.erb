@@ -1,0 +1,15 @@
+<%# The game-distance marker (docs/dev/VIRTUAL-PLATFORMS.md §7.3): the owner
+    marked this virtual recording's distance as computed by the game with
+    another machine's model. The frozen publication keeps the mark on its own
+    row, so a reader of the publication sees it too; the federated payload is
+    unchanged. `compact` keeps the icon alone, named by its tooltip (cards). %>
+<% if local_assigns.fetch(:compact, false) %>
+  <span class="badge bg-secondary-lt allure-badge-icon" role="img" tabindex="0"
+        aria-label="<%= t("workouts.game_distance.badge") %>" <%= tag.attributes(data: tooltip_data(t("workouts.game_distance.badge_hint"))) %>>
+    <i class="ti ti-route-off" aria-hidden="true"></i>
+  </span>
+<% else %>
+  <span class="badge bg-secondary-lt" tabindex="0" <%= tag.attributes(data: tooltip_data(t("workouts.game_distance.badge_hint"))) %>>
+    <i class="ti ti-route-off me-1" aria-hidden="true"></i><%= t("workouts.game_distance.badge") %>
+  </span>
+<% end %>
