@@ -34,7 +34,7 @@ module Equipments
     def increment(equipment, workout)
       equipment.reload
       equipment.update!(
-        total_distance: equipment.total_distance + workout.distance,
+        total_distance: equipment.total_distance + workout.counted_distance,
         total_duration: equipment.total_duration + workout.moving_time,
         total_moving: equipment.total_moving + workout.moving_time,
         total_workouts: equipment.total_workouts + 1
@@ -46,7 +46,7 @@ module Equipments
       # Clamped at zero so stale totals (from a missed diff) fail safe
       # instead of violating the non-negative check; `refresh` repairs drift.
       equipment.update!(
-        total_distance: [ equipment.total_distance - workout.distance, 0 ].max,
+        total_distance: [ equipment.total_distance - workout.counted_distance, 0 ].max,
         total_duration: [ equipment.total_duration - workout.moving_time, 0 ].max,
         total_moving: [ equipment.total_moving - workout.moving_time, 0 ].max,
         total_workouts: [ equipment.total_workouts - 1, 0 ].max
@@ -67,7 +67,7 @@ module Equipments
     def refresh(equipment)
       count, distance_sum, moving_sum = equipment.workouts.pick(
         Arel.sql("COUNT(*)"),
-        Arel.sql("COALESCE(SUM(distance), 0)"),
+        Workout.counted_sum_node(:distance, equipment.user),
         Arel.sql("COALESCE(SUM(moving_time), 0)")
       )
       equipment.update_columns(

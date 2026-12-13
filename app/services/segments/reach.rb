@@ -13,6 +13,8 @@ module Segments
   #   zones touches the corridor;
   # - `records_excluded` — every recording they ran it on is excluded from
   #   records (docs/dev/BEST-EFFORTS.md §1.1);
+  # - `game_distance` — they ran it on a virtual recording whose distance the
+  #   game computed (docs/dev/VIRTUAL-PLATFORMS.md §7.3);
   # - `route_hidden` — published, but no publication shares the route;
   # - `unpublished` — no live publication at all;
   # - `credited` — only efforts credited from another account's recording,
@@ -37,6 +39,11 @@ module Segments
 
       efforts = efforts.where(workouts: { records_excluded: false })
       return "records_excluded" unless efforts.exists?
+
+      # A game's own distance never places an effort on a board
+      # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+      efforts = efforts.where(workouts: { game_distance: false })
+      return "game_distance" unless efforts.exists?
 
       publications = WorkoutPublication.active.where(workout_id: efforts.select(:workout_id))
       return "unpublished" unless publications.exists?

@@ -10,6 +10,29 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- A virtual recording whose distance the game computed with another machine's
+  model can be marked as such
+  ([VIRTUAL-PLATFORMS.md](docs/dev/VIRTUAL-PLATFORMS.md) §7.3): a rowing
+  ergometer ridden in a cycling game then reads as power-led, its pace, speed
+  and elevation stay hidden — they describe the game, not the effort — and its
+  distance stays visible, marked with a badge. It holds no distance record, no
+  standard-distance effort, no biggest climb and no segment personal best or
+  board place, while its power records, its longest duration and its totals
+  keep counting; the account chooses whether the marked distance and elevation
+  join its totals (`users.count_game_distance`, off by default, on
+  `/settings/sports`). The mark is set on the activity's edit page (a virtual
+  sport only), through the bulk quick actions, or through the REST API's
+  `game_distance`. A publication freezes no derived figure and keeps the mark
+  on its own row for the badge; the federated payload is unchanged.
+
+### Changed
+
+- Rowing's cadence reads as strokes per minute: `rowing` and `rowing_virtual`
+  carry `spm` in the shared catalog, and `db:seed` applies it
+  ([WORKOUT.md](docs/dev/WORKOUT.md) §2).
+
 ## [0.10.6] - 2026-12-12
 
 ### Added

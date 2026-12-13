@@ -202,6 +202,9 @@
       <% if owner && @workout.records_excluded? %>
         <%= render "records_excluded_badge" %>
       <% end %>
+      <% if owner ? @workout.game_distance? : (@display_workout.respond_to?(:game_distance?) && @display_workout.game_distance?) %>
+        <%= render "game_distance_badge" %>
+      <% end %>
       <%# The owner's own recording imported without a GPS position
           (docs/dev/NO-GPS.md). It never appears on a publication: a
           positionless workout is not publishable yet. %>

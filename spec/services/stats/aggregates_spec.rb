@@ -143,4 +143,26 @@ RSpec.describe Stats::Aggregates do
       expect(described_class.new(user:).by_sport).not_to be_empty
     end
   end
+
+  describe "game distance" do
+    it "leaves the game's distance and elevation out unless the account counts them" do
+      virtual = create(:sport, virtual: true)
+      create(:workout, user:, sport: virtual, game_distance: true, distance: 20_000, ascent: 300, descent: 200,
+        started_at: Time.utc(2026, 9, 8, 10, 0), duration: 700, moving_time: 600, pause_time: 100,
+        average_speed: 10.0, average_pace: 100)
+      create(:workout, user:, sport: virtual, distance: 1_000, ascent: 20, descent: 10,
+        started_at: Time.utc(2026, 9, 9, 10, 0), duration: 400, moving_time: 300, pause_time: 100,
+        average_speed: 5.0, average_pace: 200)
+
+      row = described_class.new(user:).by_sport(sport_id: virtual.id).first
+      expect(row).to include(total_workouts: 2, total_distance: 1_000.0, average_distance: 1_000.0,
+                            total_ascent: 20.0, average_ascent: 20.0, average_speed: 5.0)
+
+      user.update!(count_game_distance: true)
+
+      row = described_class.new(user:).by_sport(sport_id: virtual.id).first
+      expect(row).to include(total_workouts: 2, total_distance: 21_000.0, average_distance: 10_500.0,
+                            total_ascent: 320.0, average_speed: 7.5)
+    end
+  end
 end

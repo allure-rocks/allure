@@ -17,7 +17,10 @@ module Api
           "ascent" => [ :ascent, :asc ]
         }.freeze
         BOOLEANS = { "true" => true, "false" => false }.freeze
-        EDITABLE = %w[title description notes sport commute records_excluded equipment_ids].freeze
+        EDITABLE = %w[title description notes sport commute records_excluded game_distance equipment_ids].freeze
+        # A manual entry's distance is typed by its owner, never computed by a
+        # game, so it carries no game-distance mark (docs/dev/MANUAL-ENTRY.md).
+        CREATABLE = (EDITABLE - %w[game_distance]).freeze
         TEXT_FIELDS = %w[title description notes].freeze
         # The figures of a manual entry (docs/dev/MANUAL-ENTRY.md), named as the
         # representation names them, with the column each one writes. A
@@ -76,7 +79,7 @@ module Api
         # manuelle » form, in SI units. Files go through /imports.
         def create
           body = request.request_parameters
-          errors = unknown_fields(body, EDITABLE + MANUAL_FIELDS.keys)
+          errors = unknown_fields(body, CREATABLE + MANUAL_FIELDS.keys)
           errors.concat((MANUAL_REQUIRED - body.keys).map { { field: it, code: "required", detail: "#{it} is required." } })
           attributes, sport, equipment_ids = edit_values(body, errors)
           attributes.merge!(manual_values(body, errors))
@@ -102,21 +105,29 @@ module Api
           body = request.request_parameters
           errors = unknown_fields(body, EDITABLE)
           attributes, sport, equipment_ids = edit_values(body, errors)
+          if attributes["game_distance"] == true && sport && !sport.virtual?
+            errors << { field: "game_distance", code: "not_virtual", detail: "game_distance is only allowed on a virtual sport." }
+          end
           return render_validation(errors) if errors.any?
 
-          workout.assign_attributes(attributes)
-          return render_validation(field_errors(workout)) unless workout.valid?
-
-          changed = Webhooks::Events.changed_fields(workout.changes, TEXT_FIELDS + %w[commute records_excluded])
           equipment_before = workout.equipment_ids.sort
-          changed << "sport" if sport && sport.id != workout.sport_id
-          if sport && sport.id != workout.sport_id
+          sport_changed = sport && sport.id != workout.sport_id
+          if sport_changed
             begin
+              # The mark follows the sport: leaving the virtual boundary clears
+              # it (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+              workout.game_distance = false unless sport.virtual?
               Workouts::SportChange.new(workout:, sport:).call!
             rescue Workouts::SportChange::MissingOriginalFile, Workouts::SportChange::ReanalysisFailed
               return render_problem(:unprocessable_content, "sport_change_failed")
             end
           end
+
+          workout.assign_attributes(attributes)
+          return render_validation(field_errors(workout)) unless workout.valid?
+
+          changed = Webhooks::Events.changed_fields(workout.changes, TEXT_FIELDS + %w[commute records_excluded game_distance])
+          changed << "sport" if sport_changed
           workout.save!
           Equipments::Totals.sync(workout, equipment_ids) unless equipment_ids.nil?
           changed << "equipment_ids" if workout.reload.equipment_ids.sort != equipment_before
@@ -179,7 +190,7 @@ module Api
 
         def update_manual(workout)
           body = request.request_parameters
-          errors = unknown_fields(body, EDITABLE + MANUAL_FIELDS.keys)
+          errors = unknown_fields(body, CREATABLE + MANUAL_FIELDS.keys)
           attributes, sport, equipment_ids = edit_values(body, errors)
           attributes.merge!(manual_values(body, errors))
           return render_validation(errors) if errors.any?
@@ -258,6 +269,13 @@ module Api
               attributes["records_excluded"] = body["records_excluded"]
             else
               errors << { field: "records_excluded", code: "invalid_type", detail: "records_excluded must be a boolean." }
+            end
+          end
+          if body.key?("game_distance")
+            if [ true, false ].include?(body["game_distance"])
+              attributes["game_distance"] = body["game_distance"]
+            else
+              errors << { field: "game_distance", code: "invalid_type", detail: "game_distance must be a boolean." }
             end
           end
           [ attributes, edited_sport(body, errors), edited_equipment_ids(body, errors) ]

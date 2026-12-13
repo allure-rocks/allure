@@ -51,6 +51,15 @@ module Workouts
 
     def commute = @representation["commute"] == true
 
+    # The owner marked the distance as the game's own output before publishing
+    # (docs/dev/VIRTUAL-PLATFORMS.md §7.3). Kept on the publication row, never in
+    # the representation, so the federated payload does not change.
+    def game_distance? = @publication.game_distance?
+
+    # The snapshot's effort channel: a power-led virtual sport, or a distance
+    # the game computed.
+    def power_led? = sport.power_led? || (game_distance? && sport.virtual?)
+
     def weather = (@representation["weather"] if @representation["weather"].is_a?(Hash))
 
     def comments_closed? = @representation["comments_closed"] == true

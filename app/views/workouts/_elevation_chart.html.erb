@@ -26,8 +26,10 @@
      <%= "data-elevation-chart-selection-value=true data-elevation-chart-selection-url-value=#{workout_segment_selection_path(workout)}" if selection %>
      <% if anomalies.present? %>data-elevation-chart-anomalies-value="<%= anomalies.to_json %>"<% end %>
      data-elevation-chart-unit-system-value="<%= current_user&.unit_system || 'metric' %>"
-     <%# A power-led virtual ride opens on its watts (docs/dev/VIRTUAL-PLATFORMS.md). %>
-     <% if display.sport&.power_led? && available_series.map(&:to_sym).include?(:power) %>data-elevation-chart-power-led-value="true"<% end %>
+     <%# A power-led virtual ride opens on its watts (docs/dev/VIRTUAL-PLATFORMS.md).
+         A course chart passes a Segment, which holds no effort channel, so the
+         series is tested first. %>
+     <% if available_series.map(&:to_sym).include?(:power) && display.power_led? %>data-elevation-chart-power-led-value="true"<% end %>
      <%# The axis mode belongs to the workout the chart plots; a course chart
          passes no workout and stays on its distance axis. %>
      data-elevation-chart-axis-mode-value="<%= local_assigns.fetch(:axis_mode) { local_assigns[:workout].is_a?(Workout) && workout_time_axis?(local_assigns[:workout]) ? 'time' : 'distance' } %>"

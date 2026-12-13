@@ -111,6 +111,24 @@ RSpec.describe "Workout bulk operations" do
       expect(flash[:notice]).to eq(I18n.t("workouts.bulk.notices.commute_on.none"))
     end
 
+    it "marks a virtual workout's distance as the game's own and skips a real one" do
+      virtual = create(:sport, virtual: true)
+      marked = create(:workout, user:, sport: virtual)
+      real = create(:workout, user:, sport:)
+
+      patch apply_workout_bulk_operations_path,
+            params: { quick_operation: "game_distance_on", workout_ids: [ marked.to_param, real.to_param ] }
+
+      expect(marked.reload).to be_game_distance
+      expect(real.reload).not_to be_game_distance
+      expect(flash[:notice]).to eq(I18n.t("workouts.bulk.notices.game_distance_on", count: 1))
+
+      patch apply_workout_bulk_operations_path,
+            params: { quick_operation: "game_distance_off", workout_ids: [ marked.to_param ] }
+
+      expect(marked.reload).not_to be_game_distance
+    end
+
     it "attaches an active equipment and refreshes its totals once" do
       equipment = create(:equipment, user:, is_active: true)
       first = create(:workout, user:, sport:, distance: 1_000, moving_time: 600, pause_time: 0, duration: 600)

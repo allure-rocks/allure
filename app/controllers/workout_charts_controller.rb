@@ -23,10 +23,14 @@ class WorkoutChartsController < ApplicationController
     end
 
     extended = params[:version] == "2"
+    series_keys = extended ? Allure::Gpx::ChartSeries::SERIES_KEYS.keys : [ :elevation ]
+    # A game's elevation is its own route, not the athlete's
+    # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+    series_keys -= [ :elevation ] if workout.game_distance?
     points = Allure::Gpx::ChartSeries.new(
       workout_started_at: workout.started_at,
       segments: workout.track_segments,
-      series: extended ? Allure::Gpx::ChartSeries::SERIES_KEYS.keys : [ :elevation ],
+      series: series_keys,
       extra_values: (Workouts::WeatherChartValues.call(workout) if extended)
     ).call
 

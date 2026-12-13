@@ -4,7 +4,7 @@
 <% show_heart_rate = column_present?(efforts, :average_heart_rate) %>
 <% show_cadence = column_present?(efforts, :average_cadence) %>
 <%# A power-led virtual ride reads its watts in the effort column instead. %>
-<% show_power = column_present?(efforts, :average_power) && !workout.sport.power_led? %>
+<% show_power = column_present?(efforts, :average_power) && !workout.power_led? %>
 <% if efforts.any? %>
   <div class="table-responsive allure-analysis-table">
     <table class="table table-sm table-vcenter card-table allure-table-nums">
@@ -16,7 +16,7 @@
           <th scope="col" class="text-end"><%= t("workouts.show.laps.distance") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.time") %></th>
           <th scope="col" class="text-end"><%= tag.span(t("workouts.show.segment_efforts.personal_best_gap"), tabindex: 0, data: tooltip_data(t("workouts.show.segment_efforts.personal_best_gap_title"))) %></th>
-          <th scope="col" class="text-end"><%= effort_column_label(workout.sport, scope: "workouts.show.laps") %></th>
+          <th scope="col" class="text-end"><%= effort_column_label(workout.sport, scope: "workouts.show.laps", power_led: workout.power_led?) %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.gain") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.loss") %></th>
           <th scope="col" class="text-end allure-col-extra"><%= t("workouts.show.segment_efforts.deviation") %></th>
@@ -40,7 +40,7 @@
             <td class="text-end"><%= format_distance(effort.distance) %></td>
             <td class="text-end"><strong><%= format_duration(effort.elapsed_time) %></strong></td>
             <td class="text-end"><%= render "workouts/segment_effort_gap", gap: segment_gaps[effort.id], place: segment_places[effort.id], excluded: workout.records_excluded? %></td>
-            <td class="text-end"><%= effort_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, average_power: effort.average_power, sport: workout.sport, grade_adjusted_pace: effort.grade_adjusted_pace) %></td>
+            <td class="text-end"><%= effort_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, average_power: effort.average_power, sport: workout.sport, grade_adjusted_pace: effort.grade_adjusted_pace, power_led: workout.power_led?) %></td>
             <td class="text-end"><%= format_elevation(segment_effort_elevation(effort, :ascent)) %></td>
             <td class="text-end"><%= format_elevation(segment_effort_elevation(effort, :descent)) %></td>
             <td class="text-end allure-col-extra"><%= format_distance(effort.deviation_meters) %></td>
@@ -73,7 +73,7 @@
         </div>
         <div class="text-secondary small allure-table-nums">
           <%= format_started_at(effort.started_at) %> · <%= format_distance(effort.distance) %>
-          · <%= effort_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, average_power: effort.average_power, sport: workout.sport, grade_adjusted_pace: effort.grade_adjusted_pace) %>
+          · <%= effort_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, average_power: effort.average_power, sport: workout.sport, grade_adjusted_pace: effort.grade_adjusted_pace, power_led: workout.power_led?) %>
         </div>
         <div class="text-secondary small allure-table-nums">
           <%= elevation_change(ascent: segment_effort_elevation(effort, :ascent), descent: segment_effort_elevation(effort, :descent)) %>

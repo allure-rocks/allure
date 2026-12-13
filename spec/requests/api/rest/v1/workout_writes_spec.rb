@@ -40,6 +40,40 @@ RSpec.describe "REST API workout writes (docs/dev/API.md)", type: :request do
       expect(workout.reload).not_to be_records_excluded
     end
 
+    it "marks a virtual workout's distance as the game's own and answers the flag" do
+      rowing = catalog_sport("rowing_virtual")
+      workout.update!(sport: rowing)
+
+      patch_workout({ game_distance: true })
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body).to include("game_distance" => true)
+      expect(workout.reload).to be_game_distance
+    end
+
+    it "refuses the game-distance mark on a non-virtual sport" do
+      patch_workout({ game_distance: true })
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body["errors"]).to include(
+        include("field" => "game_distance", "code" => "not_virtual")
+      )
+      expect(workout.reload).not_to be_game_distance
+    end
+
+    it "refuses a non-boolean game distance, changing nothing" do
+      rowing = catalog_sport("rowing_virtual")
+      workout.update!(sport: rowing)
+
+      patch_workout({ game_distance: "yes" })
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body["errors"]).to contain_exactly(
+        include("field" => "game_distance", "code" => "invalid_type")
+      )
+      expect(workout.reload).not_to be_game_distance
+    end
+
     it "replaces the equipment with the account's own pieces and keeps the totals in step" do
       bike = create(:equipment, user:)
       shoes = create(:equipment, user:)

@@ -151,4 +151,28 @@ RSpec.describe BestEfforts::Rebuild do
       expect(metric.values[labels]).to be_a(Float).and be >= 0.0
     end
   end
+
+  describe "game distance" do
+    it "yields no standard-distance effort for a marked recording" do
+      rowing = catalog_sport("rowing_virtual")
+      workout = workout_with_track(rowing)
+      workout.update!(game_distance: true)
+
+      expect(described_class.new(workout:).call).to be_empty
+      expect(workout.reload.best_efforts).to be_empty
+    end
+
+    it "rebuilds them from the stored track when the mark is cleared" do
+      rowing = catalog_sport("rowing_virtual")
+      workout = workout_with_track(rowing)
+      workout.update!(game_distance: true)
+
+      expect { workout.update!(game_distance: false) }
+        .to have_enqueued_job(BestEfforts::RebuildWorkoutJob).with(workout)
+
+      BestEfforts::RebuildWorkoutJob.perform_now(workout)
+
+      expect(workout.reload.best_efforts).not_to be_empty
+    end
+  end
 end

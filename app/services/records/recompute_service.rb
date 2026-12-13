@@ -22,6 +22,11 @@ module Records
     # The two speed-quality types a power-led virtual sport never holds: its
     # speed is a game output, not the athlete's effort (docs/dev/POWER.md §6.3).
     SPEED_TYPES = %w[AS MS].freeze
+    # The types read from a distance, a pace, a speed or an elevation: a
+    # workout marked as carrying the game's own figures holds none of them
+    # (docs/dev/VIRTUAL-PLATFORMS.md §7.3). `LD` (longest duration) stays, and
+    # power records keep their own path.
+    DISTANCE_TYPES = %w[AP AS BP FD HA MS].freeze
 
     # `announce: false` keeps a sweep silent: the record backfills must not
     # announce years of old outings (docs/dev/API.md).
@@ -53,7 +58,7 @@ module Records
     private
 
     def recompute_type(type, config)
-      winner = find_winner(config) unless speed_type?(type)
+      winner = find_winner(config, distance_record: DISTANCE_TYPES.include?(type)) unless speed_type?(type)
       if winner
         upsert_record(type, winner, value: winner.public_send(config[:column]))
       else
@@ -72,11 +77,12 @@ module Records
     # (docs/dev/WORKOUT.md): the second best takes its place. A manual entry
     # holds none: a typed figure counts in the totals, never as a record
     # (docs/dev/MANUAL-ENTRY.md).
-    def find_winner(config)
+    def find_winner(config, distance_record:)
       column = config[:column]
       direction = config[:direction] == :min ? :asc : :desc
+      eligible = distance_record ? Workout.distance_records_eligible : Workout.records_eligible
       @user.workouts
-        .records_eligible
+        .merge(eligible)
         .where.not(origin: "manual")
         .where(sport: @sport)
         .where.not(column => nil)
@@ -117,7 +123,7 @@ module Records
     def recorded_max_climb
       climb = DetectedLap
         .joins(:workout)
-        .where(source: "climb", workouts: { user_id: @user.id, sport_id: @sport.id, records_excluded: false })
+        .where(source: "climb", workouts: { user_id: @user.id, sport_id: @sport.id, records_excluded: false, game_distance: false })
         .where.not(ascent: nil)
         .order(ascent: :desc, started_at: :asc, id: :asc)
         .includes(:workout)
@@ -127,7 +133,7 @@ module Records
 
     def credited_max_climb
       credit = @user.workouts.credit_rows_only
-        .records_eligible
+        .distance_records_eligible
         .where(sport: @sport)
         .where.not(credited_max_climb: nil)
         .order(credited_max_climb: :desc, started_at: :asc, id: :asc)
@@ -192,7 +198,7 @@ module Records
 
     def recompute_effort_record(distance_key)
       winner = @user.best_efforts
-        .where(sport: @sport, distance_key:, workout_id: Workout.records_eligible.select(:id))
+        .where(sport: @sport, distance_key:, workout_id: Workout.distance_records_eligible.select(:id))
         .order(duration_seconds: :asc, started_at: :asc, id: :asc)
         .includes(:workout)
         .first

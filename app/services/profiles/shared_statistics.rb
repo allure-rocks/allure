@@ -16,8 +16,10 @@ module Profiles
       return [] unless @policy.allowed?(audience: @user.profile_statistics_audience)
 
       totals = @user.workouts.group(:sport_id).pluck(
-        :sport_id, Arel.sql("COUNT(*)"), Arel.sql("SUM(distance)"),
-        Arel.sql("SUM(moving_time)"), Arel.sql("SUM(ascent)")
+        :sport_id, Arel.sql("COUNT(*)"),
+        Arel::Nodes::NamedFunction.new("SUM", [ Workout.counted_metric_node(:distance, @user) ]),
+        Arel.sql("SUM(moving_time)"),
+        Arel::Nodes::NamedFunction.new("SUM", [ Workout.counted_metric_node(:ascent, @user) ])
       )
       sports = Sport.where(id: totals.map(&:first)).index_by(&:id)
       totals.map do |sport_id, count, distance, duration, ascent|

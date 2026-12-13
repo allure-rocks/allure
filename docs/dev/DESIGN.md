@@ -274,6 +274,7 @@ stays `1 793 m`).
 | Computed distance interval | split | split | Computed on demand, never stored. |
 | One of the 8 record types | record | record | Always qualified by sport. |
 | Best time over a standard distance | best effort | meilleur effort | Distances are canonical labels (`5 km`, `1/2 mile`), never converted. |
+| A virtual recording whose distance a game computed with another machine's model | game distance | distance du jeu | Owner-set (`workouts.game_distance`); the badge reads « Distance du jeu » / "Game distance". Never « distance virtuelle », which names the sport. [VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3. |
 | Gear | equipment | équipement | |
 | Device or software that recorded the file | device | appareil | Named by the imported file; owner-only until a publishing profile shares it. |
 | Ranked list of efforts | leaderboard | classement | |
@@ -359,6 +360,7 @@ table above defines the concept; the notes there apply here too. A row's
 | best effort | Bestzeit | mejor esfuerzo | beste prestatie | de « Bestleistung » |
 | best power (over a duration) | Bestleistung | mejor potencia | beste vermogen | « Puissance 5 min », « Leistung 5 min », « Potencia 5 min », « Vermogen 5 min » |
 | equipment | Ausrüstung | equipo | uitrusting | |
+| game distance | Spieldistanz | distancia del juego | spelafstand | « virtuelle Distanz », « distancia virtual », « virtuele afstand » (that names the sport) |
 | device | Gerät | dispositivo | apparaat | |
 | leaderboard category (Women / Men / Not specified) | Bestenlisten-Kategorie (Frauen / Männer / Keine Angabe) | categoría de clasificación (Mujeres / Hombres / Sin especificar) | klassementscategorie (Vrouwen / Mannen / Niet opgegeven) | « Geschlecht », « sexo », « geslacht » |
 | reaction (beer, energy drink, coffee, like) | Reaktion (Bier, Energydrink, Kaffee, Gefällt mir) | reacción (cerveza, bebida energética, café, me gusta) | reactie (biertje, energiedrankje, koffie, vind ik leuk) | "like" as a noun |

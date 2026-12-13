@@ -447,8 +447,11 @@ module Workouts
 
     def totals(scope)
       count, distance, moving, elapsed, ascent = scope.pick(
-        Arel.sql("COUNT(*)"), Arel.sql("COALESCE(SUM(distance), 0)"), Arel.sql("COALESCE(SUM(moving_time), 0)"),
-        Arel.sql("COALESCE(SUM(duration), 0)"), Arel.sql("COALESCE(SUM(ascent), 0)")
+        Arel.sql("COUNT(*)"),
+        Workout.counted_sum_node(:distance, user),
+        Arel.sql("COALESCE(SUM(moving_time), 0)"),
+        Arel.sql("COALESCE(SUM(duration), 0)"),
+        Workout.counted_sum_node(:ascent, user)
       )
       { workouts: count, distance: number(distance), moving_time: moving.to_i, elapsed_time: elapsed.to_i, ascent: number(ascent) }
     end

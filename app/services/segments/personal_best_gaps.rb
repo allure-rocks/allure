@@ -8,10 +8,12 @@ module Segments
   # read with the order of `Segments::PersonalPlaces`, owner-only, never
   # published.
   #
-  # A workout its owner excluded from records (`Workout.records_eligible`,
-  # docs/dev/BEST-EFFORTS.md §1.1) never holds the record and gets no place,
-  # but its effort still reads a gap against the eligible record: the owner
-  # compares the outing with what counts, without the outing ever counting.
+  # A workout its owner excluded from records or marked as carrying the game's
+  # own distance (`Workout.distance_records_eligible`, docs/dev/BEST-EFFORTS.md
+  # §1.1, docs/dev/VIRTUAL-PLATFORMS.md §7.3) never holds the record and gets
+  # no place, but its effort still reads a gap against the eligible record: the
+  # owner compares the outing with what counts, without the outing ever
+  # counting.
   class PersonalBestGaps
     def initialize(user:, efforts:)
       @user = user
@@ -42,7 +44,7 @@ module Segments
     def ranked_efforts
       ranked = @user.segment_efforts
         .where(segment_id: @efforts.map(&:segment_id).uniq, sport_id: @efforts.map(&:sport_id).uniq)
-        .where(workout_id: Workout.records_eligible.select(:id))
+        .where(workout_id: Workout.distance_records_eligible.select(:id))
         .select(:id, :elapsed_time, Arel.sql(<<~SQL.squish))
           ROW_NUMBER() OVER (#{WINDOW}) AS place,
           FIRST_VALUE(elapsed_time) OVER (#{WINDOW}) AS best_time,
@@ -62,7 +64,7 @@ module Segments
 
       best_times = @user.segment_efforts
         .where(segment_id: excluded.map(&:segment_id).uniq, sport_id: excluded.map(&:sport_id).uniq)
-        .where(workout_id: Workout.records_eligible.select(:id))
+        .where(workout_id: Workout.distance_records_eligible.select(:id))
         .group(:segment_id, :sport_id)
         .minimum(:elapsed_time)
 

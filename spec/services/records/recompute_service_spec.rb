@@ -491,4 +491,42 @@ RSpec.describe Records::RecomputeService do
       described_class.new(user:, sport:).call
     end
   end
+
+  describe "game distance" do
+    let(:virtual_sport) do
+      create(:sport, virtual: true, pace_speed_display: "pace", records_power: true, records_elevation: false)
+    end
+
+    it "gives a marked workout no distance-derived record, keeping its duration and power" do
+      marked = create(:workout, user:, sport: virtual_sport, game_distance: true,
+        started_at: Time.zone.parse("2026-01-01 06:00"), distance: 20_000, ascent: 0,
+        duration: 4_000, moving_time: 3_900, pause_time: 100,
+        average_speed: 10.0, max_speed: 12.0, average_pace: 100, best_pace: 90)
+      plain = create(:workout, user:, sport: virtual_sport,
+        started_at: Time.zone.parse("2026-02-01 06:00"), distance: 5_000, ascent: 0,
+        duration: 1_200, moving_time: 1_100, pause_time: 100,
+        average_speed: 5.0, max_speed: 6.0, average_pace: 200, best_pace: 180)
+      create(:power_effort, workout: marked, user:, sport: virtual_sport, average_power: 320, started_at: marked.started_at)
+
+      described_class.new(user:, sport: virtual_sport).call
+
+      record = ->(type) { Record.find_by!(user:, sport: virtual_sport, record_type: type) }
+      expect(record.call("FD").workout).to eq(plain)
+      expect(record.call("AP").workout).to eq(plain)
+      expect(record.call("BP").workout).to eq(plain)
+      expect(record.call("LD").workout).to eq(marked)
+      expect(PowerRecord.find_by!(user:, sport: virtual_sport, duration_key: "min5").workout).to eq(marked)
+    end
+
+    it "ignores a credited climb on a marked credit row" do
+      elevated = create(:sport, virtual: true, pace_speed_display: "pace", records_elevation: true)
+      source = create(:workout, user:, sport: elevated)
+      create(:workout, :credit, user:, sport: elevated, credited_from: source,
+        game_distance: true, credited_max_climb: 900, ascent: 0)
+
+      described_class.new(user:, sport: elevated).call
+
+      expect(Record.find_by(user:, sport: elevated, record_type: "MC")).to be_nil
+    end
+  end
 end

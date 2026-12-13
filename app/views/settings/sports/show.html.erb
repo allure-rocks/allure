@@ -30,6 +30,19 @@
       </div>
     </div>
 
+    <div class="card mb-3">
+      <div class="card-header">
+        <h2 class="card-title h3"><%= t("settings.sports.game_distance_title") %></h2>
+      </div>
+      <div class="card-body">
+        <label class="form-check">
+          <%= form.check_box :count_game_distance, class: "form-check-input" %>
+          <span class="form-check-label"><%= t("settings.sports.count_game_distance") %></span>
+        </label>
+        <small class="form-text"><%= t("settings.sports.count_game_distance_hint") %></small>
+      </div>
+    </div>
+
     <div class="form-footer">
       <%= form.submit t("settings.sports.save"), class: "btn btn-primary" %>
     </div>

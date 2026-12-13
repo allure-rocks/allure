@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Segments::Reach do
   let(:athlete) { create(:user) }
-  let(:sport) { create(:sport) }
+  let(:sport) { create(:sport, virtual: true) }
   let(:segment) { create(:segment, sport:).tap { it.update_column(:visibility, "public") }.reload }
 
   around do |example|
@@ -15,8 +15,8 @@ RSpec.describe Segments::Reach do
     ENV["FEDERATION_RESTRICTED_ENABLED"] = original
   end
 
-  def run!(followers: false, route: true, published: true, records_excluded: false)
-    workout = create(:workout, user: athlete, sport:, records_excluded:)
+  def run!(followers: false, route: true, published: true, records_excluded: false, game_distance: false)
+    workout = create(:workout, user: athlete, sport:, records_excluded:, game_distance:)
     if published
       profile = followers ? build(:publishing_profile, :followers, user: athlete) : build(:publishing_profile, user: athlete)
       profile.settings = profile.settings.merge("route" => route)
@@ -71,5 +71,11 @@ RSpec.describe Segments::Reach do
 
     run!
     expect(reach).to eq("public")
+  end
+
+  it "says the board does not rank a game-distance workout" do
+    run!(game_distance: true)
+
+    expect(reach).to eq("game_distance")
   end
 end

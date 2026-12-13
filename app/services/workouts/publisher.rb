@@ -68,6 +68,7 @@ module Workouts
             representation: candidate.representation,
             filtered_points_count: candidate.filtered_points_count,
             has_route: candidate.has_route,
+            game_distance: @workout.game_distance?,
             sanitized_gpx_blob_id: candidate.media[:gpx]&.id,
             status: "scheduled",
             scheduled_for: Time.current + delay_seconds

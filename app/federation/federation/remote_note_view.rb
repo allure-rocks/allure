@@ -57,6 +57,10 @@ module Federation
     def metrics_present? = @metrics.any?
     def points_count = nil
 
+    # The wire carries no game-distance mark (docs/dev/VIRTUAL-PLATFORMS.md
+    # §7.3), so a received note leads with its watts exactly when its sport does.
+    def power_led? = sport.power_led?
+
     def record_types = Array(@representation["record_types"])
     def record_distances = Array(@representation["record_distances"])
     def record_durations = Array(@representation["record_durations"])

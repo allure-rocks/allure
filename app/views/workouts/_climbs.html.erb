@@ -1,3 +1,4 @@
+<% power_led = local_assigns.fetch(:power_led) { sport.power_led? } %>
 <% show_heart_rate = column_present?(climbs, :average_heart_rate) %>
 <% show_power = column_present?(climbs, :average_power) %>
 <% max_climb_lap = local_assigns.fetch(:max_climb_lap, nil) %>
@@ -19,7 +20,7 @@
           <% if show_heart_rate %><th scope="col" class="text-end allure-col-extra"><%= t("workouts.show.laps.heart_rate") %></th><% end %>
           <%# A power-led virtual ride leads with its watts, so the climb's own
               power stays on phones too (docs/dev/VIRTUAL-PLATFORMS.md). %>
-          <% if show_power %><th scope="col" class="text-end<%= " allure-col-extra" unless sport.power_led? %>"><%= t("workouts.show.laps.power") %></th><% end %>
+          <% if show_power %><th scope="col" class="text-end<%= " allure-col-extra" unless power_led %>"><%= t("workouts.show.laps.power") %></th><% end %>
         </tr>
       </thead>
       <tbody>
@@ -38,7 +39,7 @@
             <td class="text-end"><%= format_grade(climb.max_grade) %></td>
             <td class="text-end text-nowrap"><%= format_vam(climb) %></td>
             <% if show_heart_rate %><td class="text-end allure-col-extra"><%= climb.average_heart_rate || "—" %></td><% end %>
-            <% if show_power %><td class="text-end<%= " allure-col-extra" unless sport.power_led? %>"><%= format_power(climb.average_power) %></td><% end %>
+            <% if show_power %><td class="text-end<%= " allure-col-extra" unless power_led %>"><%= format_power(climb.average_power) %></td><% end %>
           </tr>
         <% end %>
       </tbody>
@@ -58,7 +59,7 @@
           <%= format_distance(climb.distance) %> · <%= elevation_change(ascent: climb.ascent, descent: climb.descent) %>
           · <%= format_grade(climb.average_grade) %>
         </div>
-        <div class="text-secondary small allure-table-nums"><%= t("workouts.show.laps.vam") %> <%= format_vam(climb) %><% if sport.power_led? && climb.average_power %> · <%= format_power(climb.average_power) %><% end %></div>
+        <div class="text-secondary small allure-table-nums"><%= t("workouts.show.laps.vam") %> <%= format_vam(climb) %><% if power_led && climb.average_power %> · <%= format_power(climb.average_power) %><% end %></div>
       </li>
     <% end %>
   </ul>

@@ -132,4 +132,22 @@ RSpec.describe Equipments::Totals do
       expect(totals(equipment)).to eq([ 0, 0, 0, 0 ])
     end
   end
+
+  describe "game distance" do
+    it "leaves a marked workout's distance out of the equipment totals unless the account counts it" do
+      virtual = create(:sport, virtual: true)
+      equipment = create(:equipment, user:)
+      workout = create(:workout, user:, sport: virtual, game_distance: true,
+                                distance: 5_000, moving_time: 900, duration: 1_000, pause_time: 100)
+
+      described_class.sync(workout, [ equipment.id ])
+
+      expect(totals(equipment)).to eq([ 0, 900, 900, 1 ])
+
+      user.reload.update!(count_game_distance: true)
+      described_class.refresh(equipment)
+
+      expect(totals(equipment)).to eq([ 5_000, 900, 900, 1 ])
+    end
+  end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_120200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -106,7 +106,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.index ["action"], name: "index_admin_events_on_action"
     t.index ["subject_type", "subject_id"], name: "index_admin_events_on_subject_type_and_subject_id"
     t.index ["user_id"], name: "index_admin_events_on_user_id"
-    t.check_constraint "action::text = ANY (ARRAY['domain_blocked'::character varying, 'domain_unblocked'::character varying, 'actor_blocked'::character varying, 'actor_unblocked'::character varying, 'peer_policy_set'::character varying, 'peer_policy_removed'::character varying, 'media_retried'::character varying, 'job_retried'::character varying, 'job_discarded'::character varying, 'jobs_retried'::character varying, 'jobs_discarded'::character varying, 'queue_paused'::character varying, 'queue_resumed'::character varying, 'analysis_backfill_enqueued'::character varying, 'elevation_backfill_enqueued'::character varying, 'places_backfill_enqueued'::character varying, 'toponymy_backfill_enqueued'::character varying, 'import_redetection_enqueued'::character varying, 'workouts_rebuild_enqueued'::character varying, 'route_images_backfill_enqueued'::character varying, 'segment_route_images_backfill_enqueued'::character varying, 'loop_reuse_backfill_enqueued'::character varying, 'elevation_profiles_backfill_enqueued'::character varying, 'publication_withdrawn'::character varying, 'publication_schedule_cancelled'::character varying, 'account_suspended'::character varying, 'account_reinstated'::character varying, 'invitation_created'::character varying, 'invitation_revoked'::character varying, 'second_factor_reset'::character varying, 'password_setup_sent'::character varying, 'import_connection_revoked'::character varying, 'api_token_revoked'::character varying, 'webhook_endpoint_disabled'::character varying, 'segment_places_backfill_enqueued'::character varying, 'together_detection_backfill_enqueued'::character varying, 'account_deletion_scheduled'::character varying, 'account_deletion_cancelled'::character varying, 'account_deleted'::character varying, 'weather_backfill_enqueued'::character varying, 'segment_terrain_elevation_backfill_enqueued'::character varying, 'heart_rate_backfill_enqueued'::character varying, 'route_suggestions_backfill_enqueued'::character varying, 'summaries_backfill_enqueued'::character varying, 'photo_quota_changed'::character varying, 'funding_granted'::character varying, 'funding_revoked'::character varying, 'funding_attached'::character varying, 'catalog_created'::character varying, 'catalog_updated'::character varying, 'catalog_enabled'::character varying, 'catalog_disabled'::character varying, 'catalog_deleted'::character varying, 'catalog_imported'::character varying, 'catalog_course_updated'::character varying, 'catalog_course_removed'::character varying, 'power_efforts_backfill_enqueued'::character varying]::text[])", name: "admin_events_action"
+    t.check_constraint "action::text = ANY (ARRAY['domain_blocked'::character varying::text, 'domain_unblocked'::character varying::text, 'actor_blocked'::character varying::text, 'actor_unblocked'::character varying::text, 'peer_policy_set'::character varying::text, 'peer_policy_removed'::character varying::text, 'media_retried'::character varying::text, 'job_retried'::character varying::text, 'job_discarded'::character varying::text, 'jobs_retried'::character varying::text, 'jobs_discarded'::character varying::text, 'queue_paused'::character varying::text, 'queue_resumed'::character varying::text, 'analysis_backfill_enqueued'::character varying::text, 'elevation_backfill_enqueued'::character varying::text, 'places_backfill_enqueued'::character varying::text, 'toponymy_backfill_enqueued'::character varying::text, 'import_redetection_enqueued'::character varying::text, 'workouts_rebuild_enqueued'::character varying::text, 'route_images_backfill_enqueued'::character varying::text, 'segment_route_images_backfill_enqueued'::character varying::text, 'loop_reuse_backfill_enqueued'::character varying::text, 'elevation_profiles_backfill_enqueued'::character varying::text, 'publication_withdrawn'::character varying::text, 'publication_schedule_cancelled'::character varying::text, 'account_suspended'::character varying::text, 'account_reinstated'::character varying::text, 'invitation_created'::character varying::text, 'invitation_revoked'::character varying::text, 'second_factor_reset'::character varying::text, 'password_setup_sent'::character varying::text, 'import_connection_revoked'::character varying::text, 'api_token_revoked'::character varying::text, 'webhook_endpoint_disabled'::character varying::text, 'segment_places_backfill_enqueued'::character varying::text, 'together_detection_backfill_enqueued'::character varying::text, 'account_deletion_scheduled'::character varying::text, 'account_deletion_cancelled'::character varying::text, 'account_deleted'::character varying::text, 'weather_backfill_enqueued'::character varying::text, 'segment_terrain_elevation_backfill_enqueued'::character varying::text, 'heart_rate_backfill_enqueued'::character varying::text, 'route_suggestions_backfill_enqueued'::character varying::text, 'summaries_backfill_enqueued'::character varying::text, 'photo_quota_changed'::character varying::text, 'funding_granted'::character varying::text, 'funding_revoked'::character varying::text, 'funding_attached'::character varying::text, 'catalog_created'::character varying::text, 'catalog_updated'::character varying::text, 'catalog_enabled'::character varying::text, 'catalog_disabled'::character varying::text, 'catalog_deleted'::character varying::text, 'catalog_imported'::character varying::text, 'catalog_course_updated'::character varying::text, 'catalog_course_removed'::character varying::text, 'power_efforts_backfill_enqueued'::character varying::text])", name: "admin_events_action"
     t.check_constraint "jsonb_typeof(metadata) = 'object'::text", name: "admin_events_metadata_object"
   end
 
@@ -241,7 +241,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.check_constraint "description IS NULL OR char_length(description) <= 2000", name: "course_catalogs_description_length"
     t.check_constraint "key::text ~ '^[a-z0-9_]{1,40}$'::text", name: "course_catalogs_key"
     t.check_constraint "license IS NULL OR char_length(license::text) <= 120", name: "course_catalogs_license_length"
-    t.check_constraint "source::text = ANY (ARRAY['local'::character varying, 'bundled'::character varying]::text[])", name: "course_catalogs_source"
+    t.check_constraint "source::text = ANY (ARRAY['local'::character varying::text, 'bundled'::character varying::text])", name: "course_catalogs_source"
     t.check_constraint "source_url IS NULL OR source_url::text ~ '^https?://'::text", name: "course_catalogs_source_url"
   end
 
@@ -597,7 +597,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.index ["provider", "status"], name: "index_import_connections_on_provider_and_status"
     t.index ["user_id", "provider"], name: "index_import_connections_on_user_id_and_provider", unique: true
     t.check_constraint "(status::text <> ALL (ARRAY['pending'::character varying::text, 'mfa_pending'::character varying::text])) OR pending_expires_at IS NOT NULL", name: "import_connections_pending_expiry"
-    t.check_constraint "provider::text = ANY (ARRAY['garmin_connect'::character varying, 'exr'::character varying, 'withings'::character varying, 'zwift'::character varying, 'my_whoosh'::character varying]::text[])", name: "import_connections_provider"
+    t.check_constraint "provider::text = ANY (ARRAY['garmin_connect'::character varying::text, 'exr'::character varying::text, 'withings'::character varying::text, 'zwift'::character varying::text, 'my_whoosh'::character varying::text])", name: "import_connections_provider"
     t.check_constraint "region::text = ANY (ARRAY['com'::character varying::text, 'cn'::character varying::text])", name: "import_connections_region"
     t.check_constraint "status::text = ANY (ARRAY['pending'::character varying::text, 'mfa_pending'::character varying::text, 'linked'::character varying::text, 'expired'::character varying::text, 'revoked'::character varying::text, 'unlinking'::character varying::text, 'unlinked'::character varying::text])", name: "import_connections_status"
   end
@@ -1375,6 +1375,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.string "discoverable", default: "none", null: false
     t.boolean "ai_enabled", default: false, null: false
     t.boolean "ai_summary_with_description", default: false, null: false
+    t.boolean "count_game_distance", default: false, null: false
     t.index "lower((username)::text)", name: "index_users_on_lower_username", unique: true
     t.index ["default_cycling_sport_id"], name: "index_users_on_default_cycling_sport_id"
     t.index ["default_running_sport_id"], name: "index_users_on_default_running_sport_id"
@@ -1633,7 +1634,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.check_constraint "range_from IS NULL OR range_to IS NULL OR range_from <= range_to", name: "workout_import_batches_range"
     t.check_constraint "skipped_entries >= 0", name: "workout_import_batches_skipped_entries"
     t.check_constraint "source::text <> 'file'::text OR sport_id IS NOT NULL", name: "workout_import_batches_file_sport"
-    t.check_constraint "source::text = ANY (ARRAY['file'::character varying, 'strava_archive'::character varying, 'garmin_connect'::character varying, 'exr'::character varying, 'withings'::character varying, 'zwift'::character varying, 'my_whoosh'::character varying]::text[])", name: "workout_import_batches_source"
+    t.check_constraint "source::text = ANY (ARRAY['file'::character varying::text, 'strava_archive'::character varying::text, 'garmin_connect'::character varying::text, 'exr'::character varying::text, 'withings'::character varying::text, 'zwift'::character varying::text, 'my_whoosh'::character varying::text])", name: "workout_import_batches_source"
     t.check_constraint "source_bytes >= 0", name: "workout_import_batches_source_bytes"
     t.check_constraint "status::text = ANY (ARRAY['queued'::character varying::text, 'processing'::character varying::text, 'completed'::character varying::text, 'failed'::character varying::text, 'cancelled'::character varying::text])", name: "workout_import_batches_status"
     t.check_constraint "total_entries >= 0", name: "workout_import_batches_total_entries"
@@ -1793,6 +1794,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "gen_random_uuid()" }, null: false
     t.bigint "workout_id"
+    t.boolean "game_distance", default: false, null: false
     t.index ["actor_id"], name: "index_workout_publications_on_actor_id"
     t.index ["object_uri"], name: "index_workout_publications_on_object_uri", unique: true
     t.index ["publishing_profile_id"], name: "index_workout_publications_on_publishing_profile_id"
@@ -1958,9 +1960,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120100) do
     t.string "title_source", default: "owner", null: false
     t.boolean "records_excluded", default: false, null: false
     t.integer "power_efforts_version", default: 0, null: false
+    t.boolean "game_distance", default: false, null: false
     t.index ["analysis_version", "id"], name: "index_workouts_on_analysis_version_and_id"
     t.index ["credited_by_actor_id"], name: "index_workouts_on_credited_by_actor_id"
     t.index ["credited_from_workout_id", "user_id"], name: "index_workouts_on_live_credit", unique: true, where: "(credited_from_workout_id IS NOT NULL)"
+    t.index ["game_distance"], name: "index_workouts_on_game_distance", where: "game_distance"
     t.index ["import_connection_id", "external_id"], name: "index_workouts_on_import_connection_external_id", unique: true, where: "((import_connection_id IS NOT NULL) AND (external_id IS NOT NULL))"
     t.index ["import_detection_version", "id"], name: "index_workouts_on_import_detection_version_and_id"
     t.index ["loop_reuse_version", "id"], name: "index_workouts_on_loop_reuse_version_and_id"
