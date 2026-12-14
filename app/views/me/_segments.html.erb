@@ -53,7 +53,7 @@
               <td class="text-end"><%= format_duration(effort.elapsed_time) %></td>
               <td class="text-end">
                 <span class="text-nowrap">
-                  <%= personal_place_icon(entry[:personal_rank], segment.name, extra_classes: "me-1") %>
+                  <%= personal_place_icon(entry[:personal_rank], segment.name, extra_classes: "me-1") if entry[:personal_total] > 1 %>
                   <%= entry[:personal_rank] %><span class="text-secondary small"> / <%= entry[:personal_total] %></span>
                 </span>
               </td>
@@ -92,7 +92,7 @@
                 <span><%= l(effort.started_at.to_date, format: :short) %></span>
                 <span class="text-body fw-medium"><%= format_duration(effort.elapsed_time) %></span>
                 <span class="text-nowrap" title="<%= t("me.segments.personal_rank_hint") %>">
-                  <%= personal_place_icon(entry[:personal_rank], segment.name, extra_classes: "me-1") %><%= t("me.segments.personal_rank") %> <%= entry[:personal_rank] %>/<%= entry[:personal_total] %>
+                  <%= personal_place_icon(entry[:personal_rank], segment.name, extra_classes: "me-1") if entry[:personal_total] > 1 %><%= t("me.segments.personal_rank") %> <%= entry[:personal_rank] %>/<%= entry[:personal_total] %>
                 </span>
                 <% if entry[:personal_rank] == 1 && standing&.rank %>
                   <span class="text-nowrap position-relative z-2"><%= rank_medal(standing.rank, participants: standing.participants) %></span>

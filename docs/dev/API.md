@@ -546,7 +546,7 @@ subscribed to the type: no row is written for an account without webhooks.
 | `publication.withdrawn` | an active publication was deleted, replaced or withdrawn by the operator; a scheduled one was cancelled | `{ id, workout_id, audience, reason }` |
 | `publication.auto_failed` | an automatic publication failed | `{ workout_id, audience, reason }` |
 | `record.achieved` | a classic record, a best-effort record or a power record changed holder to this workout | `{ kind, workout_id, sport, … }` — `classic` adds `record_type`, `value`; `distance` adds `distance_key`, `distance`, `elapsed_time`; `power` adds `duration_key`, `duration`, `average_power` |
-| `segment_effort.created` | matching created an effort | `{ workout_id, segment_id, elapsed_time, personal_place, rank }` |
+| `segment_effort.created` | matching created an effort | `{ workout_id, segment_id, elapsed_time, personal_place, rank }` — `personal_place` is null on a first effort, a place needing two eligible efforts on the segment |
 | `comment.created` | a comment the account would be notified of (on their workout, or answering theirs) | `{ comment_id, workout_id | remote_note_id, author, reply_to_id }` — the text is fetched |
 | `reaction.created` | a reaction on the account's workout | `{ workout_id, type, author }` |
 | `follow.requested` / `follow.accepted` | as the notifications of the same kinds | `{ account }` |

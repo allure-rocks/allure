@@ -563,6 +563,21 @@ RSpec.describe "Me hub" do
       expect(rows.first.at_css("td:nth-last-child(2) i.ti-trophy.allure-medal--silver")).to be_present
     end
 
+    it "gives a segment's first effort no trophy" do
+      workout = create(:workout, user:, sport: running, started_at: 2.days.ago)
+      segment = create(:segment, user:, sport: running, name: "Col du Test", visibility: "public")
+      create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(user), status: "active")
+      create(:segment_effort, workout:, segment:, user:, sport: running, elapsed_time: 125,
+                              personal_best: true)
+      sign_in_as(user)
+
+      get me_path
+
+      row = Nokogiri::HTML(response.body).css("table tbody tr").find { |tr| tr.text.include?("Col du Test") }
+      expect(row.text.squish).to include("1 / 1")
+      expect(row.at_css("i.ti-trophy")).to be_nil
+    end
+
     it "opens Mes parcours, the viewer's own list, from the card's action" do
       create(:workout, user:, sport: running, started_at: 2.days.ago)
       sign_in_as(user)

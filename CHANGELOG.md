@@ -29,6 +29,13 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- A segment's first effort no longer reads as a personal record: the « RP »
+  pill, the segment page's trophy and the API's `personal_place` need a second
+  eligible effort on the same segment and sport
+  ([SEGMENTS.md](docs/dev/SEGMENTS.md) §4.6). The effort still holds
+  `personal_best`, so its own leaderboard rank and the hub's « Mon RP » keep
+  counting it; the « vs RP » column keeps saying « Premier effort sur ce
+  segment ».
 - Rowing's cadence reads as strokes per minute: `rowing` and `rowing_virtual`
   carry `spm` in the shared catalog, and `db:seed` applies it
   ([WORKOUT.md](docs/dev/WORKOUT.md) §2).
