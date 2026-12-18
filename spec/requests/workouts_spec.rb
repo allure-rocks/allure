@@ -1359,6 +1359,8 @@ RSpec.describe "Workouts" do
         create(:workout_publication, workout: w, publishing_profile: public_publishing_profile_for(user), status: "active")
         create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 120, moving_time: 100,
                                 personal_best: true)
+        earlier = create(:workout, user: user, sport: sport, started_at: 2.days.ago)
+        create(:segment_effort, segment:, workout: earlier, user:, sport:, elapsed_time: 140, moving_time: 120)
         sign_in_user
 
         get workout_path(w)
@@ -1378,6 +1380,8 @@ RSpec.describe "Workouts" do
         create(:workout_publication, workout: w, publishing_profile: public_publishing_profile_for(user), status: "active")
         create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 120, moving_time: 100,
                                 personal_best: true)
+        earlier = create(:workout, user: user, sport: sport, started_at: 2.days.ago)
+        create(:segment_effort, segment:, workout: earlier, user:, sport:, elapsed_time: 140, moving_time: 120)
         rival = create(:user)
         rival_workout = create(:workout, user: rival, sport: sport)
         create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
@@ -1399,6 +1403,8 @@ RSpec.describe "Workouts" do
         segment = create(:segment, user: user, sport: sport, name: "Ma boucle privée", visibility: "private")
         create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 120, moving_time: 100,
                                 personal_best: true)
+        earlier = create(:workout, user: user, sport: sport, started_at: 2.days.ago)
+        create(:segment_effort, segment:, workout: earlier, user:, sport:, elapsed_time: 140, moving_time: 120)
         sign_in_user
 
         get workout_path(w)
@@ -1408,6 +1414,44 @@ RSpec.describe "Workouts" do
         expect(badge.at_css("i.ti-trophy.allure-medal--gold")).to be_present
         expect(badge["data-bs-title"]).to include("Ma boucle privée")
         expect(response.parsed_body.at_css("#workout-laps-segments .allure-rank")).to be_nil
+      end
+
+      it "gives a first effort no record badge and names it in the gap column" do
+        w = create(:workout, user: user, sport: sport)
+        segment = create(:segment, user: user, sport: sport, name: "Col du Test", visibility: "public")
+        create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 120, moving_time: 100,
+                                personal_best: true)
+        sign_in_user
+
+        get workout_path(w)
+
+        pane = response.parsed_body.at_css("#workout-laps-segments")
+        expect(pane.at_css(".allure-record-badge")).to be_nil
+        gap = pane.css("tbody tr td")[4]
+        expect(gap.text.squish).to eq("—")
+        expect(gap.at_css("[data-bs-title]")["data-bs-title"])
+          .to eq(I18n.t("workouts.show.segment_efforts.personal_best_gap_none"))
+      end
+
+      it "keeps the board rank of a first effort without a personal place pill" do
+        w = create(:workout, user: user, sport: sport)
+        segment = create(:segment, user: user, sport: sport, name: "Col du Test", visibility: "public")
+        create(:workout_publication, workout: w, publishing_profile: public_publishing_profile_for(user), status: "active")
+        create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 120, moving_time: 100,
+                                personal_best: true)
+        rival = create(:user)
+        rival_workout = create(:workout, user: rival, sport: sport)
+        create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
+        create(:segment_effort, segment:, workout: rival_workout, user: rival, sport:, elapsed_time: 150, moving_time: 130)
+        sign_in_user
+
+        get workout_path(w)
+
+        pane = response.parsed_body.at_css("#workout-laps-segments")
+        expect(pane.at_css(".allure-record-badge")).to be_nil
+        rank = pane.at_css(".allure-segment-effort-rank")
+        expect(rank.at_css(".allure-medal--gold")).to be_present
+        expect(rank.text.squish).to include(I18n.t("medals.rank", rank: 1), "/ 2")
       end
 
       it "marks the owner's second best time on a segment with the silver pill, without a board rank" do

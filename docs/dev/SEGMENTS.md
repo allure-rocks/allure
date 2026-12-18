@@ -507,7 +507,10 @@ keeps one best per athlete and sport. The partial index makes the lookup a
 single row read. Every athlete with an effort on the segment is recomputed, not
 only its creator: a shared course is matched against other accounts' workouts.
 The second and third personal places are not stored; `Segments::PersonalPlaces`
-derives them on read with the same order, owner-only.
+derives them on read with the same order, owner-only. A personal place starts
+with the second eligible effort: an effort alone on its `(segment, sport)` has
+none, so a first pass never reads as a record, while the leaderboard rank still
+shows on it (the board places the athlete by their best effort, first or not).
 
 A workout its owner excluded from records (`workouts.records_excluded`,
 [BEST-EFFORTS.md](BEST-EFFORTS.md) §1.1) never carries the flag, and neither

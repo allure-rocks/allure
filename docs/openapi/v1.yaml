@@ -2791,8 +2791,8 @@ components:
         average_cadence: { type: [integer, "null"] }
         average_power: { type: [integer, "null"] }
         max_power: { type: [integer, "null"] }
-        personal_best: { type: boolean }
-        personal_place: { type: [integer, "null"], description: 1 to 3 among your own efforts; otherwise null. }
+        personal_best: { type: boolean, description: "`true` on your fastest effort on the segment and sport, even a first one." }
+        personal_place: { type: [integer, "null"], description: 1 to 3 among your own eligible efforts once you have at least two; null on a first effort. }
         leaderboard:
           description: Your place on the segment's leaderboard, when it ranks you.
           oneOf:
@@ -3282,7 +3282,7 @@ components:
         segment_id: { $ref: "#/components/schemas/Id" }
         segment_name: { type: string }
         elapsed_time: { type: integer }
-        personal_place: { type: [integer, "null"], description: 1 to 3 among your own efforts on the segment. }
+        personal_place: { type: [integer, "null"], description: 1 to 3 among your own eligible efforts on the segment once you have at least two; null on a first effort. }
         rank: { type: [integer, "null"], description: Your place on the segment's leaderboard, when it ranks you. }
 
     CommentCreatedData:
