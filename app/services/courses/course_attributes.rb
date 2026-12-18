@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-module Catalogs
-  # The segment attributes of one catalog course (docs/dev/CATALOGS.md §2.2):
-  # the geometry, its measured length and shape signature, the elevation
-  # figures and profile of the reference line, and the matching defaults of
-  # its kind. A catalog course is always public and has no source workout.
+module Courses
+  # The measured attributes of one reference line: geometry, length, shape
+  # signature, elevation figures and profile, and the matching defaults of its
+  # kind. Ownership, visibility and catalog or import identity are added by the
+  # caller, so catalog and member imports share only the geometry contract.
   class CourseAttributes
     ProfilePoint = Data.define(:distance, :elevation)
 
@@ -23,11 +23,9 @@ module Catalogs
         description: @course.description,
         kind: @course.kind,
         sport: sport,
-        visibility: "public",
         active: true,
         match_tolerance_meters: tolerance,
         matcher_version: Allure::Segments::Matcher::VERSION,
-        catalog_digest: @course.digest,
         geom: factory.line_string(coordinates.map { |longitude, latitude| factory.point(longitude, latitude) }),
         start_point: factory.point(*coordinates.first),
         end_point: factory.point(*coordinates.last),
@@ -46,7 +44,7 @@ module Catalogs
     private
 
     # An unknown slug reads as every sport rather than refusing the course;
-    # the preview shows the operator which sport each course takes.
+    # the import preview shows which sport each course takes.
     def sport
       @course.sport_slug && Sport.find_by(slug: @course.sport_slug)
     end

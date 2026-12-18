@@ -3434,6 +3434,65 @@ en:
       segment: Segment
       route: Route
       loop: Loop
+  route_imports:
+    index:
+      button: Import a route
+      button_short: Import
+    new:
+      title: Import a route
+      pretitle: Planned GPX
+    form:
+      file: GPX file
+      hint: "Timestamps are optional. Up to %{max_bytes} MB and %{max_points} points per track."
+      submit: Preview import
+      cancel: Cancel
+    privacy: "Imported routes are private. Their GPX export through an API token contains the complete track, without applying your privacy zones. Only share that token with an application you trust."
+    errors:
+      missing: Choose a GPX file.
+      not_gpx: Choose a .gpx file.
+      too_large: The file is too large (5 MB maximum).
+      no_valid: The file contains no readable track.
+      no_selection: Select at least one route to import.
+      invalid: One or more routes could not be imported; nothing was changed.
+      key_reused: This import key already names a route with different geometry.
+      name_too_long: Route names must be at most 120 characters.
+      unknown_sport: Choose a sport from the list.
+      expired: This import preview has expired. Choose the file again.
+      malformed: The GPX file could not be read.
+      no_course: The file contains no track or route.
+      too_many_courses: The file contains too many tracks (200 maximum).
+    rejected:
+      one: "%{count} track was refused"
+      other: "%{count} tracks were refused"
+    position: "Track %{position}"
+    reasons:
+      multiple_parts: Multi-part tracks are not accepted; export one continuous line.
+      too_few_points: The track needs at least two points.
+      too_many_points: The track exceeds the 20 000-point limit.
+      invalid_coordinates: The track contains invalid coordinates.
+      invalid_kind: The track has an unknown course type.
+      zero_length: The track has no measurable length.
+      duplicate_key: Two tracks in the file have the same name-derived key.
+    preview:
+      title: Preview route import
+      back: Back to my courses
+      include: Import
+      include_course: "Import %{name}"
+      name: Name
+      name_course: "Name for %{name}"
+      sport: Sport
+      sport_course: "Sport for %{name}"
+      distance: Distance
+      status: Status
+      statuses:
+        new: New
+        existing: Already imported
+      confirm: Import routes
+      cancel: Cancel import
+    confirm:
+      success: "Import complete: %{created} created, %{unchanged} already present."
+    cancel:
+      success: Import cancelled.
   segments:
     favorite:
       add: Add to favorites

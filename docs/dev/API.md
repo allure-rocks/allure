@@ -15,10 +15,10 @@ together and stay in sync:
 ## 1. Scope and non-goals
 
 In scope: reading an account's workouts and derived data, importing files,
-editing and deleting workouts, publishing through publishing profiles, reading
-the social surfaces the web already shows the account (feed, comments,
-reactions, follows), and webhooks for workout, publication, record, segment and
-social events.
+editing and deleting workouts, importing and reading the account's planned
+routes, publishing through publishing profiles, reading the social surfaces the
+web already shows the account (feed, comments, reactions, follows), and
+webhooks for workout, publication, record, segment and social events.
 
 Not in scope, deliberately:
 
@@ -71,6 +71,13 @@ The API is a second door onto the same rooms, never a new room.
    once at creation (and at webhook-secret rotation), stored only as a digest
    (tokens) or encrypted (webhook secrets), and never logged. A copy kept for
    a replay (the `Idempotency-Key` store, §5) is encrypted too.
+7. **An owner's route GPX is deliberately unfiltered.** `GET /routes/{id}/gpx`
+   serves the complete reference line to the token's owner, without applying
+   privacy zones and without timestamps. This is the owner-data rule (§2.1),
+   not a reader or publication surface: it is never used for another account,
+   a `WorkoutPublication`, federation or a webhook. The import screen carries
+   the mandatory warning (`DESIGN.md` §19.41); a token must only be given to a
+   trusted application.
 
 ## 3. Namespace and versioning
 
@@ -304,6 +311,24 @@ Import details:
   carries `average_power` when the recording recorded power, the same sample
   mean as the recorded and detected laps.
 
+### 6.3.1 Planned routes (owner)
+
+| method & path | scope | notes |
+|---|---|---|
+| `GET /routes` | read | the token owner's `kind: route` rows only, never catalog courses or another account's; encrypted keyset pagination and optional RFC 3339 `updated_since` |
+| `GET /routes/{id}` | read | the `Route` representation (§7.5), ETag and 304; a foreign id or another course kind answers 404 |
+| `GET /routes/{id}/gpx` | read | the complete owner reference line as `application/gpx+xml`, without timestamps or privacy-zone filtering (§2.7), ETag and 304 |
+| `POST /routes` | write | one multipart `.gpx` `file`, optional `name`, `description`, `sport` and stable `import_key`; **201** on creation, **200** when the identical import already exists, `Location` and `Idempotency-Key` |
+
+The GPX reader is the shared planned-course reader (`SEGMENTS.md` §4.4):
+timestamps are optional, one `<trk>` or `<rte>` is required, multi-part tracks
+are refused, and the limits are 5 MB and 20 000 points. The new row is private,
+has no source workout and enters the ordinary route backfill. Import identity
+and replay rules are in `SEGMENTS.md` §4.4; changing geometry under an existing
+key is a `validation_failed` field error (`geometry_changed`), never an
+in-place replacement. These endpoints do not emit webhooks and do not
+synchronize workouts.
+
 ### 6.4 Publication
 
 | method & path | scope | notes |
@@ -455,6 +480,12 @@ author handle, origin `url`, media state, never remote HTML.
 the English §19.1/§19.2 sentences for the client to show its user.
 
 ### 7.5 Other representations
+
+`RouteSummary` carries `id`, `name`, nullable `sport`, SI distance/elevation
+figures, `average_grade`, tolerance, `active`, `imported`, timestamps and
+`links` (`self`, `gpx`, `web`). `Route` adds nullable `description` and
+`import_key`. Geometry is never embedded in these JSON objects; the owner
+fetches it through the GPX link.
 
 `Comment`, `ReactionSummary`, `Account`, `Equipment`, `Record`, `BestEffort`,
 `SegmentEffort`, `Lap`, `Split`, `ImportBatch`, `ImportEntry`,

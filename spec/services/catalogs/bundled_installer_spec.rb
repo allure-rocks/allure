@@ -13,7 +13,7 @@ RSpec.describe Catalogs::BundledInstaller do
   end
 
   def course(key, longitude = 166.95)
-    Allure::Catalogs::Course.new(key:, name: key.titleize, kind: "segment",
+    Allure::Courses::Course.new(key:, name: key.titleize, kind: "segment",
                                  coordinates: [ [ longitude, -11.68 ], [ longitude + 0.002, -11.68 ] ])
   end
 

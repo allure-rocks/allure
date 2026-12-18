@@ -19,20 +19,20 @@ module Admin
         redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.missing")
         return
       end
-      if file.size > Allure::Catalogs::FileReader::MAX_BYTES
+      if file.size > Allure::Courses::FileReader::MAX_BYTES
         redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.too_large")
         return
       end
 
       # Parse once here, so a file the reader refuses is refused before it is
       # stored; the preview parses the stored copy again.
-      Allure::Catalogs::FileReader.read(file.tap(&:rewind), filename: file.original_filename)
+      Allure::Courses::FileReader.read(file.tap(&:rewind), filename: file.original_filename)
       file.rewind
       blob = ActiveStorage::Blob.create_and_upload!(io: file, filename: file.original_filename.to_s.first(120),
                                                     content_type: file.content_type)
       ActiveStorage::PurgeJob.set(wait: BLOB_LIFETIME).perform_later(blob)
       redirect_to admin_catalog_import_preview_path(@catalog, blob: blob.signed_id(purpose: BLOB_PURPOSE, expires_in: BLOB_LIFETIME))
-    rescue Allure::Catalogs::FileReader::InvalidFileError => error
+    rescue Allure::Courses::FileReader::InvalidFileError => error
       redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.#{error.message}")
     end
 
@@ -45,7 +45,7 @@ module Admin
       render :preview
     rescue ActiveSupport::MessageVerifier::InvalidSignature, ActiveRecord::RecordNotFound
       redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.expired")
-    rescue Allure::Catalogs::FileReader::InvalidFileError => error
+    rescue Allure::Courses::FileReader::InvalidFileError => error
       redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.#{error.message}")
     end
 
@@ -62,7 +62,7 @@ module Admin
                                                                    replaced: applied.replaced)
     rescue ActiveSupport::MessageVerifier::InvalidSignature, ActiveRecord::RecordNotFound
       redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.expired")
-    rescue Allure::Catalogs::FileReader::InvalidFileError => error
+    rescue Allure::Courses::FileReader::InvalidFileError => error
       redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.#{error.message}")
     end
 
@@ -78,7 +78,7 @@ module Admin
     end
 
     def read(blob)
-      blob.open { |io| Allure::Catalogs::FileReader.read(io, filename: blob.filename.to_s) }
+      blob.open { |io| Allure::Courses::FileReader.read(io, filename: blob.filename.to_s) }
     end
 
     # The operator's corrections, by position in the file: a course left
@@ -91,7 +91,7 @@ module Admin
         next if entry[:include] == "0"
 
         name = entry[:name].to_s.strip.first(120).presence || course.name
-        kind = Allure::Catalogs::Course::KINDS.include?(entry[:kind]) ? entry[:kind] : course.kind
+        kind = Allure::Courses::Course::KINDS.include?(entry[:kind]) ? entry[:kind] : course.kind
         sport = sport_choices.any? { |sport_choice| sport_choice.slug == entry[:sport] } ? entry[:sport] : nil
         course.with(name:, kind:, sport_slug: sport)
       end

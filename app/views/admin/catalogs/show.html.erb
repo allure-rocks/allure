@@ -50,8 +50,8 @@
     <div class="card-header"><h2 class="card-title"><%= t("admin.catalogs.import.title") %></h2></div>
     <div class="card-body">
       <p class="text-secondary"><%= t("admin.catalogs.import.hint",
-                                       courses: Allure::Catalogs::FileReader::MAX_COURSES,
-                                       points: number_with_delimiter(Allure::Catalogs::FileReader::MAX_POINTS)) %></p>
+                                       courses: Allure::Courses::FileReader::MAX_COURSES,
+                                       points: number_with_delimiter(Allure::Courses::FileReader::MAX_POINTS)) %></p>
       <%= form_with url: admin_catalog_import_path(@catalog), method: :post, multipart: true,
                     class: "d-flex flex-wrap gap-2 align-items-end", data: { unsaved_changes: "off" } do %>
         <div class="flex-fill">

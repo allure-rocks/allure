@@ -84,7 +84,7 @@ module Admin
     # The key is derived once from the first name and never changes: renaming
     # a catalog keeps its URL and its identity.
     def unique_key(name)
-      base = Allure::Catalogs::Course.key_for(name).tr("-", "_").first(32)
+      base = Allure::Courses::Course.key_for(name).tr("-", "_").first(32)
       base = "catalog" if base.blank? || base == "course"
       candidate = base
       suffix = 1

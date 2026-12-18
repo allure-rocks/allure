@@ -114,7 +114,10 @@ module Catalogs
     end
 
     def create(course)
-      @catalog.segments.create!(CourseAttributes.new(course).call.merge(catalog_key: course.key))
+      attributes = Courses::CourseAttributes.new(course).call.merge(
+        visibility: "public", catalog_key: course.key, catalog_digest: course.digest
+      )
+      @catalog.segments.create!(attributes)
     end
 
     def same_attributes?(segment, course)
@@ -125,7 +128,7 @@ module Catalogs
     end
 
     def editable_attributes(course)
-      CourseAttributes.new(course).call.slice(:name, :description, :kind, :sport, :match_tolerance_meters)
+      Courses::CourseAttributes.new(course).call.slice(:name, :description, :kind, :sport, :match_tolerance_meters)
     end
 
     def copy_opt_outs(from, to)

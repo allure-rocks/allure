@@ -44,7 +44,7 @@ module Admin
 
     def course_params
       values = params.require(:segment).permit(:name, :description, :kind, :sport_id, :match_tolerance_meters)
-      values[:kind] = @course.kind unless Allure::Catalogs::Course::KINDS.include?(values[:kind])
+      values[:kind] = @course.kind unless Allure::Courses::Course::KINDS.include?(values[:kind])
       values[:sport_id] = sport_choices.find { |sport| sport.id.to_s == values[:sport_id].to_s }&.id
       values
     end

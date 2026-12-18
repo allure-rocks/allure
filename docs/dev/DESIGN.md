@@ -4670,6 +4670,24 @@ The German, Spanish and Dutch texts faithfully translate both sentences. No
 member surface names the provider's host, a model version, or a third party by
 name: the operator's configuration is the only place that does.
 
+### 19.41 Planned-route import and owner GPX export — on the import form
+
+Placement: a persistent info panel on the planned-route upload and preview.
+The import itself is private; the warning concerns the separate owner-token
+API export, which deliberately does not apply privacy zones.
+
+> **FR** — « Les itinéraires importés sont privés. Leur export GPX par jeton
+> d’API contient le tracé complet, sans appliquer vos zones de
+> confidentialité. Ne partagez ce jeton qu’avec une application de confiance. »
+>
+> **EN** — "Imported routes are private. Their GPX export through an API token
+> contains the complete track, without applying your privacy zones. Only share
+> that token with an application you trust."
+
+The German, Spanish and Dutch texts faithfully translate every condition. The
+API contract states the same boundary; a publication export never uses this
+owner-only builder.
+
 ## 20. Screen anatomies
 
 Block diagrams of the twenty-two screens that define the product. Order is
@@ -5228,9 +5246,10 @@ answering one question:
   parcours, Favoris), a route or a loop carries its kind as a state badge.
 
 The header carries the section title, the tab's pretitle and, on **Mes
-parcours alone**, the one creation action `[Nouveau parcours]` (`[Nouveau]` on
-phones) beside the title at every width, like the workout header (§20.3); the
-other tabs carry none, and no secondary link repeats the tabs. The tab control
+parcours alone**, the creation actions `[Nouveau parcours]` (`[Nouveau]` on
+phones) and `[Importer un itinéraire]` beside the title at every width, like
+the workout header (§20.3); the other tabs carry none, and no secondary link
+repeats the tabs. The tab control
 is a regular-size segmented control that spans the width in equal parts on
 phones. The creation action opens **Choisir une activité** (`/segments/new`),
 the first of two steps: a segmented control names what is created — **Segment**
@@ -5406,6 +5425,25 @@ the page), the compact collapsed attribution, and on phones the `--discover`
 height. The map card's count announces how many courses are on
 screen, an empty viewport says so, and a failed read keeps the previous lines
 and shows the error state.
+
+### 20.6.3 `/route_imports/new` — Importer un itinéraire
+
+The secondary action on **Mes parcours** opens a two-step planned-GPX import.
+The first form has one visible file label, the 5 MB / 20 000-point limits and
+the §19.41 privacy note. GPX timestamps are optional; each `<trk>` or `<rte>`
+is one candidate itinerary, and a multi-part track is refused rather than
+joined. The upload is parsed before a short-lived, owner-bound temporary file
+is stored.
+
+The preview lists every accepted candidate with its shape, editable name and
+sport, distance, and whether it is new or already present. Each row has an
+accessible include checkbox; existing rows are skipped by default and are
+never rewritten by a retry. Rejected candidates appear beside the reason.
+Nothing is written until **Importer les itinéraires** is submitted. Confirmed
+routes are private, have no source workout, and immediately use the ordinary
+route backfill to find past recordings. The cancel action purges the temporary
+file; an expired or another account's preview token is refused. Both forms use
+the §14 unsaved-changes guard and all five locales.
 
 ### 20.7 Leaderboard
 

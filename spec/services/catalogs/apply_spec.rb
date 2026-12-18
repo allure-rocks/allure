@@ -7,7 +7,7 @@ RSpec.describe Catalogs::Apply do
   let(:catalog) { create(:course_catalog) }
 
   def course(key: "col", name: "Col", coordinates: [ [ 6.4074, 45.0710 ], [ 6.4092, 45.0728 ] ], **attributes)
-    Allure::Catalogs::Course.new(key:, name:, coordinates:, elevations: [ 100, 112 ], **attributes)
+    Allure::Courses::Course.new(key:, name:, coordinates:, elevations: [ 100, 112 ], **attributes)
   end
 
   it "creates a public catalog course with its measured figures" do

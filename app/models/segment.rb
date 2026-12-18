@@ -99,7 +99,10 @@ class Segment < ApplicationRecord
   validate :geometry_has_two_points
   validates :catalog_key, presence: true, length: { maximum: 120 }, if: :catalog_course?
   validates :catalog_digest, presence: true, if: :catalog_course?
+  validates :import_key, length: { in: 1..255 }, uniqueness: { scope: :user_id }, allow_nil: true
+  validates :import_digest, format: { with: /\A[0-9a-f]{64}\z/ }, allow_nil: true
   validate :single_owner
+  validate :import_identity_is_for_a_member_route
   validate :catalog_course_is_public
   validate :only_segments_are_shareable
   validate :shared_corridor_acknowledged
@@ -263,6 +266,15 @@ class Segment < ApplicationRecord
 
   def catalog_course_is_public
     errors.add(:visibility, :invalid) if catalog_course? && visibility != "public"
+  end
+
+  # An import identity belongs to a member's planned route, never to a
+  # catalog course or to a course derived from a recording.
+  def import_identity_is_for_a_member_route
+    return if import_key.blank? && import_digest.blank?
+    return if user.present? && catalog.nil? && kind == "route" && import_key.present? && import_digest.present?
+
+    errors.add(:base, :invalid)
   end
 
   # Routes and loops are never shared; only `kind: "segment"` leaves private.

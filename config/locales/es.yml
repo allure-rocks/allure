@@ -3470,6 +3470,65 @@ es:
       segment: Segmento
       route: Ruta
       loop: Circuito
+  route_imports:
+    index:
+      button: Importar una ruta
+      button_short: Importar
+    new:
+      title: Importar una ruta
+      pretitle: GPX planificado
+    form:
+      file: Archivo GPX
+      hint: "Las marcas de tiempo son opcionales. Hasta %{max_bytes} MB y %{max_points} puntos por track."
+      submit: Vista previa de la importación
+      cancel: Cancelar
+    privacy: "Las rutas importadas son privadas. Su exportación GPX mediante un token de API contiene el recorrido completo, sin aplicar tus zonas de privacidad. Comparte ese token solo con una aplicación de confianza."
+    errors:
+      missing: Elige un archivo GPX.
+      not_gpx: Elige un archivo .gpx.
+      too_large: El archivo es demasiado grande (5 MB como máximo).
+      no_valid: El archivo no contiene ningún recorrido legible.
+      no_selection: Selecciona al menos una ruta para importar.
+      invalid: No se pudo importar una o varias rutas; no se cambió nada.
+      key_reused: Esta clave de importación ya identifica una ruta con una geometría diferente.
+      name_too_long: El nombre de una ruta no puede superar los 120 caracteres.
+      unknown_sport: Elige un deporte de la lista.
+      expired: Esta vista previa de importación ha caducado. Elige el archivo de nuevo.
+      malformed: No se pudo leer el archivo GPX.
+      no_course: El archivo no contiene ni un track ni una ruta.
+      too_many_courses: El archivo contiene demasiados tracks (200 como máximo).
+    rejected:
+      one: "%{count} track fue rechazado"
+      other: "%{count} tracks fueron rechazados"
+    position: "Track %{position}"
+    reasons:
+      multiple_parts: No se aceptan tracks divididos en varias partes; exporta una línea continua.
+      too_few_points: El track necesita al menos dos puntos.
+      too_many_points: El track supera el límite de 20 000 puntos.
+      invalid_coordinates: El track contiene coordenadas no válidas.
+      invalid_kind: El track tiene un tipo de recorrido desconocido.
+      zero_length: El track no tiene una longitud medible.
+      duplicate_key: Dos tracks del archivo tienen la misma clave derivada de su nombre.
+    preview:
+      title: Vista previa de la importación de rutas
+      back: Volver a mis recorridos
+      include: Importar
+      include_course: "Importar %{name}"
+      name: Nombre
+      name_course: "Nombre de %{name}"
+      sport: Deporte
+      sport_course: "Deporte de %{name}"
+      distance: Distancia
+      status: Estado
+      statuses:
+        new: Nueva
+        existing: Ya importada
+      confirm: Importar rutas
+      cancel: Cancelar importación
+    confirm:
+      success: "Importación terminada: %{created} creadas, %{unchanged} ya presentes."
+    cancel:
+      success: Importación cancelada.
   segments:
     favorite:
       add: Añadir a favoritos

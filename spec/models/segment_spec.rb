@@ -85,6 +85,21 @@ RSpec.describe Segment do
     it "rejects unknown visibility values" do
       expect(build(:segment, visibility: "unknown")).not_to be_valid
     end
+
+    it "keeps a planned import identity paired, unique per owner and off catalog courses" do
+      digest = Digest::SHA256.hexdigest("planned")
+      expect(build(:segment, :route, import_key: "trail-1", import_digest: digest)).to be_valid
+      expect(build(:segment, :route, import_key: "trail-1", import_digest: nil)).not_to be_valid
+      expect(build(:segment, :route, import_key: nil, import_digest: digest)).not_to be_valid
+      expect(build(:segment, :route, import_key: "trail-1", import_digest: "XYZ")).not_to be_valid
+      expect(build(:segment, import_key: "trail-1", import_digest: digest)).not_to be_valid
+      expect(build(:catalog_course, import_key: "trail-1", import_digest: digest)).not_to be_valid
+
+      owner = create(:user)
+      create(:segment, :route, user: owner, import_key: "trail-1", import_digest: digest)
+      expect(build(:segment, :route, user: owner, import_key: "trail-1", import_digest: digest)).not_to be_valid
+      expect(build(:segment, :route, import_key: "trail-1", import_digest: digest)).to be_valid
+    end
   end
 
   describe "database invariants" do
@@ -119,6 +134,19 @@ RSpec.describe Segment do
     it "enforces name and description lengths" do
       expect_constraint(:name, "x" * 121, "segments_name_length")
       expect_constraint(:description, "x" * 2_001, "segments_description_length")
+    end
+
+    it "enforces the import digest format and identity pair below the model layer" do
+      segment = create(:segment, :route, import_key: "trail-1", import_digest: Digest::SHA256.hexdigest("planned"))
+
+      expect do
+        described_class.transaction(requires_new: true) { segment.update_column(:import_digest, "XYZ") }
+      end.to raise_error(ActiveRecord::StatementInvalid, /segments_import_digest_format/)
+
+      segment = create(:segment, :route, import_key: "trail-2", import_digest: Digest::SHA256.hexdigest("other"))
+      expect do
+        described_class.transaction(requires_new: true) { segment.update_column(:import_key, nil) }
+      end.to raise_error(ActiveRecord::StatementInvalid, /segments_import_identity_pair/)
     end
 
     it "enforces non-negative ascent, descent, and counters" do

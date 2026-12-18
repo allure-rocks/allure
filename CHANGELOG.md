@@ -12,6 +12,14 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Added
 
+- A member can import a planned GPX as a private route, previewing every track
+  before confirmation; timestamps are optional and the ordinary route matcher
+  attaches past and future workouts ([SEGMENTS.md](docs/dev/SEGMENTS.md) §4.4).
+  The owner-scoped REST resource `GET /routes`, `GET /routes/{id}`,
+  `GET /routes/{id}/gpx` and `POST /routes` supports planning tools, with stable
+  import keys and idempotent retries ([API.md](docs/dev/API.md) §6.3.1). The
+  owner-token GPX export is deliberately unfiltered and carries the mandatory
+  privacy warning; no workout synchronization or federation is added.
 - A virtual recording whose distance the game computed with another machine's
   model can be marked as such
   ([VIRTUAL-PLATFORMS.md](docs/dev/VIRTUAL-PLATFORMS.md) §7.3): a rowing
@@ -39,6 +47,12 @@ The developer contracts are published under `docs/dev/`; see
 - Rowing's cadence reads as strokes per minute: `rowing` and `rowing_virtual`
   carry `spm` in the shared catalog, and `db:seed` applies it
   ([WORKOUT.md](docs/dev/WORKOUT.md) §2).
+
+### Security
+
+- crass 1.0.10 replaces 1.0.8 and fixes two CSS sanitizer bypasses in
+  tokenization and serialization (GHSA-cpc4-vxpc-8mf7 and
+  GHSA-r354-rvfx-wqvc).
 
 ## [0.10.6] - 2026-12-12
 

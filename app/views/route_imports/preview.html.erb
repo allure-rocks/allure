@@ -1,0 +1,89 @@
+<% content_for :title, t("route_imports.preview.title") %>
+
+<% content_for :page_header do %>
+  <div class="page-pretitle"><%= link_to t("route_imports.preview.back"), segments_path(tab: "mine") %></div>
+  <h1 class="page-title"><%= t("route_imports.preview.title") %></h1>
+<% end %>
+
+<% if @errors.any? %>
+  <div class="alert alert-danger" role="alert" data-unsaved-changes="forced" id="route-import-errors">
+    <h2 class="alert-title h4"><%= t("errors.unprocessable_entity.title") %></h2>
+    <ul class="mb-0">
+      <% @errors.each do |message| %>
+        <li><%= link_to message, "#route-import-confirm" %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= render "rejections", rejections: @rejections %>
+<div class="alert alert-info" role="note"><%= t("route_imports.privacy") %></div>
+
+<%= form_with url: confirm_route_imports_path, method: :post do |form| %>
+  <%= hidden_field_tag :blob, @blob_token, id: nil %>
+  <div class="card mb-3">
+    <div class="table-responsive">
+      <table class="table table-sm table-vcenter card-table allure-table-nums">
+        <caption class="visually-hidden"><%= t("route_imports.preview.title") %></caption>
+        <thead>
+          <tr>
+            <th scope="col" class="w-1"><%= t("route_imports.preview.include") %></th>
+            <th scope="col" class="w-1"><span class="visually-hidden"><%= t("segments.index.table.shape") %></span></th>
+            <th scope="col"><%= t("route_imports.preview.name") %></th>
+            <th scope="col"><%= t("route_imports.preview.sport") %></th>
+            <th scope="col" class="text-end"><%= t("route_imports.preview.distance") %></th>
+            <th scope="col"><%= t("route_imports.preview.status") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @plans.each_with_index do |plan, index| %>
+            <% course = plan.course %>
+            <% field = "courses[#{index}]" %>
+            <tr>
+              <td>
+                <%= hidden_field_tag "#{field}[include]", "0", id: nil %>
+                <%= check_box_tag "#{field}[include]", "1", plan.existing.nil?, class: "form-check-input",
+                      id: "route_import_include_#{index}",
+                      aria: { label: t("route_imports.preview.include_course", name: course.name) } %>
+              </td>
+              <td><%= course_thumbnail_tag(course.coordinates) %></td>
+              <td>
+                <% if plan.existing %>
+                  <%= course.name %>
+                <% else %>
+                  <%= text_field_tag "#{field}[name]", course.name, class: "form-control form-control-sm", maxlength: 120,
+                        size: nil, id: "route_import_name_#{index}",
+                        aria: { label: t("route_imports.preview.name_course", name: course.name) } %>
+                <% end %>
+              </td>
+              <td>
+                <% if plan.existing %>
+                  <%= course.sport_slug.presence || t("segments.details.all_sports") %>
+                <% else %>
+                  <%= select_tag "#{field}[sport]",
+                        options_for_select([ [ t("segments.details.all_sports"), "" ] ] +
+                                           @sports.map { |sport| [ sport_display_name(sport), sport.slug ] }, course.sport_slug),
+                        class: "form-select form-select-sm", id: "route_import_sport_#{index}",
+                        aria: { label: t("route_imports.preview.sport_course", name: course.name) } %>
+                <% end %>
+              </td>
+              <td class="text-end text-nowrap"><%= format_distance(course.distance) %></td>
+              <td>
+                <span class="badge <%= plan.existing ? "bg-secondary-lt" : "bg-success-lt" %>">
+                  <%= t("route_imports.preview.statuses.#{plan.existing ? "existing" : "new"}") %>
+                </span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <%= form.submit t("route_imports.preview.confirm"), id: "route-import-confirm", class: "btn btn-primary", name: nil,
+          disabled: @plans.empty? %>
+    <%= link_to t("route_imports.preview.cancel"), cancel_route_imports_path(blob: @blob_token),
+          class: "btn btn-link", data: { turbo_method: :delete } %>
+  </div>
+<% end %>

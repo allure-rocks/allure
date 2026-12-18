@@ -21,6 +21,9 @@
     <% if mine_page %>
       <div class="col-auto">
         <div class="btn-list">
+          <%= link_to new_route_import_path, class: "btn btn-outline-secondary", aria: { label: t("route_imports.index.button") } do %>
+            <i class="ti ti-upload me-1" aria-hidden="true"></i><span class="d-md-none"><%= t("route_imports.index.button_short") %></span><span class="d-none d-md-inline"><%= t("route_imports.index.button") %></span>
+          <% end %>
           <%= link_to new_segment_path, class: "btn btn-primary", aria: { label: t("segments.index.new_button") } do %>
             <i class="ti ti-plus me-1" aria-hidden="true"></i><span class="d-md-none"><%= t("segments.index.new_button_short") %></span><span class="d-none d-md-inline"><%= t("segments.index.new_button") %></span>
           <% end %>

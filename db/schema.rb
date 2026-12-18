@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_120200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -1181,6 +1181,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120200) do
     t.bigint "catalog_id"
     t.string "catalog_key"
     t.string "catalog_digest"
+    t.string "import_key", limit: 255
+    t.string "import_digest", limit: 64
     t.index ["catalog_id", "catalog_key"], name: "index_segments_on_live_catalog_key", unique: true, where: "(active AND (catalog_id IS NOT NULL))"
     t.index ["catalog_id"], name: "index_segments_on_catalog_id", where: "(catalog_id IS NOT NULL)"
     t.index ["end_point"], name: "index_segments_on_end_point", using: :gist
@@ -1189,10 +1191,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120200) do
     t.index ["remote_segment_id", "user_id"], name: "index_segments_on_remote_segment_id_and_user_id", unique: true, where: "(remote_segment_id IS NOT NULL)"
     t.index ["route_image_version", "id"], name: "index_segments_on_route_image_version_and_id"
     t.index ["start_point"], name: "index_segments_on_start_point", using: :gist
+    t.index ["user_id", "import_key"], name: "index_segments_on_member_import_key", unique: true, where: "(import_key IS NOT NULL)"
     t.index ["user_id", "kind"], name: "index_segments_on_user_id_and_kind"
     t.index ["uuid"], name: "index_segments_on_uuid", unique: true
     t.index ["visibility", "kind"], name: "index_segments_on_visibility_and_kind"
     t.check_constraint "(catalog_id IS NULL) = (catalog_key IS NULL) AND (catalog_id IS NULL) = (catalog_digest IS NULL)", name: "segments_catalog_identity"
+    t.check_constraint "(import_key IS NULL) = (import_digest IS NULL)", name: "segments_import_identity_pair"
     t.check_constraint "(user_id IS NULL) <> (catalog_id IS NULL)", name: "segments_single_owner"
     t.check_constraint "ascent IS NULL OR ascent >= 0::numeric", name: "segments_ascent"
     t.check_constraint "cardinality(bounds) = 4", name: "segments_bounds"
@@ -1206,6 +1210,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_120200) do
     t.check_constraint "efforts_count >= 0 AND athletes_count >= 0", name: "segments_counts"
     t.check_constraint "elevation_source::text = ANY (ARRAY['device'::character varying::text, 'dem'::character varying::text])", name: "segments_elevation_source"
     t.check_constraint "elevation_status IS NULL OR (elevation_status::text = ANY (ARRAY['ready'::character varying::text, 'unavailable'::character varying::text, 'failed'::character varying::text]))", name: "segments_elevation_status"
+    t.check_constraint "import_digest IS NULL OR import_digest::text ~ '^[0-9a-f]{64}$'::text", name: "segments_import_digest_format"
+    t.check_constraint "import_key IS NULL OR char_length(import_key::text) >= 1 AND char_length(import_key::text) <= 255", name: "segments_import_key_length"
     t.check_constraint "kind::text = ANY (ARRAY['segment'::character varying::text, 'route'::character varying::text, 'loop'::character varying::text])", name: "segments_kind"
     t.check_constraint "match_tolerance_meters >= 5 AND match_tolerance_meters <= 100", name: "segments_match_tolerance_meters"
     t.check_constraint "place_status::text = ANY (ARRAY['pending'::character varying::text, 'ready'::character varying::text, 'unavailable'::character varying::text, 'failed'::character varying::text])", name: "segments_place_status"

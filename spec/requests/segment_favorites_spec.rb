@@ -29,14 +29,14 @@ RSpec.describe SegmentFavorite do
 
   it "carries a starred course through its catalog's replacement" do
     catalog = create(:course_catalog)
-    original = Allure::Catalogs::Course.new(
+    original = Allure::Courses::Course.new(
       key: "col", name: "Col", coordinates: [ [ 6.4074, 45.0710 ], [ 6.4092, 45.0728 ] ],
       elevations: [ 100, 112 ], kind: "segment"
     )
     Catalogs::Apply.new(catalog:, courses: [ original ]).call
     live = catalog.segments.sole
     create(:segment_favorite, user: viewer, segment: live)
-    changed = Allure::Catalogs::Course.new(
+    changed = Allure::Courses::Course.new(
       key: "col", name: "Col", coordinates: [ [ 6.4074, 45.0710 ], [ 6.4099, 45.0735 ] ],
       elevations: [ 100, 112 ], kind: "segment"
     )

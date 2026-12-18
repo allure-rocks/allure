@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Allure::Catalogs::FileReader do
+RSpec.describe Allure::Courses::FileReader do
   def read(data, filename)
     described_class.read(StringIO.new(data), filename:)
   end
