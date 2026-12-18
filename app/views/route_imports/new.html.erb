@@ -1,0 +1,49 @@
+<% content_for :title, t("route_imports.new.title") %>
+
+<% content_for :page_header do %>
+  <div class="page-pretitle"><%= t("route_imports.new.pretitle") %></div>
+  <h1 class="page-title"><%= t("route_imports.new.title") %></h1>
+<% end %>
+
+<div class="row row-deck row-cards">
+  <div class="col-lg-8">
+    <%= form_with url: route_imports_path, multipart: true do |form| %>
+      <% if @errors.any? %>
+        <div class="alert alert-danger" role="alert" data-unsaved-changes="forced">
+          <h2 class="alert-title h4"><%= t("errors.unprocessable_entity.title") %></h2>
+          <ul class="mb-0">
+            <% @errors.each do |message| %>
+              <li><%= link_to message, "#route-import-file" %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= render "rejections", rejections: @rejections %>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="mb-0">
+            <%= form.label :file, t("route_imports.form.file"), for: "route-import-file", class: "form-label required" %>
+            <small class="form-text d-block mb-2">
+              <%= t("route_imports.form.hint", max_bytes: 5, max_points: number_with_delimiter(Allure::Courses::FileReader::MAX_POINTS)) %>
+            </small>
+            <%= form.file_field :file, id: "route-import-file", class: "form-control#{' is-invalid' if @errors.any?}",
+                  accept: ".gpx,application/gpx+xml", required: true, direct_upload: false,
+                  aria: { describedby: ("route-import-file-error" if @errors.any?) } %>
+            <% if @errors.any? %>
+              <div class="invalid-feedback d-block" id="route-import-file-error"><%= @errors.join(" ") %></div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-info" role="note"><%= t("route_imports.privacy") %></div>
+
+      <div class="form-footer">
+        <%= form.submit t("route_imports.form.submit"), class: "btn btn-primary" %>
+        <%= link_to t("route_imports.form.cancel"), segments_path(tab: "mine"), class: "btn btn-link" %>
+      </div>
+    <% end %>
+  </div>
+</div>

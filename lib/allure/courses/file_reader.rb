@@ -4,11 +4,12 @@ require "json"
 require "nokogiri"
 
 module Allure
-  module Catalogs
-    # Reads an operator's catalog file into courses (docs/dev/CATALOGS.md §6):
-    # each GPX `<trk>` or `<rte>`, or each GeoJSON LineString, is one course.
-    # Never saves anything. A course the limits refuse is reported beside the
-    # accepted ones; a file the reader cannot read raises InvalidFileError.
+  module Courses
+    # Reads a planned-course file for a member or an operator's catalog
+    # (docs/dev/CATALOGS.md §6): each GPX `<trk>` or `<rte>`, or each GeoJSON
+    # LineString, is one course. Never saves anything. A course the limits
+    # refuse is reported beside the accepted ones; a file the reader cannot
+    # read raises InvalidFileError.
     module FileReader
       MAX_BYTES = 5 * 1024 * 1024
       MAX_COURSES = 200

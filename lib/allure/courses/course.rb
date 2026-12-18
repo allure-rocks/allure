@@ -4,12 +4,11 @@ require "digest"
 require "json"
 
 module Allure
-  module Catalogs
-    # One reference course of a catalog, before persistence
-    # (docs/dev/CATALOGS.md): framework-independent, built by the file readers
-    # and by the bundled data, applied by Catalogs::Apply. Coordinates are
-    # `[longitude, latitude]`; `elevations` runs parallel to them, nil where a
-    # point has none.
+  module Courses
+    # One reference course before persistence: framework-independent, built by
+    # the shared file reader and by bundled catalog data, then applied to a
+    # member or a catalog. Coordinates are `[longitude, latitude]`;
+    # `elevations` runs parallel to them, nil where a point has none.
     class Course < Data.define(:key, :name, :description, :kind, :sport_slug, :match_tolerance_meters,
                                :coordinates, :elevations)
       KINDS = %w[segment route loop].freeze

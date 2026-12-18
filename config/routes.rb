@@ -465,6 +465,9 @@ Rails.application.routes.draw do
         get "webhooks/:id/deliveries", to: "webhooks#deliveries", as: nil
         post "webhook_deliveries/:id/redelivery", to: "webhooks#redeliver", as: nil
         resources :imports, only: %i[index show create destroy]
+        resources :routes, only: %i[index show create] do
+          get :gpx, on: :member
+        end
         resources :equipment, only: %i[index show]
         resources :publishing_profiles, only: :index
         match "*path", to: "fallbacks#not_found", via: :all, format: false
@@ -533,6 +536,15 @@ Rails.application.routes.draw do
   get "/@:username", to: "profiles#show", as: :profile
   get "/@:username/avatar", to: "avatars#show", as: :profile_avatar
   resource :feedback, only: :create, controller: "feedback"
+  # A member's planned-GPX import, previewed before any course is written
+  # (docs/dev/SEGMENTS.md §4.4).
+  resources :route_imports, only: %i[new create] do
+    collection do
+      get :preview
+      post :confirm
+      delete :cancel
+    end
+  end
   # The former itineraries page: routes and loops are kinds of « Mes parcours »
   # now (docs/dev/SEGMENTS.md §7.1), so the old address and its `kind` carry
   # over to the type filter of that tab.

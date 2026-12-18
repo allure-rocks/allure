@@ -3471,6 +3471,65 @@ fr:
       segment: Segment
       route: Itinéraire
       loop: Boucle
+  route_imports:
+    index:
+      button: Importer un itinéraire
+      button_short: Importer
+    new:
+      title: Importer un itinéraire
+      pretitle: GPX planifié
+    form:
+      file: Fichier GPX
+      hint: "Les horodatages sont facultatifs. Jusqu’à %{max_bytes} Mo et %{max_points} points par tracé."
+      submit: Prévisualiser l’import
+      cancel: Annuler
+    privacy: "Les itinéraires importés sont privés. Leur export GPX par jeton d’API contient le tracé complet, sans appliquer vos zones de confidentialité. Ne partagez ce jeton qu’avec une application de confiance."
+    errors:
+      missing: Choisissez un fichier GPX.
+      not_gpx: Choisissez un fichier .gpx.
+      too_large: Le fichier est trop volumineux (5 Mo maximum).
+      no_valid: Le fichier ne contient aucun tracé lisible.
+      no_selection: Sélectionnez au moins un itinéraire à importer.
+      invalid: Un ou plusieurs itinéraires n’ont pas pu être importés ; rien n’a été modifié.
+      key_reused: Cette clé d’import identifie déjà un itinéraire avec une géométrie différente.
+      name_too_long: Le nom d’un itinéraire ne peut pas dépasser 120 caractères.
+      unknown_sport: Choisissez un sport dans la liste.
+      expired: Cet aperçu d’import a expiré. Choisissez à nouveau le fichier.
+      malformed: Le fichier GPX n’a pas pu être lu.
+      no_course: Le fichier ne contient ni trace ni route.
+      too_many_courses: Le fichier contient trop de tracés (200 maximum).
+    rejected:
+      one: "%{count} tracé a été refusé"
+      other: "%{count} tracés ont été refusés"
+    position: "Tracé %{position}"
+    reasons:
+      multiple_parts: Les tracés en plusieurs parties ne sont pas acceptés ; exportez une ligne continue.
+      too_few_points: Le tracé doit contenir au moins deux points.
+      too_many_points: Le tracé dépasse la limite de 20 000 points.
+      invalid_coordinates: Le tracé contient des coordonnées invalides.
+      invalid_kind: Le tracé a un type de parcours inconnu.
+      zero_length: Le tracé n’a aucune longueur mesurable.
+      duplicate_key: Deux tracés du fichier ont la même clé dérivée de leur nom.
+    preview:
+      title: Aperçu de l’import d’itinéraires
+      back: Retour à mes parcours
+      include: Importer
+      include_course: "Importer %{name}"
+      name: Nom
+      name_course: "Nom de %{name}"
+      sport: Sport
+      sport_course: "Sport de %{name}"
+      distance: Distance
+      status: Statut
+      statuses:
+        new: Nouveau
+        existing: Déjà importé
+      confirm: Importer les itinéraires
+      cancel: Annuler l’import
+    confirm:
+      success: "Import terminé : %{created} créés, %{unchanged} déjà présents."
+    cancel:
+      success: Import annulé.
   segments:
     favorite:
       add: Ajouter aux favoris

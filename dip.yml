@@ -59,6 +59,10 @@ interaction:
     service: rails
     environment:
       RAILS_ENV: test
+      # Compose interpolates DATABASE_URL before dip applies this environment.
+      # Pin the test database here so the documented command cannot write to
+      # development when the host has no RAILS_ENV of its own.
+      DATABASE_URL: postgis://allure:allure@db:5432/allure_test
     command: bundle exec rspec
 
   # `maintain_test_schema!` can load a schema but cannot conjure a database that
@@ -68,6 +72,7 @@ interaction:
     service: rails
     environment:
       RAILS_ENV: test
+      DATABASE_URL: postgis://allure:allure@db:5432/allure_test
     command: bin/rails db:prepare
 
   rubocop:

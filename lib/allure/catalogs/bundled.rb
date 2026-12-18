@@ -35,7 +35,7 @@ module Allure
       end
 
       def course(entry)
-        Course.new(
+        Allure::Courses::Course.new(
           key: entry.fetch("key"),
           name: entry.fetch("name"),
           description: entry["description"],

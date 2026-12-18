@@ -10,8 +10,9 @@ efforts and records. `WORKOUT.md` covers the source workout and its metrics.
 
 - **Segment** — a reusable course selected from one of the owner's workouts,
   matched against the owner's other workouts. It is never owned by a workout.
-- **Route** — a segment created from a complete workout track, matched as a
-  whole: the recording must contain one complete traversal of it, in order.
+- **Route** — a reference line saved from a complete workout track or imported
+  from a planned GPX, matched when the recording contains one complete
+  traversal of it, in order.
 - **Loop** — a segment detected from a repeated circuit inside one workout,
   owned by the account and reused by every later workout closing the same
   circuit.
@@ -206,6 +207,7 @@ groups and the invariants.
 |---|---|
 | Identity | `uuid`, `user_id` (nullable for a catalog course), `sport_id` (nullable = all sports), `kind` (`segment`, `route`, `loop`) |
 | Catalog | `catalog_id`, `catalog_key`, `catalog_digest` ([CATALOGS.md](CATALOGS.md) §2.2) |
+| Planned import | `import_key` (1–255), `import_digest` (64 lowercase hex), present together only on a member route (§4.4) |
 | Description | `name` (1–120), `description` (≤ 2 000) |
 | Geometry | `geom:geography(LineString,4326)`, `start_point`, `end_point`, `bounds:float[]`, `distance`, `signature:real[]` |
 | Elevation | `ascent`, `descent`, `min_elevation`, `max_elevation`, `average_grade`, `elevation_profile:jsonb`, `elevation_source`, `elevation_status` |
@@ -217,13 +219,15 @@ groups and the invariants.
 
 Indexes: unique `uuid`; `(user_id, kind)`; `(visibility, kind)`;
 `(place_status, id)`; unique `(remote_segment_id, user_id)` where the remote id
-is present; GiST on `geom`, `start_point` and `end_point`.
+is present; unique `(user_id, import_key)` where the import key is present;
+GiST on `geom`, `start_point` and `end_point`.
 
 Database checks: `kind`, `visibility` and `place_status` value sets;
 `distance > 0`; `cardinality(bounds) = 4`; `cardinality(signature) = 64`;
 `match_tolerance_meters BETWEEN 5 AND 100`; `st_npoints(geom::geometry) >= 2`;
-name and description length. Model validations mirror the checks and do not
-replace them.
+name and description length; import-key length, import-digest format and the
+import-identity pair. Model validations mirror the checks and do not replace
+them.
 
 `elevation_profile` is a frozen course profile, an array of `{ "d", "ele" }` up
 to 240 points with distance rebased to 0. `NULL` means not built, `[]` means
@@ -449,9 +453,10 @@ never enters the shareable, leaderboard or federation matrix.
 
 ### 4.4 Routes
 
-A route is created explicitly by the user from a complete workout track
-("save as route"). Matching a workout to a route requires the recording to
-contain one complete traversal of the route:
+A route is created explicitly by the user, either from a complete workout
+track ("save as route") or from a planned GPX file ("import a route"). Matching
+a workout to a route requires the recording to contain one complete traversal
+of the route:
 
 - an **entry** within `match_tolerance_meters` of `route.start_point`;
 - an **exit** within `match_tolerance_meters` of `route.end_point`, later in
@@ -488,8 +493,26 @@ The recurring-route detector (§4.7) is the exception: it keeps the
 whole-recording comparison, described there.
 
 `Segments::BackfillSegmentJob` attaches past workouts retroactively, so saving
-a route immediately produces its full history. Automatic *suggestion* of a
-recurring route is §4.7. Automatic *creation* is out of scope.
+or importing a route immediately produces its full history. Automatic
+*suggestion* of a recurring route is §4.7. Automatic *creation* is out of scope.
+
+A planned-route import uses the same `Allure::Courses::FileReader` and
+`Courses::CourseAttributes` as a catalog import, but persists through
+`Segments::PlannedRouteImporter` for the member instead of a catalog. GPX
+timestamps are optional; each `<trk>` or `<rte>` is one candidate, with the
+same 5 MB and 20 000-point limits. A multi-part track is refused, never joined.
+The web import previews every candidate before writing; the REST API accepts
+exactly one valid candidate per request. The resulting route is private, has
+no `source_workout`, and uses the route tolerance and the ordinary backfill
+above.
+
+`import_key` is the caller's stable identity and `import_digest` the SHA-256 of
+its reference coordinates. They are present together, only on a member route,
+with a unique `(user_id, import_key)` index. A missing key falls back to the
+digest. Replaying identical geometry returns the existing route without
+changing its metadata or efforts, even under another key; reusing a key for a
+different geometry is refused. This is an import boundary, not a synchronization
+channel: no activity is exported and no remote update is applied automatically.
 
 ### 4.5 Splits
 
@@ -812,6 +835,16 @@ get "/segments/catalogs/:key", to: "segments#catalog", as: :segments_catalog
 # `kind` carried over as the `type` filter (§7.1).
 get "/routes", to: redirect(...)
 
+# Planned-GPX upload, owner-bound preview, confirmation and cancellation.
+# Nothing is persisted as a course before confirmation (§4.4).
+resources :route_imports, only: %i[new create] do
+  collection do
+    get :preview
+    post :confirm
+    delete :cancel
+  end
+end
+
 resources :segments do
   resource  :leaderboard, only: :show
   resource  :copy,        only: :create   # another account's course, forward or reversed
@@ -1012,6 +1045,8 @@ generated by running the implementation under test and recording its output.
   unit switch.
 - `Alias`: fixed vectors, stability for a given pair, difference across
   segments, deterministic collision resolution.
+- Planned-route GPX: complete coordinates in `[longitude, latitude]` order,
+  escaped text, interpolated stored elevation, and no timestamp elements.
 
 ### 9.3 Model and database specs
 
@@ -1035,6 +1070,10 @@ generated by running the implementation under test and recording its output.
   displayed-distance rule: no proximity figure anywhere in the page.
 - `/routes` lists the owner's member courses of one kind only — never
   another account's, never a catalog route.
+- Planned import: preview without writes, owner-bound and expiring preview
+  tokens, multi-track preview, confirmation, duplicate replay, changed-geometry
+  refusal, invalid files and the five locales. REST coverage proves owner
+  scoping, scopes, cursors, `updated_since`, idempotency and timestamp-less GPX.
 
 ### 9.5 Job specs
 
@@ -1056,9 +1095,11 @@ Vite HMR websocket noise from the isolated browser is not an application error.
 - Automatic creation of segments or routes without an explicit user action.
   Catalog courses are the one exception: the operator's import or a bundled
   release creates them ([CATALOGS.md](CATALOGS.md)).
-- Freehand segment drawing that is not derived from a stored workout, beyond
-  the operator's catalog imports.
-- Importing Wanderer trails as routes.
+- Freehand segment drawing that is not derived from a stored workout or an
+  explicitly imported planned GPX (§4.4).
+- Automatic Wanderer synchronization, activity export and remote updates.
+  A member's explicit GPX import and the owner-scoped REST resource are the
+  only integration boundary.
 - Federating efforts, routes and leaderboards. Course-only distribution is
   `SEGMENTS-FEDERATION.md`; no effort, athlete, alias or leaderboard row ever
   leaves the instance.

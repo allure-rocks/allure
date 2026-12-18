@@ -3470,6 +3470,65 @@ nl:
       segment: Segment
       route: Route
       loop: Lus
+  route_imports:
+    index:
+      button: Route importeren
+      button_short: Importeren
+    new:
+      title: Route importeren
+      pretitle: Geplande GPX
+    form:
+      file: GPX-bestand
+      hint: "Tijdstempels zijn optioneel. Tot %{max_bytes} MB en %{max_points} punten per track."
+      submit: Importvoorbeeld bekijken
+      cancel: Annuleren
+    privacy: "Geïmporteerde routes zijn privé. Hun GPX-export via een API-token bevat de volledige track, zonder je privacyzones toe te passen. Deel die token alleen met een applicatie die je vertrouwt."
+    errors:
+      missing: Kies een GPX-bestand.
+      not_gpx: Kies een .gpx-bestand.
+      too_large: Het bestand is te groot (maximaal 5 MB).
+      no_valid: Het bestand bevat geen leesbare track.
+      no_selection: Selecteer minimaal één route om te importeren.
+      invalid: Eén of meer routes konden niet worden geïmporteerd; er is niets gewijzigd.
+      key_reused: Deze importsleutel hoort al bij een route met een andere geometrie.
+      name_too_long: De naam van een route mag maximaal 120 tekens bevatten.
+      unknown_sport: Kies een sport uit de lijst.
+      expired: Dit importvoorbeeld is verlopen. Kies het bestand opnieuw.
+      malformed: Het GPX-bestand kon niet worden gelezen.
+      no_course: Het bestand bevat geen track of route.
+      too_many_courses: Het bestand bevat te veel tracks (maximaal 200).
+    rejected:
+      one: "%{count} track is geweigerd"
+      other: "%{count} tracks zijn geweigerd"
+    position: "Track %{position}"
+    reasons:
+      multiple_parts: Tracks uit meerdere delen worden niet geaccepteerd; exporteer één doorlopende lijn.
+      too_few_points: De track heeft minimaal twee punten nodig.
+      too_many_points: De track overschrijdt de limiet van 20 000 punten.
+      invalid_coordinates: De track bevat ongeldige coördinaten.
+      invalid_kind: De track heeft een onbekend type parcours.
+      zero_length: De track heeft geen meetbare lengte.
+      duplicate_key: Twee tracks in het bestand hebben dezelfde van de naam afgeleide sleutel.
+    preview:
+      title: Voorbeeld van route-import
+      back: Terug naar mijn parcours
+      include: Importeren
+      include_course: "%{name} importeren"
+      name: Naam
+      name_course: "Naam van %{name}"
+      sport: Sport
+      sport_course: "Sport voor %{name}"
+      distance: Afstand
+      status: Status
+      statuses:
+        new: Nieuw
+        existing: Al geïmporteerd
+      confirm: Routes importeren
+      cancel: Import annuleren
+    confirm:
+      success: "Import voltooid: %{created} aangemaakt, %{unchanged} al aanwezig."
+    cancel:
+      success: Import geannuleerd.
   segments:
     favorite:
       add: Aan favorieten toevoegen

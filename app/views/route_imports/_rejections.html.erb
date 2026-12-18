@@ -1,0 +1,13 @@
+<% if rejections.any? %>
+  <div class="alert alert-warning" role="alert">
+    <h2 class="alert-title h4"><%= t("route_imports.rejected", count: rejections.size) %></h2>
+    <ul class="mb-0">
+      <% rejections.each do |rejection| %>
+        <li>
+          <%= rejection.name.presence || t("route_imports.position", position: rejection.position + 1) %> —
+          <%= t("route_imports.reasons.#{rejection.reason}") %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

@@ -3,7 +3,7 @@ info:
   title: Allure REST API
   # Replaced at request time by the application version (docs/dev/API.md).
   version: "0"
-  summary: Read and manage your Allure workouts from your own programs.
+  summary: Read and manage your Allure workouts and planned routes from your own programs.
   description: |
     The Allure REST API gives programs you write — scripts, automations,
     dashboards — access to **your own account** on this Allure instance.
@@ -67,6 +67,12 @@ tags:
       it until its `status` is `completed`, `failed` or `cancelled`. Imports
       follow the website's rules: duplicates are skipped, and an automatic
       publishing profile publishes recent imports of up to five files.
+  - name: Routes
+    description: |
+      Your saved routes, the reference lines you follow and compare your
+      workouts against. Routes are private member data, never ActivityPub
+      publications. The GPX representation is the owner's unfiltered line and
+      has no timestamps.
   - name: Equipment
     description: Your gear and its lifetime totals.
   - name: Publishing
@@ -1523,6 +1529,160 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
         "429": { $ref: "#/components/responses/RateLimited" }
 
+  /routes:
+    get:
+      operationId: listRoutes
+      tags: [Routes]
+      summary: List your saved routes
+      description: Your own routes, newest updated first. Catalog courses and other members' routes are never included.
+      x-allure-scope: read
+      security:
+        - bearerAuth: [read]
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+        - name: updated_since
+          in: query
+          description: Only routes updated after this RFC 3339 instant.
+          schema: { type: string, format: date-time }
+      responses:
+        "200":
+          description: A page of routes.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, next_cursor]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/RouteSummary" }
+                  next_cursor: { $ref: "#/components/schemas/NextCursor" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    post:
+      operationId: createRoute
+      tags: [Routes]
+      summary: Import a planned GPX as a route
+      description: |
+        Creates a private route from exactly one valid GPX `<trk>` or `<rte>`.
+        Timestamps are not required. The file is limited to 5 MB and 20 000
+        points; a multi-part track is refused. `import_key` is a stable external
+        identity. Replaying the same key and geometry returns the existing
+        route with `200`; reusing the key for different geometry is refused.
+        Without a key, the geometry digest is used. The route has no source
+        workout and is matched against your recordings by the ordinary route
+        matcher.
+      x-allure-scope: write
+      security:
+        - bearerAuth: [write]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  description: The `.gpx` file's bytes.
+                name:
+                  type: string
+                  maxLength: 120
+                  description: Overrides the name in the GPX.
+                description:
+                  type: string
+                  maxLength: 2000
+                sport:
+                  type: string
+                  description: A sport slug from `GET /sports`; blank means every sport.
+                  examples: [cycling]
+                import_key:
+                  type: string
+                  maxLength: 255
+                  description: Your stable identity for this route; blank or omitted uses the geometry digest.
+      responses:
+        "201":
+          description: The route was created.
+          headers:
+            Location:
+              description: The route's URL.
+              schema: { type: string, format: uri }
+            Idempotency-Replayed: { $ref: "#/components/headers/IdempotencyReplayed" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Route" }
+        "200":
+          description: The identical import already existed.
+          headers:
+            Location:
+              description: The route's URL.
+              schema: { type: string, format: uri }
+            Idempotency-Replayed: { $ref: "#/components/headers/IdempotencyReplayed" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Route" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/Unprocessable" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /routes/{id}:
+    parameters:
+      - $ref: "#/components/parameters/RouteId"
+    get:
+      operationId: getRoute
+      tags: [Routes]
+      summary: Get a saved route
+      x-allure-scope: read
+      security:
+        - bearerAuth: [read]
+      responses:
+        "200":
+          description: The route.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Route" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /routes/{id}/gpx:
+    parameters:
+      - $ref: "#/components/parameters/RouteId"
+    get:
+      operationId: getRouteGpx
+      tags: [Routes]
+      summary: Download a route as planned GPX
+      description: The owner's complete, unfiltered reference line, without timestamps. Privacy zones are not applied to this owner-only export.
+      x-allure-scope: read
+      security:
+        - bearerAuth: [read]
+      responses:
+        "200":
+          description: The GPX track.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+          content:
+            application/gpx+xml:
+              schema: { type: string, description: The GPX XML document. }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
   /publishing_profiles:
     get:
       operationId: listPublishingProfiles
@@ -2028,6 +2188,12 @@ components:
       required: true
       description: The workout identifier.
       schema: { $ref: "#/components/schemas/Id" }
+    RouteId:
+      name: id
+      in: path
+      required: true
+      description: The saved route identifier.
+      schema: { $ref: "#/components/schemas/Id" }
 
   responses:
     NotModified:
@@ -2186,6 +2352,44 @@ components:
           description: The display name in each locale the instance offers (fr, en, de, es, nl).
           additionalProperties: { type: string }
           examples: [{ fr: Gravel, en: Gravel cycling, de: Gravel, es: Gravel, nl: Gravel }]
+
+    RouteLinks:
+      type: object
+      required: [self, gpx, web]
+      properties:
+        self: { type: string, format: uri }
+        gpx: { type: string, format: uri }
+        web: { type: string, format: uri, description: The route's page on the website. }
+
+    RouteSummary:
+      type: object
+      required: [id, name, sport, distance, ascent, descent, min_elevation, max_elevation, average_grade, match_tolerance_meters, active, imported, created_at, updated_at, links]
+      properties:
+        id: { $ref: "#/components/schemas/Id" }
+        name: { type: string }
+        sport: { type: [string, "null"], description: A sport slug, or `null` for every sport. }
+        distance: { type: number, description: Metres. }
+        ascent: { type: [number, "null"], description: Metres. }
+        descent: { type: [number, "null"], description: Metres. }
+        min_elevation: { type: [number, "null"], description: Metres. }
+        max_elevation: { type: [number, "null"], description: Metres. }
+        average_grade: { type: [number, "null"], description: Percent. }
+        match_tolerance_meters: { type: integer, minimum: 5, maximum: 100 }
+        active: { type: boolean }
+        imported: { type: boolean, description: Whether this route came from a planned-file import. }
+        created_at: { $ref: "#/components/schemas/Instant" }
+        updated_at: { $ref: "#/components/schemas/Instant" }
+        links: { $ref: "#/components/schemas/RouteLinks" }
+
+    Route:
+      description: A saved route with its owner-only detail.
+      allOf:
+        - $ref: "#/components/schemas/RouteSummary"
+        - type: object
+          required: [description, import_key]
+          properties:
+            description: { type: [string, "null"] }
+            import_key: { type: [string, "null"], description: The stable identity supplied at import, or the geometry digest. }
 
     WorkoutLinks:
       type: object

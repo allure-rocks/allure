@@ -58,7 +58,7 @@ class User < ApplicationRecord
     www mail noreply no_reply postmaster hostmaster webmaster abuse security
     info contact billing press jobs status docs blog staging demo test dev
     media static cdn localhost
-    feed people notifications settings segments routes itineraries route_suggestions records stats workouts
+    feed people notifications settings segments routes itineraries route_suggestions route_imports records stats workouts
     equipments equipment imports workout_imports publications comments
     remote_notes remote_segments remote_participations developers mcp metrics
     cable auth session passwords registration onboarding invitations release_notes

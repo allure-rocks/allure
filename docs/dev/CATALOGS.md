@@ -126,6 +126,11 @@ activity.
 
 ## 6. Local catalogs (`/admin/catalogs`)
 
+The file parser (`Allure::Courses::FileReader`) and measured-line builder
+(`Courses::CourseAttributes`) are shared with a member's planned-route import
+(`SEGMENTS.md` §4.4). `Catalogs::Apply` adds the catalog ownership, public
+visibility, key and digest; those are not properties of the shared reader.
+
 The operator creates a catalog (name, description, attribution, practice
 place), imports files into it, edits a course's name, kind, sport or tolerance,
 removes a course, switches the catalog on or off, and deletes it. Every

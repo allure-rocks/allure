@@ -22,5 +22,5 @@ module CatalogsHelper
 
   def catalog_kind_label(kind) = t("catalogs.kinds.#{kind}")
 
-  def catalog_kind_options = Allure::Catalogs::Course::KINDS.map { |kind| [ catalog_kind_label(kind), kind ] }
+  def catalog_kind_options = Allure::Courses::Course::KINDS.map { |kind| [ catalog_kind_label(kind), kind ] }
 end
