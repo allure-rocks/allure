@@ -17,7 +17,13 @@ RSpec.describe "Unsaved changes" do
     page = response.parsed_body
     controller = page.at_css("[data-controller='unsaved-changes']")
     expect(controller).to be_present
-    expect(page.at_css("#unsaved-changes-modal")).to be_present
+    modal = page.at_css("#unsaved-changes-modal")
+    expect(modal).to be_present
+    expect(modal["aria-labelledby"]).to eq("unsaved-changes-modal-title")
+    expect(modal["aria-describedby"]).to eq("unsaved-changes-modal-body")
+    expect(modal["data-controller"]).to include("modal-focus")
+    expect(page.at_css("#unsaved-changes-modal-title")).to be_present
+    expect(page.at_css("#unsaved-changes-modal-body")).to be_present
     expect(page.at_css("#unsaved-changes-modal .modal-title").text)
       .to eq(I18n.t("unsaved_changes.leave.title"))
     expect(controller["data-unsaved-changes-messages-value"])

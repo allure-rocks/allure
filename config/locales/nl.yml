@@ -4781,6 +4781,9 @@ nl:
         actions: Sessieacties
         revoke: Intrekken
         revoke_label: De sessie van %{ip} intrekken
+        revoke_confirm:
+          title: Deze sessie intrekken?
+          body: Dit apparaat wordt bij je account afgemeld. Je kunt opnieuw inloggen met je gegevens.
         current: Deze sessie
         signed_in: Ingelogd
         password: Wachtwoord

@@ -1,7 +1,8 @@
 <%# About dialog (DESIGN.md §10.23), members only. Opened from the account
     menu (web and the companion's native menu, bridge item `about`) and the
     footer. Static content: no request when it opens. %>
-<div class="modal fade" id="about-modal" tabindex="-1" aria-hidden="true" aria-labelledby="about-modal-title">
+<div class="modal fade" id="about-modal" tabindex="-1" aria-hidden="true"
+     aria-labelledby="about-modal-title" data-controller="modal-focus">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
     <div class="modal-content">
       <div class="modal-header">

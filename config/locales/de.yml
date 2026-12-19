@@ -4781,6 +4781,9 @@ de:
         actions: Sitzungsaktionen
         revoke: Widerrufen
         revoke_label: Sitzung von %{ip} widerrufen
+        revoke_confirm:
+          title: Diese Sitzung widerrufen?
+          body: Dieses Gerät wird von deinem Konto abgemeldet. Du kannst dich mit deinen Zugangsdaten wieder anmelden.
         current: Diese Sitzung
         signed_in: Angemeldet
         password: Passwort

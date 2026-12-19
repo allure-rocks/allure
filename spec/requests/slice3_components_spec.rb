@@ -56,7 +56,15 @@ RSpec.describe "Slice 3 shared components" do
       get feed_path
 
       expect(response.body.scan(/id="confirm-modal"/).size).to eq(1)
-      expect(response.body).to include('data-controller="confirm"', I18n.t("confirm_modal.cancel"))
+      expect(response.body).to include('data-controller="confirm modal-focus"', I18n.t("confirm_modal.cancel"))
+
+      page = response.parsed_body
+      modal = page.at_css("#confirm-modal")
+      expect(modal["aria-labelledby"]).to eq("confirm-modal-title")
+      expect(modal["aria-describedby"]).to eq("confirm-modal-body")
+      expect(modal["data-controller"]).to include("modal-focus")
+      expect(page.at_css("#confirm-modal-title")).to be_present
+      expect(page.at_css("#confirm-modal-body")).to be_present
     end
 
     it "carries title, body and verb on every destructive form" do

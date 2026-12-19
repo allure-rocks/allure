@@ -4782,6 +4782,9 @@ fr:
         actions: Actions de session
         revoke: Révoquer
         revoke_label: Révoquer la session de %{ip}
+        revoke_confirm:
+          title: Révoquer cette session ?
+          body: Cet appareil sera déconnecté de votre compte. Vous pourrez vous reconnecter avec vos identifiants.
         current: Cette session
         signed_in: Connexion
         password: Mot de passe
