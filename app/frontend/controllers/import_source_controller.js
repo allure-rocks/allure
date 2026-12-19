@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus";
 
-import { singleImportFiles } from "../lib/import_single_file";
+import { singleImportFiles, updateSingleImportTarget } from "../lib/import_single_file";
 
 export default class extends Controller {
   static targets = ["tab", "panel", "submit", "localOnly", "batch", "single"];
@@ -54,14 +54,12 @@ export default class extends Controller {
 
   // The title of the options card applies to the single file a plain upload
   // produces; a device handoff submits at once and a ZIP holds several
-  // entries, so neither reveals it. Hiding it drops whatever was typed.
+  // entries, so neither reveals it. Keep the typed value while the target is
+  // hidden, but disable its fields so they cannot be submitted out of context.
   #refreshSingle() {
     const single = this.#activeSource === "file" && singleImportFiles(this.#fileInput()?.files);
 
-    this.singleTargets.forEach((element) => {
-      element.hidden = !single;
-      if (!single) element.querySelectorAll("input, textarea").forEach((field) => (field.value = ""));
-    });
+    this.singleTargets.forEach((element) => updateSingleImportTarget(element, single));
   }
 
   #fileInput() {
