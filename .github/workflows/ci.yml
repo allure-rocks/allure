@@ -71,6 +71,7 @@ jobs:
       - name: Run the Node tests
         run: |
           npm run test:route-renderer
+          npm run test:map-accessibility
           npm run test:igpsport
           npm run test:shared-files
           npm run test:import-source

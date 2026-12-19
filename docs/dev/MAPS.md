@@ -159,6 +159,23 @@ the elevation chart uses. Dark-theme controls are overridden: MapLibre ships one
 light control skin and exposes no custom properties, so the icons are inverted
 and the attribution is restyled but kept legible.
 
+Interactive accessibility is shared by `map_controller.js`,
+`segments_map_controller.js` and `zone_picker_controller.js` through
+`app/frontend/lib/map_accessibility.js`. MapLibre's default canvas is hidden
+completely: `aria-hidden="true"`, with no `tabindex`, `role` or `aria-label`.
+Its canvas container becomes the single named `region`, with the localized
+label supplied by the view, `tabindex="0"` and the optional text-summary
+`aria-describedby`. MapLibre listens for keyboard input on that container, so
+arrow-key panning and `+`/`−` zoom keep working. Since that container is a
+static zero-height box, the visible focus ring is drawn on the full map frame
+while it owns focus, never on the hidden canvas.
+
+Custom start/finish markers use `role="img"` with their existing scope-specific
+translations. The privacy-zone marker is `aria-hidden`: the adjacent numeric
+fields are its accessible, keyboard-operable source of truth. The static PNG
+renderer is not an interactive accessibility surface and does not use this
+helper.
+
 ## 10. Gradient track colouring
 
 `line-gradient` paint driven by an `interpolate ["line-progress"]` expression.

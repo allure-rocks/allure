@@ -1128,6 +1128,24 @@ RSpec.describe "Workouts" do
       )
     end
 
+    it "feeds the localized region label and summary to the map controller" do
+      w = create(:workout, user: user, sport: sport)
+      sign_in_user
+
+      get workout_path(w)
+
+      page = response.parsed_body
+      controller = page.at_css('[data-controller~="map"]')
+      target = page.at_css('[data-map-target="canvas"]')
+      description_id = controller["data-map-region-description-id-value"]
+
+      expect(controller["data-map-region-label-value"]).to eq(I18n.t("workouts.show.map.title"))
+      expect(description_id).to be_present
+      expect(page.at_css("##{description_id}")).to be_present
+      expect(target["aria-label"]).to be_nil
+      expect(target["aria-describedby"]).to be_nil
+    end
+
     describe "data anomalies" do
       let(:anomalies) do
         {

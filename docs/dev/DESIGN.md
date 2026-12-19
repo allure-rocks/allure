@@ -3420,8 +3420,9 @@ Every interactive element is reachable and operable by keyboard, including:
   keyboard equivalent of dragging the marker;
 - the segment selection workspace — via numeric start/end inputs, which are the
   keyboard equivalent of the chart brush;
-- the map's zoom and fullscreen controls (MapLibre's own controls, already
-  labelled through `map_control_locale`).
+- the map's labelled canvas-container region, where arrow keys pan and `+`/`−`
+  zoom, plus MapLibre's own zoom and fullscreen controls (already labelled
+  through `map_control_locale`).
 
 No keyboard trap. `Escape` closes every overlay.
 
@@ -3478,9 +3479,11 @@ answer is an **equivalent, not an excuse**:
   distance, ascent, bounds, recording-segment count — as text;
 - the elevation chart's hover synchronisation is an enhancement; the data is
   fully available without it;
-- the map's `<canvas>` is `aria-hidden`, and the card carries a text description
-  of what it shows. Announcing a canvas as an unlabelled image is worse than
-  hiding it and describing it.
+- the map's `<canvas>` is `aria-hidden` and has no `tabindex`, `role` or
+  `aria-label`. The MapLibre canvas container is the single named, focusable
+  `region`, with the card's text description as its optional
+  `aria-describedby`; keyboard input stays on that container. Announcing a
+  canvas as an unlabelled image is worse than hiding it and describing it.
 
 ### 18.8 Live regions
 
@@ -6431,10 +6434,15 @@ questions. Each is a deviation from a rule above.
 21. There is no skip-to-content link, no live region for the batch-import
     polling, and no text or table equivalent for the elevation chart. Violates
     §18.2, §18.7, §18.8.
+22. Closed: interactive MapLibre canvases are hidden completely, while their
+    canvas containers are localized, keyboard-focusable regions with the text
+    equivalent attached. Start/finish markers expose translated image names;
+    the privacy-zone numeric fields remain the marker's keyboard equivalent
+    (§§18.3, 18.7).
 
 **Content-Security-Policy**
 
-22. The policy (`config/initializers/content_security_policy.rb`) allows no
+23. The policy (`config/initializers/content_security_policy.rb`) allows no
     inline or evaluated script, but `style-src` keeps `'unsafe-inline'`: about
     forty `style="…"` attributes (progress and zone widths, the styleguide,
     the weather icons' `mask-type`) and the chart and map libraries write
