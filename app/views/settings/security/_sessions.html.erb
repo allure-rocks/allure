@@ -56,6 +56,9 @@
                   <%= button_to settings_security_session_path(session),
                         method: :delete, class: "btn btn-sm btn-ghost-danger",
                         params: { page: pagy.page, sort: },
+                        form: { data: { confirm_title: t("settings.security.sessions.revoke_confirm.title"),
+                                        confirm_body: t("settings.security.sessions.revoke_confirm.body"),
+                                        confirm_verb: t("settings.security.sessions.revoke") } },
                         aria: { label: t("settings.security.sessions.revoke_label", ip: session.ip_address) } do %>
                     <i class="ti ti-x d-md-none" aria-hidden="true"></i>
                     <span class="d-none d-md-inline"><%= t("settings.security.sessions.revoke") %></span>

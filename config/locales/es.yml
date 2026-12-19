@@ -4781,6 +4781,9 @@ es:
         actions: Acciones de la sesión
         revoke: Revocar
         revoke_label: Revocar la sesión de %{ip}
+        revoke_confirm:
+          title: ¿Revocar esta sesión?
+          body: Este dispositivo se desconectará de tu cuenta. Podrás volver a iniciar sesión con tus credenciales.
         current: Esta sesión
         signed_in: Sesión iniciada
         password: Contraseña

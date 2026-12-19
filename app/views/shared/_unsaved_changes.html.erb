@@ -21,15 +21,16 @@
 <div data-controller="unsaved-changes"
      data-unsaved-changes-messages-value="<%= messages.to_json %>">
   <div class="modal fade" id="unsaved-changes-modal" tabindex="-1" aria-hidden="true"
-       data-unsaved-changes-target="modal">
+       aria-labelledby="unsaved-changes-modal-title" aria-describedby="unsaved-changes-modal-body"
+       data-controller="modal-focus" data-unsaved-changes-target="modal">
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title" data-unsaved-changes-target="title"><%= t("unsaved_changes.leave.title") %></h2>
+          <h2 class="modal-title" id="unsaved-changes-modal-title" data-unsaved-changes-target="title"><%= t("unsaved_changes.leave.title") %></h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal"
                   aria-label="<%= t("close") %>"></button>
         </div>
-        <div class="modal-body" data-unsaved-changes-target="body"><%= t("unsaved_changes.leave.body") %></div>
+        <div class="modal-body" id="unsaved-changes-modal-body" data-unsaved-changes-target="body"><%= t("unsaved_changes.leave.body") %></div>
         <div class="modal-footer">
           <button type="button" class="btn btn-danger" data-action="unsaved-changes#confirm"
                   data-unsaved-changes-target="confirm"><%= t("unsaved_changes.leave.action") %></button>

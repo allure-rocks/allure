@@ -35,6 +35,15 @@ The developer contracts are published under `docs/dev/`; see
   `game_distance`. A publication freezes no derived figure and keeps the mark
   on its own row for the badge; the federated payload is unchanged.
 
+### Fixed
+
+- Import source changes preserve a typed single-file title without submitting it
+  for another source or a multi-file batch; the title returns when a single file
+  is selected again.
+- Shared dialogs keep `Tab`/`Shift+Tab` focus inside and expose an accessible
+  name; confirmation dialogs also expose their consequence description.
+  Individual session revocation now uses the shared translated confirmation.
+
 ### Changed
 
 - A segment's first effort no longer reads as a personal record: the « RP »

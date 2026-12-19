@@ -4745,6 +4745,9 @@ en:
         actions: Session actions
         revoke: Revoke
         revoke_label: Revoke the session from %{ip}
+        revoke_confirm:
+          title: Revoke this session?
+          body: This device will be signed out of your account. You can sign in again with your credentials.
         current: This session
         signed_in: Signed in
         password: Password

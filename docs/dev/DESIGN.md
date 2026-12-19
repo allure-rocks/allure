@@ -6401,8 +6401,11 @@ questions. Each is a deviation from a rule above.
 
 **Components**
 
-13. Deletes use the native browser `data-turbo-confirm` dialog, which cannot
-    carry the §19 consequence copy. Violates §10.10.
+13. Closed: no view uses the native browser `data-turbo-confirm` dialog.
+    The audited destructive forms use the shared translated confirmation, including
+    individual session revocation. Shared dialogs keep `Tab`/`Shift+Tab` inside and expose
+    an accessible name; confirmations also expose their consequence description
+    (§§10.9, 10.10, 18.2).
 14. The toast region exists, but only a finishing batch import produces an
     async-outcome toast; route-image availability, recompute completion, and
     publication delivery still land silently. Partially violates §10.8.

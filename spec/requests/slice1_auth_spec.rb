@@ -489,6 +489,20 @@ RSpec.describe "Slice 1 authentication" do
       expect(user.reload.authenticate("allure-test-password")).to be_truthy
     end
 
+    it "asks for confirmation before revoking another session" do
+      sign_in_as
+      other = user.sessions.create!(user_agent: "Other", ip_address: "10.0.0.2")
+
+      get settings_security_path
+
+      form = response.parsed_body.at_css("form[action='#{settings_security_session_path(other)}']")
+      expect(form).to be_present
+      expect(form["data-confirm-title"]).to eq(I18n.t("settings.security.sessions.revoke_confirm.title"))
+      expect(form["data-confirm-body"]).to eq(I18n.t("settings.security.sessions.revoke_confirm.body"))
+      expect(form["data-confirm-verb"]).to eq(I18n.t("settings.security.sessions.revoke"))
+      expect(user.sessions.exists?(other.id)).to be(true)
+    end
+
     it "revokes another session but not the current one individually" do
       sign_in_as
       other = user.sessions.create!(user_agent: "Other", ip_address: "10.0.0.2")
