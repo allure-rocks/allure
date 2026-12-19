@@ -123,7 +123,7 @@ RSpec.describe "Workout detail layout" do
 
       summary = response.parsed_body.at_css("#section-summary")
       secondary = summary.css(".allure-secondary-metrics > div")
-      expect(secondary.map { |item| item.at_css("dt").text.strip }).not_to include(I18n.t("workouts.show.metrics.average_heart_rate"))
+      expect(secondary.map { |item| item.at_css("dt").xpath("text()").text.squish }).not_to include(I18n.t("workouts.show.metrics.average_heart_rate"))
       expect(summary.css(".allure-secondary-metrics dd").map(&:text)).not_to include("—")
       toggle = summary.at_css(".allure-disclosure-toggle")
       expect(toggle.text).to include(I18n.t("workouts.show.metrics.more", count: secondary.size))

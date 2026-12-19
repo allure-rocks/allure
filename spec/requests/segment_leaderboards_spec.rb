@@ -222,7 +222,9 @@ RSpec.describe "Segment leaderboards" do
       sign_in_as(viewer)
       get segment_path(segment)
 
-      expect(response.parsed_body.at_css(".allure-metric-caption").text).to eq(
+      caption = response.parsed_body.at_css(".allure-metric-caption")
+      expect(caption.parent.name).to eq("dd")
+      expect(caption.text).to eq(
         I18n.t("segments.details.category_rank", rank: 3, total: 3, category: I18n.t("segments.leaderboard.categories.women"))
       )
 

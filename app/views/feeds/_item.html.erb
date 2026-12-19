@@ -17,7 +17,8 @@
 <article class="card mb-3 position-relative workout-card--linked feed-item">
   <% if author %>
     <div class="card-header feed-item__author">
-      <%= link_to author.path, class: "me-2 flex-shrink-0 feed-item__link" do %>
+      <%= link_to author.path, class: "me-2 flex-shrink-0 feed-item__link",
+            aria: { label: t("feed.author_profile", name: author.name) } do %>
         <%= feed_author_avatar_tag(author, size: "md") %>
       <% end %>
       <div class="d-flex flex-wrap align-items-center gap-2 min-w-0">

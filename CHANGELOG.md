@@ -43,6 +43,11 @@ The developer contracts are published under `docs/dev/`; see
 - Shared dialogs keep `Tab`/`Shift+Tab` focus inside and expose an accessible
   name; confirmation dialogs also expose their consequence description.
   Individual session revocation now uses the shared translated confirmation.
+- Feed author avatars and record badges expose accessible names, and hidden
+  filter inputs no longer duplicate element IDs.
+- Metric tiles keep a valid description-list structure, while the analysis
+  « More » menu stays outside the `tablist` with responsive folding unchanged.
+  Arrow keys stay within the tabs and « More » remains a separate `Tab` stop.
 
 ### Changed
 

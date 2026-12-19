@@ -1719,6 +1719,7 @@ nl:
     title: Feed
     you: Jij
     remote_badge: Andere instantie
+    author_profile: Bekijk het profiel van %{name}
     public:
       label: Openbaar
       hint: "De openbare publicaties van deze instantie meenemen. Je eigen publicaties worden altijd getoond."

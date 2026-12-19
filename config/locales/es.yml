@@ -1719,6 +1719,7 @@ es:
     title: Publicaciones
     you: Tú
     remote_badge: Otra instancia
+    author_profile: Ver el perfil de %{name}
     public:
       label: Públicas
       hint: "Incluye las publicaciones públicas de esta instancia. Tus propias publicaciones se muestran siempre."

@@ -1109,7 +1109,7 @@ module WorkoutsHelper
   def workout_view_field
     return if workout_view_param.nil?
 
-    hidden_field_tag :view, "table"
+    hidden_field_tag :view, "table", id: nil
   end
 
   # Clearing the filters drops the filter params only: the page resets, the

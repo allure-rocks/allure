@@ -88,7 +88,7 @@ module MedalsHelper
 
     text ||= t(PERSONAL_PLACE_SHORT_KEYS.fetch(place))
     tag.span(class: [ "badge", "bg-secondary-lt", "allure-place-badge", extra_classes ].compact.join(" "),
-             aria: { label: tooltip }, data: tooltip_data(tooltip)) do
+             role: "img", tabindex: 0, aria: { label: tooltip }, data: tooltip_data(tooltip)) do
       safe_join([ trophy_icon(place, "me-1"), text ])
     end
   end
