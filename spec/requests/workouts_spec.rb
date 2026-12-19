@@ -530,7 +530,7 @@ RSpec.describe "Workouts" do
 
       page = Nokogiri::HTML(response.body)
       summary = page.at_css(".allure-workout-summary")
-      expect(summary.css(".allure-primary-metrics .allure-metric-tile dt").map { |dt| dt.text.strip }).to eq([
+      expect(summary.css(".allure-primary-metrics .allure-metric-tile dt").map { |dt| dt.xpath("text()").text.squish }).to eq([
         I18n.t("workouts.show.metrics.distance"), I18n.t("workouts.show.metrics.moving_time"),
         I18n.t("workouts.show.metrics.average_power"), I18n.t("workouts.show.metrics.ascent")
       ])
@@ -567,7 +567,7 @@ RSpec.describe "Workouts" do
       get workout_path(w)
 
       summary = Nokogiri::HTML(response.body).at_css(".allure-workout-summary")
-      expect(summary.css(".allure-primary-metrics .allure-metric-tile dt").map { |dt| dt.text.strip }).to eq([
+      expect(summary.css(".allure-primary-metrics .allure-metric-tile dt").map { |dt| dt.xpath("text()").text.squish }).to eq([
         I18n.t("workouts.show.metrics.distance"), I18n.t("workouts.show.metrics.moving_time"),
         I18n.t("workouts.show.metrics.average_speed"), I18n.t("workouts.show.metrics.ascent")
       ])
@@ -1346,6 +1346,9 @@ RSpec.describe "Workouts" do
         expect(more["aria-controls"]).to eq("workout-laps-more-menu")
         expect(page.at_css(".allure-analysis-tabs__more")["class"]).to include("d-none")
 
+        expect(page.at_css(".allure-analysis-tabs #workout-laps-more")).to be_nil
+        expect(page.at_css("[data-workout-tabs-target='frame'] #workout-laps-more")).to be_present
+
         menu = page.at_css("#workout-laps-more-menu")
         panes = menu.css("button[data-pane]").map { |button| button["data-pane"] }
         tabs = page.css(".allure-analysis-tabs [role=tab]").map { |tab| tab["data-pane"] }
@@ -2025,7 +2028,9 @@ RSpec.describe "Workouts" do
       distance_tile = tiles.find { |tile| tile.at_css("dt").text.include?(I18n.t("workouts.show.metrics.distance")) }
 
       expect(tiles).not_to be_empty
+      expect(tiles.all? { |tile| tile.element_children.map(&:name).all? { |name| %w[dt dd].include?(name) } }).to be(true)
       expect(tiles.all? { |tile| tile.at_css(".card-stamp .card-stamp-icon.allure-stamp--gold .ti-trophy") }).to be(true)
+      expect(distance_tile.at_css("dt .card-stamp")).to be_present
       expect(distance_tile.at_css(".visually-hidden").text).to eq(trophy_label)
       expect(distance_tile["data-bs-title"]).to eq(trophy_label)
       expect(distance_tile["data-controller"]).to eq("tooltip")

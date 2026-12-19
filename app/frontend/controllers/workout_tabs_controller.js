@@ -20,7 +20,7 @@ const ANALYSIS_HIGHLIGHT = "allure:analysis-highlight";
 const FIT_TOLERANCE = 1;
 
 export default class extends Controller {
-  static targets = ["tab", "pane", "tablist", "item", "more", "moreButton", "moreBadge", "menuItem"];
+  static targets = ["tab", "pane", "tablist", "frame", "item", "more", "moreButton", "moreBadge", "menuItem"];
 
   connect() {
     this.activeRow = null;
@@ -80,11 +80,6 @@ export default class extends Controller {
       next = stops[(index + offset + stops.length) % stops.length];
     }
     if (!next || next === event.currentTarget) return;
-
-    if (next === this.moreButtonTarget) {
-      next.focus();
-      return;
-    }
 
     this.#activate(next);
     next.focus();
@@ -152,11 +147,11 @@ export default class extends Controller {
   // not the only thing that moves it: the desktop split layout gives the card
   // a different column on resize, and the icon font settles after connect.
   #observeWidth() {
-    if (!this.hasTablistTarget) return;
+    if (!this.hasTablistTarget || !this.hasFrameTarget) return;
 
     this.tablistTarget.classList.add("allure-analysis-tabs--managed");
     this.resizeObserver = new ResizeObserver(() => this.#layoutTabs());
-    this.resizeObserver.observe(this.tablistTarget);
+    this.resizeObserver.observe(this.frameTarget);
     document.fonts?.ready.then(() => {
       if (this.element.isConnected) this.#layoutTabs();
     });
@@ -165,14 +160,15 @@ export default class extends Controller {
   // Show every tab, then fold the ones that do not fit, in reading order, into
   // the « Plus » menu.
   #layoutTabs() {
-    if (!this.hasTablistTarget || !this.hasItemTarget) return;
+    if (!this.hasTablistTarget || !this.hasFrameTarget || !this.hasItemTarget) return;
     const list = this.tablistTarget;
+    const frame = this.frameTarget;
 
     for (const item of this.itemTargets) item.classList.remove("d-none");
     if (this.hasMoreTarget) this.moreTarget.classList.add("d-none");
     this.moreVisible = false;
 
-    if (list.scrollWidth <= list.clientWidth + FIT_TOLERANCE) {
+    if (list.scrollWidth <= frame.clientWidth + FIT_TOLERANCE) {
       this.#syncMore();
       return;
     }
@@ -180,7 +176,9 @@ export default class extends Controller {
 
     this.moreTarget.classList.remove("d-none");
     this.moreVisible = true;
-    const budget = list.clientWidth - this.moreTarget.offsetWidth;
+    // The frame keeps a stable width while the list flexes beside the menu.
+    // Observing it avoids a resize loop; subtract the menu exactly once.
+    const budget = frame.clientWidth - this.moreTarget.offsetWidth;
 
     let used = 0;
     for (const item of this.itemTargets) {
@@ -232,8 +230,9 @@ export default class extends Controller {
     }
   }
 
-  // One tab stop for the whole line: the selected tab when it is visible,
-  // otherwise the « Plus » toggle that now carries it.
+  // One roving stop inside the tablist. The independent « Plus » toggle stays
+  // reachable with Tab whenever it is shown, including when the selected tab
+  // is visible; it is not part of the tablist's arrow-key cycle.
   #updateRovingStops() {
     const selected = this.#selectedTab();
     const selectedHidden = Boolean(selected && this.hiddenPanes.has(selected.dataset.pane));
@@ -242,7 +241,7 @@ export default class extends Controller {
       tab.tabIndex = tab === selected && !selectedHidden ? 0 : -1;
     }
     if (this.hasMoreButtonTarget) {
-      this.moreButtonTarget.tabIndex = selectedHidden ? 0 : -1;
+      this.moreButtonTarget.tabIndex = this.moreVisible ? 0 : -1;
       this.moreButtonTarget.classList.toggle("active", selectedHidden);
     }
   }
@@ -255,10 +254,10 @@ export default class extends Controller {
     return this.tabTargets.filter((tab) => !this.hiddenPanes.has(tab.dataset.pane));
   }
 
-  // Arrow keys walk the visible tabs and end on « Plus » when it is shown.
+  // Arrow keys stay inside the tablist. « Plus » is an independent control
+  // outside it and is reached with Tab, not with the tabs' arrow-key cycle.
   #keyboardStops() {
-    const stops = this.#visibleTabs();
-    return this.moreVisible && this.hasMoreButtonTarget ? [ ...stops, this.moreButtonTarget ] : stops;
+    return this.#visibleTabs();
   }
 
   // A fragment naming one of this card's panes opens that tab and brings the

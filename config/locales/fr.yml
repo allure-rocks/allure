@@ -1720,6 +1720,7 @@ fr:
     title: Publications
     you: Vous
     remote_badge: Autre instance
+    author_profile: Voir le profil de %{name}
     public:
       label: Public
       hint: "Inclure les publications publiques de cette instance. Vos propres publications sont toujours affichées."

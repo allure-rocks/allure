@@ -77,6 +77,8 @@ RSpec.describe MedalsHelper do
 
       expect(badge.at_css("i.ti-trophy.allure-medal--gold.me-1")).to be_present
       expect(badge.text).to eq("RP")
+      expect(badge["role"]).to eq("img")
+      expect(badge["tabindex"]).to eq("0")
       expect(badge["aria-label"]).to eq(tooltip)
       expect(badge["data-bs-title"]).to eq(tooltip)
     end

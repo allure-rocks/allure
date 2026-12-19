@@ -1719,6 +1719,7 @@ de:
     title: Feed
     you: Du
     remote_badge: Andere Instanz
+    author_profile: Profil von %{name} ansehen
     public:
       label: Öffentlich
       hint: "Die öffentlichen Veröffentlichungen dieser Instanz einbeziehen. Deine eigenen Veröffentlichungen werden immer angezeigt."

@@ -39,6 +39,19 @@ RSpec.describe "Workout bulk operations" do
       expect(page.at_css("button[name='operation'][value='delete']")).to be_present
     end
 
+    it "preserves filter state without duplicating element IDs" do
+      create(:workout, user:, sport:, started_at: Time.current)
+
+      get workouts_path(view: "table", sports: [ sport.id ], period: "days30", sort: "distance", direction: "desc"),
+          headers: desktop_headers
+
+      page = Nokogiri::HTML(response.body)
+      duplicate_ids = page.css("[id]").map { |element| element["id"] }.tally.select { |_, count| count > 1 }.keys
+      expect(duplicate_ids).to be_empty
+      expect(page.css("input[name='view'][value='table']").length).to eq(2)
+      expect(page.at_css("form#workout-bulk-form input[name='sports[]'][value='#{sport.id}']")).to be_present
+    end
+
     it "does not render the bulk markup in the card view" do
       create(:workout, user:, sport:)
 

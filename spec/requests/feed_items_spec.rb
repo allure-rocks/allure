@@ -91,11 +91,15 @@ RSpec.describe "Feed items" do
       local = cards.find { |card| card.text.include?("Marie Dufour") }
       expect(local.at_css(".feed-item__author").text).to include("@marie")
       expect(local.css(".feed-item__author a.feed-item__link").map { |a| a["href"] }.uniq).to eq([ profile_path("marie") ])
+      expect(local.at_css(".feed-item__author > a.feed-item__link")["aria-label"])
+        .to eq(I18n.t("feed.author_profile", name: "Marie Dufour"))
       expect(local.text).not_to include(I18n.t("feed.remote_badge"))
 
       remote = cards.find { |card| card.text.include?("Demo Remote") }
       expect(remote.at_css(".feed-item__author").text).to include("@demo@remote.example", I18n.t("feed.remote_badge"))
       expect(remote.css(".feed-item__author a.feed-item__link").map { |a| a["href"] }.uniq).to eq([ remote_profile_path("demo@remote.example") ])
+      expect(remote.at_css(".feed-item__author > a.feed-item__link")["aria-label"])
+        .to eq(I18n.t("feed.author_profile", name: "Demo Remote"))
     end
 
     it "badges only the viewer's own publications" do
@@ -125,7 +129,7 @@ RSpec.describe "Feed items" do
       get feed_path(public: 1)
 
       tiles = cards.first.css(".allure-feed-metrics .allure-metric-tile")
-      expect(tiles.map { |tile| tile.at_css("dt").text }).to eq([
+      expect(tiles.map { |tile| tile.at_css("dt").xpath("text()").text.squish }).to eq([
         I18n.t("workouts.show.metrics.distance"), I18n.t("workouts.show.metrics.moving_time"),
         I18n.t("workouts.show.metrics.average_speed"), I18n.t("workouts.show.metrics.ascent")
       ])
