@@ -11,3 +11,13 @@ export function singleImportFiles(files) {
   const name = list[0]?.name?.toLowerCase() ?? "";
   return !name.endsWith(MULTI_ENTRY_EXTENSION);
 }
+
+// Hide a target that does not apply to the current import without destroying
+// its value. Disabled controls stay out of FormData and are enabled again when
+// a single file makes the target applicable.
+export function updateSingleImportTarget(element, single) {
+  element.hidden = !single;
+  element.querySelectorAll("input, textarea").forEach((field) => {
+    field.disabled = !single;
+  });
+}
