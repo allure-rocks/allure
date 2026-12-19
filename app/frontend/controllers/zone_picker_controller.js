@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import { cssColor } from "../lib/css_color";
 import { applyBasemapTheme, basemapFollowsPage, documentTheme, resolveBasemapTheme } from "../lib/basemap_theme";
 import { overlayAnchorLayerId } from "../lib/map_overlay_anchor";
+import { exposeMapRegion } from "../lib/map_accessibility";
 
 // Privacy-zone map picker (DESIGN.md §14.4).
 //
@@ -34,6 +35,7 @@ export default class extends Controller {
     styleUrlDark: String,
     unitSystem: { type: String, default: "metric" },
     locale: Object,
+    regionLabel: String,
     searchUrl: String,
     searchMessages: Object,
     focusSearch: Boolean,
@@ -76,10 +78,14 @@ export default class extends Controller {
       zoom: this.#coordinates() ? CLOSE_ZOOM : FAR_ZOOM,
       locale: this.localeValue,
     });
+    exposeMapRegion(this.map, { label: this.regionLabelValue });
     this.currentStyleUrl = this.#styleUrlForTheme(this.#basemapTheme());
 
     const markerElement = document.createElement("div");
     markerElement.className = "allure-map-marker allure-map-marker--zone";
+    // The adjacent numeric fields are the accessible source of truth; the
+    // pointer-draggable marker must not promise a keyboard interaction it lacks.
+    markerElement.setAttribute("aria-hidden", "true");
     this.marker = new maplibre.Marker({ element: markerElement, draggable: true })
       .setLngLat(center)
       .addTo(this.map);

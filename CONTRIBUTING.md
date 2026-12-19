@@ -133,6 +133,7 @@ dip brakeman
 dip sh -c bin/bundler-audit
 dip vite build
 dip npm run test:route-renderer
+dip npm run test:map-accessibility
 dip npm run test:igpsport
 dip npm run test:shared-files
 dip npm run test:import-source

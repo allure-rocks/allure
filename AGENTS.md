@@ -408,10 +408,11 @@ Run `bin/bundler-audit` inside the container when the host does not have the
 locked Ruby environment.
 
 `package.json` has focused Node tests for static-map input validation,
-simplification, the iGPSPORT protocol, shared files, the import-source
-contract and the served icon font, but no general frontend test, lint, formatter, typecheck, or build
-script. Do not claim broader frontend checks ran unless the application was
-verified through Vite/browser loading.
+simplification, interactive-map accessibility, the iGPSPORT protocol, shared
+files, the import-source contract and the served icon font, but no general
+frontend test, lint, formatter, typecheck, or build script. Do not claim broader
+frontend checks ran unless the application was verified through Vite/browser
+loading.
 
 ### Playwright
 
@@ -421,10 +422,11 @@ Compose. Navigate that browser to `http://rails:3001`, not
 `rails:3001`.
 
 There is no general JavaScript test suite; the focused Node tests cover the
-static route renderer, the iGPSPORT protocol, shared files, the import-source
-contract and the served icon font. The browser remains the only end-to-end check for anything in
-`app/frontend/`. Verify frontend work in the browser and read the console; do
-not infer from a green RSpec run.
+static route renderer, interactive-map accessibility, the iGPSPORT protocol,
+shared files, the import-source contract and the served icon font. The browser
+remains the only end-to-end check for anything in `app/frontend/`. Verify
+frontend work in the browser and read the console; do not infer from a green
+RSpec run.
 
 Known environment noise to separate from real failures:
 
@@ -1137,6 +1139,7 @@ dip brakeman
 bin/bundler-audit
 dip vite build
 dip npm run test:route-renderer
+dip npm run test:map-accessibility
 dip npm run test:igpsport
 dip npm run test:shared-files
 dip npm run test:import-source

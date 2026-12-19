@@ -158,6 +158,13 @@ RSpec.describe "Privacy zones" do
     expect(response.body).to include(I18n.t("privacy_zones.form.map_hint"))
     # Progressive enhancement: hidden without JS, numeric form stays usable.
     expect(response.body).to include("allure-map", "hidden")
+
+    page = response.parsed_body
+    controller = page.at_css('[data-controller="zone-picker"]')
+    map = page.at_css('[data-zone-picker-target="map"]')
+    expect(controller["data-zone-picker-region-label-value"]).to eq(I18n.t("privacy_zones.form.map_title"))
+    expect(map["role"]).to be_nil
+    expect(map["aria-label"]).to be_nil
   end
 
   it "paints the picker with the account's forced basemap" do

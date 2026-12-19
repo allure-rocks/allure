@@ -11,6 +11,7 @@ import {
 import { overlayAnchorLayerId } from "../lib/map_overlay_anchor";
 import { WORLD_BACKGROUND_LAYER_ID, WORLD_LAYER_ID, worldBackground, worldPaint, worldStyle } from "../lib/virtual_world";
 import { collapseAttribution } from "../lib/map_attribution";
+import { exposeMapRegion } from "../lib/map_accessibility";
 import { applyBasemapTheme, basemapFollowsPage, documentTheme, resolveBasemapTheme } from "../lib/basemap_theme";
 import { smoothCoordinates, validSmoothingLevel } from "../lib/track_smoothing";
 import { ANOMALY_INSPECT_EVENT, anomalyInspecting } from "../lib/anomaly_inspect";
@@ -102,6 +103,8 @@ export default class extends Controller {
     controls: { type: Boolean, default: true },
     unitSystem: { type: String, default: "metric" },
     locale: Object,
+    regionLabel: String,
+    regionDescriptionId: String,
     // The colour-by legend's metric names and units (DESIGN.md §15.2).
     legendLocale: Object,
     // A power-led virtual ride offers its watts first and keeps its own stored
@@ -215,6 +218,10 @@ export default class extends Controller {
       cooperativeGestures: window.matchMedia("(pointer: coarse)").matches,
       locale: this.localeValue,
       attributionControl: false,
+    });
+    exposeMapRegion(this.map, {
+      label: this.regionLabelValue,
+      descriptionId: this.regionDescriptionIdValue,
     });
 
     // Added images are part of the style, so a theme swap discards them. The
@@ -957,6 +964,7 @@ export default class extends Controller {
     element.className = `allure-map-marker ${modifier}`;
     if (label) {
       element.title = label;
+      element.setAttribute("role", "img");
       element.setAttribute("aria-label", label);
     }
 

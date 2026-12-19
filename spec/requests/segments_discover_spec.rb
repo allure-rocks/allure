@@ -33,6 +33,19 @@ RSpec.describe "Discover page" do
     expect(response.body).not_to include("allure-segment-card", "allure-filter-bar")
   end
 
+  it "feeds the localized region label without labelling a generic map div" do
+    create(:segment, user: owner, sport:, visibility: "public", name: "Col partagé")
+
+    get segments_path
+
+    page = response.parsed_body
+    controller = page.at_css('[data-controller="segments-map"]')
+    target = page.at_css('[data-segments-map-target="canvas"]')
+    expect(controller["data-segments-map-region-label-value"]).to eq(I18n.t("segments.discover.map.title"))
+    expect(target["aria-label"]).to be_nil
+    expect(target["role"]).to be_nil
+  end
+
   it "answers the legacy discover kind with a permanent redirect to the tab" do
     get segments_path(kind: "discover")
 

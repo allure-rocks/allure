@@ -10,6 +10,7 @@
      data-segments-map-style-url-value="<%= map_style_url %>"
      data-segments-map-style-url-dark-value="<%= map_dark_style_url %>"
      data-segments-map-locale-value="<%= map_control_locale.to_json %>"
+     data-segments-map-region-label-value="<%= t("segments.discover.map.title") %>"
      data-segments-map-unit-system-value="<%= current_user&.unit_system || "metric" %>"
      data-segments-map-basemap-theme-value="<%= basemap_theme_preference %>"
      data-segments-map-count-label-value="<%= t("segments.discover.map.count", count: "%{count}") %>"
@@ -24,7 +25,6 @@
     <div class="allure-visual-state" data-segments-map-target="loading" role="status"><%= t("segments.discover.map.loading") %></div>
     <div class="allure-visual-state text-secondary" data-segments-map-target="empty" role="status" hidden><%= t("segments.discover.map.empty") %></div>
     <div class="allure-visual-state text-danger" data-segments-map-target="error" role="alert" hidden><%= t("segments.discover.map.error") %></div>
-    <div class="allure-map allure-map--discover" data-bs-theme="<%= basemap_theme %>" data-segments-map-target="canvas"
-         aria-label="<%= t("segments.discover.map.title") %>"></div>
+    <div class="allure-map allure-map--discover" data-bs-theme="<%= basemap_theme %>" data-segments-map-target="canvas"></div>
   </div>
 </div>

@@ -5,6 +5,7 @@ import { courseLayout, courseShadePalette, SHADE_COUNT } from "../lib/course_ove
 import { directionLayer, ensureDirectionImage, geographicChevronFeatures } from "../lib/direction_chevrons";
 import { overlayAnchorLayerId } from "../lib/map_overlay_anchor";
 import { collapseAttribution } from "../lib/map_attribution";
+import { exposeMapRegion } from "../lib/map_accessibility";
 import { applyBasemapTheme, basemapFollowsPage, documentTheme, resolveBasemapTheme } from "../lib/basemap_theme";
 
 // The Découvrir map (DESIGN.md §20.6): one line per course the viewer may see
@@ -44,6 +45,7 @@ export default class extends Controller {
     styleUrl: String,
     styleUrlDark: String,
     locale: Object,
+    regionLabel: String,
     center: Array,
     countLabel: String,
     unitSystem: { type: String, default: "metric" },
@@ -87,6 +89,7 @@ export default class extends Controller {
       locale: this.localeValue,
       attributionControl: false,
     });
+    exposeMapRegion(this.map, { label: this.regionLabelValue });
 
     const { NavigationControl, FullscreenControl, ScaleControl, GeolocateControl, AttributionControl } = maplibre;
     this.map.addControl(new NavigationControl({ visualizePitch: true }), "top-right");

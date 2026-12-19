@@ -54,6 +54,8 @@
      data-map-unit-system-value="<%= current_user&.unit_system || "metric" %>"
      data-map-power-led-value="<%= power_led %>"
      data-map-locale-value="<%= map_control_locale.to_json %>"
+     data-map-region-label-value="<%= t("#{scope}.title") %>"
+     <% if summary %>data-map-region-description-id-value="<%= summary_id %>"<% end %>
      data-map-legend-locale-value="<%= map_legend_locale.to_json %>"
      data-map-basemap-theme-value="<%= basemap_theme_preference %>"
      data-map-smoothing-value="<%= smoothing %>"
@@ -108,8 +110,7 @@
     <div class="allure-visual-state" data-map-target="loading" role="status"><%= t("#{scope}.loading") %></div>
     <div class="allure-visual-state text-secondary" data-map-target="empty" role="status" hidden><%= t("#{scope}.empty") %></div>
     <div class="allure-visual-state text-danger" data-map-target="error" role="alert" hidden><%= t("#{scope}.error") %></div>
-    <div class="allure-map <%= map_modifier %>" data-bs-theme="<%= basemap_theme %>" data-map-target="canvas" aria-label="<%= t("#{scope}.title") %>"
-         <% if summary %>aria-describedby="<%= summary_id %>"<% end %>></div>
+    <div class="allure-map <%= map_modifier %>" data-bs-theme="<%= basemap_theme %>" data-map-target="canvas"></div>
     <%# The selected metric's ramp and its two ends, so a light-to-dark track
         reads as a value (DESIGN.md §15.2). The chart and its data table remain
         the text equivalent of the figures. %>
