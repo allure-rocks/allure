@@ -1,12 +1,8 @@
 <%# The import preview (docs/dev/CATALOGS.md §6): nothing is written until the
     operator confirms. Each course reads as new, updated, replaced (a new
     geometry archives the previous course and its efforts) or unchanged. %>
-<% content_for :title, t("admin.catalogs.import.preview_title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= @catalog.name %></div>
-  <h1 class="page-title"><%= t("admin.catalogs.import.preview_title") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("admin.catalogs.import.preview_title"),
+            parent: { label: @catalog.name, path: admin_catalog_path(@catalog) } %>
 
 <% if @result.rejections.any? %>
   <div class="alert alert-warning" role="alert">

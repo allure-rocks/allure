@@ -54,6 +54,11 @@ RSpec.describe "Admin invitations" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("pending@allure.test", "accepted@allure.test")
       expect(response.body).to include(I18n.t("admin.invitations.states.pending"))
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__context").text).to eq(I18n.t("admin.pretitle"))
+      action = header.at_css(".allure-page-header__actions > a[href='#{admin_new_invitation_path}']")
+      expect(action["class"]).to include("btn-primary")
+      expect(action["class"]).not_to include("btn-sm")
     end
   end
 
@@ -65,6 +70,9 @@ RSpec.describe "Admin invitations" do
            params: { invitation: { email_address: "New@Allure.Test", expires_in_days: 3 } }
 
       expect(response).to have_http_status(:created)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("admin.invitations.created.title"))
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(admin_invitations_path)
       invitation = RegistrationInvitation.last
       expect(invitation.email_address).to eq("new@allure.test")
 
@@ -79,6 +87,12 @@ RSpec.describe "Admin invitations" do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(%(name="invitation[display_name]"))
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("admin.invitations.new"))
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(admin_invitations_path)
+      footer = response.parsed_body.at_css("form .btn-outline-secondary")
+      expect(footer.text).to eq(I18n.t("admin.invitations.created.back"))
+      expect(footer.text).not_to eq(I18n.t("admin.accounts.back"))
     end
 
     it "stores an optional display name, lists it, and audits it" do

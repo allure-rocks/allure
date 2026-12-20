@@ -1,19 +1,7 @@
-<% content_for :title, t("admin.imports.show.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-      <h1 class="page-title"><%= t("admin.imports.show.title") %> #<%= @batch.id %></h1>
-      <div class="text-secondary">
-        @<%= @batch.user.username %> · <%= t("workouts.batch_import.status.labels.#{@batch.status}") %>
-      </div>
-    </div>
-    <div class="col-auto ms-auto">
-      <%= link_to t("admin.accounts.back"), admin_imports_path, class: "btn btn-outline-secondary" %>
-    </div>
-  </div>
-<% end %>
+<% title = "#{t("admin.imports.show.title")} ##{@batch.id}" %>
+<% metadata = "@#{@batch.user.username} · #{t("workouts.batch_import.status.labels.#{@batch.status}")}" %>
+<%= render "shared/page_header", title: title,
+            parent: { label: t("admin.imports.title"), path: admin_imports_path }, metadata: metadata %>
 
 <div class="card mb-3">
   <div class="card-body">

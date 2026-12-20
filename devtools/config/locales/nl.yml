@@ -1,6 +1,5 @@
 nl:
   dev_tools:
-    pretitle: Ontwikkeling
     menu: Optreden als…
     bar:
       copy: "Ontwikkelmodus: je treedt op als @%{username}."

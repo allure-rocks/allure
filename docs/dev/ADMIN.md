@@ -65,9 +65,10 @@ this document is silent.
   account menu with the self-link suppressed.
 - The standard footer is kept, so instance identity and the version line stay
   visible.
-- Each admin page follows the product page anatomy: `content_for :title`,
-  `content_for :page_header` with the « Administration » pretitle and exactly
-  one `<h1>`, then `.row.row-deck.row-cards` cards and `DESIGN.md` §12 tables.
+- Each admin page uses `shared/page_header` for exactly one `<h1>`. Top-level
+  panels carry the « Administration » context; a dependent page names its
+  parent panel as a `‹ Parent` link. Cards and `DESIGN.md` §12 tables follow.
+  Auth, error and standalone-document layouts keep their own title rules.
 
 ## 4. Panels
 

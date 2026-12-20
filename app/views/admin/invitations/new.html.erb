@@ -1,9 +1,5 @@
-<% content_for :title, t("admin.invitations.new") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-  <h1 class="page-title"><%= t("admin.invitations.new") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("admin.invitations.new"),
+            parent: { label: t("admin.invitations.title"), path: admin_invitations_path } %>
 
 <div class="row">
   <div class="col-lg-6">
@@ -29,7 +25,7 @@
           </div>
           <div class="col-12">
             <%= submit_tag t("admin.invitations.create"), class: "btn btn-primary" %>
-            <%= link_to t("admin.accounts.back"), admin_invitations_path, class: "btn btn-outline-secondary" %>
+            <%= link_to t("admin.invitations.created.back"), admin_invitations_path, class: "btn btn-outline-secondary" %>
           </div>
         <% end %>
       </div>

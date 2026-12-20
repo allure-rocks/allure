@@ -42,6 +42,11 @@ RSpec.describe "Admin import connections" do
 
       expect(response.body).to include("@rower", "Garmin Connect", "EXR", "Garmin ne répond pas.")
       expect(response.body).not_to include("Secret Name", "access", "refresh", connection.external_account_id)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__context").text).to eq(I18n.t("admin.pretitle"))
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("admin.imports.connections.title"))
+      expect(header.at_css("h1.page-title").text).not_to eq(I18n.t("admin.imports.title"))
+      expect(response.parsed_body.at_css(".card-header .nav-tabs")).to be_present
 
       get admin_import_connections_path(provider: "exr")
       expect(response.body).not_to include("@rower")

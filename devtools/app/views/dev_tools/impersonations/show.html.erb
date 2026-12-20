@@ -1,9 +1,4 @@
-<% content_for :title, t("dev_tools.impersonations.show.title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= t("dev_tools.pretitle") %></div>
-  <h1 class="page-title"><%= t("dev_tools.impersonations.show.title") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("dev_tools.impersonations.show.title") %>
 
 <div class="row row-deck row-cards">
   <div class="col-12 col-lg-8">

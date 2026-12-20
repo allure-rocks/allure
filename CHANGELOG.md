@@ -67,6 +67,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- Administration, impersonation and styleguide headers now use the shared page
+  header: top-level admin context or dependent parent links replace local
+  pretitles and Back buttons, with account/catalog metadata, badges and
+  responsive actions moved into the shared slots.
 - Settings sub-pages and connected services now use the shared page header:
   actual sub-page titles and parent links replace repeated shell headings and
   phone Back buttons, while card actions, webhook overflow menus and the left

@@ -1,16 +1,7 @@
-<% content_for :title, t("admin.invitations.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-      <h1 class="page-title"><%= t("admin.invitations.title") %></h1>
-    </div>
-    <div class="col-auto ms-auto">
-      <%= link_to t("admin.invitations.new"), admin_new_invitation_path, class: "btn btn-primary" %>
-    </div>
-  </div>
+<% actions = capture do %>
+  <%= link_to t("admin.invitations.new"), admin_new_invitation_path, class: "btn btn-primary" %>
 <% end %>
+<%= render "shared/page_header", title: t("admin.invitations.title"), context: t("admin.pretitle"), actions: actions %>
 
 <div class="card">
   <div class="table-responsive">

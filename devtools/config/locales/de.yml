@@ -1,6 +1,5 @@
 de:
   dev_tools:
-    pretitle: Entwicklung
     menu: Handeln als …
     bar:
       copy: "Entwicklungsmodus: Du handelst als @%{username}."

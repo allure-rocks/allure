@@ -1,26 +1,15 @@
-<% content_for :title, @account.display_name %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col-auto"><%= avatar_tag(@account, size: "lg") %></div>
-    <div class="col">
-      <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-      <h1 class="page-title">
-        <%= @account.display_name %>
-        <% if @account.suspended? %>
-          <span class="badge bg-danger-lt align-middle"><%= t("admin.accounts.states.suspended") %></span>
-        <% end %>
-        <% if @account.deletion_scheduled? %>
-          <span class="badge bg-warning-lt align-middle"><%= t("admin.accounts.states.deletion_scheduled") %></span>
-        <% end %>
-      </h1>
-      <div class="text-secondary">@<%= @account.username %> · <%= @account.email_address %></div>
-    </div>
-    <div class="col-auto ms-auto">
-      <%= link_to t("admin.accounts.back"), admin_accounts_path, class: "btn btn-outline-secondary" %>
-    </div>
-  </div>
+<% badges = capture do %>
+  <% if @account.suspended? %>
+    <span class="badge bg-danger-lt"><%= t("admin.accounts.states.suspended") %></span>
+  <% end %>
+  <% if @account.deletion_scheduled? %>
+    <span class="badge bg-warning-lt"><%= t("admin.accounts.states.deletion_scheduled") %></span>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: @account.display_name,
+            parent: { label: t("admin.accounts.title"), path: admin_accounts_path },
+            mark: avatar_tag(@account, size: "lg"),
+            metadata: "@#{@account.username} · #{@account.email_address}", badges: badges %>
 
 <div class="row row-deck row-cards mb-3">
   <div class="col-md-6 col-xl-3">

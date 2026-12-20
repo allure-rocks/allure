@@ -1,6 +1,5 @@
 es:
   dev_tools:
-    pretitle: Desarrollo
     menu: Actuar como…
     bar:
       copy: "Modo de desarrollo: estás actuando como @%{username}."

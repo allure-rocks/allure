@@ -1,9 +1,4 @@
-<% content_for :title, t("admin.system.title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-  <h1 class="page-title"><%= t("admin.system.title") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("admin.system.title"), context: t("admin.pretitle") %>
 
 <div class="row row-deck row-cards">
   <div class="col-lg-6">

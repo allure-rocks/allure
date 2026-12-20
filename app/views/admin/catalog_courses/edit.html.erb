@@ -1,9 +1,5 @@
-<% content_for :title, t("admin.catalogs.courses.edit_title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= @catalog.name %></div>
-  <h1 class="page-title"><%= @course.name %></h1>
-<% end %>
+<%= render "shared/page_header", title: @course.name,
+            parent: { label: @catalog.name, path: admin_catalog_path(@catalog) } %>
 
 <div class="row">
   <div class="col-lg-6">

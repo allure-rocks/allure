@@ -615,6 +615,7 @@ es:
           other: "Búsqueda de rutas recurrentes iniciada para %{count} actividades."
         route_suggestions_backfill_current: La búsqueda de rutas recurrentes está al día.
     federation:
+      title: Federación
       health:
         title: Estado de los envíos
         pending_follows: Solicitudes de seguimiento pendientes
@@ -5030,8 +5031,6 @@ es:
         route_suggestions: "Búsqueda de rutas recurrentes iniciada para %{count} actividad(es)."
         route_suggestions_current: No hay actividades que comparar.
     federation:
-      title: Federación
-      pretitle: Administración
       activity:
         inbox: Actividades recibidas
         notes: Publicaciones recibidas

@@ -1,6 +1,5 @@
 fr:
   dev_tools:
-    pretitle: Développement
     menu: Agir en tant que…
     bar:
       copy: "Mode développement : vous agissez en tant que @%{username}."

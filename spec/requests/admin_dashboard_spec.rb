@@ -37,7 +37,10 @@ RSpec.describe "Admin dashboard" do
     get admin_root_path
 
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include(I18n.t("admin.pretitle"))
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css(".allure-page-header__context").text).to eq(I18n.t("admin.pretitle"))
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("admin.dashboard.title"))
+    expect(header.at_css(".page-pretitle")).to be_nil
     expect(response.body).to include(I18n.t("admin.dashboard.title"))
     expect(response.body).to include(I18n.t("navigation.admin_dashboard"))
     expect(response.body).to include(I18n.t("admin.exit"))

@@ -71,6 +71,29 @@ RSpec.describe "Admin accounts" do
     end
   end
 
+  describe "account header" do
+    before { sign_in_as(operator) }
+
+    it "uses the parent, avatar mark and metadata, with state badges outside the h1 and no Back button" do
+      member.update!(suspended_at: Time.current)
+
+      get admin_account_path(member)
+
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(member.display_name)
+      expect(header.at_css("h1.page-title").text).not_to include(I18n.t("admin.accounts.states.suspended"))
+      expect(header.at_css(".allure-page-header__title > .avatar.avatar-lg")).to be_present
+      expect(header.at_css(".allure-page-header__metadata").text)
+        .to include("@#{member.username}", member.email_address)
+      expect(header.at_css(".allure-page-header__badges").text)
+        .to include(I18n.t("admin.accounts.states.suspended"))
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(admin_accounts_path)
+      expect(parent.at_css("span").text).to eq(I18n.t("admin.accounts.title"))
+      expect(header.at_css("a[href='#{admin_accounts_path}'].btn")).to be_nil
+    end
+  end
+
   describe "photo storage quota" do
     before { sign_in_as(operator) }
 
@@ -176,6 +199,10 @@ RSpec.describe "Admin accounts" do
 
       get admin_account_path(member)
       expect(response.body).to include(I18n.t("admin.accounts.states.deletion_scheduled"))
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).not_to include(I18n.t("admin.accounts.states.deletion_scheduled"))
+      expect(header.at_css(".allure-page-header__badges").text)
+        .to include(I18n.t("admin.accounts.states.deletion_scheduled"))
     end
 
     it "cancels it and audits" do

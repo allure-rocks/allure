@@ -156,9 +156,12 @@ RSpec.describe "Styleguide" do
         names.map { |name| [ name, I18n.t("styleguide.page_headers.cases.#{name}", locale:) ] }
       )
 
-      language = page.css(".page-body nav.nav-segmented").find { |nav| nav.at_css("a[hreflang]") }
+      language = page.at_css(".allure-page-header__actions--display nav.nav-segmented")
       expect(language).to be_present
+      expect(language["class"]).to include("allure-styleguide-language-nav")
       current = language.at_css("a.active[aria-current='true']")
+      expect(current["class"]).to include("nav-link")
+      expect(current["class"]).not_to include("btn-primary")
       expect(language["aria-label"]).to eq(I18n.t("language_switcher.label", locale:))
       expect(language.css("a[hreflang]").size).to eq(5)
       expect([ current&.[]("hreflang"), current&.[]("lang") ]).to eq([ locale.to_s, locale.to_s ])
