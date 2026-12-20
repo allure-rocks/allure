@@ -1,4 +1,6 @@
 de:
+  common:
+    more_actions: Weitere Aktionen
   funding:
     title: Diese Instanz unterstützen
     explanation: Dein Beitrag hilft, das Hosting dieser Instanz zu bezahlen. Er ist freiwillig und schaltet keine Funktionen frei. Du bezahlst auf der Website des Zahlungsanbieters. Du kannst das Abzeichen ausblenden und seine Farbe wählen.
@@ -5221,7 +5223,6 @@ de:
   equipments:
     index:
       title: Ausrüstung
-      pretitle: Persönliche Ausrüstung
       new_button: Ausrüstung hinzufügen
       inactive: Inaktiv
       workouts:
@@ -5231,10 +5232,8 @@ de:
       empty_subtitle: Füge deine Räder, Schuhe und andere Ausrüstung hinzu, um die Kilometer pro Teil zu verfolgen.
     new:
       title: Neue Ausrüstung
-      pretitle: Hinzufügen
     edit:
       title: Ausrüstung bearbeiten
-      pretitle: Einstellungen
     form:
       label: Bezeichnung
       description: Beschreibung
@@ -5751,7 +5750,6 @@ de:
       subtitle: Bei uns ist etwas kaputtgegangen. Der Fehler wurde protokolliert.
   styleguide:
     title: Komponentenleitfaden
-    pretitle: Entwicklungswerkzeug
     intro: Jede Variante jeder gemeinsamen Komponente, in allen vier Zuständen. Weder ein Ziel noch eine Produktseite.
     medals:
       first: 1. Platz
@@ -5762,6 +5760,7 @@ de:
       second_best: Zweitbeste Zeit
       third_best: Drittbeste Zeit
     sections:
+      page_headers: Seitenköpfe
       cards: Karten
       tiles: Messwert-Kacheln
       buttons: Schaltflächen
@@ -5781,6 +5780,23 @@ de:
       sports: Sportwand
       icons: Sportsymbole
       contrast: Kontrastverhältnisse
+    page_headers:
+      cases:
+        plain: Einfaches Ziel
+        parent: Link zur übergeordneten Seite
+        object: Typ, Summen und Löschen im Menü
+        person: Personen-Avatar
+        service: Dienst-Logo
+        workout: Langer Titel und Aktionen auf dem Smartphone
+        display: Ansichtsmodus
+      titles:
+        equipment: Straßenlaufschuhe
+        person: Alpiner Skifahrer
+        workout: Morgeneinheit an der Küste mit Kaffeepause am Leuchtturm und langem Rückweg
+      metadata:
+        equipment: 1.240 km · 38 Aktivitäten
+        workout: 20. Dez. 2026 · 42,2 km · 1.180 m
+      places: Valmorin · Rochelune
     contrast:
       avatars_intro: Hintergrundfarben der generierten Avatare. Weiß erreicht bei jedem Eintrag mindestens 4,5:1, in beiden Themes – der Kontrast ist eine Eigenschaft der Palette, belegt durch den Kontrast-Test.
       on_white: "Weiß: %{ratio}:1"
@@ -5822,7 +5838,6 @@ de:
       ghost: Tertiäre Aktion
       danger: Löschen
       icon_label: Bearbeiten
-      header_actions: Aktionen im Seitenkopf (btn-sm)
       form_actions: Formularaktionen (primär links ab md, darunter rechts)
       cancel: Abbrechen
     filters:

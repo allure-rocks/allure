@@ -1,0 +1,98 @@
+<%# Real shared/page_header API cases (DESIGN.md §7.4). Inline renders keep their
+    subordinate h3 titles out of the document title and the page's single h1. %>
+<% guide_path = styleguide_path(locale: I18n.locale, anchor: "sg-page-headers") %>
+<div class="card mb-3" id="sg-page-headers">
+  <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.page_headers") %></h2></div>
+  <div class="card-body d-flex flex-column gap-4">
+    <section data-styleguide-header-case="plain">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.plain") %></p>
+      <%= render "shared/page_header", inline: true, title: t("equipments.index.title"),
+            actions: link_to(t("equipments.index.new_button"), new_equipment_path, class: "btn btn-primary") %>
+    </section>
+
+    <section data-styleguide-header-case="parent">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.parent") %></p>
+      <%= render "shared/page_header", inline: true, title: t("equipments.new.title"),
+            parent: { label: t("equipments.index.title"), path: equipments_path } %>
+    </section>
+
+    <section data-styleguide-header-case="object">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.object") %></p>
+      <% object_menu = capture do %>
+        <%= link_to t("equipments.refresh.submit"), guide_path, class: "dropdown-item" %>
+        <div class="dropdown-divider"></div>
+        <%= button_to t("styleguide.modal.button"), styleguide_path(anchor: "sg-page-headers"), method: :get,
+              params: { locale: I18n.locale, view: ("table" if params[:view] == "table") }.compact,
+              class: "dropdown-item text-danger",
+              form: { data: { confirm_title: t("styleguide.modal.title"),
+                              confirm_body: t("styleguide.modal.body"),
+                              confirm_verb: t("styleguide.modal.verb") } } %>
+      <% end %>
+      <%= render "shared/page_header", inline: true, title: t("styleguide.page_headers.titles.equipment"),
+            context: t("equipment_types.shoes"), metadata: t("styleguide.page_headers.metadata.equipment"),
+            badges: tag.span(t("equipments.details.inactive"), class: "badge bg-secondary-lt"),
+            actions: link_to(t("equipments.actions.edit"), guide_path, class: "btn btn-outline-secondary"),
+            menu: object_menu %>
+    </section>
+
+    <section data-styleguide-header-case="person">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.person") %></p>
+      <% header_account = User.new(username: "alpine", display_name: t("styleguide.page_headers.titles.person"),
+                                   email_address: "alpine@example.test") %>
+      <%= render "shared/page_header", inline: true, title: header_account.display_name,
+            mark: avatar_tag(header_account, size: "lg"), metadata: "@alpine@example.test" %>
+    </section>
+
+    <section data-styleguide-header-case="service">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.service") %></p>
+      <% source = Allure::ImportSources::GARMIN_CONNECT %>
+      <%= render "shared/page_header", inline: true,
+            title: t("workouts.batch_import.sources.garmin_connect.label"), mark: import_source_icon_tag(source) %>
+    </section>
+
+    <section data-styleguide-header-case="workout">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.workout") %></p>
+      <% demo_sport = @sports.find { |sport| sport.slug == "running" } || @sports.first %>
+      <% workout_metadata = [ (sport_display_name(demo_sport) if demo_sport),
+                              t("styleguide.page_headers.metadata.workout") ].compact.join(" · ") %>
+      <% workout_badges = capture do %>
+        <%= publication_badge("public") %>
+        <%= personal_place_badge(1, tooltip: t("medals.records", records: t("records.types.fd"), count: 1),
+                                      text: t("workouts.show.records.badge_short"), extra_classes: "allure-record-badge") %>
+      <% end %>
+      <% demo_workout = Workout.new %>
+      <% reaction_summary = Reactions::Summaries::Summary.new(counts: { "like" => 2 }, mine: nil, reactors_by_kind: {}) %>
+      <% workout_actions = capture do %>
+        <%= link_to t("workouts.show.create_segment"), new_segment_path, class: "btn btn-primary" %>
+        <%= link_to t("workouts.show.edit"), guide_path,
+              class: "btn btn-outline-secondary d-none d-md-inline-flex" %>
+      <% end %>
+      <% workout_menu = capture do %>
+        <%= link_to t("workouts.show.edit"), guide_path, class: "dropdown-item d-md-none" %>
+        <%= link_to t("workouts.index.title"), workouts_path, class: "dropdown-item" %>
+      <% end %>
+      <%= render "shared/page_header", inline: true, title: t("styleguide.page_headers.titles.workout"),
+            mark: (sport_tile_tag(demo_sport, size: :md) if demo_sport),
+            metadata: workout_metadata, badges: workout_badges, places: t("styleguide.page_headers.places"),
+            social: render("comments/social_row", target: demo_workout, card: nil,
+                                                 reaction_summary: reaction_summary, reactable: false),
+            actions: workout_actions, menu: workout_menu %>
+    </section>
+
+    <section data-styleguide-header-case="display">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.display") %></p>
+      <% display_view = params[:view] == "table" ? "table" : "card" %>
+      <% workout_display = capture do %>
+        <nav class="nav nav-segmented nav-sm" aria-label="<%= t("workouts.index.view.label") %>">
+          <%= link_to t("workouts.index.view.card"), styleguide_path(locale: I18n.locale, view: "card", anchor: "sg-page-headers"),
+                class: class_names("nav-link", active: display_view == "card"),
+                aria: { current: (display_view == "card" ? "true" : nil) } %>
+          <%= link_to t("workouts.index.view.table"), styleguide_path(locale: I18n.locale, view: "table", anchor: "sg-page-headers"),
+                class: class_names("nav-link", active: display_view == "table"),
+                aria: { current: (display_view == "table" ? "true" : nil) } %>
+        </nav>
+      <% end %>
+      <%= render "shared/page_header", inline: true, title: t("workouts.index.title"), display: workout_display %>
+    </section>
+  </div>
+</div>

@@ -1,4 +1,6 @@
 fr:
+  common:
+    more_actions: Autres actions
   funding:
     title: Soutenir l'instance
     explanation: Votre soutien aide à payer l'hébergement de cette instance. Il est facultatif et ne débloque aucune fonctionnalité. Le paiement se fait sur le site du prestataire. Vous pouvez masquer le badge et choisir sa couleur.
@@ -5222,7 +5224,6 @@ fr:
   equipments:
     index:
       title: Équipements
-      pretitle: Matériel personnel
       new_button: Ajouter un équipement
       inactive: Inactif
       workouts:
@@ -5232,10 +5233,8 @@ fr:
       empty_subtitle: Ajoutez vos vélos, chaussures et autres équipements pour suivre le kilométrage par article.
     new:
       title: Nouvel équipement
-      pretitle: Ajouter
     edit:
       title: Modifier l'équipement
-      pretitle: Paramètres
     form:
       label: Nom
       description: Description
@@ -5752,7 +5751,6 @@ fr:
       subtitle: Une erreur est survenue de notre côté. Elle a été enregistrée.
   styleguide:
     title: Guide des composants
-    pretitle: Outil de développement
     intro: Toutes les variantes de chaque composant partagé, dans leurs quatre états. Ni une destination, ni une page produit.
     medals:
       first: 1re place
@@ -5763,6 +5761,7 @@ fr:
       second_best: 2e meilleur temps
       third_best: 3e meilleur temps
     sections:
+      page_headers: En-têtes de page
       cards: Cartes
       tiles: Tuiles de mesures
       buttons: Boutons
@@ -5782,6 +5781,23 @@ fr:
       sports: Mur des sports
       icons: Icônes de sport
       contrast: Ratios de contraste
+    page_headers:
+      cases:
+        plain: Destination simple
+        parent: Lien vers la page parente
+        object: Type, chiffres et suppression dans le menu
+        person: Avatar de personne
+        service: Logo du service
+        workout: Titre long et actions sur mobile
+        display: Mode d’affichage
+      titles:
+        equipment: Chaussures de route
+        person: Skieur alpin
+        workout: Séance du matin le long de la côte, avec une pause café au phare et un long chemin pour rentrer
+      metadata:
+        equipment: 1 240 km · 38 activités
+        workout: 20 déc. 2026 · 42,2 km · 1 180 m
+      places: Valmorin · Rochelune
     contrast:
       avatars_intro: Teintes de fond des avatars générés. Le blanc tient 4,5:1 ou mieux sur chaque entrée, dans les deux thèmes — le contraste est une propriété de la palette, prouvée par le test dédié.
       on_white: "blanc : %{ratio}:1"
@@ -5823,7 +5839,6 @@ fr:
       ghost: Action tertiaire
       danger: Supprimer
       icon_label: Modifier
-      header_actions: Actions d'en-tête (btn-sm)
       form_actions: Actions de formulaire (principale à gauche dès md, à droite en dessous)
       cancel: Annuler
     filters:

@@ -1,0 +1,111 @@
+<%# Shared product page header (DESIGN.md §7.4). The application/admin layout
+    owns .page-header and .container-xl; this partial owns only the inner markup.
+
+    A normal render owns both content_for(:title) and content_for(:page_header),
+    so a plain destination is one line and callers must not set either themselves:
+      render "shared/page_header", title: t("equipments.index.title")
+
+    Title and parent labels are plain text, never HTML. Optional locals:
+    - parent: { label:, path: } renders the all-width ‹ Parent link and appends
+      its label to the document title after the subject. context: renders
+      object-type text instead (pass only one of parent/context).
+    - mark: one captured, safe subject mark, sibling of the text-only heading.
+    - metadata:, badges:, places:, social: plain text or captured safe markup;
+      blank rows are omitted. Badges and social share a full-width details row.
+    - actions: captured controls in visual/markup order (primary, secondaries).
+    - menu: captured dropdown items; the translated ⋯ control is appended last.
+    - display: a captured page-wide setting, replacing both actions and menu.
+
+    Below md the action slot stacks at the right. Keep the main task visible and
+    move every additional secondary into menu explicitly: put
+    `d-none d-md-inline-flex` on its visible control and repeat it as a
+    `dropdown-item d-md-none` in menu. Captured markup is not relocated by CSS.
+    Ordinary link_to and button_to markup (including destructive last items and
+    their confirmation data) belongs to the caller.
+
+    Styleguide/worked examples use `inline: true`: the header renders in place,
+    writes neither content_for entry, and uses an h3. Real pages use an h1. %>
+<%
+  inline = local_assigns.fetch(:inline, false)
+  parent = local_assigns[:parent]
+  subject = String.new(local_assigns.fetch(:title).to_s)
+  parent_label = String.new(parent[:label].to_s) if parent.present?
+  heading_tag = inline ? "h3" : "h1"
+  actions = local_assigns[:actions]
+  menu = local_assigns[:menu]
+  display = local_assigns[:display]
+  badges = local_assigns[:badges]
+  places = local_assigns[:places]
+  social = local_assigns[:social]
+%>
+<% header = capture do %>
+  <div class="allure-page-header">
+    <% if parent.present? %>
+      <div class="allure-page-header__context">
+        <%= link_to parent[:path], class: "allure-page-header__parent" do %>
+          <i class="ti ti-chevron-left" aria-hidden="true"></i>
+          <span><%= parent_label %></span>
+        <% end %>
+      </div>
+    <% elsif local_assigns[:context].present? %>
+      <div class="allure-page-header__context"><%= local_assigns[:context] %></div>
+    <% end %>
+
+    <div class="allure-page-header__main">
+      <div class="allure-page-header__title">
+        <%= local_assigns[:mark] if local_assigns[:mark].present? %>
+        <%= content_tag(heading_tag, subject, class: "page-title") %>
+      </div>
+
+      <% if local_assigns[:metadata].present? %>
+        <div class="allure-page-header__metadata"><%= local_assigns[:metadata] %></div>
+      <% end %>
+      <% if places.present? %>
+        <div class="allure-page-header__places"><%= places %></div>
+      <% end %>
+    </div>
+
+    <% if display.present? || actions.present? || menu.present? %>
+      <div class="<%= class_names("allure-page-header__actions", "d-print-none", "allure-page-header__actions--display": display.present?) %>">
+        <% if display.present? %>
+          <%= display %>
+        <% else %>
+          <%= actions %>
+          <% if menu.present? %>
+            <% menu_label = t("common.more_actions") %>
+            <div class="dropdown allure-page-header__overflow"
+                 data-controller="page-header-menu"
+                 data-page-header-menu-label-value="<%= menu_label %>">
+              <button class="btn btn-outline-secondary btn-icon" type="button"
+                      data-bs-toggle="dropdown" aria-expanded="false"
+                      aria-label="<%= menu_label %>">
+                <i class="ti ti-dots" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end">
+                <%= menu %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if badges.present? || social.present? %>
+      <div class="allure-page-header__details">
+        <% if badges.present? %>
+          <div class="allure-page-header__badges"><%= badges %></div>
+        <% end %>
+        <% if social.present? %>
+          <div class="allure-page-header__social"><%= social %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<% if inline %>
+  <%= header %>
+<% else %>
+  <% content_for :title, [ subject, parent_label ].select(&:present?).join(" · ") %>
+  <% content_for :page_header, header %>
+<% end %>

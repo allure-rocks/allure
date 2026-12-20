@@ -1,24 +1,18 @@
-<% content_for :title, t("styleguide.title") %>
+<%= render "shared/page_header", title: t("styleguide.title") %>
 
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("styleguide.pretitle") %></div>
-      <h1 class="page-title"><%= t("styleguide.title") %></h1>
-    </div>
-    <div class="col-auto ms-auto d-print-none">
-      <div class="btn-list">
-        <% I18n.available_locales.each do |locale| %>
-          <%= link_to locale.to_s.upcase, styleguide_path(locale:), lang: locale, class: "btn btn-sm #{I18n.locale == locale ? 'btn-primary' : 'btn-outline-secondary'}" %>
-        <% end %>
-      </div>
-    </div>
-  </div>
-<% end %>
+<nav class="nav nav-segmented nav-sm flex-wrap mb-3 allure-styleguide-language-nav" aria-label="<%= t("language_switcher.label") %>">
+  <% I18n.available_locales.each do |locale| %>
+    <%= link_to t("settings.appearance.locales.#{locale}"), styleguide_path(locale:),
+          class: class_names("nav-link", active: I18n.locale == locale), lang: locale, hreflang: locale,
+          aria: { current: (I18n.locale == locale ? "true" : nil) } %>
+  <% end %>
+</nav>
 
 <div class="card mb-3">
   <div class="card-body text-secondary"><%= t("styleguide.intro") %></div>
 </div>
+
+<%= render "styleguide/page_headers" %>
 
 <div class="card mb-3" id="sg-cards">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.cards") %></h2></div>
@@ -137,11 +131,6 @@
             data: tooltip_data(t("styleguide.buttons.icon_label")) do %>
         <i class="ti ti-pencil"></i>
       <% end %>
-    </div>
-    <div class="text-secondary small mt-3 mb-1"><%= t("styleguide.buttons.header_actions") %></div>
-    <div class="btn-list">
-      <span class="btn btn-sm btn-outline-primary"><%= t("styleguide.buttons.secondary") %></span>
-      <span class="btn btn-sm btn-primary"><%= t("styleguide.buttons.primary") %></span>
     </div>
     <div class="text-secondary small mt-3 mb-1"><%= t("styleguide.buttons.form_actions") %></div>
     <div class="allure-actions">

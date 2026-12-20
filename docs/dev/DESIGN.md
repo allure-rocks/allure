@@ -566,8 +566,9 @@ Sport has **no per-sport colour**. Every tile carries the same brand-primary
 tint (surface and glyph), so it reads in both themes and never claims a
 per-sport hue. Colour is never the only encoding (§18.6), and neither is the
 icon: a sport mark without its name is not a valid component, except the dense
-`xs` tile and the workout-card tile, which carry the name in their accessible
-label and tooltip.
+`xs` tile, the workout-card tile and the page-header subject tile. The first
+two keep the name in adjacent text or an accessible label and tooltip (§6.5);
+the page header names the sport in its metadata (§7.4).
 
 ### 6.2 Icon families
 
@@ -702,13 +703,14 @@ token all come from Tabler (`--avatar-size`, `--avatar-icon-size`). The
 default circle (§9.5). `sport-tile` adds nothing but the brand tint.
 
 One component, four sizes, always beside the translated name except the `xs`
-tile in dense group headings and the workout-card tile:
+tile in dense group headings, the workout-card tile and the page-header subject
+tile, whose name is in the header metadata (§7.4):
 
 | Size | Tabler class | Tile | Glyph | Radius | Used in |
 |---|---|---|---|---|---|
-| `lg` | `avatar-lg` | 48px | 32px | 6px | full-width page headers (segment detail) |
-| `md` | `avatar-md` | 40px | 24px | 6px | workout detail header, workout cards, feed items, styleguide wall |
-| `sm` | `avatar-sm` | 32px | 24px | 6px | segment detail pretitles, filter chips |
+| `lg` | `avatar-lg` | 48px | 32px | 6px | large sport identities outside page headers |
+| `md` | `avatar-md` | 40px | 24px | 6px | workout/course page headers, including remote known sports; workout cards, feed items, styleguide wall |
+| `sm` | `avatar-sm` | 32px | 24px | 6px | filter chips and compact metadata |
 | `xs` | `avatar-xs` | 20px | 12px | 2px | table rows, records/stats/leaderboard group headings |
 
 The glyph box is Tabler's `--avatar-icon-size`, which the inline sport SVGs
@@ -732,7 +734,7 @@ Tabler `layout-horizontal` with `data-bs-layout="fluid"`:
 ┌────────────────────────────────────────────────────────────┐
 │ brand  MAIN / EXPLORE navigation        import bell theme me│
 ├────────────────────────────────────────────────────────────┤
-│ page header (pretitle / title / actions)                    │
+│ page header (optional context / title / actions)            │
 ├────────────────────────────────────────────────────────────┤
 │ .page-body > .container-xl, fluid width                     │
 │ flash                                                      │
@@ -781,16 +783,16 @@ Bottom-bar rules:
   one word per concept across the shipped corpus. Import is **not** a bar item:
   it is an infrequent file-based action, not a destination, and Segments fixes
   the shared-leaderboard discoverability gap. Import is a persistent topbar `+ Importer` action
-  (signed in only) plus the header primary on `/workouts` and `/me` plus the
-  empty-state CTAs — reachable in one tap from every main surface without the
-  bar. Below `lg` (the breakpoint where the primary navigation collapses)
-  the topbar action shrinks to an icon-only `+` tile (36×36, the `btn-icon`
-  size, with a 44×44 touch target) carrying `aria-label` and a `title`
-  tooltip, so it never crowds the brand, bell, theme toggle and account menu;
-  the `Importer` label returns on desktop. This is the one
-  icon-only button allowed outside table rows and card headers (§10.3). The
-  feed keeps only the Public switch in its header: its empty state carries the
-  import CTA instead;
+  (signed in only) plus the empty-state CTAs — reachable in one tap from every
+  main surface without the bar. It never appears in the `/me` or `/workouts`
+  page header (§7.4). Below `lg` (the breakpoint where the primary navigation
+  collapses) the topbar action shrinks to an icon-only `+` tile (36×36, the
+  `btn-icon` size, with a 44×44 touch target) carrying `aria-label` and a
+  `title` tooltip, so it never crowds the brand, bell, theme toggle and account menu;
+  the `Importer` label returns on desktop. This topbar exception sits alongside
+  the icon-only table-row, card-header and page-header overflow controls
+  (§10.3). The feed keeps only the Public switch in its header: its empty state
+  carries the import CTA instead;
 - labels are always shown, never icon-only;
 - it is hidden for signed-out visitors, who get a single "sign in" topbar
   action;
@@ -809,28 +811,109 @@ Bottom-bar rules:
 
 ### 7.4 Page header
 
-One pattern, everywhere:
+Product and admin page headers live inside the existing layout wrapper for
+`content_for :page_header`, below the topbar, never in the topbar itself. The
+layout alone owns `.page-header` and `.container-xl`; every page using that
+wrapper renders the one shared `shared/page_header` partial, which supplies
+only the inner structure and never nests another `.page-header`:
 
 ```
-pretitle   ← context: section name, sport badge, audience badge, breadcrumb
-title      ← the page's subject, h1, exactly one per page
-actions    ← right-aligned; at most one primary, the rest secondary/ghost
+<div class="page-header d-print-none">          ← application/admin layout
+  <div class="container-xl">
+    <div class="allure-page-header">            ← shared/page_header
+      <div class="allure-page-header__context">‹ Parent</div>  ← optional full-width first row: parent link OR object type
+      <div class="allure-page-header__main">
+        <div class="allure-page-header__title">
+          [optional subject mark, sibling of the h1]
+          <h1 class="page-title">Sortie du matin</h1>
+        </div>
+        <div class="allure-page-header__metadata">Course à pied · 3 mars</div> ← optional
+        <div class="allure-page-header__places">Valmorin · Rochelune</div> ← optional
+      </div>
+      <div class="allure-page-header__actions">[Modifier] [⋯]</div> ← optional sibling of __main
+      <div class="allure-page-header__details"> ← optional full-width sibling
+        <div class="allure-page-header__badges">[Public] [Record]</div> ← optional
+        <div class="allure-page-header__social">[💬 3] [👍 2]</div> ← optional
+      </div>
+    </div>
+  </div>
+</div>
 ```
 
-Rules:
+The styleguide's worked examples render this same partial inline, with `h3`
+headings under the section `h2` and no writes to either layout slot, so the
+page keeps one `h1`. Authentication, errors, whole standalone documents and
+their embedded references keep their separate layouts and title rules; they
+are not forced into this wrapper.
 
-- every page sets `content_for :title` and `content_for :page_header`;
-- exactly one `<h1>` per page, and it is the page-header title;
-- header actions use `btn-sm`;
-- on phones, actions collapse into a single overflow menu when there are more
-  than two, keeping the primary action visible outside the menu;
-- destructive actions never appear in the header's primary slot; they live in
-  the overflow menu or in a dedicated danger zone at the bottom of the page.
+- **Subject and title.** Exactly one real, text-only, left-aligned
+  `h1.page-title` names this page's specific subject; the title and parent label
+  are literal plain text, never HTML. Marks sit beside the heading, while actions
+  and badges stay outside it; none is nested inside the `h1`. Tabler's title is
+  20 px, or 18 px below `md` (768 px). Flexible columns have `min-width: 0`;
+  long labels wrap, including within an unbroken string when necessary. No
+  truncation, ellipsis, line clamp, `text-nowrap`, forced `<br>` or fixed title
+  height.
+- **Context above the title.** At most one context row appears as a full-width
+  first sibling above the main column, so the title and actions start together
+  on the following row with aligned tops: either an accessible `‹ Parent` link,
+  at every width, on dependent pages (photos, comments, rankings, efforts,
+  creation/edit, help, stats and settings subpages, for example), or the
+  relevant object type (such as Shoes on equipment), whose text may wrap. An
+  absent context renders no row or gap. The chevron is decorative and the
+  link's accessible name names its destination. Main destinations and lists
+  carry no arbitrary decorative category. There are no header Back/Cancel
+  buttons; form and dialog cancellation stays in its §10.3 action group.
+- **Administration exception.** Top-level admin panels may keep the
+  « Administration » pretitle required by [ADMIN.md](ADMIN.md) §3. Until the
+  separate admin migration aligns that contract, its current pretitle on every
+  admin page remains binding; retaining it on dependent admin pages is existing
+  debt (§25), not a pattern for new product headers.
+- **Leading mark.** One optional mark identifies only the subject and sits
+  beside, not inside, the `h1`: a `md` sport tile for a workout or course,
+  including a remote one whose known sport is named in the metadata; an `lg`
+  avatar for a person; or the service mark on a connected service's page. No
+  generic section/navigation icon (including on `/workouts`), no author's
+  avatar in place of a sport, no equipment-type icon and no empty placeholder.
+  An unknown or inapplicable subject has no mark.
+- **Below the title.** Short metadata or counts come first, then places; empty
+  rows render nothing. Badges and social content follow in the full-width
+  details row, badges first, and badges never sit in the `h1` or
+  `.page-pretitle`. From `lg` (992 px), reactions close the badges row flush
+  right; below `lg`, social controls take their own line, with the comment
+  control on the left and reactions on the right. Audience, permissions, native
+  exclusions and mandatory copy are unchanged.
+- **Actions.** Actions align with the title at the top right, in markup and
+  visual order: one optional primary first, outline-secondary secondaries next,
+  then the `⋯` overflow last. Normal controls are at least 40 px high and the
+  icon overflow is 40×40 px; coarse pointers get 44×44 px targets (§18.4). The
+  overflow has a translated accessible label and tooltip. Below `md`, at most
+  two controls remain visible, stacked at the right: the main task (a secondary
+  when there is no primary) and, when needed, the overflow; every other action
+  moves into that menu. The flexible main column and a wrapping, non-absolute
+  action group prevent overlap or title starvation: below `md` the preferred
+  main-column basis is 8rem, or 12rem when the title row has a mark so the mark
+  does not consume the title's width. If the row cannot fit, the whole action
+  group wraps below the main column and stays right-aligned.
+- **Destructive actions.** A destructive header action is only the separated,
+  red last item in `⋯`, behind the shared confirmation (§10.10). Cancelling the
+  confirmation returns focus to the visible `⋯` trigger, never to the hidden
+  menu item. It is never the primary or a visible secondary. This header
+  ordering is distinct from card and form action groups (§10.3).
 
-The workout detail header (§20.3) is the documented variation: the sport tile
-leads the `h1` instead of a pretitle, another account's workout carries its
-author line under the title, the sport and date follow under it, and the
-owner-only place line and the badge line close the block at the left margin.
+A page-wide display setting may replace the action group: Public on the feed,
+or cards/table on `/workouts`. Filters and search never sit in the header.
+Page-specific URL tabs follow the header, then a compact, bare toolbar with
+filters/sort/period, then chips in the body. The selected tab uses its active
+state and `aria-current`, not a primary button; controls scoped to a card keep
+their own semantics (§§10.3, 10.6, 10.15).
+
+An ordinary `shared/page_header` render sets `content_for :title` to the
+subject, then the parent when applicable (`Units · Settings`), and sets
+`content_for :page_header`. The layout's `page_title` helper alone appends
+` · Allure` for the HTML `<title>` (`Units · Settings · Allure`); the iOS
+companion uses the content value without that suffix (§7.7). Separate auth,
+error and standalone-document layouts keep their own rules.
 
 ### 7.5 Footer
 
@@ -872,8 +955,11 @@ topbar.
   first leaf as an overview, because its name never claims to be a
   destination. Every leaf is policy-gated; a leaf whose route does not exist
   yet is skipped.
-- The brand carries an « Administration » badge; each page uses the
-  « Administration » pretitle and one `<h1>` like every other page.
+- The brand carries an « Administration » badge. Top-level panels keep the
+  « Administration » pretitle as §7.4's exception; [ADMIN.md](ADMIN.md) §3
+  requires it on every admin page, so dependent-page use remains debt (§25)
+  until aligned.
+  Every panel has one subject-named `<h1>`.
 - A non-operator requesting any console route receives the standard 404, and a
   member's HTML never contains a console link.
 - Panels follow the existing vocabulary: metric tiles (§10.2) for the
@@ -894,8 +980,8 @@ and a client that does not advertise a bridge keeps the web counterpart.
 - `hotwire_native_app?` recognises the companion from the `Hotwire Native`
   marker in its user agent and adds `native-app` to `<body>`. It trims
   duplicated chrome only; it never changes what a page may show. The `/me`
-  header keeps its avatar there too: it leads the title like every page's
-  tile (§8.4). In the companion the topbar drops the brand
+  header keeps its `lg` person avatar there too (§8.4). In the companion the
+  topbar drops the brand
   and the theme toggle (Appearance settings keep the choice), keeping the
   menu toggle for destinations outside the bottom bar, then import, bell and
   account menu. The footer is not rendered, and the auth layout drops its
@@ -932,7 +1018,8 @@ and a client that does not advertise a bridge keeps the web counterpart.
 - The document title is the page name without the ` · Allure` suffix. The
   native bar names the current section instead (from the `tabs` payload) and
   falls back to that document title outside the five sections; the page keeps
-  its web heading, pretitle and header rendering, and the web page spacing.
+  its web heading, optional context and header rendering, and the web page
+  spacing.
 - The account menu carries `Serveur` / `Server`, linking to
   `/native/server`. The companion intercepts that same-origin path and opens
   its server chooser; Rails has no route for it and never renders the link
@@ -1016,14 +1103,14 @@ MAIN
   Activités / Workouts        /workouts              signed in
 EXPLORE
   Parcours / Courses         /segments              signed in
-  Équipement / Equipment     /equipment             signed in
+  Équipement / Equipment     /equipments            signed in
 ```
 
 Settings is not a topbar destination: `/settings` is reached from the account
 menu and renders the universal settings hub. Each sub-page keeps its own URL;
-from `md` up its shell repeats the collection as persistent sub-navigation,
-below `md` it links back to the hub (§8.5). Connected services are a sibling
-area (§8.6), reached from the same menu.
+from `md` up its shell repeats the collection as persistent sub-navigation;
+its header links back to the hub at every width (§8.5). Connected services are
+a sibling area (§8.6), reached from the same menu.
 
 `/` is a dispatcher: it sends members to `/me`. A visitor is sent through the
 sign-in gate and returns to `/` afterwards. `/feed` is the canonical feed
@@ -1253,17 +1340,17 @@ keeps its own URL, so deep links and browser history keep working.
 
 The sub-page shell is the Tabler settings pattern (`settings.html` /
 `settings-plan.html`): one card holds the grouped section navigation in a
-bordered `md-3` column beside the content in the `md-9` column. The page header
-is « Paramètres » / « Compte » on every sub-page, the content card-body opens on
-the active section as its own `h2`, and each page keeps its own cards — nested
-in the shell card, as on Tabler's settings-plan page — and its per-card saves,
+bordered `md-3` column beside the content in the `md-9` column. The shared page
+header names the actual sub-page as its `h1` (for example « Unités »), with an
+accessible « ‹ Paramètres » parent link above it at every width (§7.4),
+replacing the repeated content `h2` and phone-only return button. Each page
+keeps its own cards — nested in the shell card, as on Tabler's settings-plan
+page — and its per-card saves,
 whose footers follow the action-group rule of §10.3 (left from `md`, right under
 the thumb on phones). From `md` up, the active entry carries Tabler's active
-state and `aria-current="page"`. Below `md` the navigation column is hidden and
-the page opens with a 44 px « Retour aux paramètres » link to `/settings`, so a
-phone reaches the requested form within the first screen instead of scrolling
-past a full-height index on every sub-page. The groups are **Compte** (Profil,
-Apparence, Unités, Sports par défaut),
+state and `aria-current="page"`. Below `md` the navigation column is hidden;
+the header's parent link remains. The groups are **Compte** (Profil, Apparence,
+Unités, Sports par défaut),
 **Publication** (Profils de publication, Zones de confidentialité) and
 **Système** (Notifications, Données et recalculs, Altitudes when the instance
 configures a provider, Assistant when it configures a model, API et webhooks,
@@ -1327,17 +1414,17 @@ so the two read as the same kind of page.
 
 `/connections` is the hub: one full-width row per service the account may see,
 with the service's mark, its name, its state badge (§10.4) and, once linked,
-the external account and when it last synced. Each row opens
-`/connections/:provider`, the service's own page: the shell's navigation lists
-the services, and the content is four cards, each with its own save —
+the external account and when it last synced. Its header is plain (§7.4). Each
+row opens `/connections/:provider`, whose `h1` names the service beside its mark
+and whose accessible parent link sits above it at every width. The shell follows
+§8.5, without a repeated service `h2` or phone-only return button, and the
+content is four cards, each with its own save —
 **Connexion** (the state badge, the link form or the linked account's facts,
 the sync actions and the privacy copy of §19.23–§19.23d), **Récupérer des
 activités** ([REMOTE-IMPORTS.md](REMOTE-IMPORTS.md)), **Préférences**, and
 **Déconnecter** as the page's danger zone (§19.24). Only the service's own
 cards refresh, through the live-frame pattern, and only while it is linking or
 unlinking, so a form being filled in on another service is never replaced.
-Below `md` the navigation column is hidden and the page opens with
-« Retour aux services connectés ».
 
 A service the operator disabled and the account never linked has no page: an
 old bookmark or notification lands on the hub. The batch page's « Reconnecter »
@@ -1611,7 +1698,8 @@ other actions (« Gérer », retirements) stay outline or ghost, and one card's
 header button never changes height against its neighbours.
 
 Icon-only buttons require `aria-label` and a tooltip, and are only used in table
-rows and card headers, plus the topbar import action below `lg` (§7.3). Minimum target size 44×44 CSS px on touch (§18.4).
+rows, card headers and the page-header overflow, plus the topbar import action
+below `lg` (§7.3). Minimum target size 44×44 CSS px on touch (§18.4).
 
 **Flat.** Buttons stay flat: the four levels differ by fill, border and weight
 alone, over the one subtle drop shadow the theme draws under a button with a
@@ -1818,6 +1906,7 @@ Rules:
 - the confirm button repeats the **verb**, never "OK" or "Yes";
 - the cancel button is focused on open;
 - `Escape` and backdrop click cancel;
+- browser history navigation never restores the shared confirmation open;
 - for irreversible actions affecting shared data (deleting a publication), the
   §19 copy is mandatory and verbatim.
 - a **bulk** operation is the documented exception: its review page (§10.19,
@@ -2085,7 +2174,7 @@ records who else did the workout, and the participant's confirmation surface.
   header and nothing else: no map, no chart, no analysis, no original data. A
   one-line hint carries the §19.20 sentence. When the source is published to
   them, the standard publication presentation applies and the badge
-  « Avec @X » sits on the header metadata line.
+  « Avec @X » sits in the header's separate badge row.
 - **States.** No participation: the owner sees the header action and the
   sentence; the
   participant never sees the card. Pending: the row is muted with its state.
@@ -4716,8 +4805,7 @@ top-to-bottom; each block is a card unless noted.
 
 ```
 ┌ page header ────────────────────────────────────────────┐
-│ pretitle: —                    [ Public ◯ ⓘ ]           │
-│ h1: Publications                                         │
+│ h1: Publications                    [ Public ◯ ⓘ ]       │
 └──────────────────────────────────────────────────────────┘
    centered single column (≈ 720px)
 ──────────────────── h2: Aujourd'hui ──────────────────────
@@ -4988,11 +5076,13 @@ owner-only place line and the badge line (the audience pill, record,
 commute, records exclusion, device) start below at the left margin — not
 indented under the icon;
 an empty badge line is not rendered. The tile stays decorative: the translated
-sport name is printed under the title. The owner's actions share the title's
-row at every width: Publish (while unpublished), Edit from `md` and the `⋯`
-menu, a 40 px `btn-icon` matching the buttons beside it. Below `md` Publish and
-`⋯` stack in a narrow right-aligned column that spans the title and the next
-line, so the place or badge line rises beside `⋯`.
+sport name is printed under the title. From `md`, the owner's actions share the
+title's row: Publish (while unpublished), Edit and the `⋯` menu, a 40 px
+`btn-icon` matching the buttons beside it. Below `md`, the marked title keeps
+the 12rem preferred main-column basis (§7.4); Publish and `⋯` stack in a narrow
+right-aligned column, and the whole group wraps below the main column when the
+row cannot fit. Metadata and places stay in that main column, with the details
+row full width below.
 
 Non-owner: header, résumé (permitted metrics only), carte and profil if the
 profile permits, and nothing else. No trace of the withheld sections.
@@ -5002,18 +5092,19 @@ source is published to them: they get the metrics-only presentation of the
 credited set (§19.20) with the participants card and the confirm, decline, or
 withdraw action, and no map, chart, analysis, or original data. Once the
 source is published and viewable by them, the standard publication
-presentation applies and the « Avec @X » badge joins the header metadata line.
+presentation applies and the « Avec @X » badge joins the header's separate
+badge row.
 
 ### 20.4 `/workouts` — Workout list
 
 ```
-┌ page header ── [⌁] h1: Mes activités              [▦|☰] ┐
-│                    37 activités sur 178 (live)            │
-│ sport pills: (Course à pied 42) (Vélo 37) …  ← scrolls on │
-│                                                 phones    │
-│ [📅 Cette année ▾] [⇅ Date (plus récentes) ▾]  [⚙ Filtres 2]│
-│ chips: (Rochelune ×) (vélotaf ×)  Effacer les filtres          │
-└───────────────────────────────────────────────────────────┘
+┌ page header ─────────────────────────────────────────────┐
+│ h1: Mes activités                              [▦|☰]       │
+│ 37 activités sur 178 (live)                                │
+└────────────────────────────────────────────────────────────┘
+  sport pills: (Course à pied 42) (Vélo 37) …  ← scrolls on phones
+  [📅 Cette année ▾] [⇅ Date (plus récentes) ▾]  [⚙ Filtres 2]
+  chips: (Rochelune ×) (vélotaf ×)  Effacer les filtres
   drawer (closed until asked; right panel, bottom sheet on
   phones): dates (custom period) · publication · trajet ·
   lieu · recherche · [Réinitialiser] [Afficher les résultats]
@@ -5040,15 +5131,14 @@ containers, and below `md` it becomes the §12.3 list of stacked rows in a
 card — never the card grid, so the view switch keeps its meaning on a phone.
 Its sortable headers write the same `sort` value as the sort select (§10.5);
 rows a fetched page appends join the bulk selection's count and tri-state,
-and arrive selected under the « select all filtered » scope. The page header
-leads with the section tile (`ti-activity`, the navigation icon) beside the
-title, like the workout page's sport tile; the live result count sits under
-the title, and the only header control is the card/table switch as a
-`nav-segmented` icon pair (§10.15) — no import or new-workout action: the
-topbar import button is the standing entry. The toolbar and the drawer follow
-§10.6. The period presets are the hub's calendar windows, so « Voir tout » on
-`/me` opens the list on the same window and sport. An account with no
-workout gets the empty state alone, without the toolbar or the view switch.
+and arrive selected under the « select all filtered » scope. The live result
+count sits under the title, and the only header control is the card/table
+switch as a `nav-segmented` icon pair (§10.15) — no import or new-workout
+action: the topbar import button is the standing entry. The toolbar and the
+drawer follow §10.6 in the body. The period presets are the hub's calendar
+windows, so « Voir tout » on `/me` opens the list on the same window and sport.
+An account with no workout gets the empty state alone, without the toolbar or
+the view switch.
 
 The table view also carries the bulk workflow (§10.19). Its two follow-on
 screens are ordinary pages, never modals:
@@ -5161,8 +5251,10 @@ completion a toast fires (§10.8) and the summary offers "Voir les activités".
 Owner view:
 
 ```
-┌ page header ── (◍) Segment · h1: name · badge d'état ─────┐
-│                                             [Modifier] [⋯]│
+┌ page header ─────────────────────────────────────────────┐
+│ Segment                                                  │
+│ (◍ md) h1: name                             [Modifier] [⋯]│
+│ [badge d'état]                                           │
 ┌ map (rail collant, gauche) ─┐ ┌ tuiles : Distance · D+ ──┐
 │                             │ │ Mes efforts · Mon rang   │
 │                             │ │ (laurier top 3) ·        │
@@ -5264,15 +5356,14 @@ answering one question:
   (§20.6.1, [CATALOGS.md](CATALOGS.md) §9). In the lists that mix kinds (Mes
   parcours, Favoris), a route or a loop carries its kind as a state badge.
 
-The header carries the section title, the tab's pretitle and, on **Mes
-parcours alone**, the creation actions `[Nouveau parcours]` (`[Nouveau]` on
-phones) and `[Importer un itinéraire]` beside the title at every width, like
-the workout header (§20.3); the other tabs carry none, and no secondary link
-repeats the tabs. The tab control
-is a regular-size segmented control that spans the width in equal parts on
-phones. The creation action opens **Choisir une activité** (`/segments/new`),
-the first of two steps: a segmented control names what is created — **Segment**
-or **Itinéraire** (`?kind=route`), keeping a searched place — and the sentence
+The header carries the section title without a tab pretitle. On **Mes parcours
+alone**, the creation actions `[Nouveau parcours]` and `[Importer un itinéraire]`
+follow §7.4; the other tabs carry none, and no secondary link repeats the tabs.
+The tab control follows the header in the body and spans the width in equal
+parts on phones. The creation action opens **Choisir une activité**
+(`/segments/new`), the first of two steps: a segmented control names what is
+created — **Segment** or **Itinéraire** (`?kind=route`), keeping a searched
+place — and the sentence
 under it says what each is for, then the owner's most recent positioned
 recording leads as a shortcut card (its route image, facts, places and
 `[Utiliser cette activité →]`), then a place search (the workout list's
@@ -5471,7 +5562,10 @@ sport**, under the `Classements` container, with `[Voir le classement complet]`
 when a section overflows. The full board lives here.
 
 ```
-┌ page header ── h1: Classement · par @créateur · [Retour] ┐
+┌ page header ─────────────────────────────────────────────┐
+│ ‹ Nom du parcours                                        │
+│ h1: Classement                                           │
+│ par @créateur                                            │
 ┌ [Tout le monde | Mes abonnements] [Tous | Femmes | Hommes]  Rangs parmi… ┐
 ┌ §19.5 info panel — non-owners, non-dismissible ┐
 ┌ table ───────────────────────────────────────────────────┐
@@ -5496,7 +5590,7 @@ athlètes dont il peut lire la publication, parcours partagé, sauf ceux qui ont
 quitté ce classement. Les rangs se lisent donc « parmi les athlètes que vous
 pouvez voir », phrase écrite sous le sélecteur. Nul ne voit les efforts d'un
 autre athlète sur une page de segment en dehors du classement (§20.6).
-L'en-tête nomme le créateur du segment (avatar, nom affiché, `@username`).
+L'en-tête nomme le créateur du segment (nom affiché, `@username`).
 
 Un sélecteur `nav-segmented` (§10.15) au-dessus des tableaux — sur cette page
 comme dans le conteneur Classements de la page du segment — choisit
@@ -5582,11 +5676,41 @@ information; the empty state's trophy is neutral (`text-secondary`), never a
 place colour. A record whose workout was deleted keeps its value and date and
 drops the link.
 
-### 20.9 `/equipment`
+### 20.9 `/equipments`
 
-Index of cards: type icon, label, total distance, workout count, active state.
-Detail page: totals, attached workouts table, refresh action for drifted totals
-(a §11.3 partial state), edit, and a danger zone.
+All four equipment screens use `shared/page_header` (§7.4). The index has a
+plain header — no category pretitle, mark or equipment-type icon — with the add
+action as its one primary:
+
+```
+┌ shared/page_header ───────────────────────────────────────┐
+│ h1: Équipements                 [Ajouter un équipement]    │
+└────────────────────────────────────────────────────────────┘
+  cards: label · type name · total distance · workout count · active state
+```
+
+The detail's relevant object type is the single context row above the item
+label; it may wrap and has no type icon. Modifier is the outline-secondary main
+task and `⋯` follows. Short distance/count metadata sits below the title; an
+optional inactive badge occupies its own row:
+
+```
+┌ shared/page_header ───────────────────────────────────────┐
+│ Chaussures                                                │
+│ h1: Chaussures de route                 [Modifier] [⋯]     │
+│ 1 240 km · 38 activités                                   │
+│ ⋯: Recalculer les totaux · ─ · Supprimer (rouge, confirmé) │
+└────────────────────────────────────────────────────────────┘
+  totals · attached workouts table · drifted-totals partial state (§11.3)
+```
+
+Refresh totals and deletion are inside `⋯` at every width; delete is separated,
+red, last and uses the shared confirmation with focus return. Below `md`,
+Modifier and `⋯` are the two visible controls, stacked at the right.
+
+New and edit are dependent forms. New has « ‹ Équipements » above `h1: Nouvel
+équipement`, linking to the list; edit has « ‹ Chaussures de route » above its
+subject-specific `h1`, linking to the item.
 
 ### 20.10 `/me/stats`
 
@@ -5600,8 +5724,8 @@ Detail page: totals, attached workouts table, refresh action for drifted totals
 ### 20.11 `/settings` — Universal hub
 
 The grouped settings collection rendered on every breakpoint (§8.5): one card
-per group, one icon + label + chevron link per sub-page. From `md` up each
-sub-page repeats the collection in its shell; below `md` it links back here.
+per group, one icon + label + chevron link per sub-page. Sub-page headers and
+navigation follow §8.5.
 
 ### 20.12 `/settings/publishing-profiles/:id/edit`
 
@@ -5914,7 +6038,8 @@ otherwise offers « Continuer avec <provider> » for its linked providers.
 ### 20.16 `/remote_notes/:id` — Remote publication
 
 ```
-┌ page header ── (◍) author · h1: title · handle · date ───┐
+┌ page header ── (◍ md, known sport) h1: title ────────────┐
+│ author · handle · date · sport                           │
 ┌ metrics: distance · durée · D+ · … ──────────────────────┐
   social row (§10.17): [💬 N] (below lg)      réactions ▸
 ┌ weather · description (sanitized) ───────────────────────┐
@@ -5928,7 +6053,8 @@ otherwise offers « Continuer avec <provider> » for its linked providers.
 ### 20.17 `/remote_segments/:id` — Remote course
 
 ```
-┌ page header ── (◍) author · h1: name · handle · sport ───┐
+┌ page header ── (◍ md, known sport) h1: name ─────────────┐
+│ author · handle · sport                                  │
 ┌ metrics: distance · D+ · D− ─────────────────────────────┐
 ┌ description (sanitized) ─────────────────────────────────┐
 ┌ media frame: pending / unavailable / map / files ────────┐
@@ -6097,7 +6223,7 @@ an ordinary instance shows nothing of either surface.
 
 ```
 ┌ page header ─────────────────────────────────────────────┐
-│ pretitle « Relations » · title « Comptes »               │
+│ h1: Comptes                                              │
 
 ┌ search card ─────────────────────────────────────────────┐
 │ « Trouver un compte »                                    │
@@ -6152,7 +6278,7 @@ the account may see: the service's mark, its name, the state badge, and the
 external account with its last sync once linked.
 
 ```
-┌ Compte / Services connectés ─────────────────────────────────┐
+┌ page header: h1: Services connectés ─────────────────────────┐
 │ intro · §19.25 notice while a profile publishes automatically│
 ┌ Importation ─────────────────────────────────────────────────┐
 │ ◈ Garmin Connect                    Non connecté          › │
@@ -6165,15 +6291,15 @@ A service's page is the settings shell (§8.5) with the services as its
 navigation:
 
 ```
-┌ Compte / Services connectés ─────────────────────────────────┐
-│ [← Retour aux services connectés]            (below md)      │
+┌ page header ─────────────────────────────────────────────────┐
+│ ‹ Services connectés (all widths)                            │
+│ (service mark) h1: Zwift                                     │
 ┌──────────────────┬───────────────────────────────────────────┐
-│ Importation      │ Zwift                                     │
-│ Garmin Connect   │ ┌ Connexion ─────────────── [Connecté] ──┐ │
-│ EXR              │ │ description · facts · §19.23d copy     │ │
-│ Withings         │ │ [Synchroniser] [Récupérer l'équipement]│ │
-│ Zwift          ◀ │ ┌ Récupérer des activités ──────────────┐ │
-│                  │ │ Du · Au · sport de repli · [Importer]  │ │
+│ Importation      │ ┌ Connexion ─────────────── [Connecté] ──┐ │
+│ Garmin Connect   │ │ description · facts · §19.23d copy     │ │
+│ EXR              │ │ [Synchroniser] [Récupérer l'équipement]│ │
+│ Withings         │ ┌ Récupérer des activités ──────────────┐ │
+│ Zwift          ◀ │ │ Du · Au · sport de repli · [Importer]  │ │
 │                  │ ┌ Préférences ──────────────────────────┐ │
 │                  │ │ switches · [Enregistrer]               │ │
 │                  │ ┌ Déconnecter ──────────────────────────┐ │
@@ -6253,7 +6379,7 @@ action, forming a path a new account walks naturally.
 | First import completes | toast + the workout | Voir l'activité |
 | `/me` | "Une activité de plus et les statistiques deviennent intéressantes." | Importer |
 | `/segments` | "Créez un segment depuis une activité." | Choisir une activité |
-| `/equipment` | "Ajoutez vos chaussures ou votre vélo pour suivre leur usure." | Ajouter |
+| `/equipments` | "Ajoutez vos chaussures ou votre vélo pour suivre leur usure." | Ajouter |
 | `/me/records` | "Vos records apparaîtront ici après votre première activité." | Importer |
 | `/settings/privacy-zones` | §19.7 panel + "Créez une zone avant votre première publication." | Créer une zone |
 
@@ -6274,6 +6400,14 @@ A `/styleguide` route, available in **development and test only**, rendering
 every component in this document:
 
 - each component in all its variants;
+- the shared page header (§7.4) through real `shared/page_header` cases, not
+  static lookalikes: a plain destination, parent link and object-type context,
+  each permitted subject mark, a long wrapping title, metadata and badges with
+  their existing place/social placement, primary/secondary/overflow ordering,
+  the destructive last item and confirmation returning focus to the visible
+  `⋯`, the below-`md` two-control layout, and a display setting replacing
+  actions. Worked examples use `h3` under the section `h2`, write neither layout
+  slot, and never render a nested `.page-header` or second `h1`;
 - each of the four states (§11) for every stateful surface;
 - both themes, switchable in place;
 - all five locales (`fr`, `en`, `de`, `es`, `nl`), switchable in place;
@@ -6353,7 +6487,7 @@ of it forces a redesign.
 |---|---|
 | Follow / unfollow | The action slot on `/@username`'s header (§20.14), and on a remote profile using the same header component. |
 | Following stream | Folded into `/feed` (§8.3) behind the signed-in Public switch, with the same card anatomy; `/following` redirects. |
-| Remote profiles and publications | The avatar component (§9.5), the workout card and the workout detail visual language, unchanged — they already accept an identity rather than a `User`. |
+| Remote profiles and publications | The shared header's subject marks (§7.4), the avatar component for people (§9.5), and the workout card/detail language accepting an identity rather than a `User`. |
 | Remote courses | The same remote page, media frame and card language as remote publications (§20.16/§20.17), plus the §19.16 copy panel and the §19.17 tombstone. The course card is not added to the feed. |
 | Notifications | Shipped (`§10.16`): the topbar bell left of the account menu, its count badge, and `/notifications`; per-kind switches live at `/settings/notifications`. |
 | Federation diagnostics | The administration console (§7.6, [ADMIN.md](ADMIN.md)); the former settings sub-page redirects there for the configured instance operator. A `wanderer` sub-page remains open in the settings shell (§8.5). |
@@ -6409,7 +6543,7 @@ questions. Each is a deviation from a rule above.
 
 8. `sessions/new`, `passwords/new`, `passwords/edit` are raw generator markup:
    inline `style="color:red"`, `<br>` layout, hardcoded English, no
-   `content_for :title`, no page header. Violates §3.5, §7.4, §14.
+   `content_for :title`, no page header. Violates §3.5 and §14, not §7.4.
 9. `passwords_mailer/reset.html.erb`, `reset.text.erb` and both mailer layouts
    are unstyled and hardcoded English.
 10. `SessionsController` and `PasswordsController` emit hardcoded English flash
@@ -6475,6 +6609,32 @@ questions. Each is a deviation from a rule above.
     new view never adds an inline `<script>` or event-handler attribute; a
     page that cannot avoid one (the self-submitting provider pages) uses
     `javascript_tag nonce: true`.
+
+**Page headers**
+
+24. Remaining differences from §7.4 after this slice, by family:
+   - **Shared structure and typography:** other product and admin headers remain
+     local markup; `/me` truncates its title, several headers use `btn-sm` or
+     outline-primary secondaries, and funding nests `.page-header` inside the
+     layout wrapper. Feed, hub and profile headers also remain local.
+   - **Settings and connections:** the section shell keeps a generic hub `h1`,
+     repeats the actual sub-page as an `h2`, and provides a phone-only return
+     button instead of the sub-page `h1` and all-width parent link (§8.5, §8.6).
+   - **Workouts and courses:** `/workouts` keeps its generic navigation tile;
+     workout/manual/credit badge rows use `.page-pretitle`; the course list
+     keeps tab pretitles and secondary-before-primary creation actions; the
+     leaderboard keeps a header Back button. Local action sizes and phone
+     arrangements also differ from §7.4.
+   - **People, remote and dependent pages:** `/people` keeps its « Relations »
+     pretitle; remote publications and courses lead with the author's avatar
+     and a generic pretitle instead of the known-sport subject mark. Other
+     dependent pages retain local context markup rather than the shared
+     parent-link structure.
+   - **Administration:** admin headers remain local markup. [ADMIN.md](ADMIN.md)
+     §3 currently requires the « Administration » pretitle on every admin page;
+     it is the approved exception on top-level panels and existing debt on
+     dependent panels until that operator contract and the admin headers are
+     aligned together (§7.6).
 
 ---
 
