@@ -1,4 +1,6 @@
 nl:
+  common:
+    more_actions: Meer acties
   funding:
     title: Deze instantie steunen
     explanation: Je bijdrage helpt de hosting van deze instantie te betalen. Ze is vrijwillig en ontgrendelt geen functies. Je betaalt op de website van de betaalprovider. Je kunt de badge verbergen en de kleur kiezen.
@@ -5221,7 +5223,6 @@ nl:
   equipments:
     index:
       title: Uitrusting
-      pretitle: Persoonlijke uitrusting
       new_button: Uitrusting toevoegen
       inactive: Inactief
       workouts:
@@ -5231,10 +5232,8 @@ nl:
       empty_subtitle: Voeg je fietsen, schoenen en andere uitrusting toe om per item de kilometers bij te houden.
     new:
       title: Nieuwe uitrusting
-      pretitle: Toevoegen
     edit:
       title: Uitrusting bewerken
-      pretitle: Instellingen
     form:
       label: Naam
       description: Beschrijving
@@ -5751,7 +5750,6 @@ nl:
       subtitle: Er ging bij ons iets mis. Dat is vastgelegd.
   styleguide:
     title: Componentengids
-    pretitle: Ontwikkeltool
     intro: Elke variant van elk gedeeld component, in alle vier de toestanden. Geen bestemming en geen productpagina.
     medals:
       first: 1e plaats
@@ -5762,6 +5760,7 @@ nl:
       second_best: Op één na beste tijd
       third_best: Op twee na beste tijd
     sections:
+      page_headers: Paginakoppen
       cards: Kaarten
       tiles: Meetwaardetegels
       buttons: Knoppen
@@ -5781,6 +5780,23 @@ nl:
       sports: Sportwand
       icons: Sportpictogrammen
       contrast: Contrastverhoudingen
+    page_headers:
+      cases:
+        plain: Eenvoudige bestemming
+        parent: Link naar de bovenliggende pagina
+        object: Type, totalen en verwijderen in het menu
+        person: Persoonsavatar
+        service: Servicelogo
+        workout: Lange titel en acties op mobiel
+        display: Weergavemodus
+      titles:
+        equipment: Hardloopschoenen voor de weg
+        person: Alpineskiër
+        workout: Ochtendsessie langs de kust, met een koffiestop bij de vuurtoren en een lange weg terug
+      metadata:
+        equipment: 1.240 km · 38 activiteiten
+        workout: 20 dec 2026 · 42,2 km · 1.180 m
+      places: Valmorin · Rochelune
     contrast:
       avatars_intro: Achtergrondkleuren van gegenereerde avatars. Wit haalt bij elke kleur minstens 4,5:1, in beide thema's – contrast is een eigenschap van het palet, aangetoond door de contrasttest.
       on_white: "wit: %{ratio}:1"
@@ -5822,7 +5838,6 @@ nl:
       ghost: Tertiaire actie
       danger: Verwijderen
       icon_label: Bewerken
-      header_actions: Acties in de kop (btn-sm)
       form_actions: Formulieracties (primair links vanaf md, rechts daaronder)
       cancel: Annuleren
     filters:

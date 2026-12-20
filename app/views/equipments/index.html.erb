@@ -1,16 +1,5 @@
-<% content_for :title, t("equipments.index.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("equipments.index.pretitle") %></div>
-      <h1 class="page-title"><%= t("equipments.index.title") %></h1>
-    </div>
-    <div class="col-auto ms-auto">
-      <%= link_to t("equipments.index.new_button"), new_equipment_path, class: "btn btn-primary" %>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("equipments.index.title"),
+            actions: link_to(t("equipments.index.new_button"), new_equipment_path, class: "btn btn-primary") %>
 
 <% if @equipments.any? %>
   <div class="row row-deck row-cards">

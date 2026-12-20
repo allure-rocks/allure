@@ -1,4 +1,6 @@
 en:
+  common:
+    more_actions: More actions
   funding:
     title: Support this instance
     explanation: Your contribution helps pay for hosting this instance. It is optional and unlocks no features. Payment takes place on the provider's website. You can hide the badge and choose its colour.
@@ -5185,7 +5187,6 @@ en:
   equipments:
     index:
       title: Equipment
-      pretitle: Personal gear
       new_button: Add equipment
       inactive: Inactive
       workouts:
@@ -5195,10 +5196,8 @@ en:
       empty_subtitle: Add your bikes, shoes, and other gear to track mileage per item.
     new:
       title: New equipment
-      pretitle: Add
     edit:
       title: Edit equipment
-      pretitle: Settings
     form:
       label: Label
       description: Description
@@ -5715,7 +5714,6 @@ en:
       subtitle: Something broke on our side. It has been logged.
   styleguide:
     title: Component guide
-    pretitle: Development tool
     intro: Every variant of every shared component, in all four states. Neither a destination nor a product page.
     medals:
       first: 1st place
@@ -5726,6 +5724,7 @@ en:
       second_best: 2nd best time
       third_best: 3rd best time
     sections:
+      page_headers: Page headers
       cards: Cards
       tiles: Metric tiles
       buttons: Buttons
@@ -5745,6 +5744,23 @@ en:
       sports: Sport wall
       icons: Sport icons
       contrast: Contrast ratios
+    page_headers:
+      cases:
+        plain: Plain destination
+        parent: Link to the parent page
+        object: Type, totals and delete action in the menu
+        person: Person avatar
+        service: Service logo
+        workout: Long title and mobile actions
+        display: Display mode
+      titles:
+        equipment: Road running shoes
+        person: Alpine Skier
+        workout: Morning workout along the coast with a coffee stop at the lighthouse and a long way back
+      metadata:
+        equipment: 1,240 km · 38 workouts
+        workout: 20 Dec 2026 · 42.2 km · 1,180 m
+      places: Valmorin · Rochelune
     contrast:
       avatars_intro: Generated-avatar background colours. White holds 4.5:1 or better on every entry, in both themes — contrast is a property of the palette, proven by the contrast spec.
       on_white: "white: %{ratio}:1"
@@ -5786,7 +5802,6 @@ en:
       ghost: Tertiary action
       danger: Delete
       icon_label: Edit
-      header_actions: Header actions (btn-sm)
       form_actions: Form actions (primary left from md, right below)
       cancel: Cancel
     filters:

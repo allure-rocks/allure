@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { confirmFocusTarget, restoreConfirmFocus } from "../lib/confirm_focus.js";
 
 // Destructive confirmation (DESIGN.md §10.10).
 //
@@ -14,16 +15,20 @@ export default class extends Controller {
   connect() {
     this.allowOnce = null;
     this.trigger = null;
+    this.cacheMeta = null;
+    this.previousCacheMeta = null;
     this.modal = new window.bootstrap.Modal(this.element);
     this.onShown = () => this.cancelTarget.focus();
     this.onHidden = () => {
+      this.#restoreCachePolicy();
       const form = this.confirmedForm;
+      const trigger = confirmFocusTarget(this.trigger, this.pendingForm ?? form);
       this.confirmedForm = null;
       this.pendingForm = null;
-      if (!form?.isConnected) {
-        this.trigger?.focus?.();
-        return;
-      }
+      this.trigger = null;
+      const restoreFocus = !form?.isConnected;
+      restoreConfirmFocus(trigger, { focus: restoreFocus });
+      if (restoreFocus) return;
       // Let Bootstrap finish its transition before Turbo can replace the page
       // and dispose the modal. Submitting during hide() races _resetAdjustments.
       this.allowOnce = form;
@@ -34,6 +39,7 @@ export default class extends Controller {
   }
 
   disconnect() {
+    this.#restoreCachePolicy();
     this.element.removeEventListener("shown.bs.modal", this.onShown);
     this.element.removeEventListener("hidden.bs.modal", this.onHidden);
     this.modal?.dispose();
@@ -54,8 +60,9 @@ export default class extends Controller {
       return;
     }
     event.preventDefault();
-    this.trigger = event.target instanceof HTMLElement ? event.target : null;
+    this.trigger = event.target instanceof Element ? event.target : null;
     this.pendingForm = form;
+    this.#exemptPageFromCache();
     this.titleTarget.textContent = scope.dataset.confirmTitle ?? "";
     this.bodyTarget.textContent = scope.dataset.confirmBody ?? "";
     this.submitTarget.textContent = scope.dataset.confirmVerb ?? "";
@@ -67,5 +74,35 @@ export default class extends Controller {
     this.confirmedForm = this.pendingForm;
     this.pendingForm = null;
     this.modal.hide();
+  }
+
+  // Turbo checks cacheability before turbo:before-cache. Replace any existing
+  // policy with our own marker until hidden; its private attribute keeps it
+  // distinct from the next document's meta when Turbo merges the head.
+  #exemptPageFromCache() {
+    if (this.cacheMeta) return;
+    const doc = this.element.ownerDocument;
+    const previous = doc.head.querySelector('meta[name="turbo-cache-control"]');
+    const meta = doc.createElement("meta");
+    meta.setAttribute("name", "turbo-cache-control");
+    meta.setAttribute("content", "no-cache");
+    meta.setAttribute("data-confirm-cache-control", "");
+    if (previous) previous.replaceWith(meta);
+    else doc.head.appendChild(meta);
+    this.previousCacheMeta = previous;
+    this.cacheMeta = meta;
+  }
+
+  #restoreCachePolicy() {
+    const meta = this.cacheMeta;
+    const previous = this.previousCacheMeta;
+    this.cacheMeta = null;
+    this.previousCacheMeta = null;
+
+    // Turbo has already removed our marker during a page render. In particular,
+    // disconnect must not put the old policy back into the next document.
+    if (!meta?.isConnected) return;
+    if (previous) meta.replaceWith(previous);
+    else meta.remove();
   }
 }

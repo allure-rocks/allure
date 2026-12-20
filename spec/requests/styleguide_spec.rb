@@ -3,13 +3,17 @@
 require "rails_helper"
 
 RSpec.describe "Styleguide" do
+  def styleguide_header_case(page, name)
+    page.at_css(%(#sg-page-headers [data-styleguide-header-case="#{name}"]))
+  end
+
   it "renders every component section with both themes and locales" do
     create(:sport, slug: "guide_sport", label: "Guide Sport", colour_group: "run")
 
     get styleguide_path
 
     expect(response).to have_http_status(:ok)
-    %w[cards tiles buttons badges avatars tables filters alerts toasts modal states remote sports icons contrast].each do |section|
+    %w[page-headers cards tiles buttons badges avatars tables filters alerts toasts modal states remote sports icons contrast].each do |section|
       expect(response.body).to include(%(id="sg-#{section}"))
     end
     expect(response.body.scan(/<h1[\s>]/).size).to eq(1)
@@ -119,5 +123,103 @@ RSpec.describe "Styleguide" do
     get styleguide_path
 
     expect(response).to have_http_status(:not_found)
+  end
+
+  it "renders the workout header example without a sport catalog" do
+    allow(Sport).to receive(:catalog_order).and_return(Sport.none)
+
+    get styleguide_path(locale: "en")
+
+    expect(response).to have_http_status(:ok)
+    workout = styleguide_header_case(response.parsed_body, "workout")
+    expect(workout.at_css("h3.page-title")).to be_present
+    expect(workout.at_css(".sport-tile")).to be_nil
+    expect(workout.at_css(".allure-page-header__metadata")&.text).to eq(I18n.t("styleguide.page_headers.metadata.workout", locale: "en"))
+  end
+
+  I18n.available_locales.each do |locale|
+    it "renders translated header examples and the current language in #{locale}" do
+      catalog_sport("running")
+
+      get styleguide_path(locale:)
+
+      expect(response).to have_http_status(:ok)
+      page = response.parsed_body
+      title = I18n.t("styleguide.title", locale:)
+      expect(page.css("h1").size).to eq(1)
+      expect(page.at_css("h1").text).to eq(title)
+      expect(page.at_css("title").text).to eq("#{title} · #{I18n.t("app.name", locale:)}")
+
+      names = %w[plain parent object person service workout display]
+      cases = page.css("#sg-page-headers [data-styleguide-header-case]")
+      expect(cases.map { |example| [ example["data-styleguide-header-case"], example.at_css("p").text ] }).to eq(
+        names.map { |name| [ name, I18n.t("styleguide.page_headers.cases.#{name}", locale:) ] }
+      )
+
+      language = page.css(".page-body nav.nav-segmented").find { |nav| nav.at_css("a[hreflang]") }
+      expect(language).to be_present
+      current = language.at_css("a.active[aria-current='true']")
+      expect(language["aria-label"]).to eq(I18n.t("language_switcher.label", locale:))
+      expect(language.css("a[hreflang]").size).to eq(5)
+      expect([ current&.[]("hreflang"), current&.[]("lang") ]).to eq([ locale.to_s, locale.to_s ])
+
+      workout = styleguide_header_case(page, "workout")
+      primary = workout.at_css(".btn-primary")
+      expect([ primary.text, primary["href"] ]).to eq(
+        [ I18n.t("workouts.show.create_segment", locale:), new_segment_path ]
+      )
+      expect(workout.at_css("button[data-bs-toggle='dropdown']")["aria-label"])
+        .to eq(I18n.t("common.more_actions", locale:))
+    end
+  end
+
+  it "preserves the locale and display in the inert confirmation GET" do
+    catalog_sport("running")
+
+    get styleguide_path(locale: "de", view: "table")
+
+    confirmation = styleguide_header_case(response.parsed_body, "object").at_css("form[data-confirm-title]")
+    expect(confirmation["method"]).to eq("get")
+    expect(confirmation["action"]).to eq(styleguide_path(anchor: "sg-page-headers"))
+    expect(confirmation.css("input[type='hidden']").to_h { |field| [ field["name"], field["value"] ] }).to eq(
+      "locale" => "de", "view" => "table"
+    )
+    expect(confirmation.at_css("button.text-danger")).to be_present
+
+    get styleguide_path(locale: "de", view: "card")
+
+    confirmation = styleguide_header_case(response.parsed_body, "object").at_css("form[data-confirm-title]")
+    expect(confirmation.css("input[type='hidden']").to_h { |field| [ field["name"], field["value"] ] }).to eq(
+      "locale" => "de"
+    )
+  end
+
+  it "keeps marks, responsive actions and display state coherent" do
+    catalog_sport("running")
+
+    get styleguide_path(locale: "en", view: "table")
+
+    expect(response).to have_http_status(:ok)
+    page = response.parsed_body
+    person = styleguide_header_case(page, "person")
+    service = styleguide_header_case(page, "service")
+    workout = styleguide_header_case(page, "workout")
+    display = styleguide_header_case(page, "display")
+
+    expect(person.at_css(".avatar-lg")).to be_present
+    expect(service.at_css(".import-source-icon svg")).to be_present
+    expect(workout.at_css(".sport-tile.avatar-md")).to be_present
+
+    primary = workout.at_css(".allure-page-header__actions > .btn-primary")
+    secondary = workout.at_css(".allure-page-header__actions > .btn-outline-secondary")
+    overflow = workout.at_css(".allure-page-header__actions > .allure-page-header__overflow")
+    expect(workout.at_css(".allure-page-header__actions").element_children.to_a).to eq([ primary, secondary, overflow ])
+    expect(secondary["class"]).to include("d-none", "d-md-inline-flex")
+    expect(workout.at_css(".dropdown-item.d-md-none").text).to eq(secondary.text)
+    expect(secondary["href"]).to eq(styleguide_path(locale: "en", anchor: "sg-page-headers"))
+
+    selected = display.at_css("a.active[aria-current='true']")
+    expect(selected.text).to eq(I18n.t("workouts.index.view.table", locale: "en"))
+    expect(selected["href"]).to eq(styleguide_path(locale: "en", view: "table", anchor: "sg-page-headers"))
   end
 end

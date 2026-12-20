@@ -1,20 +1,24 @@
-<% content_for :title, @equipment.label %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= equipment_type_name(@equipment.equipment_type) %></div>
-      <h1 class="page-title"><%= @equipment.label %></h1>
-    </div>
-    <div class="col-auto ms-auto d-print-none">
-      <div class="btn-list">
-        <%= button_to t("equipments.refresh.submit"), refresh_equipment_path(@equipment), method: :post, class: "btn btn-outline-primary" %>
-        <%= link_to t("equipments.actions.edit"), edit_equipment_path(@equipment), class: "btn btn-outline-primary" %>
-        <%= button_to t("equipments.actions.delete"), equipment_path(@equipment), method: :delete, form: { data: { confirm_title: t("equipments.actions.confirm.title"), confirm_body: t("equipments.actions.confirm.body"), confirm_verb: t("equipments.actions.confirm.verb") } }, class: "btn btn-outline-danger" %>
-      </div>
-    </div>
-  </div>
+<% metadata = capture do %>
+  <%= format_distance(@equipment.total_distance) %> · <%= t("equipments.index.workouts", count: @equipment.total_workouts) %>
 <% end %>
+<% badges = capture do %>
+  <% unless @equipment.is_active? %>
+    <span class="badge bg-secondary-lt"><%= t("equipments.index.inactive") %></span>
+  <% end %>
+<% end %>
+<% menu = capture do %>
+  <%= button_to t("equipments.refresh.submit"), refresh_equipment_path(@equipment), method: :post, class: "dropdown-item" %>
+  <div class="dropdown-divider"></div>
+  <%= button_to t("equipments.actions.delete"), equipment_path(@equipment), method: :delete,
+                form: { data: { confirm_title: t("equipments.actions.confirm.title"), confirm_body: t("equipments.actions.confirm.body"), confirm_verb: t("equipments.actions.confirm.verb") } },
+                class: "dropdown-item text-danger" %>
+<% end %>
+<%= render "shared/page_header", title: @equipment.label,
+            context: equipment_type_name(@equipment.equipment_type),
+            metadata: metadata,
+            badges: badges,
+            actions: link_to(t("equipments.actions.edit"), edit_equipment_path(@equipment), class: "btn btn-outline-secondary"),
+            menu: menu %>
 
 <% if @equipment.description.present? %>
   <div class="card mb-3">

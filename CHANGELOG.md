@@ -67,6 +67,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- The four equipment screens have clearer headers: **Edit** stays beside
+  the item title, while refresh totals and confirmed deletion move into **⋯**;
+  creation and editing pages link back to the list or item.
 - A segment's first effort no longer reads as a personal record: the « RP »
   pill, the segment page's trophy and the API's `personal_place` need a second
   eligible effort on the same segment and sport

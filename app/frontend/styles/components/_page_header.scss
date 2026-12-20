@@ -1,0 +1,232 @@
+// Shared page header (DESIGN.md §7.4). The layout owns .page-header; this
+// component only arranges its inner main, action and full-width details rows.
+.allure-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem 1rem;
+  min-width: 0;
+
+  &__main {
+    flex: 1 1 20rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  &__context {
+    flex: 0 0 100%;
+    // Keep the existing 4px context/title separation within the 12px flex row
+    // gap; wrapped main, action and details rows retain their full gap.
+    margin-bottom: -0.5rem;
+    color: var(--secondary);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  &__parent {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 100%;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--body-color);
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--allure-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-width: 0;
+
+    // Baseline alignment centers a small service mark on the title's first
+    // line. Fixed-size avatars and sport tiles stay at the top and never shrink.
+    > :not(.page-title) {
+      flex: 0 0 auto;
+    }
+
+    > .avatar {
+      align-self: flex-start;
+    }
+
+    .page-title {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__metadata,
+  &__places {
+    margin-top: 0.5rem;
+    color: var(--secondary);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  // A full-width row below the title/actions. From lg, badges lead and social
+  // closes the same line at the component's right edge. Below lg, social gets
+  // its own full-width line, including when the actions wrapped above it.
+  &__details {
+    display: flex;
+    flex: 0 0 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    min-width: 0;
+  }
+
+  &__badges {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    min-width: 0;
+  }
+
+  &__social {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-inline-start: auto;
+
+    .allure-social-row {
+      margin-bottom: 0;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    max-width: 100%;
+    margin-inline-start: auto;
+
+    > form {
+      display: inline-flex;
+      margin: 0;
+    }
+
+    .btn {
+      min-height: 2.5rem;
+    }
+
+    .btn-icon {
+      width: 2.5rem;
+      min-width: 2.5rem;
+      height: 2.5rem;
+      padding-inline: 0;
+    }
+  }
+
+  &__actions--display .nav-segmented {
+    // Tabler subtracts the segmented control's padding from this height for
+    // each link; include it here so the links themselves are 40 px high.
+    --nav-height: calc(2.5rem + 2 * var(--nav-padding));
+  }
+
+  &__overflow {
+    flex: 0 0 auto;
+
+    .dropdown-menu > form {
+      margin: 0;
+    }
+  }
+}
+
+@media (max-width: 991.98px) {
+  .allure-page-header {
+    &__details {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+
+    &__badges,
+    &__social {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    &__social {
+      margin-inline-start: 0;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .allure-page-header {
+    gap: 0.75rem;
+
+    // A small basis keeps ordinary titles beside their controls at phone
+    // widths. A marked title also needs room for its mark; the whole action
+    // group can wrap below rather than starve the text.
+    &__main {
+      flex-basis: 8rem;
+    }
+
+    &__main:has(> .allure-page-header__title > :not(.page-title)) {
+      flex-basis: 12rem;
+    }
+
+    &__title .page-title {
+      font-size: 1.125rem;
+    }
+
+    &__actions:not(&__actions--display) {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .allure-page-header__actions--display .nav-segmented,
+  .allure-styleguide-language-nav {
+    --nav-height: calc(2.75rem + 2 * var(--nav-padding));
+  }
+
+  .allure-page-header {
+    &__parent {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    &__actions {
+      .btn {
+        min-height: 2.75rem;
+      }
+
+      .btn-icon {
+        width: 2.75rem;
+        min-width: 2.75rem;
+        height: 2.75rem;
+      }
+    }
+
+    &__overflow .dropdown-item {
+      display: flex;
+      align-items: center;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+}
