@@ -72,6 +72,7 @@ jobs:
         run: |
           npm run test:route-renderer
           npm run test:map-accessibility
+          npm run test:confirm-focus
           npm run test:igpsport
           npm run test:shared-files
           npm run test:import-source
