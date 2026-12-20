@@ -97,9 +97,7 @@ fr:
       other: "%{count} photos"
     privacy: "Ces photos restent privées. Les originaux sont conservés pour vous, avec leurs métadonnées, dont leur éventuelle position GPS."
     page:
-      title: "Photos · %{title}"
       heading: Photos
-      back: "Retour à « %{title} »"
     manage: Gérer
     sort: Trier par heure de prise de vue
     sort_hint: "Ordre choisi à la main : les nouvelles photos se placent à la fin."
@@ -1397,7 +1395,6 @@ fr:
         icon: heartbeat
   developers:
     api:
-      pretitle: Développeurs
       title: API
       tokens_link: Mes jetons d'API
       intro: "L'API REST d'Allure permet à vos propres programmes de lire et de gérer votre compte : importer des fichiers, lire, modifier et supprimer vos activités, leurs tracés et leur analyse, vos records et votre équipement. La référence ci-dessous décrit chaque opération ; vous pouvez les essayer avec l'un de vos jetons."
@@ -1471,7 +1468,6 @@ fr:
     admin_events: Journal
   notifications:
     title: Notifications
-    pretitle: Activité
     bell:
       label: Notifications
       label_unread:
@@ -1485,6 +1481,7 @@ fr:
       action: Tout marquer comme lu
       success: Toutes les notifications ont été marquées comme lues.
     filters:
+      label: Filtrer les notifications
       all: Toutes
       unread: Non lues
     unread: Non lue
@@ -1624,9 +1621,7 @@ fr:
         one: Voir le commentaire
         other: "Voir les %{count} commentaires"
     page:
-      title: "Commentaires · %{title}"
       heading: Commentaires
-      back: "Retour à « %{title} »"
     empty: Pas encore de commentaire. À vous de lancer la conversation.
     closed: Les commentaires sont fermés sur cette activité.
     closed_by_profile: "Le profil de publication « %{profile} » ferme les commentaires. Remplacez la publication pour les ouvrir."
@@ -2264,7 +2259,6 @@ fr:
       accepted: Abonné
   people:
     title: Comptes
-    pretitle: Relations
     search:
       title: Trouver un compte
       placeholder: "@utilisateur@instance"
@@ -3152,7 +3146,6 @@ fr:
         submit: Importer
       show:
         title: Progression de l'import
-        pretitle: Import
         triggers:
           scheduled: Synchronisation automatique
           webhook: Synchronisation automatique
@@ -5163,7 +5156,6 @@ fr:
   records:
     index:
       title: Records
-      pretitle: Meilleures performances
       classic_title: Records
       sport_label: Sport des records
       swipe_hint: Choisissez un sport, ou balayez les records sur mobile.
@@ -5286,7 +5278,6 @@ fr:
   stats:
     heart_rate:
       title: Zones cardiaques
-      pretitle: Statistiques
       granularities:
         week: Semaines
         month: Mois
@@ -5321,7 +5312,6 @@ fr:
       empty: Les activités enregistrées avec un cardiofréquencemètre apparaîtront ici.
     hub:
       title: Statistiques
-      pretitle: Personnel
       by_time:
         title: Dans le temps
         subtitle: Totaux groupés par jour, semaine, mois ou année.
@@ -5335,12 +5325,11 @@ fr:
         subtitle: Temps passé dans chaque zone, par semaine ou par mois.
         action: Voir les zones
     by_time:
-      title: Statistiques
-      pretitle: Tendances
+      title: Tendances
+      granularity_label: Découpage
       period: Période
     by_sport:
-      title: Statistiques
-      pretitle: Totaux par sport
+      title: Totaux par sport
       sport: Sport
     granularities:
       day: Jour

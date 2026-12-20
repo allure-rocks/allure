@@ -97,9 +97,7 @@ es:
       other: "%{count} fotos"
     privacy: "Estas fotos siguen siendo privadas. Los originales se guardan para ti con sus metadatos, incluida la posible ubicación GPS."
     page:
-      title: "Fotos · %{title}"
       heading: Fotos
-      back: "Volver a «%{title}»"
     manage: Gestionar
     sort: Ordenar por hora de la foto
     sort_hint: "Orden elegido a mano: las fotos nuevas van al final."
@@ -1396,7 +1394,6 @@ es:
         icon: heartbeat
   developers:
     api:
-      pretitle: Desarrolladores
       title: API
       tokens_link: Mis tokens de API
       intro: "La API REST de Allure permite que tus propios programas lean y gestionen tu cuenta: importar archivos; leer, editar y eliminar tus actividades, sus recorridos y su análisis; tus récords y tu equipo. La referencia de abajo enumera cada operación; puedes probarlas con uno de tus tokens."
@@ -1470,7 +1467,6 @@ es:
     admin_events: Registro de auditoría
   notifications:
     title: Notificaciones
-    pretitle: Actividad
     bell:
       label: Notificaciones
       label_unread:
@@ -1484,6 +1480,7 @@ es:
       action: Marcar todas como leídas
       success: Todas las notificaciones se marcaron como leídas.
     filters:
+      label: Filtrar notificaciones
       all: Todas
       unread: Sin leer
     unread: Sin leer
@@ -1623,9 +1620,7 @@ es:
         one: Ver el comentario
         other: "Ver los %{count} comentarios"
     page:
-      title: "Comentarios · %{title}"
       heading: Comentarios
-      back: "Volver a «%{title}»"
     empty: Aún no hay comentarios. Empieza la conversación.
     closed: Los comentarios están cerrados en esta actividad.
     closed_by_profile: "El perfil de publicación «%{profile}» cierra los comentarios. Reemplaza la publicación para abrirlos."
@@ -2263,7 +2258,6 @@ es:
       accepted: Siguiendo
   people:
     title: Cuentas
-    pretitle: Relaciones
     search:
       title: Buscar una cuenta
       placeholder: "@user@instance"
@@ -3151,7 +3145,6 @@ es:
         submit: Importar
       show:
         title: Progreso de la importación
-        pretitle: Importación
         triggers:
           scheduled: Sincronización automática
           webhook: Sincronización automática
@@ -5162,7 +5155,6 @@ es:
   records:
     index:
       title: Récords
-      pretitle: Mejores marcas
       classic_title: Récords
       sport_label: Deporte de los récords
       swipe_hint: Elige un deporte o desliza los récords en el móvil.
@@ -5285,7 +5277,6 @@ es:
   stats:
     heart_rate:
       title: Zonas de frecuencia cardíaca
-      pretitle: Estadísticas
       granularities:
         week: Semanas
         month: Meses
@@ -5320,7 +5311,6 @@ es:
       empty: Las actividades registradas con un pulsómetro aparecerán aquí.
     hub:
       title: Estadísticas
-      pretitle: Personal
       by_time:
         title: A lo largo del tiempo
         subtitle: Totales agrupados por día, semana, mes o año.
@@ -5334,12 +5324,11 @@ es:
         subtitle: Tiempo pasado en cada zona, por semana o mes.
         action: Ver las zonas
     by_time:
-      title: Estadísticas
-      pretitle: Tendencias a lo largo del tiempo
+      title: Tendencias a lo largo del tiempo
+      granularity_label: Agrupación
       period: Periodo
     by_sport:
-      title: Estadísticas
-      pretitle: Totales por deporte
+      title: Totales por deporte
       sport: Deporte
     granularities:
       day: Día

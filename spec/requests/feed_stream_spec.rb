@@ -196,10 +196,16 @@ RSpec.describe "Feed stream" do
 
       get feed_path
 
-      tooltip = response.parsed_body.at_css('button[data-controller="tooltip"]')
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      display = header.at_css(".allure-page-header__actions--display")
+      tooltip = display.at_css('button[data-controller="tooltip"]')
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("feed.title"))
+      expect(header.at_css(".allure-page-header__context")).to be_nil
+      expect(display.at_css("form #feed-public")).to be_present
       expect(tooltip["aria-label"]).to eq(I18n.t("feed.public.hint"))
       expect(tooltip["data-bs-title"]).to eq(I18n.t("feed.public.hint"))
-      expect(response.parsed_body.at_css('noscript input[type="submit"]')).to be_present
+      expect(display.at_css('noscript input[type="submit"]')).to be_present
     end
 
     it "shows the neutral empty state when followed accounts published nothing" do

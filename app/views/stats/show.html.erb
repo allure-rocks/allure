@@ -1,13 +1,4 @@
-<% content_for :title, t("stats.hub.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("stats.hub.pretitle") %></div>
-      <h1 class="page-title"><%= t("stats.hub.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("stats.hub.title") %>
 
 <div class="row row-deck row-cards">
   <div class="col-md-6">

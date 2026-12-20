@@ -22,6 +22,9 @@ RSpec.describe "Workout batch imports" do
     get new_workout_import_path
 
     expect(response.parsed_body.at_css('head meta[name="turbo-cache-control"]')["content"]).to eq("no-cache")
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("workouts.batch_import.new.title"))
+    expect(header.at_css(".allure-page-header__context")).to be_nil
   end
 
   it "does not expose legacy visibility selectors" do
@@ -237,6 +240,26 @@ RSpec.describe "Workout batch imports" do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Course à pied", "Vélo", "2,5 km", "12,35 km")
     expect(response.body.scan("Sport de secours").length).to eq(1)
+  end
+
+  it "puts the import parent and source badges outside the heading" do
+    batch = create(:workout_import_batch, user:, sport: nil,
+                   source: Allure::ImportSources::STRAVA_ARCHIVE.key, trigger: "scheduled")
+    sign_in_user
+
+    get workout_import_path(batch)
+
+    page = response.parsed_body
+    header = page.at_css(".page-header .allure-page-header")
+    heading = header.at_css("h1.page-title")
+    expect(heading.text.strip).to eq(I18n.t("workouts.batch_import.show.title"))
+    expect(heading.css(".badge")).to be_empty
+    parent = header.at_css(".allure-page-header__parent")
+    expect(parent["href"]).to eq(new_workout_import_path)
+    expect(parent.text.strip).to eq(I18n.t("workouts.batch_import.new.title"))
+    badges = header.at_css(".allure-page-header__details > .allure-page-header__badges")
+    expect(badges.text).to include(I18n.t("workouts.batch_import.sources.#{batch.source}.label"),
+                                   I18n.t("workouts.batch_import.show.triggers.scheduled"))
   end
 
   it "requests cancellation only for the current user's active batch" do

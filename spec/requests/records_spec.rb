@@ -59,6 +59,12 @@ RSpec.describe "Records" do
     expect(response.body).to include(I18n.t("records.types.fd"))
     expect(response.body).to include(workout_path(workout))
     expect(response.body).to include(I18n.l(workout.started_at.to_date))
+    page = response.parsed_body
+    heading = page.at_css(".page-header .allure-page-header h1.page-title#records-title")
+    section = page.at_css("section.card[aria-labelledby='records-title']")
+    expect(heading.text).to eq(I18n.t("records.index.title"))
+    expect(section).to be_present
+    expect(page.at_css(".page-pretitle")).to be_nil
   end
 
   it "shows pace records and hides speed records for pace sports" do

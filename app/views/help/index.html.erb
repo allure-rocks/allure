@@ -1,12 +1,4 @@
-<% content_for :title, t("help.index.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <h1 class="page-title"><%= t("help.index.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("help.index.title") %>
 
 <div class="row row-cards">
   <div class="col-lg-8">

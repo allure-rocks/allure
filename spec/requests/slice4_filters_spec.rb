@@ -235,13 +235,13 @@ RSpec.describe "Slice 4 workout filters" do
 
     page = Nokogiri::HTML(response.body)
     expect(response.body).to include("<th scope=", "Table row")
-    switch = page.at_css(".page-header nav.nav-segmented")
+    switch = page.at_css(".page-header .allure-page-header__actions--display nav.nav-segmented")
     active = switch.css("a[aria-current='true']")
     expect(active.size).to eq(1)
     expect(active.first["aria-label"]).to eq(I18n.t("workouts.index.view.table"))
 
     get workouts_path
-    switch = Nokogiri::HTML(response.body).at_css(".page-header nav.nav-segmented")
+    switch = Nokogiri::HTML(response.body).at_css(".page-header .allure-page-header__actions--display nav.nav-segmented")
     expect(switch.at_css("a[aria-current='true']")["aria-label"]).to eq(I18n.t("workouts.index.view.card"))
   end
 

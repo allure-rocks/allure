@@ -1,25 +1,14 @@
-<% content_for :title, current_user.display_name %>
-
-<% content_for :page_header do %>
-  <%# The avatar leads the title like the other pages' tiles, in the iOS
-      companion too; the handle and the workout count sit under the name
-      (DESIGN.md §20.2). The public profile link is not repeated here: the
-      account menu owns it (DESIGN.md §8.1). %>
-  <div class="row g-2 align-items-center">
-    <div class="col-auto">
-      <%= avatar_tag(current_user, size: "lg") %>
-    </div>
-    <div class="col min-w-0">
-      <h1 class="page-title text-truncate"><%= current_user.display_name %></h1>
-      <div class="text-secondary small mt-1">
-        @<%= current_user.username %>
-        <% if @has_workouts %>
-          · <%= t("me.sports.workouts", count: @workouts_count) %>
-        <% end %>
-      </div>
-    </div>
-  </div>
+<%# The avatar identifies the account in the iOS companion too; the handle and
+    workout count sit under the name (DESIGN.md §20.2). The public profile link
+    is not repeated here: the account menu owns it (DESIGN.md §8.1). %>
+<% metadata = capture do %>
+  @<%= current_user.username %>
+  <% if @has_workouts %>
+    · <%= t("me.sports.workouts", count: @workouts_count) %>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: current_user.display_name,
+            mark: avatar_tag(current_user, size: "lg"), metadata: metadata %>
 
 <%= render "me/toolbar" %>
 

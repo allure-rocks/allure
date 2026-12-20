@@ -97,9 +97,7 @@ nl:
       other: "%{count} foto's"
     privacy: "Deze foto's blijven privé. De originelen worden voor je bewaard met hun metadata, inclusief een eventuele gps-locatie."
     page:
-      title: "Foto's · %{title}"
       heading: Foto's
-      back: "Terug naar ‘%{title}’"
     manage: Beheren
     sort: Sorteren op opnametijd
     sort_hint: "Volgorde met de hand gekozen: nieuwe foto's komen achteraan."
@@ -1396,7 +1394,6 @@ nl:
         icon: heartbeat
   developers:
     api:
-      pretitle: Ontwikkelaars
       title: API
       tokens_link: Mijn API-tokens
       intro: "Met de REST-API van Allure kunnen je eigen programma's je account lezen en beheren: bestanden importeren; je activiteiten, hun routes en analyse lezen, bewerken en verwijderen; je records en je uitrusting. De referentie hieronder somt elke bewerking op; je kunt ze uitproberen met een van je tokens."
@@ -1470,7 +1467,6 @@ nl:
     admin_events: Auditlogboek
   notifications:
     title: Meldingen
-    pretitle: Activiteit
     bell:
       label: Meldingen
       label_unread:
@@ -1484,6 +1480,7 @@ nl:
       action: Alles als gelezen markeren
       success: Alle meldingen zijn als gelezen gemarkeerd.
     filters:
+      label: Meldingen filteren
       all: Alle
       unread: Ongelezen
     unread: Ongelezen
@@ -1623,9 +1620,7 @@ nl:
         one: Opmerking bekijken
         other: "De %{count} opmerkingen bekijken"
     page:
-      title: "Opmerkingen · %{title}"
       heading: Opmerkingen
-      back: "Terug naar ‘%{title}’"
     empty: Nog geen opmerkingen. Begin de discussie.
     closed: Opmerkingen zijn gesloten bij deze activiteit.
     closed_by_profile: "Het publicatieprofiel ‘%{profile}’ sluit de opmerkingen. Vervang de publicatie om ze te openen."
@@ -2263,7 +2258,6 @@ nl:
       accepted: Volgend
   people:
     title: Accounts
-    pretitle: Relaties
     search:
       title: Account zoeken
       placeholder: "@user@instance"
@@ -3151,7 +3145,6 @@ nl:
         submit: Importeren
       show:
         title: Voortgang van de import
-        pretitle: Import
         triggers:
           scheduled: Automatische synchronisatie
           webhook: Automatische synchronisatie
@@ -5162,7 +5155,6 @@ nl:
   records:
     index:
       title: Records
-      pretitle: Beste prestaties
       classic_title: Records
       sport_label: Sport van de records
       swipe_hint: Kies een sport of veeg op je telefoon door de records.
@@ -5285,7 +5277,6 @@ nl:
   stats:
     heart_rate:
       title: Hartslagzones
-      pretitle: Statistieken
       granularities:
         week: Weken
         month: Maanden
@@ -5320,7 +5311,6 @@ nl:
       empty: Activiteiten die met een hartslagmeter zijn opgenomen, verschijnen hier.
     hub:
       title: Statistieken
-      pretitle: Persoonlijk
       by_time:
         title: In de tijd
         subtitle: Totalen per dag, week, maand of jaar.
@@ -5334,12 +5324,11 @@ nl:
         subtitle: Tijd in elke zone, per week of maand.
         action: Zones bekijken
     by_time:
-      title: Statistieken
-      pretitle: Trends in de tijd
+      title: Trends in de tijd
+      granularity_label: Groepering
       period: Periode
     by_sport:
-      title: Statistieken
-      pretitle: Totalen per sport
+      title: Totalen per sport
       sport: Sport
     granularities:
       day: Dag

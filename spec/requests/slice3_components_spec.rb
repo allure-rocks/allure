@@ -23,11 +23,22 @@ RSpec.describe "Slice 3 shared components" do
       sign_in_as(user)
       create(:workout, user:, sport:)
 
-      [ feed_path, me_path, workouts_path, settings_security_path ].each do |path|
+      [
+        feed_path, me_path, workouts_path, people_path, notifications_path,
+        help_path, records_path, stats_path, by_time_stats_path, by_sport_stats_path,
+        heart_rate_stats_path, new_workout_import_path, developers_api_path
+      ].each do |path|
         get path
         expect(response).to have_http_status(:ok)
         one_h1(response.body.scan(/<h1[\s>]/).size)
+        page = response.parsed_body
+        expect(page.css(".page-header .allure-page-header h1.page-title").size).to eq(1)
+        expect(page.at_css(".page-header .page-pretitle")).to be_nil
       end
+
+      get settings_security_path
+      expect(response).to have_http_status(:ok)
+      one_h1(response.body.scan(/<h1[\s>]/).size)
     end
 
     it "renders exactly one h1 on auth and error pages" do

@@ -1,39 +1,31 @@
-<% content_for :title, t("feed.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <h1 class="page-title"><%= t("feed.title") %></h1>
+<%# The switch is members-only like the feed itself. %>
+<% display = capture do %>
+  <%= form_with url: feed_path, method: :get,
+        data: { controller: "public-switch", public_switch_target: "form" } do %>
+    <div class="d-flex align-items-center gap-2">
+      <div class="form-check form-switch mb-0">
+        <%# The hidden field makes "off" an explicit URL choice; the
+            checkbox appends its value when checked. %>
+        <%= hidden_field_tag :public, "0", data: { public_switch_target: "hidden" } %>
+        <%= check_box_tag :public, "1", @include_public, id: "feed-public",
+              class: "form-check-input",
+              data: { public_switch_target: "checkbox", action: "change->public-switch#submit" } %>
+        <%= label_tag "feed-public", t("feed.public.label"), class: "form-check-label" %>
+      </div>
+      <button type="button"
+              class="btn btn-icon btn-sm btn-ghost-secondary"
+              aria-label="<%= t("feed.public.hint") %>"
+              data-controller="tooltip"
+              data-bs-toggle="tooltip"
+              data-bs-trigger="hover focus click"
+              data-bs-title="<%= t("feed.public.hint") %>">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+      </button>
+      <noscript><%= submit_tag t("feed.public.apply"), class: "btn btn-sm btn-outline-secondary" %></noscript>
     </div>
-    <%# The switch is members-only like the feed itself. %>
-    <div class="col-auto ms-auto">
-      <%= form_with url: feed_path, method: :get,
-            data: { controller: "public-switch", public_switch_target: "form" } do %>
-        <div class="d-flex align-items-center gap-2">
-          <div class="form-check form-switch mb-0">
-            <%# The hidden field makes "off" an explicit URL choice; the
-                checkbox appends its value when checked. %>
-            <%= hidden_field_tag :public, "0", data: { public_switch_target: "hidden" } %>
-            <%= check_box_tag :public, "1", @include_public, id: "feed-public",
-                  class: "form-check-input",
-                  data: { public_switch_target: "checkbox", action: "change->public-switch#submit" } %>
-            <%= label_tag "feed-public", t("feed.public.label"), class: "form-check-label" %>
-          </div>
-          <button type="button"
-                  class="btn btn-icon btn-sm btn-ghost-secondary"
-                  aria-label="<%= t("feed.public.hint") %>"
-                  data-controller="tooltip"
-                  data-bs-toggle="tooltip"
-                  data-bs-trigger="hover focus click"
-                  data-bs-title="<%= t("feed.public.hint") %>">
-            <i class="ti ti-info-circle" aria-hidden="true"></i>
-          </button>
-          <noscript><%= submit_tag t("feed.public.apply"), class: "btn btn-sm btn-outline-secondary" %></noscript>
-        </div>
-      <% end %>
-    </div>
-  </div>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: t("feed.title"), display: display %>
 
 <% if @items.any? %>
   <noscript>

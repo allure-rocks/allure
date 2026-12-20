@@ -1,13 +1,4 @@
-<% content_for :title, t("people.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("people.pretitle") %></div>
-      <h1 class="page-title"><%= t("people.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("people.title") %>
 
 <div class="row row-deck row-cards">
   <div class="col-12">

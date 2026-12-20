@@ -97,9 +97,7 @@ de:
       other: "%{count} Fotos"
     privacy: "Diese Fotos bleiben privat. Die Originale werden für dich mit ihren Metadaten aufbewahrt, einschließlich einer eventuellen GPS-Position."
     page:
-      title: "Fotos · %{title}"
       heading: Fotos
-      back: "Zurück zu „%{title}“"
     manage: Verwalten
     sort: Nach Aufnahmezeit sortieren
     sort_hint: "Reihenfolge von Hand gewählt: neue Fotos kommen ans Ende."
@@ -1396,7 +1394,6 @@ de:
         icon: heartbeat
   developers:
     api:
-      pretitle: Entwickler
       title: API
       tokens_link: Meine API-Tokens
       intro: "Mit der REST-API von Allure können deine eigenen Programme dein Konto lesen und verwalten: Dateien importieren, deine Aktivitäten samt Strecken und Analyse lesen, bearbeiten und löschen, deine Rekorde und deine Ausrüstung. Die Referenz unten listet jede Operation auf. Du kannst sie mit einem deiner Tokens ausprobieren."
@@ -1470,7 +1467,6 @@ de:
     admin_events: Audit-Protokoll
   notifications:
     title: Benachrichtigungen
-    pretitle: Aktivität
     bell:
       label: Benachrichtigungen
       label_unread:
@@ -1484,6 +1480,7 @@ de:
       action: Alle als gelesen markieren
       success: Alle Benachrichtigungen wurden als gelesen markiert.
     filters:
+      label: Benachrichtigungen filtern
       all: Alle
       unread: Ungelesen
     unread: Ungelesen
@@ -1623,9 +1620,7 @@ de:
         one: Kommentar ansehen
         other: "Die %{count} Kommentare ansehen"
     page:
-      title: "Kommentare · %{title}"
       heading: Kommentare
-      back: "Zurück zu „%{title}“"
     empty: Noch keine Kommentare. Fang das Gespräch an.
     closed: Die Kommentare zu dieser Aktivität sind geschlossen.
     closed_by_profile: "Das Veröffentlichungsprofil „%{profile}“ schließt die Kommentare. Ersetze die Veröffentlichung, um sie zu öffnen."
@@ -2263,7 +2258,6 @@ de:
       accepted: Folge ich
   people:
     title: Konten
-    pretitle: Beziehungen
     search:
       title: Konto finden
       placeholder: "@user@instance"
@@ -3151,7 +3145,6 @@ de:
         submit: Importieren
       show:
         title: Importfortschritt
-        pretitle: Import
         triggers:
           scheduled: Automatische Synchronisierung
           webhook: Automatische Synchronisierung
@@ -5162,7 +5155,6 @@ de:
   records:
     index:
       title: Rekorde
-      pretitle: Beste Leistungen
       classic_title: Rekorde
       sport_label: Sportart der Rekorde
       swipe_hint: Wähle eine Sportart oder wische auf dem Handy durch die Rekorde.
@@ -5285,7 +5277,6 @@ de:
   stats:
     heart_rate:
       title: Herzfrequenzzonen
-      pretitle: Statistiken
       granularities:
         week: Wochen
         month: Monate
@@ -5320,7 +5311,6 @@ de:
       empty: Mit Herzfrequenzmesser aufgezeichnete Aktivitäten erscheinen hier.
     hub:
       title: Statistiken
-      pretitle: Persönlich
       by_time:
         title: Im Zeitverlauf
         subtitle: Summen nach Tag, Woche, Monat oder Jahr.
@@ -5334,12 +5324,11 @@ de:
         subtitle: Zeit in jeder Zone, pro Woche oder Monat.
         action: Zonen ansehen
     by_time:
-      title: Statistiken
-      pretitle: Trends im Zeitverlauf
+      title: Trends im Zeitverlauf
+      granularity_label: Gruppierung
       period: Zeitraum
     by_sport:
-      title: Statistiken
-      pretitle: Summen nach Sportart
+      title: Summen nach Sportart
       sport: Sportart
     granularities:
       day: Tag

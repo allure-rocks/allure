@@ -27,6 +27,41 @@ RSpec.describe "Stats" do
     expect(response.body).to include(I18n.t("stats.empty.title"))
   end
 
+  it "uses subject titles, a Statistics parent and a bare segmented granularity control" do
+    sign_in_as
+
+    get stats_path
+    hub_header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(hub_header.at_css("h1.page-title").text).to eq(I18n.t("stats.hub.title"))
+    expect(hub_header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
+
+    {
+      by_time_stats_path => "stats.by_time.title",
+      by_sport_stats_path => "stats.by_sport.title",
+      heart_rate_stats_path => "stats.heart_rate.title"
+    }.each do |path, title_key|
+      get path
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      title = I18n.t(title_key)
+      parent = header.at_css(".allure-page-header__parent")
+      expect(header.at_css("h1.page-title").text).to eq(title)
+      expect(parent["href"]).to eq(stats_path)
+      expect(parent.text.strip).to eq(I18n.t("stats.hub.title"))
+      expect(page.at_css("title").text).to start_with("#{title} · #{I18n.t('stats.hub.title')} · ")
+      expect(header.at_css(".page-pretitle")).to be_nil
+    end
+
+    get by_time_stats_path(time: "month")
+    page = response.parsed_body
+    nav = page.at_css(".page-body nav.nav.nav-segmented.nav-sm[aria-label='#{I18n.t('stats.by_time.granularity_label')}']")
+    expect(nav).to be_present
+    expect(nav.ancestors(".card")).to be_empty
+    expect(nav.css("a.nav-link").size).to eq(4)
+    expect(nav.at_css("a.active[aria-current='true']").text).to eq(I18n.t("stats.granularities.month"))
+    expect(nav.css(".btn-primary, .btn-outline-primary")).to be_empty
+  end
+
   it "shows per-sport tables with periods and values" do
     running = catalog_sport("running")
     workout = create(:workout, user:, sport: running, distance: 5000)

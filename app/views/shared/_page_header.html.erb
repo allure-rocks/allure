@@ -10,6 +10,7 @@
       its label to the document title after the subject. context: renders
       object-type text instead (pass only one of parent/context).
     - mark: one captured, safe subject mark, sibling of the text-only heading.
+    - title_id: an optional id on the heading for a section's aria-labelledby.
     - metadata:, badges:, places:, social: plain text or captured safe markup;
       blank rows are omitted. Badges and social share a full-width details row.
     - actions: captured controls in visual/markup order (primary, secondaries).
@@ -54,7 +55,7 @@
     <div class="allure-page-header__main">
       <div class="allure-page-header__title">
         <%= local_assigns[:mark] if local_assigns[:mark].present? %>
-        <%= content_tag(heading_tag, subject, class: "page-title") %>
+        <%= content_tag(heading_tag, subject, class: "page-title", id: local_assigns[:title_id]) %>
       </div>
 
       <% if local_assigns[:metadata].present? %>

@@ -67,6 +67,24 @@ RSpec.describe "Help" do
     end
   end
 
+  it "uses a shared title on the index and a Help parent on a topic" do
+    sign_in_as(create(:user))
+
+    get help_path
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("help.index.title"))
+    expect(header.at_css(".allure-page-header__context")).to be_nil
+
+    get help_topic_path("publishing")
+    page = response.parsed_body
+    header = page.at_css(".page-header .allure-page-header")
+    parent = header.at_css(".allure-page-header__parent")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("help.topics.publishing.title"))
+    expect(parent["href"]).to eq(help_path)
+    expect(parent.text.strip).to eq(I18n.t("help.index.title"))
+    expect(page.at_css("title").text).to start_with("#{I18n.t('help.topics.publishing.title')} · #{I18n.t('help.index.title')} · ")
+  end
+
   it "answers 404 for an unknown topic" do
     sign_in_as(create(:user))
 

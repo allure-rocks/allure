@@ -150,6 +150,22 @@ RSpec.describe "The API reference page (docs/dev/API.md)", type: :request do
                                      "#{Allure::Federation.config.base_url}/api/rest/v1")
   end
 
+  it "uses an outline-secondary tokens action and hides it in the companion" do
+    sign_in_as(create(:user))
+
+    get developers_api_path
+    page = response.parsed_body
+    header = page.at_css(".page-header .allure-page-header")
+    action = header.at_css(".allure-page-header__actions > a.btn.btn-outline-secondary[href='#{settings_api_path}']")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("developers.api.title"))
+    expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
+    expect(action.text.strip).to eq(I18n.t("developers.api.tokens_link"))
+    expect(action.at_css("i.ti-key[aria-hidden='true']")).to be_present
+
+    get developers_api_path, headers: { "User-Agent" => "Allure iOS (Hotwire Native iOS; Turbo Native iOS)" }
+    expect(response.parsed_body.at_css(".allure-page-header__actions a[href='#{settings_api_path}']")).to be_nil
+  end
+
   it "serves the reference document without the application stylesheet, framable by the same origin only" do
     sign_in_as(create(:user))
 
