@@ -122,6 +122,24 @@ RSpec.describe "Settings: API tokens (docs/dev/API.md, DESIGN.md §20.18)", type
     expect(other.reload).not_to be_revoked
   end
 
+  it "puts token creation in the tokens card header, not the page header" do
+    get settings_api_path
+
+    page = response.parsed_body
+    header = page.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("settings.api.title"))
+    expect(header.at_css(".allure-page-header__actions")).to be_nil
+    expect(header.at_css(".allure-page-header__parent")["href"]).to eq(settings_path)
+    expect(page.at_css(".settings-content > .card-body > h2")).to be_nil
+
+    tokens_card = page.css(".settings-content .card").first
+    action = tokens_card.at_css(".card-header .card-actions > a[href='#{new_settings_api_token_path}']")
+    expect(action["class"]).to include("btn", "btn-sm", "btn-primary")
+    expect(action.at_css("i[aria-hidden='true']")).to be_present
+    expect(tokens_card.at_css(".empty-action > a[href='#{new_settings_api_token_path}']")).to be_present
+    expect(page.css(".settings-content h3, .settings-content h4")).to be_empty
+  end
+
   it "keeps the page out of the iOS companion's settings navigation" do
     headers = { "User-Agent" => "Allure iOS (Hotwire Native iOS; Turbo Native iOS)" }
 

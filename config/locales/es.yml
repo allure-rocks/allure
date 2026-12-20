@@ -4347,9 +4347,7 @@ es:
         system: Sistema
     hub:
       title: Ajustes
-      pretitle: Cuenta
       intro: Elige una sección para gestionar tu cuenta, tus publicaciones o los ajustes del sistema.
-      back: Volver a los ajustes
       profile:
         title: Perfil
       publishing_profiles:
@@ -4485,9 +4483,7 @@ es:
       count_game_distance_hint: "Una actividad virtual cuya distancia hayas marcado como calculada por el juego conserva su duración y su número de sesiones en tus totales. Su distancia y su desnivel solo entran si marcas esta casilla. Desactivado por defecto."
     connections:
       title: Servicios conectados
-      pretitle: Cuenta
       intro: Recupera las actividades que grabas con otro servicio. Llegan aquí como actividades normales y solo tú las ves hasta que las publiques.
-      back: Volver a los servicios conectados
       none_enabled: No hay ningún servicio activado en esta instancia.
       connection: Conexión
       nav:
@@ -4854,7 +4850,6 @@ es:
       create:
         not_enrolled: Configura primero una aplicación de autenticación o una llave de acceso.
     notifications:
-      title: Ajustes de notificaciones
       pretitle: Ajustes
       inbox_title: Notificaciones en la app
       follow_requests_label: Nuevas solicitudes de seguimiento

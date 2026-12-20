@@ -4,7 +4,7 @@
     Locals: sessions, pagy, sort. %>
 <div class="card">
   <div class="card-header">
-    <h3 class="card-title" id="sessions-title"><%= t("settings.security.sessions.title") %></h3>
+    <h2 class="card-title h3" id="sessions-title"><%= t("settings.security.sessions.title") %></h2>
     <div class="card-actions">
       <%= button_to t("settings.security.revoke_all.submit"), settings_destroy_all_security_sessions_path,
             method: :delete, class: "btn btn-sm btn-outline-danger",

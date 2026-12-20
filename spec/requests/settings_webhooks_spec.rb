@@ -85,6 +85,34 @@ RSpec.describe "Settings: webhooks (DESIGN.md §20.18)", type: :request do
     expect(WebhookDelivery.where(redelivery_of: delivery)).to exist
   end
 
+  it "uses the shared overflow with the existing items and confirmed deletion last" do
+    create_webhook
+    endpoint = user.webhook_endpoints.sole
+
+    get settings_webhook_path(endpoint)
+
+    page = response.parsed_body
+    header = page.at_css(".page-header .allure-page-header")
+    expect(page.css("h1").size).to eq(1)
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("settings.webhooks.show.title"))
+    expect(header.at_css(".allure-page-header__parent")["href"]).to eq(settings_path)
+    expect(header.at_css(".allure-page-header__actions > .dropdown > button.btn-sm")).to be_nil
+    trigger = header.at_css(".allure-page-header__overflow > button")
+    expect(trigger["aria-label"]).to eq(I18n.t("common.more_actions"))
+    expect(trigger["class"]).not_to include("btn-sm")
+
+    menu = header.at_css(".allure-page-header__overflow .dropdown-menu")
+    expect(menu.at_css("a[href='#{settings_webhook_path(endpoint)}']")).to be_present
+    expect(menu.at_css("a[href='#{edit_settings_webhook_path(endpoint)}']")).to be_present
+    expect(menu.at_css("form[action='#{ping_settings_webhook_path(endpoint)}']")).to be_present
+    expect(menu.at_css("form[action='#{rotate_secret_settings_webhook_path(endpoint)}']")).to be_present
+    expect(menu.at_css("form[action='#{toggle_settings_webhook_path(endpoint)}']")).to be_present
+    deletion = menu.element_children.last
+    expect(deletion["action"]).to eq(settings_webhook_path(endpoint))
+    expect(deletion["data-confirm-title"]).to eq(I18n.t("settings.webhooks.confirm_delete.title"))
+    expect(deletion.at_css("button")["class"]).to include("dropdown-item", "text-danger")
+  end
+
   it "never reaches another account's webhook" do
     other = create(:user).webhook_endpoints.create!(url: "https://theirs.example.com/", events: [ "*" ])
 

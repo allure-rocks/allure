@@ -1,4 +1,3 @@
-<% content_for :title, t("settings.weather.title") %>
 
 <%= render layout: "settings/shell", locals: { title: t("settings.weather.title") } do %>
   <%= form_with model: @user, url: settings_weather_path, method: :patch do |form| %>
@@ -28,7 +27,7 @@
     <% pending = Workouts::UserBackfillJob.pending_scope(@user, "weather").count %>
     <div class="card mb-3">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.weather.backfill.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.weather.backfill.title") %></h2>
         <p class="text-secondary"><%= t("settings.weather.backfill.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: pending) %></p>
         <%= button_to t("settings.data.weather.action"), settings_data_weather_path,
@@ -40,7 +39,7 @@
 
   <div class="card">
     <div class="card-body">
-      <h3 class="card-title"><%= t("settings.weather.stored.title") %></h3>
+      <h2 class="card-title h3"><%= t("settings.weather.stored.title") %></h2>
       <p class="text-secondary"><%= t("settings.weather.stored.description", count: @stored_count) %></p>
       <%= button_to t("settings.weather.stored.action"), settings_weather_path, method: :delete,
             class: "btn btn-outline-danger", disabled: @stored_count.zero?,

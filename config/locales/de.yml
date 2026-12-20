@@ -4347,9 +4347,7 @@ de:
         system: System
     hub:
       title: Einstellungen
-      pretitle: Konto
       intro: Wähle einen Bereich, um dein Konto, deine Veröffentlichungen oder die Systemeinstellungen anzupassen.
-      back: Zurück zu den Einstellungen
       profile:
         title: Profil
       publishing_profiles:
@@ -4485,9 +4483,7 @@ de:
       count_game_distance_hint: "Eine virtuelle Aktivität, deren Distanz du als vom Spiel berechnet markiert hast, behält Dauer und Anzahl in deinen Summen. Distanz und Höhenmeter kommen nur hinzu, wenn dieses Kästchen gesetzt ist. Standardmäßig aus."
     connections:
       title: Verbundene Dienste
-      pretitle: Konto
       intro: Hol dir die Aktivitäten, die du mit einem anderen Dienst aufzeichnest. Sie kommen hier als normale Aktivitäten an und sind nur für dich sichtbar, bis du sie veröffentlichst.
-      back: Zurück zu den verbundenen Diensten
       none_enabled: Auf dieser Instanz ist kein Dienst aktiviert.
       connection: Verbindung
       nav:
@@ -4854,7 +4850,6 @@ de:
       create:
         not_enrolled: Richte zuerst eine Authenticator-App oder einen Passkey ein.
     notifications:
-      title: Benachrichtigungseinstellungen
       pretitle: Einstellungen
       inbox_title: Benachrichtigungen in der App
       follow_requests_label: Neue Follow-Anfragen

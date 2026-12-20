@@ -40,6 +40,9 @@ RSpec.describe "Connected services" do
         expect(response).to have_http_status(:ok)
         expect(response.body).to include(I18n.t("settings.connections.states.disconnected"))
         expect(response.body).to include(%(href="#{connection_path("garmin_connect")}"))
+        header = response.parsed_body.at_css(".page-header .allure-page-header")
+        expect(header.at_css("h1.page-title").text).to eq(I18n.t("settings.connections.title"))
+        expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
       end
     end
 
@@ -115,6 +118,16 @@ RSpec.describe "Connected services" do
         expect(response.body).to include(I18n.t("settings.connections.connection"))
         expect(response.body).to include(ERB::Util.html_escape(I18n.t("settings.connections.garmin_connect.privacy")))
         expect(response.body).to include(%(href="#{connections_path}"), "aria-current=\"page\"")
+        page = response.parsed_body
+        header = page.at_css(".page-header .allure-page-header")
+        expect(page.css("h1").size).to eq(1)
+        expect(header.at_css("h1.page-title").text).to eq(I18n.t("workouts.batch_import.sources.garmin_connect.label"))
+        expect(header.at_css(".allure-page-header__title > .import-source-icon")).to be_present
+        parent = header.at_css(".allure-page-header__parent")
+        expect(parent["href"]).to eq(connections_path)
+        expect(parent.at_css("span").text).to eq(I18n.t("settings.connections.title"))
+        expect(page.at_css("a.settings-back, .settings-content > .card-body > h2")).to be_nil
+        expect(page.css(".settings-content h3, .settings-content h4")).to be_empty
       end
     end
 

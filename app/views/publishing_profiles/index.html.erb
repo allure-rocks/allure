@@ -1,8 +1,7 @@
-<% content_for :title, t("publishing_profiles.index.title") %>
 
 <% content_for :settings_actions do %>
   <%= link_to new_publishing_profile_path, class: "btn btn-primary" do %>
-    <i class="ti ti-plus me-1"></i><%= t("publishing_profiles.index.new_button") %>
+    <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("publishing_profiles.index.new_button") %>
   <% end %>
 <% end %>
 

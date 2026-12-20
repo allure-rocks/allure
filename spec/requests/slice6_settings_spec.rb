@@ -136,7 +136,10 @@ RSpec.describe "Slice 6 settings remainder" do
       expect(response).to have_http_status(:ok)
 
       page = response.parsed_body
-      expect(page.at_css("h1.page-title").text).to eq(I18n.t("settings.hub.title"))
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("settings.hub.title"))
+      expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
+      expect(page.at_css("title").text).to start_with("#{I18n.t("settings.hub.title")} · ")
 
       hub = page.at_css(".settings-hub")
       expect(hub).to be_present
@@ -151,13 +154,19 @@ RSpec.describe "Slice 6 settings remainder" do
       )
     end
 
-    it "links back to the hub from a sub-page on phones" do
+    it "uses the actual sub-page h1 and a parent link instead of a repeated h2 or phone Back button" do
       get settings_appearance_path
 
-      back = response.parsed_body.at_css("a.settings-back")
-      expect(back).to be_present
-      expect(back["href"]).to eq(settings_path)
-      expect(back.at_xpath("parent::div")["class"]).to include("d-md-none")
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      expect(page.css("h1").size).to eq(1)
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("settings.appearance.title"))
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(settings_path)
+      expect(parent.at_css("span").text).to eq(I18n.t("settings.hub.title"))
+      expect(page.at_css("a.settings-back")).to be_nil
+      expect(page.at_css(".settings-content > .card-body > h2")).to be_nil
+      expect(page.at_css("title").text).to start_with("#{I18n.t("settings.appearance.title")} · #{I18n.t("settings.hub.title")} · ")
     end
 
     it "marks the current section and names the navigation groups" do
@@ -165,7 +174,7 @@ RSpec.describe "Slice 6 settings remainder" do
 
       page = response.parsed_body
 
-      expect(page.at_css("h1.page-title").text).to eq(I18n.t("settings.hub.title"))
+      expect(page.at_css("h1.page-title").text).to eq(I18n.t("settings.appearance.title"))
 
       nav = page.at_css(".settings-nav-menu")
       expect(nav).to be_present
@@ -179,14 +188,21 @@ RSpec.describe "Slice 6 settings remainder" do
       expect(active["href"]).to eq(settings_appearance_path)
       expect(active["aria-current"]).to eq("page")
 
-      expect(page.at_css(".col-md-9 h2").text).to eq(I18n.t("settings.appearance.title"))
+      expect(page.at_css(".settings-content > .card-body > h2")).to be_nil
+      expect(page.css(".settings-content h3, .settings-content h4")).to be_empty
+      expect(nav.css("h4.subheader")).to be_empty
+      expect(nav.css("div.subheader")).to be_present
     end
 
-    it "keeps header actions inside the shell header" do
+    it "keeps regular header actions inside the shared shell header" do
       get publishing_profiles_path
 
-      actions = response.parsed_body.at_css(".page-header .col-auto.ms-auto")
-      expect(actions.at_css("a")["href"]).to eq(new_publishing_profile_path)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      action = header.at_css(".allure-page-header__actions > a[href='#{new_publishing_profile_path}']")
+      expect(action["class"]).to include("btn-primary")
+      expect(action["class"]).not_to include("btn-sm")
+      expect(action.at_css("i[aria-hidden='true']")).to be_present
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(settings_path)
     end
 
     it "links every settings page from the shell, and settings from the account menu" do

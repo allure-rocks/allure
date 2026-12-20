@@ -1,7 +1,5 @@
-<% content_for :title, t("settings.webhooks.show.title") %>
-
-<% content_for :settings_actions do %>
-  <%= render "settings/webhooks/menu", endpoint: @endpoint %>
+<% content_for :settings_menu do %>
+  <%= render "settings/webhooks/menu", endpoint: @endpoint, wrapper: false %>
 <% end %>
 
 <%= render layout: "settings/shell", locals: { title: t("settings.webhooks.show.title") } do %>

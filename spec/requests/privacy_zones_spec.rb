@@ -47,6 +47,19 @@ RSpec.describe "Privacy zones" do
     expect(page.at_css('button[aria-label="Supprimer : Bureau"]')).to be_present
   end
 
+  it "uses the shared sub-page header and a regular add action" do
+    get privacy_zones_path
+
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("privacy_zones.index.title"))
+    expect(header.at_css(".allure-page-header__parent")["href"]).to eq(settings_path)
+    action = header.at_css(".allure-page-header__actions > a[href='#{new_privacy_zone_path}']")
+    expect(action["class"]).to include("btn-primary")
+    expect(action["class"]).not_to include("btn-sm")
+    expect(action.at_css("i[aria-hidden='true']")).to be_present
+    expect(response.parsed_body.at_css(".settings-content > .card-body > h2")).to be_nil
+  end
+
   it "offers the place search only when geocoding is configured" do
     allow(Allure::Toponyms::Config).to receive(:base_url).and_return(nil)
     get new_privacy_zone_path

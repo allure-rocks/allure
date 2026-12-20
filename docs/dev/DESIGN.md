@@ -1349,7 +1349,11 @@ The sub-page shell is the Tabler settings pattern (`settings.html` /
 bordered `md-3` column beside the content in the `md-9` column. The shared page
 header names the actual sub-page as its `h1` (for example « Unités »), with an
 accessible « ‹ Paramètres » parent link above it at every width (§7.4),
-replacing the repeated content `h2` and phone-only return button. Each page
+replacing the repeated content `h2` and phone-only return button. The visible
+sub-page title is also the document-title subject, followed by « Paramètres »;
+pages no longer set a separate `content_for :title`. Card headings are `h2`,
+and the navigation's group labels keep their visual style as non-heading
+`div.subheader` text rather than jumping from `h1` to `h4`. Each page
 keeps its own cards — nested in the shell card, as on Tabler's settings-plan
 page — and its per-card saves,
 whose footers follow the action-group rule of §10.3 (left from `md`, right under
@@ -1422,8 +1426,10 @@ so the two read as the same kind of page.
 with the service's mark, its name, its state badge (§10.4) and, once linked,
 the external account and when it last synced. Its header is plain (§7.4). Each
 row opens `/connections/:provider`, whose `h1` names the service beside its mark
-and whose accessible parent link sits above it at every width. The shell follows
-§8.5, without a repeated service `h2` or phone-only return button, and the
+and whose accessible parent link sits above it at every width. The document
+title is the service name followed by « Services connectés ». The shell follows
+§8.5, without a repeated service `h2` or phone-only return button; card headings
+are `h2` and navigation group labels are non-heading text. The
 content is four cards, each with its own save —
 **Connexion** (the state badge, the link form or the linked account's facts,
 the sync actions and the privacy copy of §19.23–§19.23d), **Récupérer des
@@ -5824,10 +5830,16 @@ body toolbars rather than moving into the header.
 ### 20.11 `/settings` — Universal hub
 
 The grouped settings collection rendered on every breakpoint (§8.5): one card
-per group, one icon + label + chevron link per sub-page. Sub-page headers and
-navigation follow §8.5.
+per group, one icon + label + chevron link per sub-page. The hub uses the shared
+header with its title only, no context or action; its body is unchanged.
+Sub-page headers and navigation follow §8.5.
 
 ### 20.12 `/settings/publishing-profiles/:id/edit`
+
+The shared header names the profile-form subject and links to « Paramètres ».
+The collection's « Nouveau profil » and the profile's « Modifier » are regular
+primary and outline-secondary actions respectively, with decorative icons
+hidden from assistive technology. Form cards use `h2` headings.
 
 ```
 ┌ §19.3 info panel, persistent ────────────────────────────┐
@@ -5845,6 +5857,11 @@ The automatic switch is disabled, with the holder's name as its hint, while
 another profile of the same audience is automatic ([AUTO-PUBLISHING.md](AUTO-PUBLISHING.md)).
 
 ### 20.13 `/settings/privacy-zones/new` — see §14.4
+
+The zone collection and its editors use the shared sub-page header and parent
+link. « Ajouter une zone » is a regular primary header action with an
+`aria-hidden` plus icon; the empty state keeps its own call to action. Form and
+map cards use `h2` headings.
 
 ### 20.14 `/@username` — Public profile
 
@@ -6183,7 +6200,9 @@ shared header.
 
 Inside the settings shell (§8.5), two collection cards, each with its own
 header action; creation forms are their own pages in the shell (`/new`), as
-for publishing profiles.
+for publishing profiles. The page header itself has no token-creation action:
+« Créer un jeton » is a `btn btn-sm btn-primary` in the tokens card header,
+like the webhooks card's add action, and the empty state keeps its own CTA.
 
 ```
 ┌ intro: one sentence · [Documentation de l'API →] ────────┐
@@ -6220,8 +6239,13 @@ for publishing profiles.
   events as a grouped checkbox list (Activités, Publications, Records et
   segments, Social, Services connectés) with « Tous les événements », the
   §19.26 warning, then the secret shown once after creation exactly like a
-  token. The `⋯` menu holds « Envoyer un test », « Renouveler le secret »,
-  « Désactiver » / « Réactiver », « Supprimer ».
+  token. Menus keep the code's order: « Voir », « Modifier », « Envoyer un test »
+  when the endpoint is deliverable, « Renouveler le secret » behind its
+  confirmation, « Désactiver » or « Réactiver » according to state, then
+  « Supprimer » last in red behind its confirmation. On the detail page these
+  items move into the shared header overflow, whose own 40 px `⋯` button carries
+  the translated label and tooltip; collection rows keep their compact local
+  dropdown.
 - **Webhook detail** (`/settings/api/webhooks/:id`): its facts, then the
   deliveries of the last 30 days as a paginated table (event, time, status
   badge, HTTP code, attempts) with « Renvoyer » per row; refreshed through the
@@ -6396,7 +6420,7 @@ the account may see: the service's mark, its name, the state badge, and the
 external account with its last sync once linked.
 
 ```
-┌ page header: h1: Services connectés ─────────────────────────┐
+┌ shared/page_header: h1: Services connectés (title only) ─────┐
 │ intro · §19.25 notice while a profile publishes automatically│
 ┌ Importation ─────────────────────────────────────────────────┐
 │ ◈ Garmin Connect                    Non connecté          › │
@@ -6405,11 +6429,12 @@ external account with its last sync once linked.
 │ ◈ Zwift      paul@… · synchronisé il y a 14 heures Connecté ›│
 ```
 
+The hub's shared header has no context or action and its body is unchanged.
 A service's page is the settings shell (§8.5) with the services as its
 navigation:
 
 ```
-┌ page header ─────────────────────────────────────────────────┐
+┌ shared/page_header ──────────────────────────────────────────┐
 │ ‹ Services connectés (all widths)                            │
 │ (service mark) h1: Zwift                                     │
 ┌──────────────────┬───────────────────────────────────────────┐
@@ -6732,16 +6757,13 @@ questions. Each is a deviation from a rule above.
 **Page headers**
 
 24. Remaining differences from §7.4 after the product-list, workout, course,
-   remote and profile migrations, by family:
-   - **Shared structure and typography:** settings, connection and admin
-     headers remain local markup; several retain `btn-sm` or outline-primary
-     secondaries and local phone arrangements. Feed, `/me`, `/workouts`,
-     workout detail and its dependent forms, bulk operations, courses and their
-     dependent pages, remote objects, profiles, funding and the migrated
-     product subpages now use the shared partial.
-   - **Settings and connections:** the section shell keeps a generic hub `h1`,
-     repeats the actual sub-page as an `h2`, and provides a phone-only return
-     button instead of the sub-page `h1` and all-width parent link (§8.5, §8.6).
+   remote, profile, settings and connection migrations, by family:
+   - **Shared structure and typography:** only admin headers remain local
+     markup; several retain `btn-sm` or outline-primary secondaries and local
+     phone arrangements. Feed, `/me`, `/workouts`, workout detail and its
+     dependent forms, bulk operations, courses and their dependent pages,
+     remote objects, profiles, settings, connected services, funding and the
+     migrated product subpages now use the shared partial.
    - **Administration:** admin headers remain local markup. [ADMIN.md](ADMIN.md)
      §3 currently requires the « Administration » pretitle on every admin page;
      it is the approved exception on top-level panels and existing debt on

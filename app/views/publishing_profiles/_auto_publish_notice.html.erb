@@ -8,7 +8,7 @@
     <div class="d-flex gap-2">
       <i class="ti ti-bolt mt-1" aria-hidden="true"></i>
       <div>
-        <h4 class="alert-title mb-1"><%= t("publishing_profiles.auto_notice.on_title") %></h4>
+        <h2 class="alert-title h4" mb-1"><%= t("publishing_profiles.auto_notice.on_title") %></h2>
         <ul class="mb-1 ps-3">
           <% profiles.each do |profile| %>
             <li><%= t("publishing_profiles.auto_notice.profile",
@@ -31,7 +31,7 @@
     <div class="d-flex gap-2">
       <i class="ti ti-bolt mt-1" aria-hidden="true"></i>
       <div>
-        <h4 class="alert-title mb-1"><%= t("publishing_profiles.auto_notice.off_title") %></h4>
+        <h2 class="alert-title h4" mb-1"><%= t("publishing_profiles.auto_notice.off_title") %></h2>
         <div class="text-secondary"><%= t("publishing_profiles.auto_notice.off_body", days: WorkoutAutoPublication::RECENT_WINDOW.in_days.to_i) %></div>
       </div>
     </div>

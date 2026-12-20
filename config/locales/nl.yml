@@ -4347,9 +4347,7 @@ nl:
         system: Systeem
     hub:
       title: Instellingen
-      pretitle: Account
       intro: Kies een sectie om je account, je publicaties of de systeeminstellingen te beheren.
-      back: Terug naar instellingen
       profile:
         title: Profiel
       publishing_profiles:
@@ -4485,9 +4483,7 @@ nl:
       count_game_distance_hint: "Een virtuele activiteit waarvan je de afstand als door het spel berekend hebt gemarkeerd, houdt duur en aantal in je totalen. Afstand en hoogteverschil komen er alleen bij als dit vakje aan staat. Standaard uit."
     connections:
       title: Gekoppelde diensten
-      pretitle: Account
       intro: Haal de activiteiten op die je met een andere dienst vastlegt. Ze komen hier binnen als gewone activiteiten en alleen jij ziet ze tot je ze publiceert.
-      back: Terug naar gekoppelde diensten
       none_enabled: Er is geen dienst ingeschakeld op deze instantie.
       connection: Verbinding
       nav:
@@ -4854,7 +4850,6 @@ nl:
       create:
         not_enrolled: Stel eerst een authenticator-app of een toegangssleutel in.
     notifications:
-      title: Meldingsinstellingen
       pretitle: Instellingen
       inbox_title: Meldingen in de app
       follow_requests_label: Nieuwe volgverzoeken

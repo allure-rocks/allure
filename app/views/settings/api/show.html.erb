@@ -1,11 +1,3 @@
-<% content_for :title, t("settings.api.title") %>
-
-<% content_for :settings_actions do %>
-  <%= link_to new_settings_api_token_path, class: "btn btn-primary" do %>
-    <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("settings.api.tokens.new_button") %>
-  <% end %>
-<% end %>
-
 <%= render layout: "settings/shell", locals: { title: t("settings.api.title") } do %>
   <p class="text-secondary">
     <%= t("settings.api.intro") %>
@@ -14,7 +6,12 @@
 
   <div class="card">
     <div class="card-header">
-      <h3 class="card-title"><%= t("settings.api.tokens.title") %></h3>
+      <h2 class="card-title h3"><%= t("settings.api.tokens.title") %></h2>
+      <div class="card-actions">
+        <%= link_to new_settings_api_token_path, class: "btn btn-sm btn-primary" do %>
+          <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("settings.api.tokens.new_button") %>
+        <% end %>
+      </div>
     </div>
     <% if @tokens.empty? %>
       <div class="card-body">
@@ -92,7 +89,7 @@
 
   <div class="card mt-3">
     <div class="card-header">
-      <h3 class="card-title"><%= t("settings.api.mcp.title") %></h3>
+      <h2 class="card-title h3"><%= t("settings.api.mcp.title") %></h2>
     </div>
     <div class="card-body">
       <p class="text-secondary"><%= t("settings.api.mcp.intro") %></p>

@@ -3,7 +3,7 @@
     Locals: source, connection. %>
 <div class="card mb-3">
   <div class="card-header">
-    <h3 class="card-title"><%= t("settings.connections.retrieval.title") %></h3>
+    <h2 class="card-title h3"><%= t("settings.connections.retrieval.title") %></h2>
   </div>
   <div class="card-body">
     <%= form_with url: connection_retrievals_path(source.key), method: :post do %>

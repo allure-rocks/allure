@@ -1,4 +1,3 @@
-<% content_for :title, t("settings.assistant.title") %>
 
 <%= render layout: "settings/shell", locals: { title: t("settings.assistant.title") } do %>
   <%= form_with model: @user, url: settings_assistant_path, method: :patch do |form| %>
@@ -36,7 +35,7 @@
     <% pending = Workouts::UserBackfillJob.pending_scope(@user, "summaries").count %>
     <div class="card mb-3">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.assistant.backfill.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.assistant.backfill.title") %></h2>
         <p class="text-secondary"><%= t("settings.assistant.backfill.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: pending) %></p>
         <%= button_to t("settings.data.summaries.action"), settings_data_summaries_path,
@@ -48,7 +47,7 @@
 
   <div class="card">
     <div class="card-body">
-      <h3 class="card-title"><%= t("settings.assistant.stored.title") %></h3>
+      <h2 class="card-title h3"><%= t("settings.assistant.stored.title") %></h2>
       <p class="text-secondary"><%= t("settings.assistant.stored.description", count: @stored_count) %></p>
       <%= button_to t("settings.assistant.stored.action"), settings_assistant_path, method: :delete,
             class: "btn btn-outline-danger", disabled: @stored_count.zero?,

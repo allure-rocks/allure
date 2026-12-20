@@ -49,6 +49,28 @@ RSpec.describe "Publishing profiles" do
     expect(page.at_css("form[action='#{restore_defaults_publishing_profile_path(public_profile)}']")).to be_present
   end
 
+  it "uses shared sub-page headers and regular collection and edit actions" do
+    profile = create(:publishing_profile, :custom, user:, name: "Shared header")
+    sign_in_user
+
+    get publishing_profiles_path
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("publishing_profiles.index.title"))
+    expect(header.at_css(".allure-page-header__parent")["href"]).to eq(settings_path)
+    action = header.at_css(".allure-page-header__actions > a[href='#{new_publishing_profile_path}']")
+    expect(action["class"]).to include("btn-primary")
+    expect(action["class"]).not_to include("btn-sm")
+    expect(action.at_css("i[aria-hidden='true']")).to be_present
+
+    get publishing_profile_path(profile)
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(profile.name)
+    edit = header.at_css(".allure-page-header__actions > a[href='#{edit_publishing_profile_path(profile)}']")
+    expect(edit["class"]).to include("btn-outline-secondary")
+    expect(edit["class"]).not_to include("btn-sm", "btn-outline-primary")
+    expect(response.parsed_body.css(".settings-content h3, .settings-content h4")).to be_empty
+  end
+
   it "lists custom profiles with their edit and delete actions" do
     custom = create(:publishing_profile, :custom, user:, name: "Custom row")
     sign_in_user

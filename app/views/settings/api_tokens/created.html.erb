@@ -1,4 +1,3 @@
-<% content_for :title, t("settings.api_tokens.created.title") %>
 
 <%= render layout: "settings/shell", locals: { title: t("settings.api_tokens.created.title") } do %>
   <div class="card">
@@ -23,7 +22,7 @@
         <dd class="col-sm-9"><%= l(@token.expires_at.to_date, format: :day_month_year) %></dd>
       </dl>
       <% if @token.scope?("read") %>
-        <h3 class="h4"><%= t("settings.api.mcp.title") %></h3>
+        <h2 class="h4"><%= t("settings.api.mcp.title") %></h2>
         <p class="text-secondary"><%= t("settings.api_tokens.created.mcp") %></p>
         <%= render "settings/api/mcp_clients", secret: @secret, dom_suffix: "created" %>
       <% end %>
