@@ -1,16 +1,7 @@
-<% content_for :title, t("admin.catalogs.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-      <h1 class="page-title"><%= t("admin.catalogs.title") %></h1>
-    </div>
-    <div class="col-auto ms-auto">
-      <%= link_to t("admin.catalogs.new"), admin_new_catalog_path, class: "btn btn-primary" %>
-    </div>
-  </div>
+<% actions = capture do %>
+  <%= link_to t("admin.catalogs.new"), admin_new_catalog_path, class: "btn btn-primary" %>
 <% end %>
+<%= render "shared/page_header", title: t("admin.catalogs.title"), context: t("admin.pretitle"), actions: actions %>
 
 <p class="text-secondary"><%= t("admin.catalogs.hint") %></p>
 

@@ -869,11 +869,12 @@ are not forced into this wrapper.
   link's accessible name names its destination. Main destinations and lists
   carry no arbitrary decorative category. There are no header Back/Cancel
   buttons; form and dialog cancellation stays in its §10.3 action group.
-- **Administration exception.** Top-level admin panels may keep the
-  « Administration » pretitle required by [ADMIN.md](ADMIN.md) §3. Until the
-  separate admin migration aligns that contract, its current pretitle on every
-  admin page remains binding; retaining it on dependent admin pages is existing
-  debt (§25), not a pattern for new product headers.
+- **Administration exception.** Top-level admin panels carry « Administration »
+  as their `context:`, the approved exception to the no-decorative-category rule
+  ([ADMIN.md](ADMIN.md) §3). Dependent admin pages instead name their parent
+  panel with a `‹ Parent` link. Every admin page has exactly one `<h1>`, rendered
+  through `shared/page_header`; auth, error and standalone-document layouts keep
+  their own rules.
 - **Leading mark.** One optional mark identifies only the subject and sits
   beside, not inside, the `h1`: a `md` sport tile for a workout or course,
   including a remote one whose known sport is named in the metadata; an `lg`
@@ -960,11 +961,10 @@ topbar.
   first leaf as an overview, because its name never claims to be a
   destination. Every leaf is policy-gated; a leaf whose route does not exist
   yet is skipped.
-- The brand carries an « Administration » badge. Top-level panels keep the
-  « Administration » pretitle as §7.4's exception; [ADMIN.md](ADMIN.md) §3
-  requires it on every admin page, so dependent-page use remains debt (§25)
-  until aligned.
-  Every panel has one subject-named `<h1>`.
+- The brand carries an « Administration » badge. Top-level panels use that word
+  as their shared-header `context:`; dependent pages use a `‹ Parent` link to
+  the parent panel instead. Every panel has exactly one subject-named `<h1>`,
+  through `shared/page_header` ([ADMIN.md](ADMIN.md) §3, §7.4).
 - A non-operator requesting any console route receives the standard 404, and a
   member's HTML never contains a console link.
 - Panels follow the existing vocabulary: metric tiles (§10.2) for the
@@ -6572,12 +6572,17 @@ document falsifiable.
 
 It is never routed in production.
 
+The styleguide's own header uses the same partial, with « Guide des composants »
+as its title and the five-locale `nav-segmented` switch as its `display:` setting;
+the selected locale is an active nav link, never a primary button.
+
 Alongside it, the development-only impersonation tool (AGENTS.md, "Development
 tools") renders two surfaces that use these components and nothing new: a
 warning bar above the topbar, « Mode développement : vous agissez en tant que
 @x » with a « Revenir à @y » button, shown on every page while an impersonation
 lasts, and an « Agir en tant que… » entry in the account menu that opens the
-account list at `/devtools/impersonation`. Both are tooling rather than product
+account list at `/devtools/impersonation`. The list uses the shared header with
+its title only and no development pretitle. Both are tooling rather than product
 information architecture: they exist only while the `devtools/` engine is
 loaded, they are never routed or rendered in production, and they are not part
 of the components this document specifies.
@@ -6756,19 +6761,11 @@ questions. Each is a deviation from a rule above.
 
 **Page headers**
 
-24. Remaining differences from §7.4 after the product-list, workout, course,
-   remote, profile, settings and connection migrations, by family:
-   - **Shared structure and typography:** only admin headers remain local
-     markup; several retain `btn-sm` or outline-primary secondaries and local
-     phone arrangements. Feed, `/me`, `/workouts`, workout detail and its
-     dependent forms, bulk operations, courses and their dependent pages,
-     remote objects, profiles, settings, connected services, funding and the
-     migrated product subpages now use the shared partial.
-   - **Administration:** admin headers remain local markup. [ADMIN.md](ADMIN.md)
-     §3 currently requires the « Administration » pretitle on every admin page;
-     it is the approved exception on top-level panels and existing debt on
-     dependent panels until that operator contract and the admin headers are
-     aligned together (§7.6).
+24. Closed: every application, admin and development-tool page header uses
+    `shared/page_header`. Top-level admin panels keep « Administration » as
+    context and dependent pages use parent links, as approved in §7.4 and
+    [ADMIN.md](ADMIN.md) §3. Auth, error and standalone-document layouts keep
+    their own rules under §7.4 and are not part of this migration.
 
 ---
 

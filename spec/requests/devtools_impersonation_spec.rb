@@ -61,12 +61,15 @@ RSpec.describe "DevTools impersonation" do
   describe "the operator's list" do
     before { sign_in_as(operator) }
 
-    it "lists the accounts, its own excluded" do
+    it "lists the accounts, its own excluded, under the shared tool header" do
       get devtools_impersonation_path
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(start_control("member"))
       expect(response.body).not_to include(start_control("operator"))
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("dev_tools.impersonations.show.title"))
+      expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
     end
 
     it "hides suspended accounts" do

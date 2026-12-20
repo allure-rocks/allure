@@ -1,9 +1,5 @@
-<% content_for :title, t("admin.invitations.created.title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-  <h1 class="page-title"><%= t("admin.invitations.created.title") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("admin.invitations.created.title"),
+            parent: { label: t("admin.invitations.title"), path: admin_invitations_path } %>
 
 <div class="row">
   <div class="col-lg-8">

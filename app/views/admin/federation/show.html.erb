@@ -1,13 +1,4 @@
-<% content_for :title, t("settings.federation.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("settings.federation.pretitle") %></div>
-      <h1 class="page-title"><%= t("settings.federation.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("admin.federation.title"), context: t("admin.pretitle") %>
 
 <div class="row row-deck row-cards mb-3">
   <div class="col-sm-6 col-lg-3">

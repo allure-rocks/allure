@@ -615,6 +615,7 @@ de:
           other: "Suche nach regelmäßigen Strecken für %{count} Aktivitäten gestartet."
         route_suggestions_backfill_current: Die Suche nach regelmäßigen Strecken ist aktuell.
     federation:
+      title: Föderation
       health:
         title: Zustellungsstatus
         pending_follows: Offene Folgeanfragen
@@ -5030,8 +5031,6 @@ de:
         route_suggestions: "Suche nach regelmäßigen Strecken für %{count} Aktivität(en) gestartet."
         route_suggestions_current: Keine Aktivität zu vergleichen.
     federation:
-      title: Föderation
-      pretitle: Administration
       activity:
         inbox: Empfangene Aktivitäten
         notes: Empfangene Veröffentlichungen

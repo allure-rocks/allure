@@ -616,6 +616,7 @@ fr:
           other: "Recherche d'itinéraires réguliers lancée pour %{count} activités."
         route_suggestions_backfill_current: La recherche d'itinéraires réguliers est à jour.
     federation:
+      title: Fédération
       health:
         title: Santé des livraisons
         pending_follows: Demandes d'abonnement en attente
@@ -5031,8 +5032,6 @@ fr:
         route_suggestions: "Recherche d'itinéraires réguliers lancée pour %{count} activité(s)."
         route_suggestions_current: Aucune activité à comparer.
     federation:
-      title: Fédération
-      pretitle: Administration
       activity:
         inbox: Activités reçues
         notes: Publications reçues

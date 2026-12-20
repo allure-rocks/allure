@@ -1,6 +1,5 @@
 en:
   dev_tools:
-    pretitle: Development
     menu: Act as…
     bar:
       copy: "Development mode: you are acting as @%{username}."

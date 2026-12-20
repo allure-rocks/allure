@@ -59,6 +59,14 @@ RSpec.describe "Admin imports" do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("broken.gpx", "malformed XML at line 4")
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to include("##{batch.id}")
+      expect(header.at_css(".allure-page-header__metadata").text)
+        .to include("@#{member.username}", I18n.t("workouts.batch_import.status.labels.failed"))
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(admin_imports_path)
+      expect(parent.at_css("span").text).to eq(I18n.t("admin.imports.title"))
+      expect(header.at_css("a.btn")).to be_nil
     end
   end
 end

@@ -106,6 +106,75 @@ RSpec.describe "Admin catalogs" do
       expect(response).to have_http_status(:not_found)
     end
 
+    it "uses shared catalog headers with parent links and menu-only deletion" do
+      catalog = create(:course_catalog, active: true, attribution: "Club data")
+      course = create(:catalog_course, catalog:, name: "Col listed")
+
+      get admin_catalogs_path
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__context").text).to eq(I18n.t("admin.pretitle"))
+      expect(header.at_css(".allure-page-header__actions > a[href='#{admin_new_catalog_path}']")["class"])
+        .to include("btn-primary")
+
+      get admin_catalog_path(catalog)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(catalog.name)
+      expect(header.at_css("h1.page-title").text).not_to include(I18n.t("admin.catalogs.states.enabled"))
+      expect(header.at_css(".allure-page-header__badges")).to be_present
+      expect(header.at_css(".allure-page-header__metadata").text)
+        .to include(I18n.t("admin.catalogs.sources.local"), "Club data")
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(admin_catalogs_path)
+      expect(parent.at_css("span").text).to eq(I18n.t("admin.catalogs.title"))
+      actions = header.at_css(".allure-page-header__actions")
+      expect(actions.at_css("form[action='#{admin_disable_catalog_path(catalog)}'] button")["class"])
+        .to include("btn-outline-secondary")
+      edit = actions.at_css("a[href='#{admin_edit_catalog_path(catalog)}']")
+      expect(edit["class"]).to include("btn-outline-secondary", "d-none", "d-md-inline-flex")
+      expect(actions.element_children.map { |child| child["action"] }).not_to include(admin_catalog_path(catalog))
+      expect(actions.at_css("a.btn-ghost-secondary")).to be_nil
+      menu = header.at_css(".allure-page-header__overflow .dropdown-menu")
+      expect(menu.at_css("a.dropdown-item.d-md-none[href='#{admin_edit_catalog_path(catalog)}']")).to be_present
+      deletion = menu.element_children.last
+      expect(deletion["action"]).to eq(admin_catalog_path(catalog))
+      expect(deletion["data-confirm-title"]).to eq(I18n.t("admin.catalogs.delete_confirm.title"))
+      expect(deletion.at_css("button")["class"]).to include("dropdown-item", "text-danger")
+
+      catalog.update!(active: false)
+      get admin_catalog_path(catalog)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      enable = header.at_css(".allure-page-header__actions > form:first-child button")
+      expect(enable["class"]).to include("btn-primary")
+    end
+
+    it "uses catalog parents on new, edit, course edit and import preview" do
+      catalog = create(:course_catalog)
+      course = create(:catalog_course, catalog:, name: "Course parent")
+
+      get admin_new_catalog_path
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(admin_catalogs_path)
+
+      get admin_edit_catalog_path(catalog)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("admin.catalogs.edit"))
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(admin_catalog_path(catalog))
+      expect(header.at_css(".allure-page-header__parent span").text).to eq(catalog.name)
+
+      get admin_edit_catalog_course_path(catalog, course)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(course.name)
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(admin_catalog_path(catalog))
+      expect(response.parsed_body.at_css("title").text)
+        .to start_with("#{course.name} · #{catalog.name} · ")
+
+      post admin_catalog_import_path(catalog), params: { file: gpx }
+      follow_redirect!
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("admin.catalogs.import.preview_title"))
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(admin_catalog_path(catalog))
+    end
+
     it "edits and removes a local course" do
       course = create(:catalog_course, name: "Old")
 

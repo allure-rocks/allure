@@ -615,6 +615,7 @@ nl:
           other: "Zoektocht naar terugkerende routes gestart voor %{count} activiteiten."
         route_suggestions_backfill_current: De zoektocht naar terugkerende routes is bijgewerkt.
     federation:
+      title: Federatie
       health:
         title: Status van de bezorging
         pending_follows: Openstaande volgverzoeken
@@ -5030,8 +5031,6 @@ nl:
         route_suggestions: "Zoektocht naar terugkerende routes gestart voor %{count} activiteit(en)."
         route_suggestions_current: Geen activiteiten om te vergelijken.
     federation:
-      title: Federatie
-      pretitle: Beheer
       activity:
         inbox: Ontvangen activiteiten
         notes: Ontvangen publicaties

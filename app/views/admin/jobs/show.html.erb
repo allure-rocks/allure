@@ -1,9 +1,4 @@
-<% content_for :title, t("admin.jobs.title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= t("admin.pretitle") %></div>
-  <h1 class="page-title"><%= t("admin.jobs.title") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("admin.jobs.title"), context: t("admin.pretitle") %>
 
 <turbo-frame id="admin-jobs-live"
              data-controller="live-frame"
