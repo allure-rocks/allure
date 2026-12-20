@@ -1,13 +1,5 @@
-<% content_for :title, t("workouts.edit.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("workouts.edit.pretitle") %></div>
-      <h1 class="page-title"><%= t("workouts.edit.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("workouts.edit.title"),
+            parent: { label: workout_display_title(@workout), path: workout_path(@workout) } %>
 
 <% if @has_active_publication %>
   <div class="alert alert-info" role="note"><%= t("workouts.edit.published_notice") %></div>

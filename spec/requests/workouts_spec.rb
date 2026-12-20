@@ -507,7 +507,7 @@ RSpec.describe "Workouts" do
 
       points = ActionController::Base.helpers.number_with_delimiter(13_128)
       expect(summary.text).not_to include(points)
-      expect(page.at_css(".allure-workout-header .dropdown-menu").text).to include(points)
+      expect(page.at_css(".allure-page-header__overflow .dropdown-menu").text).to include(points)
     end
 
     it "keeps the extra metrics next to the tiles, above the description" do
@@ -1738,7 +1738,14 @@ RSpec.describe "Workouts" do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).not_to include("visibility#capChildren", "workout_workout_visibility")
-      expect(response.body).to include("<title>Modifier l&#39;activité · Allure</title>")
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(workout_path(w))
+      expect(parent.at_css("span").text).to eq(w.title)
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("workouts.edit.title"))
+      expect(header.at_css(".page-pretitle")).to be_nil
+      expect(page.at_css("title").text).to eq("#{I18n.t("workouts.edit.title")} · #{w.title} · #{I18n.t("app.name")}")
       expect(response.body).not_to include("l&amp;#39;activité")
     end
 
@@ -1906,7 +1913,7 @@ RSpec.describe "Workouts" do
 
       expect(response.body).to include(I18n.t("records.distances.km5"))
       expect(response.body).not_to include(I18n.t("medals.record", record: I18n.t("records.distances.km5")))
-      expect(response.parsed_body.at_css(".allure-workout-header .allure-record-badge")).to be_nil
+      expect(response.parsed_body.at_css(".allure-page-header__badges .allure-record-badge")).to be_nil
     end
 
     it "removes the trophy from the previous holder when another workout sets the record" do

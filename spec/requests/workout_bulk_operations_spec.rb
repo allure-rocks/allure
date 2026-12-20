@@ -235,6 +235,15 @@ RSpec.describe "Workout bulk operations" do
       expect(operation.return_to).to eq(workouts_path(view: "table"))
 
       follow_redirect!
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      title = I18n.t("workouts.bulk.review.titles.sport_change", count: 2)
+      expect(header.at_css("h1.page-title").text).to eq(title)
+      expect(header.at_css(".page-pretitle")).to be_nil
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(workouts_path)
+      expect(parent.at_css("span").text).to eq(I18n.t("workouts.index.title"))
+      expect(page.at_css("title").text).to start_with("#{title} · #{I18n.t("workouts.index.title")} · ")
       expect(response.body).to include(I18n.t("workouts.bulk.review.selection", count: 2))
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("workouts.bulk.review.missing_original", count: 1)))
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("workouts.bulk.review.sport_hint", count: 2)))
@@ -338,6 +347,14 @@ RSpec.describe "Workout bulk operations" do
 
       get workout_bulk_operation_path(operation)
 
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      title = I18n.t("workouts.bulk.review.titles.delete", count: 1)
+      expect(header.at_css("h1.page-title").text).to eq(title)
+      expect(header.at_css(".page-pretitle")).to be_nil
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(workouts_path)
+      expect(parent.at_css("span").text).to eq(I18n.t("workouts.index.title"))
       expect(response.body).to include(I18n.t("workouts.bulk.progress.summary",
                                               modified_label: I18n.t("workouts.bulk.counters.delete.modified"),
                                               modified: 1, skipped: 0, failed: 0, cancelled: 0))

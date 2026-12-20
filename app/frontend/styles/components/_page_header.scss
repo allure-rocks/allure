@@ -68,6 +68,18 @@
       white-space: normal;
       overflow-wrap: anywhere;
     }
+
+    // A fixed-size subject mark, the title's capitals and the actions all start
+    // at the same top edge. Trim the line's leading where text-box supports it;
+    // elsewhere pull the title up by the same amount.
+    &:has(> :not(.page-title)) .page-title {
+      margin-top: -0.45em;
+
+      @supports (text-box: trim-start cap alphabetic) {
+        margin-top: 0;
+        text-box: trim-start cap alphabetic;
+      }
+    }
   }
 
   &__metadata,
@@ -148,6 +160,15 @@
     .dropdown-menu > form {
       margin: 0;
     }
+  }
+}
+
+@media (min-width: 992px) {
+  // A comments-only social row hides at lg because the thread card takes over.
+  // Without reactions there is nothing left for the wrapper to close the badge
+  // row with, so remove its gap as well rather than leaving an empty flex item.
+  .allure-page-header__social:has(> .allure-social-row.d-lg-none) {
+    display: none;
   }
 }
 

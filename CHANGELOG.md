@@ -67,6 +67,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- Workout detail, credit rows and manual entries, their edit and publication
+  forms, and bulk-operation pages now use the shared page header, with sport
+  marks, structured metadata and badges, parent links and responsive overflow
+  actions.
 - Product lists and subpages now use the shared page header: subject titles and
   parent links replace decorative pretitles, while display switches, live
   counts, import badges and accessible section relationships stay intact.

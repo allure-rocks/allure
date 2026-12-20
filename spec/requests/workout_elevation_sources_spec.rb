@@ -81,7 +81,7 @@ RSpec.describe "Workout elevation source" do
       get workout_path(workout)
 
       expect(response).to have_http_status(:ok)
-      menu = response.parsed_body.at_css(".allure-workout-header .dropdown-menu")
+      menu = response.parsed_body.at_css(".allure-page-header__overflow .dropdown-menu")
       expect(menu.text).to include(I18n.t("workouts.elevation.menu.switch_to_dem"))
       expect(menu.at_css("form[action='#{workout_elevation_source_path(workout)}'] input[value='dem']")).to be_present
       expect(response.body).not_to include('id="elevation-source"')
@@ -96,7 +96,7 @@ RSpec.describe "Workout elevation source" do
 
       get workout_path(workout)
 
-      menu = response.parsed_body.at_css(".allure-workout-header .dropdown-menu")
+      menu = response.parsed_body.at_css(".allure-page-header__overflow .dropdown-menu")
       expect(menu.text).to include(I18n.t("workouts.elevation.menu.switch_to_device"))
       expect(menu.at_css("form[action='#{workout_elevation_source_path(workout)}'] input[value='device']")).to be_present
       expect(response.body).to include(I18n.t("workouts.elevation.estimated_badge"))
@@ -110,7 +110,7 @@ RSpec.describe "Workout elevation source" do
 
       get workout_path(workout)
 
-      menu = response.parsed_body.at_css(".allure-workout-header .dropdown-menu")
+      menu = response.parsed_body.at_css(".allure-page-header__overflow .dropdown-menu")
       expect(menu.text).to include(I18n.t("workouts.elevation.pending"))
       expect(menu.at_css("form[action='#{workout_elevation_source_path(workout)}']")).to be_nil
     end
@@ -123,7 +123,7 @@ RSpec.describe "Workout elevation source" do
 
       get workout_path(workout)
 
-      menu = response.parsed_body.at_css(".allure-workout-header .dropdown-menu")
+      menu = response.parsed_body.at_css(".allure-page-header__overflow .dropdown-menu")
       expect(menu.text).to include(I18n.t("workouts.elevation.failed"))
       expect(menu.at_css("form[action='#{workout_elevation_source_path(workout)}'] input[value='dem']")).to be_present
     end

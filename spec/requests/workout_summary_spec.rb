@@ -29,7 +29,7 @@ RSpec.describe "Workout assistant summary", :assistant do
     expect(info["aria-label"]).to eq(I18n.t("assistant.notice"))
     expect(info["data-bs-title"]).to eq(I18n.t("assistant.notice"))
 
-    menu = response.parsed_body.at_css(".allure-workout-header .dropdown-menu")
+    menu = response.parsed_body.at_css(".allure-page-header__overflow .dropdown-menu")
     expect(menu.text).to include(I18n.t("workouts.show.regenerate_summary"))
   end
 
@@ -39,7 +39,7 @@ RSpec.describe "Workout assistant summary", :assistant do
 
     get workout_path(workout)
 
-    menu = response.parsed_body.at_css(".allure-workout-header .dropdown-menu")
+    menu = response.parsed_body.at_css(".allure-page-header__overflow .dropdown-menu")
     button = menu.css("button").find { it.text == I18n.t("workouts.show.regenerate_summary") }
     expect(button["disabled"]).to be_present
     expect(button["title"]).to include("min")

@@ -2426,7 +2426,6 @@ fr:
       cancel:
         requested: L'annulation est demandée. Les activités non traitées ne seront pas modifiées.
       review:
-        pretitle: Vérification
         titles:
           sport_change:
             one: Changer le sport de 1 activité
@@ -2458,7 +2457,6 @@ fr:
         sport_hint: "Changer le sport de %{count} activités les réanalyse (temps de mouvement, dénivelé, allure ajustée) et recalcule leurs meilleurs efforts, leurs records et leurs segments. Les publications existantes ne changent pas. Les activités sans fichier d'origine seront ignorées."
         delete_notice: "Les %{count} activités, leurs fichiers d'origine, leurs tronçons et leurs passages de segment sont supprimés définitivement. Les publications retirées ne peuvent pas être rappelées sur les autres serveurs."
       progress:
-        pretitle: Opération groupée
         title: Progression
         status_title: Avancement
         progress: "%{processed} / %{total} traitées"
@@ -2710,8 +2708,6 @@ fr:
       description: Description
       no_position: Sans position GPS
       by_author_html: "Par %{author}"
-      actions:
-        menu: Autres actions
       sections:
         summary: Résumé
       confirm:
@@ -2913,7 +2909,6 @@ fr:
         badge_short: Record
     edit:
       title: Modifier l'activité
-      pretitle: Édition
       submit: Enregistrer
       published_notice: Cette activité est publiée. Modifier le titre, la description ou le sport ne modifie pas la publication existante. Supprimez-la et republiez pour partager la version à jour.
     form:
@@ -2997,7 +2992,6 @@ fr:
       list_title: "Publications"
       actions: "Actions de la publication (%{audience})"
       publish_title: Publier l’activité
-      back_to_workout: Retour à l’activité
       choose_profile: Choisir un profil
       profile_option: "%{name} — %{audience}"
       audience_label: "Audience :"

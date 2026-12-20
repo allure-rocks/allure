@@ -48,7 +48,7 @@ RSpec.describe "Workout participations" do
 
       get workout_path(workout)
 
-      badges = response.parsed_body.css(".page-pretitle [data-badge='together']")
+      badges = response.parsed_body.css(".allure-page-header__badges [data-badge='together']")
       expect(badges.map(&:text).map(&:strip)).to eq([ "Avec #{participant.display_name}" ])
       # The badge names the participant; it never opens their profile.
       expect(badges.first.name).to eq("span")
@@ -69,7 +69,7 @@ RSpec.describe "Workout participations" do
 
       get workout_path(workout)
 
-      badges = response.parsed_body.css(".page-pretitle [data-badge='together']")
+      badges = response.parsed_body.css(".allure-page-header__badges [data-badge='together']")
       expect(badges.size).to eq(1)
       expect(badges.first.name).to eq("span")
       expect(badges.first.text.strip).to eq("Avec Eva et 2 autres")
