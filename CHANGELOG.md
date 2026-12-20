@@ -51,6 +51,9 @@ The developer contracts are published under `docs/dev/`; see
 - Metric tiles keep a valid description-list structure, while the analysis
   « More » menu stays outside the `tablist` with responsive folding unchanged.
   Arrow keys stay within the tabs and « More » remains a separate `Tab` stop.
+- Workout analysis tabs keep a roving `Tab` stop when the selected tab folds
+  into « Plus »: the first visible tab becomes the fallback, restoring
+  `Tab`/`Shift+Tab` and arrow-key access while « Plus » remains a separate stop.
 - Interactive MapLibre canvases are hidden from assistive technology in favour
   of a localized, keyboard-focusable region and the existing text equivalents.
   Start/finish markers expose translated image names without giving up
