@@ -1,7 +1,6 @@
 <%# Connected services hub (DESIGN.md §8.6): one row per service the account may
     see, with its state, so a service's own page is one click away. %>
 <%= render partial: "shared/section_hub", locals: {
-      pretitle: t("settings.connections.pretitle"),
       title: t("settings.connections.title"),
       intro: t("settings.connections.intro"),
       groups: connections_hub_groups(@cards),

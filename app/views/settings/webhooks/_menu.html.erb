@@ -1,10 +1,15 @@
-<%# The webhook's ⋯ menu (DESIGN.md §20.18). %>
-<div class="dropdown">
-  <button class="btn btn-outline-secondary btn-icon btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-          aria-label="<%= t("settings.webhooks.menu", name: endpoint.host) %>">
-    <i class="ti ti-dots" aria-hidden="true"></i>
-  </button>
-  <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+<%# The webhook's ⋯ menu (DESIGN.md §20.18). `wrapper: false` renders only the
+    items for the shared page-header overflow; card rows keep the compact
+    local dropdown by default. %>
+<% wrap = local_assigns.fetch(:wrapper, true) %>
+<% if wrap %>
+  <div class="dropdown">
+    <button class="btn btn-outline-secondary btn-icon btn-sm" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+            aria-label="<%= t("settings.webhooks.menu", name: endpoint.host) %>">
+      <i class="ti ti-dots" aria-hidden="true"></i>
+    </button>
+    <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+<% end %>
     <%= link_to t("settings.webhooks.actions.show"), settings_webhook_path(endpoint), class: "dropdown-item" %>
     <%= link_to t("settings.webhooks.actions.edit"), edit_settings_webhook_path(endpoint), class: "dropdown-item" %>
     <% if endpoint.deliverable? %>
@@ -23,5 +28,7 @@
                                   confirm_verb: t("settings.webhooks.confirm_delete.verb") } } do %>
       <i class="ti ti-trash me-2" aria-hidden="true"></i><%= t("settings.webhooks.actions.delete") %>
     <% end %>
+<% if wrap %>
   </div>
 </div>
+<% end %>

@@ -1,8 +1,7 @@
-<% content_for :title, t("privacy_zones.index.title") %>
 
 <% content_for :settings_actions do %>
   <%= link_to new_privacy_zone_path, class: "btn btn-primary" do %>
-    <i class="ti ti-plus me-1"></i><%= t("privacy_zones.index.new_button") %>
+    <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("privacy_zones.index.new_button") %>
   <% end %>
 <% end %>
 

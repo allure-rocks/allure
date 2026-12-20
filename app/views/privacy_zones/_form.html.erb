@@ -1,6 +1,6 @@
 <% if form.object.errors.any? %>
   <div class="alert alert-danger" data-unsaved-changes="forced">
-    <h4 class="alert-title"><%= t("errors.unprocessable_entity.title") %></h4>
+    <h2 class="alert-title h4""><%= t("errors.unprocessable_entity.title") %></h2>
     <ul class="mb-0">
       <% form.object.errors.full_messages.each do |message| %>
         <li><%= message %></li>
@@ -13,7 +13,7 @@
 
 <div class="card mb-3">
   <div class="card-header">
-    <h3 class="card-title"><%= t("privacy_zones.form.map_title") %></h3>
+    <h2 class="card-title h3"><%= t("privacy_zones.form.map_title") %></h2>
   </div>
   <div class="card-body">
     <p class="text-secondary small"><%= t("privacy_zones.form.map_hint") %></p>

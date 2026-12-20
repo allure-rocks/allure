@@ -1,10 +1,11 @@
 <%# Section navigation for a section shell (DESIGN.md §8.5). From md up it is
     the grouped vertical list in the left card; below md the shell hides this
-    column and shows a back link to the section hub instead.
+    column and the shared header's parent link leads to the section hub.
+    Group labels are non-heading text so the page outline stays h1 → h2.
     Locals: groups, label. %>
 <nav class="settings-nav-menu" aria-label="<%= label %>">
   <% groups.each_with_index do |group, index| %>
-    <h4 class="subheader d-none d-md-block<%= " mt-4" if index.positive? %>"><%= group[:title] %></h4>
+    <div class="subheader d-none d-md-block<%= " mt-4" if index.positive? %>"><%= group[:title] %></div>
     <div class="list-group list-group-transparent">
       <% group[:items].each do |item| %>
         <%= link_to item[:label], item[:path],

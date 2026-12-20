@@ -10,7 +10,7 @@
   <div class="col-md-6">
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.data.rebuild.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.data.rebuild.title") %></h2>
         <p class="text-secondary"><%= t("settings.data.rebuild.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("rebuild")) %></p>
         <%= button_to t("settings.data.rebuild.action"), settings_data_rebuild_path,
@@ -29,7 +29,7 @@
   <div class="col-md-6">
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.data.route_images.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.data.route_images.title") %></h2>
         <p class="text-secondary"><%= t("settings.data.route_images.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("route_images")) %></p>
         <%= button_to t("settings.data.route_images.action"), settings_data_route_images_path,
@@ -48,7 +48,7 @@
   <div class="col-md-6">
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.data.segment_images.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.data.segment_images.title") %></h2>
         <p class="text-secondary"><%= t("settings.data.segment_images.description") %></p>
         <p class="mb-3"><%= t("settings.data.segment_count", count: counts.fetch("segment_images")) %></p>
         <%= button_to t("settings.data.segment_images.action"), settings_data_segment_images_path,
@@ -67,7 +67,7 @@
   <div class="col-md-6">
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.data.places.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.data.places.title") %></h2>
         <p class="text-secondary"><%= t("settings.data.places.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("places")) %></p>
         <%= button_to t("settings.data.places.action"), settings_data_places_path,
@@ -86,7 +86,7 @@
   <div class="col-md-6">
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.data.loops.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.data.loops.title") %></h2>
         <p class="text-secondary"><%= t("settings.data.loops.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("loops")) %></p>
         <%= button_to t("settings.data.loops.action"), settings_data_loops_path,
@@ -105,7 +105,7 @@
   <div class="col-md-6">
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.data.heart_rate.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.data.heart_rate.title") %></h2>
         <p class="text-secondary"><%= t("settings.data.heart_rate.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("heart_rate")) %></p>
         <%= button_to t("settings.data.heart_rate.action"), settings_data_heart_rate_path,
@@ -124,7 +124,7 @@
   <div class="col-md-6">
     <div class="card">
       <div class="card-body">
-        <h3 class="card-title"><%= t("settings.data.power_efforts.title") %></h3>
+        <h2 class="card-title h3"><%= t("settings.data.power_efforts.title") %></h2>
         <p class="text-secondary"><%= t("settings.data.power_efforts.description") %></p>
         <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("power_efforts")) %></p>
         <%= button_to t("settings.data.power_efforts.action"), settings_data_power_efforts_path,
@@ -143,7 +143,7 @@
   <div class="col-md-6">
   <div class="card">
     <div class="card-body">
-      <h3 class="card-title"><%= t("settings.data.route_suggestions.title") %></h3>
+      <h2 class="card-title h3"><%= t("settings.data.route_suggestions.title") %></h2>
       <p class="text-secondary"><%= t("settings.data.route_suggestions.description") %></p>
       <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("route_suggestions")) %></p>
       <%= button_to t("settings.data.route_suggestions.action"), settings_data_route_suggestions_path,
@@ -163,7 +163,7 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-body">
-          <h3 class="card-title"><%= t("settings.data.elevation.title") %></h3>
+          <h2 class="card-title h3"><%= t("settings.data.elevation.title") %></h2>
           <p class="text-secondary"><%= t("settings.data.elevation.description") %></p>
           <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("elevation")) %></p>
           <%= button_to t("settings.data.elevation.action"), settings_data_elevation_path,
@@ -183,7 +183,7 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-body">
-          <h3 class="card-title"><%= t("settings.data.weather.title") %></h3>
+          <h2 class="card-title h3"><%= t("settings.data.weather.title") %></h2>
           <p class="text-secondary"><%= t("settings.data.weather.description") %></p>
           <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("weather")) %></p>
           <%= button_to t("settings.data.weather.action"), settings_data_weather_path,
@@ -203,7 +203,7 @@
     <div class="col-md-6">
       <div class="card">
         <div class="card-body">
-          <h3 class="card-title"><%= t("settings.data.summaries.title") %></h3>
+          <h2 class="card-title h3"><%= t("settings.data.summaries.title") %></h2>
           <p class="text-secondary"><%= t("settings.data.summaries.description") %></p>
           <p class="mb-3"><%= t("settings.data.count", count: counts.fetch("summaries")) %></p>
           <%= button_to t("settings.data.summaries.action"), settings_data_summaries_path,

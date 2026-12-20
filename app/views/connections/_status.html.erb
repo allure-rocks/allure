@@ -6,7 +6,7 @@
 <% equipment = ImportConnections::Providers.supports?(source.key, :equipment) %>
 <div class="card mb-3" id="connection-<%= source.key %>">
   <div class="card-header">
-    <h3 class="card-title"><%= t("settings.connections.connection") %></h3>
+    <h2 class="card-title h3"><%= t("settings.connections.connection") %></h2>
     <div class="card-actions"><%= import_connection_badge(connection, enabled:) %></div>
   </div>
 

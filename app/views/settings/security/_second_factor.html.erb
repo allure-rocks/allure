@@ -2,7 +2,7 @@
     passkeys, and recovery codes, with the account's obligation stated first. %>
 <div class="card" id="second-factor">
   <div class="card-header">
-    <h3 class="card-title"><%= t("settings.second_factor.title") %></h3>
+    <h2 class="card-title h3"><%= t("settings.second_factor.title") %></h2>
     <div class="card-actions">
       <% if policy.satisfied? && current_user.second_factor_enrolled? %>
         <span class="badge bg-success-lt"><%= t("settings.second_factor.status.active") %></span>

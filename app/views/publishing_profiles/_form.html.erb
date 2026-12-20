@@ -4,7 +4,7 @@
 
 <% if form.object.errors.any? %>
   <div class="alert alert-danger" data-unsaved-changes="forced">
-    <h4 class="alert-title"><%= t("errors.unprocessable_entity.title") %></h4>
+    <h2 class="alert-title h4""><%= t("errors.unprocessable_entity.title") %></h2>
     <ul class="mb-0">
       <% form.object.errors.full_messages.each do |message| %>
         <li><%= message %></li>
@@ -37,7 +37,7 @@
 
 <div class="card mb-3">
   <div class="card-header">
-    <h3 class="card-title"><%= t("publishing_profiles.form.representations_title") %></h3>
+    <h2 class="card-title h3"><%= t("publishing_profiles.form.representations_title") %></h2>
   </div>
   <div class="card-body">
     <% PublishingProfile::BOOLEAN_SETTING_KEYS.first(2).each do |key| %>
@@ -91,7 +91,7 @@
 
 <div class="card mb-3">
   <div class="card-header">
-    <h3 class="card-title"><%= t("publishing_profiles.form.delay_title") %></h3>
+    <h2 class="card-title h3"><%= t("publishing_profiles.form.delay_title") %></h2>
   </div>
   <div class="card-body">
     <div class="mb-3">
@@ -109,7 +109,7 @@
 <% auto_holder = current_user.publishing_profiles.automatic.where(audience: profile.audience).where.not(id: profile.id).first %>
 <div class="card mb-3" id="auto-publish">
   <div class="card-header">
-    <h3 class="card-title"><%= t("publishing_profiles.form.auto_title") %></h3>
+    <h2 class="card-title h3"><%= t("publishing_profiles.form.auto_title") %></h2>
   </div>
   <div class="card-body">
     <div class="alert alert-warning" role="note">

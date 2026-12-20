@@ -4348,9 +4348,7 @@ fr:
         system: Système
     hub:
       title: Paramètres
-      pretitle: Compte
       intro: Choisissez une section pour régler votre compte, vos publications ou le système.
-      back: Retour aux paramètres
       profile:
         title: Profil
       publishing_profiles:
@@ -4486,9 +4484,7 @@ fr:
       count_game_distance_hint: "Une activité virtuelle dont vous avez marqué la distance comme calculée par le jeu garde sa durée et ses séances dans vos totaux. Sa distance et son dénivelé n'y entrent que si cette case est cochée. Désactivée par défaut."
     connections:
       title: Services connectés
-      pretitle: Compte
       intro: Récupérez les activités que vous enregistrez avec un autre service. Elles arrivent ici comme des activités ordinaires, privées jusqu'à ce que vous les publiiez.
-      back: Retour aux services connectés
       none_enabled: Aucun service n'est activé sur cette instance.
       connection: Connexion
       nav:
@@ -4855,7 +4851,6 @@ fr:
       create:
         not_enrolled: Configurez d'abord une application d'authentification ou une clé d'accès.
     notifications:
-      title: Paramètres de notification
       pretitle: Paramètres
       inbox_title: Notifications dans l'application
       follow_requests_label: Nouvelles demandes de suivi

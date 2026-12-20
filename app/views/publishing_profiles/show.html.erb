@@ -1,7 +1,6 @@
-<% content_for :title, @profile.name %>
 
 <% content_for :settings_actions do %>
-  <%= link_to t("publishing_profiles.actions.edit"), edit_publishing_profile_path(@profile), class: "btn btn-outline-primary" %>
+  <%= link_to t("publishing_profiles.actions.edit"), edit_publishing_profile_path(@profile), class: "btn btn-outline-secondary" %>
 <% end %>
 
 <%= render layout: "settings/shell", locals: { title: @profile.name } do %>
@@ -10,7 +9,7 @@
     <div class="col-lg-7">
       <div class="card h-100">
         <div class="card-header">
-          <h3 class="card-title"><%= t("publishing_profiles.preview.title") %></h3>
+          <h2 class="card-title h3"><%= t("publishing_profiles.preview.title") %></h2>
         </div>
         <div class="card-body">
           <% if @profile.audience == "followers" %>
@@ -50,7 +49,7 @@
     <div class="col-lg-5">
       <div class="card h-100">
         <div class="card-header">
-          <h3 class="card-title"><%= t("publishing_profiles.preview.safety_title") %></h3>
+          <h2 class="card-title h3"><%= t("publishing_profiles.preview.safety_title") %></h2>
         </div>
         <div class="card-body">
           <p class="mb-0 text-secondary"><%= t("publishing_profiles.preview.safety_text") %></p>

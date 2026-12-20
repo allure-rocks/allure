@@ -1,20 +1,12 @@
 <%# A section hub (DESIGN.md §8.5): the grouped collection as full-width cards
     on every breakpoint, one icon + label + chevron link per sub-page.
-    Locals: pretitle, title, intro, groups, id_prefix; optional `extra` (markup
+    Locals: title, intro, groups, id_prefix; optional `extra` (markup
     rendered between the intro and the groups). A group is
     { key:, title:, items:, empty: }; an item is
     { label:, path:, icon: | icon_html:, detail:, badge: } — `icon` is a Tabler
     name, `icon_html` a rendered mark that replaces it, `detail` and `badge`
     are optional. %>
-<% content_for :title, title %>
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= pretitle %></div>
-      <h1 class="page-title"><%= title %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: title %>
 
 <p class="text-secondary"><%= intro %></p>
 

@@ -2,17 +2,13 @@
 //
 // From md up, one card holds the grouped section navigation in the bordered
 // md-3 column beside the content, like the Tabler settings pages. Below md the
-// shell hides that column and links back to /settings; the hub itself renders
-// the same collection as full-width cards on every breakpoint.
+// shell hides that column and the shared header's parent link leads to the hub;
+// the hub itself renders the same collection as full-width cards on every breakpoint.
 
 .settings-hub {
   .list-group-item {
     min-height: 3rem;
   }
-}
-
-.settings-back {
-  min-height: 2.75rem;
 }
 
 .settings-nav {

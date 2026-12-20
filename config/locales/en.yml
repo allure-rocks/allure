@@ -4311,9 +4311,7 @@ en:
         system: System
     hub:
       title: Settings
-      pretitle: Account
       intro: Choose a section to manage your account, your publishing, or system settings.
-      back: Back to settings
       profile:
         title: Profile
       publishing_profiles:
@@ -4449,9 +4447,7 @@ en:
       count_game_distance_hint: "A virtual activity whose distance you marked as computed by the game keeps its duration and session count in your totals. Its distance and elevation join them only when this box is ticked. Off by default."
     connections:
       title: Connected services
-      pretitle: Account
       intro: Retrieve the activities you record with another service. They arrive here as ordinary workouts, private until you publish them.
-      back: Back to connected services
       none_enabled: No service is enabled on this instance.
       connection: Connection
       nav:
@@ -4818,7 +4814,6 @@ en:
       create:
         not_enrolled: Set up an authenticator app or a passkey first.
     notifications:
-      title: Notification settings
       pretitle: Settings
       inbox_title: In-app notifications
       follow_requests_label: New follow requests

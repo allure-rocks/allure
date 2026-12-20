@@ -67,6 +67,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- Settings sub-pages and connected services now use the shared page header:
+  actual sub-page titles and parent links replace repeated shell headings and
+  phone Back buttons, while card actions, webhook overflow menus and the left
+  navigation keep their existing behavior.
 - Course indexes, detail and creation pages, route imports and leaderboards,
   remote notes and courses, and local and remote profiles now use the shared
   page header, with sport or avatar marks, structured metadata, parent links

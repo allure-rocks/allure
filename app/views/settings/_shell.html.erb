@@ -1,17 +1,15 @@
 <%# Settings shell (DESIGN.md §8.5): the shared section shell with the settings
-    navigation, its « Paramètres » header and the return link to /settings.
-    Callers wrap their content and pass the section title:
-      render layout: "settings/shell", locals: { title: t("…") } do … end
-    Optional header actions are provided through content_for(:settings_actions). %>
+    navigation and a parent link to /settings. The page's own title is the h1;
+    the shared partial also owns the document title. Optional header actions
+    and menu items are provided through content_for(:settings_actions) and
+    content_for(:settings_menu). %>
 <%= render layout: "shared/section_shell", locals: {
       title: title,
-      pretitle: t("settings.hub.pretitle"),
-      heading: t("settings.hub.title"),
-      back_path: settings_path,
-      back_label: t("settings.hub.back"),
+      parent: { label: t("settings.hub.title"), path: settings_path },
       groups: settings_navigation_groups(controller_path: controller_path),
       nav_label: t("settings.hub.title"),
-      actions: content_for(:settings_actions)
+      actions: content_for(:settings_actions),
+      menu: content_for(:settings_menu)
     } do %>
   <%= yield %>
 <% end %>
