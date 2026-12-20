@@ -2130,11 +2130,12 @@ records who else did the workout, and the participant's confirmation surface.
   (`btn-primary`, `btn-outline-secondary`) while pending, then Retirer behind
   the shared confirmation dialog. It goes away once refused or withdrawn.
 - **Credit row.** A confirmed credit gives the participant an activity of
-  their own ([`SHARED-ACTIVITIES.md`](SHARED-ACTIVITIES.md)). Its page carries the sport tile, the
-  title, sport and date, the « Avec @X » badge (§10.4 Together, linking to
+  their own ([`SHARED-ACTIVITIES.md`](SHARED-ACTIVITIES.md)). Its shared page
+  header carries the `md` sport tile and title, the sport and date as metadata,
+  and the « Avec @X » badge in the badge row (§10.4 Together, linking to
   the source; grey « Avec @X · activité source supprimée » once the source is
-  gone), the credited metric set as summary tiles with the hint
-  « Cette activité compte pour vous… » (§19.20), and a `⋯` menu holding only
+  gone). The credited metric set follows as summary tiles with the hint
+  « Cette activité compte pour vous… » (§19.20). The header's `⋯` menu holds only
   « Retirer de mes activités » behind the shared confirmation dialog. The map
   is the source's, read through the publication the participant may read and
   laid out as on any workout page (sticky rail from `lg`), without the
@@ -2245,6 +2246,10 @@ rule — every action delegates to the service the workout page already uses.
   toast on the transition to the terminal state, like the batch import. A
   skipped row always names its reason in plain language (missing original file,
   already deleted…), never an error class.
+- **Follow-on headers.** Review and progress use the shared page header with
+  the operation's title and a « Mes activités » parent link to `/workouts`.
+  They have no decorative pretitle, subject mark or header action group; the
+  review's confirmation and the progress page's cancellation stay in the body.
 - **Copy.** Sober and numeric: counts, dates, sports, publication state.
   No federation vocabulary, no "job", no internal identifiers. The bar's count
   is a polite live region; a terminal operation announces itself through the
@@ -4903,19 +4908,20 @@ count also leads the « Qualité des données » analysis tab; the summary never
 lists it as a metric.
 
 ```
-┌ page header ─────────────────────────────────────────────┐
-│ (◍) h1: Sortie du matin                   [Publier] [⋯] │
-│     Par Marie                     (autre compte)         │
-│     Course à pied · lun. 3 mars 07:30                    │
-│ (⌖) Valmorin · Cimefroide · Rochelune                        (owner) │
-│ (🌐) [ Record ] [ Trajet ] ⌚ appareil    [💬 3] [👍 2 …] │
+┌ shared/page_header ──────────────────────────────────────┐
+│ [md sport] h1: Sortie du matin   [Publier] [Modifier] [⋯] │
+│ metadata: Par Marie                     (reader only)     │
+│ metadata: Course à pied · lun. 3 mars 07:30               │
+│ places: (⌖) Valmorin · Cimefroide · Rochelune (owner)     │
+│ details: [Public] [Record] [Trajet] ⌚ appareil            │
+│          [💬 3] [👍 2 …]                 (social, from lg) │
 │  ⋯: Modifier (< md) · Créer un segment · Enregistrer en  │
 │     itinéraire · Télécharger le fichier d'origine (le    │
 │     nombre de points du fichier en dessous) · Régénérer  │
 │     l'image · Régénérer la synthèse · Altitudes : passer │
 │     au service / revenir à l'appareil (propriétaire,    │
 │     estimation activée et profil enregistré requis) ·    │
-│     Supprimer l'activité                                 │
+│     Supprimer l'activité (last, red, confirmed)          │
 └───────────────────────────────────────────────────────────┘
 [Social]      the social row (§10.17) is the page header's last line: from
               `lg` its reactions close the badge line on the right, under the
@@ -5041,8 +5047,12 @@ lists it as a metric.
               the header, the §19.20 sentence, one row per participation
 ```
 
-The owner-only publish and replace pages identify the activity by title and
-date and link back to its Publications card (`#section-sharing`). The form
+The owner-only publish and replace pages use the shared header: a parent link
+with the shared ‹ chevron names the workout with `workout_display_title` (including the
+generated title of an untitled workout) and leads to its Publications card
+(`#section-sharing`); the subject is « Publier l'activité » or « Remplacer la
+publication », and the start date is the metadata. There is no separate Back
+button, decorative pretitle or raw-title subtitle. The form
 fills the available content width and shows the profile and its explicit
 audience, the delay, the §19.1 lists and
 applicable warnings and photo choices, then one primary action, full width
@@ -5057,45 +5067,57 @@ chart plots elapsed minutes when the file recorded no distance; a neutral
 « Sans position GPS » pill sits in the badge line; the elevation figures and —
 on a duration-only session — the distance and pace/speed tiles are absent, and
 the fourth primary tile is average power, then average heart rate, then
-calories; the analysis card has no Segments tab; the `⋯` menu keeps the
-original-file download and the deletion alone; the sharing card states that
+calories; the analysis card has no Segments tab; the header omits Publish and
+the menu omits the segment, route, route-image and elevation-source entries,
+while Edit, an attached original-file download, summary regeneration and the
+confirmed deletion keep their own conditions; the sharing card states that
 there is no route to share instead of offering the publish form, and the
 workout card shows the no-position state where the route image would be.
 
 A **manual entry** ([MANUAL-ENTRY.md](MANUAL-ENTRY.md)) is its owner's alone and has
-its own template: the header with « Modifier » and a `⋯` menu holding the
-deletion, the « Saisie manuelle » pill and the commute badge, the summary of
-the typed figures only (distance, moving time and pace/speed when a distance
-was entered, then the ascent, power, heart rate and calories that were; no
-« not recorded » line), the §19.30 line under it, and the description card. No
-map, chart, analysis, comments, sharing or participants card. In the list its
+its own template: the shared header with the `md` sport tile, title and
+sport/date metadata; « Saisie manuelle » and any commute badge in the badge
+row; « Modifier » as an outline-secondary action from `md`, repeated first in
+the `⋯` menu below `md`; and the confirmed deletion last in that menu. The
+summary contains the typed figures only (distance, moving time and pace/speed
+when a distance was entered, then the ascent, power, heart rate and calories
+that were; no « not recorded » line), the §19.30 line under it, and the
+description card. No map, place line, chart, analysis, comments, sharing or
+participants card. In the list its
 card top shows the pencil and « Saisie manuelle » where the route image would
 be, and the table prints a dash for a figure left empty.
 
-`?as=publication` renders the owner's page exactly as a reader of one active
-publication sees it — the one `&audience=` names, the narrowest by default —
+`?as=publication` renders the owner's page through one active publication as
+a reader sees it — the one `&audience=` names, the narrowest by default —
 with its sanitized track and chart, no owner section, under an info line with
-« Revenir à ma vue »; without an active publication the parameter is ignored.
+« Revenir à ma vue ». The preview header has the publication badge and reader
+metadata but no owner actions or places, and does not repeat the author line;
+without an active publication the parameter is ignored.
 A reader is always served one version, the narrowest audience they may read;
 the owner's header, cards and table carry one audience badge per active
 publication. On a workout published to several audiences the comment composer
 lets the owner pick the thread, and a followers comment carries the
 « Abonnés » badge for readers who see more than one thread.
 
-The `md` sport tile leads the identity block at the left of the `h1`; only
-another account's workout carries the author line, under the title and in the
-same column as the icon, followed by the sport name and the date. The
-owner-only place line and the badge line (the audience pill, record,
-commute, records exclusion, device) start below at the left margin — not
-indented under the icon;
-an empty badge line is not rendered. The tile stays decorative: the translated
-sport name is printed under the title. From `md`, the owner's actions share the
-title's row: Publish (while unpublished), Edit and the `⋯` menu, a 40 px
-`btn-icon` matching the buttons beside it. Below `md`, the marked title keeps
-the 12rem preferred main-column basis (§7.4); Publish and `⋯` stack in a narrow
-right-aligned column, and the whole group wraps below the main column when the
-row cannot fit. Metadata and places stay in that main column, with the details
-row full width below.
+The shared header's `md` sport tile sits beside the text-only `h1`, with the
+tile, the title's capitals and the actions aligned at the top. Metadata follows
+in the main column: another account's reader sees the author line, then every
+viewer sees the translated sport name and date; the owner's reader preview does
+not repeat the author. The owner-only place line follows metadata. Audience,
+together, record, commute, records-exclusion, game-distance, no-position,
+weather and device badges occupy the full-width details row, never a
+`.page-pretitle`; empty metadata, place, badge and social rows render nothing.
+The tile stays decorative because the sport name is printed in metadata.
+
+The owner's actions share the title's row when they fit: Publish under its
+no-active-publication, no-scheduled-publication and positioned condition; Edit
+as an outline-secondary from `md`; then the 40 px `⋯` button. Below `md`, Edit
+moves to the first menu item and Publish and `⋯` stack in a narrow right-aligned
+column. The marked title keeps the 12rem preferred main-column basis (§7.4),
+and the whole action group wraps below the main column rather than starving the
+title. Metadata and places stay in that main column, with badges and social in
+the full-width details row below. Menu items keep their existing conditions and
+order; deletion is last, red and behind the shared confirmation.
 
 Non-owner: header, résumé (permitted metrics only), carte and profil if the
 profile permits, and nothing else. No trace of the withheld sections.
@@ -5159,7 +5181,8 @@ The table view also carries the bulk workflow (§10.19). Its two follow-on
 screens are ordinary pages, never modals:
 
 ```
-┌ /workouts/bulk/:id — vérification (brouillon) ────────────┐
+┌ /workouts/bulk/:id — shared/page_header (review draft) ────┐
+│ ‹ Mes activités                                            │
 │ h1: Changer le sport de 137 activités                     │
 │ 137 activités · du 3 mai au 28 septembre                   │
 │ Sports : Course à pied × 120 · Vélo × 17                   │
@@ -5168,7 +5191,9 @@ screens are ordinary pages, never modals:
 │ Sport [ Choisir ▾ ]                                        │
 │ hint §19.4 · [ Annuler ] [ Changer le sport ]              │
 └────────────────────────────────────────────────────────────┘
-┌ /workouts/bulk/:id — progression ──────────────────────────┐
+┌ /workouts/bulk/:id — shared/page_header (progress) ────────┐
+│ ‹ Mes activités                                            │
+│ h1: Changer le sport de 137 activités                     │
 │ barre · 45 modifiées · 3 ignorées · 0 échouée · 0 annulée  │
 │ [ Annuler l'opération ]                                    │
 │ table des activités : titre · état · raison                │
@@ -5181,8 +5206,9 @@ The review keeps the summary in a card and the operation form in a second card
 plural. The progress page reproduces the batch-import anatomy (§20.5): status
 badge, progress bar and counters, the per-activity table in the §12.2 style
 with its phone list, cancellation while active, and the terminal summary with
-a single return action. The `⋯`-less header carries the operation's own title,
-never a raw identifier.
+a single return action. Both `⋯`-less shared headers carry a « Mes activités »
+parent link and the operation's own title, never a raw identifier or decorative
+pretitle.
 
 ### 20.5 `/workout_imports/new` — Import
 
@@ -5479,7 +5505,7 @@ catalog's page.
 One catalog's courses, on its own address so a sport filter, a sort or the back
 button never leaves it. The tabs step aside: the page header leads with the way
 back — `← Catalogues`, in the pretitle's place, above the title like the
-publication page's back link (§20.3) — then the catalog's name and its
+publication page's shared parent link (§20.3) — then the catalog's name and its
 attribution; there is no creation action. Under the header, a regular-size
 `nav-segmented` switch (§10.15) names the kinds the catalog holds, **Segments**,
 **Itinéraires**, **Boucles**, each with its count; it is absent while the
@@ -6661,19 +6687,19 @@ questions. Each is a deviation from a rule above.
 
 **Page headers**
 
-24. Remaining differences from §7.4 after the product-list migration, by family:
-   - **Shared structure and typography:** workout, course, profile, remote,
-     settings, connection, bulk-operation and admin headers remain local
-     markup; several retain `btn-sm` or outline-primary secondaries and local
-     phone arrangements. Feed, `/me`, `/workouts`, funding and the migrated
-     product subpages now use the shared partial.
+24. Remaining differences from §7.4 after the product-list and workout
+   migrations, by family:
+   - **Shared structure and typography:** course, profile, remote, settings,
+     connection and admin headers remain local markup; several retain `btn-sm`
+     or outline-primary secondaries and local phone arrangements. Feed, `/me`,
+     `/workouts`, workout detail and its dependent forms, bulk operations,
+     funding and the migrated product subpages now use the shared partial.
    - **Settings and connections:** the section shell keeps a generic hub `h1`,
      repeats the actual sub-page as an `h2`, and provides a phone-only return
      button instead of the sub-page `h1` and all-width parent link (§8.5, §8.6).
-   - **Workouts and courses:** workout/manual/credit badge rows use
-     `.page-pretitle`; the course list keeps tab pretitles and
+   - **Courses and route imports:** the course list keeps tab pretitles and
      secondary-before-primary creation actions; the leaderboard keeps a header
-     Back button. Route-import and bulk-operation headers also remain local.
+     Back button. Route-import headers also remain local.
    - **Remote and remaining dependent pages:** remote publications and courses
      lead with the author's avatar and a generic pretitle instead of the
      known-sport subject mark. Profile and other dependent pages retain local

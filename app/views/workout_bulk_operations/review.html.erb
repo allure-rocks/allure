@@ -1,14 +1,6 @@
 <% count = @report.count %>
-<% content_for :title, bulk_operation_title(@operation.operation, count) %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("workouts.bulk.review.pretitle") %></div>
-      <h1 class="page-title"><%= bulk_operation_title(@operation.operation, count) %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: bulk_operation_title(@operation.operation, count),
+            parent: { label: t("workouts.index.title"), path: workouts_path } %>
 
 <div class="row row-deck row-cards">
   <div class="col-12 col-lg-7">

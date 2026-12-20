@@ -48,7 +48,8 @@ RSpec.describe "Workout publications per audience" do
     get workout_path(workout)
 
     page = response.parsed_body
-    header = page.at_css(".page-pretitle [data-audience-state='followers']")
+    expect(page.at_css(".page-header .page-pretitle")).to be_nil
+    header = page.at_css(".allure-page-header__badges [data-audience-state='followers']")
     expect(header["class"]).to include("allure-badge-responsive", "bg-info-lt")
     expect(header.at_css(".allure-badge-responsive__label").text).to eq(I18n.t("workouts.publication.audience.followers"))
     expect(header["data-tooltip-media-value"]).to eq(BadgesHelper::ICON_ONLY_MEDIA)
@@ -97,6 +98,11 @@ RSpec.describe "Workout publications per audience" do
 
     get new_replacement_workout_path(workout, publication_id: public_publication.to_param)
     expect(response).to have_http_status(:ok)
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("workouts.publication.replace"))
+    parent = header.at_css(".allure-page-header__parent")
+    expect(parent["href"]).to eq(workout_path(workout, anchor: "section-sharing"))
+    expect(parent.at_css("span").text).to eq(workout.title)
     form = response.parsed_body.at_css("form[data-controller='publication-preview']")
     expect(form["action"]).to eq(republish_workout_path(workout, publication_id: public_publication.to_param))
     expect(form["data-confirm-title"]).to be_present
@@ -137,15 +143,18 @@ RSpec.describe "Workout publications per audience" do
 
     sign_in_as(follower)
     get workout_path(workout)
-    expect(response.parsed_body.at_css(".page-pretitle [data-audience-state]")["data-audience-state"]).to eq("followers")
+    expect(response.parsed_body.at_css(".allure-page-header__badges [data-audience-state]")["data-audience-state"]).to eq("followers")
 
     sign_in_as(stranger)
     get workout_path(workout)
-    expect(response.parsed_body.at_css(".page-pretitle [data-audience-state]")["data-audience-state"]).to eq("public")
+    expect(response.parsed_body.at_css(".allure-page-header__badges [data-audience-state]")["data-audience-state"]).to eq("public")
 
     sign_in_as(owner)
     get workout_path(workout, as: :publication, audience: "public")
-    expect(response.parsed_body.at_css(".page-pretitle [data-audience-state]")["data-audience-state"]).to eq("public")
+    page = response.parsed_body
+    expect(page.at_css(".allure-page-header__badges [data-audience-state]")["data-audience-state"]).to eq("public")
+    expect(page.at_css(".allure-page-header__actions, .allure-workout-author")).to be_nil
+    expect(page.at_css(".alert-info").text).to include(I18n.t("workouts.reader_preview.notice"))
     expect(response.body).to include(CGI.escapeHTML(workout_track_path(workout, as: :publication, audience: "public")))
   end
 

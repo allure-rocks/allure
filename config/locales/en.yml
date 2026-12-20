@@ -2389,7 +2389,6 @@ en:
       cancel:
         requested: Cancellation requested. Untreated activities will not be changed.
       review:
-        pretitle: Review
         titles:
           sport_change:
             one: Change the sport of 1 activity
@@ -2421,7 +2420,6 @@ en:
         sport_hint: "Changing the sport of %{count} workouts re-analyses them (moving time, elevation, grade-adjusted pace) and rebuilds their best efforts, records, and segments. Existing publications do not change. Workouts without an original file will be skipped."
         delete_notice: "The %{count} workouts, their original files, their recording segments and their segment efforts are permanently deleted. Withdrawn publications cannot be recalled on other servers."
       progress:
-        pretitle: Bulk operation
         title: Progress
         status_title: Progress
         progress: "%{processed} / %{total} processed"
@@ -2673,8 +2671,6 @@ en:
       description: Description
       no_position: No GPS position
       by_author_html: "By %{author}"
-      actions:
-        menu: More actions
       sections:
         summary: Summary
       confirm:
@@ -2876,7 +2872,6 @@ en:
         badge_short: Record
     edit:
       title: Edit workout
-      pretitle: Edit
       submit: Save changes
       published_notice: This workout is published. Editing the title, description or sport does not change the existing publication. Delete it and republish to share the updated version.
     form:
@@ -2960,7 +2955,6 @@ en:
       list_title: "Publications"
       actions: "Publication actions (%{audience})"
       publish_title: Publish workout
-      back_to_workout: Back to workout
       choose_profile: Choose a profile
       profile_option: "%{name} — %{audience}"
       audience_label: "Audience:"

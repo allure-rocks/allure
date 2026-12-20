@@ -25,6 +25,27 @@ RSpec.describe "Workout publishing" do
     Workouts::ScheduledPublicationActivation.new(publication:, force: true).call!
   end
 
+  it "uses the workout as parent and keeps its date, including for an untitled workout" do
+    create(:publishing_profile, :without_endpoint_masks, user: owner)
+    workout.update!(title: nil)
+    sign_in_as(owner)
+
+    get new_publication_workout_path(workout)
+
+    page = response.parsed_body
+    header = page.at_css(".page-header .allure-page-header")
+    parent = header.at_css(".allure-page-header__parent")
+    expect(parent["href"]).to eq(workout_path(workout, anchor: "section-sharing"))
+    parent_label = parent.at_css("span").text
+    expect(parent_label).to be_present
+    expect(parent_label).to include(workout.sport.label)
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("workouts.publication.publish_title"))
+    expect(header.at_css(".allure-page-header__metadata").text.squish)
+      .to eq(I18n.l(workout.started_at.in_time_zone(owner.time_zone || Time.zone), format: :long))
+    expect(header.at_css(".page-pretitle, .btn-ghost-primary")).to be_nil
+    expect(page.at_css("title").text).to start_with("#{I18n.t("workouts.publication.publish_title")} · #{parent_label} · ")
+  end
+
   it "publishes an owner workout immediately by default with a selected profile" do
     profile = create(:publishing_profile, :without_endpoint_masks, user: owner)
     sign_in_as(owner)

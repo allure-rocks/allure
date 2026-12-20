@@ -192,12 +192,16 @@ RSpec.describe "Workout detail layout" do
       get workout_path(workout)
 
       page = response.parsed_body
-      header = page.at_css(".allure-workout-header")
-      expect(header.at_css("a[href='#{new_publication_workout_path(workout)}']")).to be_present
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__actions > a[href='#{new_publication_workout_path(workout)}']")).to be_present
       expect(page.at_css("#section-sharing a[href='#{new_publication_workout_path(workout)}']")).to be_present
 
-      expect(header.at_css(".dropdown-menu a[href='#{workout_original_file_path(workout)}']")).to be_present
-      expect(header.at_css(".dropdown-menu form[action='#{workout_path(workout)}']")).to be_present
+      menu = header.at_css(".allure-page-header__overflow .dropdown-menu")
+      expect(menu.at_css("a[href='#{workout_original_file_path(workout)}']")).to be_present
+      deletion = menu.at_css("form[action='#{workout_path(workout)}']:last-child")
+      expect(deletion).to be_present
+      expect(deletion["data-confirm-title"]).to eq(I18n.t("workouts.show.confirm.title"))
+      expect(deletion.at_css("button")["class"]).to include("dropdown-item", "text-danger")
       # The menu is the only place for both: no original-data card, no danger zone.
       expect(page.css("a[href='#{workout_original_file_path(workout)}']").size).to eq(1)
       expect(page.css("form[action='#{workout_path(workout)}'] input[name='_method'][value='delete']").size).to eq(1)
@@ -213,26 +217,36 @@ RSpec.describe "Workout detail layout" do
 
       get workout_path(workout)
 
-      header = response.parsed_body.at_css(".allure-workout-header")
-      identity = header.at_css(".allure-workout-header__identity")
-      expect(identity.at_css(".sport-tile.avatar-md")).to be_present
-      expect(identity.at_css("h1.page-title").text).to include("Sortie du matin")
-      expect(identity.text).not_to include(I18n.t("workouts.show.by_author_html", author: owner.display_name))
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      expect(page.css(".page-header h1").size).to eq(1)
+      expect(header.at_css(".page-pretitle")).to be_nil
+      title = header.at_css(".allure-page-header__title")
+      expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+      expect(title.at_css("h1.page-title").text).to eq("Sortie du matin")
+      expect(header.at_css(".allure-workout-author")).to be_nil
+      expect(header.at_css(".allure-page-header__metadata .allure-workout-when").text).to include(sport.label)
 
-      expect(identity.at_css(".allure-workout-header__when").text).to include(sport.label)
+      badges = header.at_css(".allure-page-header__details > .allure-page-header__badges")
+      expect(badges.at_css(".sport-tile")).to be_nil
+      expect(badges.at_css('[data-audience-state="unpublished"]').text).to include(I18n.t("workouts.publication.unpublished"))
+      # Publish and the ⋯ menu share the title's row; Edit is secondary and
+      # moves into the overflow below md.
+      actions = header.at_css(".allure-page-header__actions")
+      expect(header.at_css(".allure-page-header__actions > a.btn-primary[href='#{new_publication_workout_path(workout)}']")).to be_present
+      edit = header.at_css(".allure-page-header__actions > a[href='#{edit_workout_path(workout)}']")
+      expect(edit["class"]).to include("btn-outline-secondary", "d-none", "d-md-inline-flex")
+      expect(edit["class"]).not_to include("btn-outline-primary")
+      expect(header.at_css(".allure-page-header__actions > .allure-page-header__overflow:last-child")).to be_present
+      menu_edit = header.at_css(".allure-page-header__overflow .dropdown-menu > a.dropdown-item.d-md-none[href='#{edit_workout_path(workout)}']")
+      expect(menu_edit).to be_present
 
-      metadata = header.at_css(".page-pretitle")
-      expect(metadata.at_css(".sport-tile")).to be_nil
-      expect(metadata.at_css('[data-audience-state="unpublished"]').text).to include(I18n.t("workouts.publication.unpublished"))
-      # Publish and the ⋯ menu share the title's row.
-      expect(header.at_css(".allure-workout-header__top .allure-workout-header__actions a[href='#{new_publication_workout_path(workout)}']")).to be_present
-
-      places = header.at_css(".allure-workout-header__places")
+      places = header.at_css(".allure-page-header__main > .allure-page-header__places")
       expect(places.at_css(".ti-map-pin")).to be_present
       expect(places.text).to include("Valmorin · Cimefroide")
     end
 
-    it "puts another account's author line under the title and withholds the places" do
+    it "puts another account's author line under the title and withholds the places and owner actions" do
       workout = create(:workout, user: owner, sport:, title: "Sortie du matin",
                                  places: [ { "name" => "Valmorin" } ])
       create(:track_segment, workout:)
@@ -242,11 +256,14 @@ RSpec.describe "Workout detail layout" do
 
       get workout_path(workout)
 
-      header = response.parsed_body.at_css(".allure-workout-header")
-      identity = header.at_css(".allure-workout-header__identity")
-      expect(identity.at_css(".sport-tile.avatar-md")).to be_present
-      expect(identity.at_css("h1 + .text-secondary").text).to include(owner.display_name)
-      expect(header.at_css(".allure-workout-header__places")).to be_nil
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+      metadata = header.at_css(".allure-page-header__metadata")
+      expect(metadata.at_css(".allure-workout-author a").text).to eq(owner.display_name)
+      expect(metadata.at_css(".allure-workout-when").text).to include(sport.label)
+      expect(metadata.element_children.map { |child| child["class"] }).to eq([ "allure-workout-author", "allure-workout-when" ])
+      expect(header.at_css(".allure-page-header__places, .allure-page-header__actions")).to be_nil
+      expect(header.at_css(".page-pretitle")).to be_nil
     end
   end
 end

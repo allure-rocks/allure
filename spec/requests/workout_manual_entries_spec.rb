@@ -66,6 +66,25 @@ RSpec.describe "Manual entries" do
       expect(response.body).not_to include(workout_original_file_path(workout))
     end
 
+    it "uses the shared workout header with a secondary Edit and confirmed deletion" do
+      get workout_path(workout)
+
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      expect(page.css(".page-header h1").size).to eq(1)
+      expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+      expect(header.at_css("h1.page-title").text).to eq("Séance")
+      expect(header.at_css(".allure-page-header__metadata .allure-workout-when").text).to include(running.translated_name)
+      expect(header.at_css(".allure-page-header__badges").text).to include(I18n.t("workouts.manual.badge"))
+      expect(header.at_css(".allure-page-header__places, .page-pretitle")).to be_nil
+      edit = header.at_css(".allure-page-header__actions > a[href='#{edit_workout_path(workout)}']")
+      expect(edit["class"]).to include("btn-outline-secondary", "d-none", "d-md-inline-flex")
+      menu = header.at_css(".allure-page-header__overflow .dropdown-menu")
+      expect(menu.element_children.first["href"]).to eq(edit_workout_path(workout))
+      deletion = menu.element_children.last.at_css("button")
+      expect(deletion["class"]).to include("dropdown-item", "text-danger")
+    end
+
     it "answers 404 to another account" do
       sign_in_as(create(:user))
 

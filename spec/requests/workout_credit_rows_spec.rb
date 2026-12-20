@@ -20,6 +20,18 @@ RSpec.describe "Workout credit rows" do
       get workout_path(credit)
 
       expect(response).to have_http_status(:ok)
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      expect(page.css(".page-header h1").size).to eq(1)
+      expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+      expect(header.at_css("h1.page-title").text).to eq("Sortie du soir")
+      expect(header.at_css(".allure-page-header__metadata .allure-workout-when")).to be_present
+      expect(header.at_css(".allure-page-header__badges a[data-badge='together']")["href"]).to eq(workout_path(source))
+      expect(header.at_css(".allure-page-header__actions > a, .allure-page-header__actions > form")).to be_nil
+      expect(header.at_css(".allure-page-header__places, .page-pretitle")).to be_nil
+      deletion = header.at_css(".allure-page-header__overflow .dropdown-menu > form:last-child")
+      expect(deletion["data-confirm-title"]).to eq(I18n.t("workouts.credit.remove_confirm.title"))
+      expect(deletion.at_css("button")["class"]).to include("dropdown-item", "text-danger")
       body = response.body
       expect(body).to include("Sortie du soir")
       expect(body).to include(ERB::Util.html_escape(I18n.t("workouts.credit.metrics_hint")))
@@ -81,7 +93,7 @@ RSpec.describe "Workout credit rows" do
 
       # The linked recording names its source, on its page and on its card.
       get workout_path(recording)
-      header = response.parsed_body.at_css(".page-pretitle a[data-badge='together']")
+      header = response.parsed_body.at_css(".allure-page-header__badges a[data-badge='together']")
       expect(header["class"]).to include("allure-badge-responsive")
       expect(header["href"]).to eq(workout_path(source))
 
@@ -103,7 +115,7 @@ RSpec.describe "Workout credit rows" do
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("workouts.credit.route_gone")))
       expect(response.body).not_to include("Sortie du soir")
       # The badge stays, grey and no longer a link.
-      badge = response.parsed_body.at_css(".page-pretitle [data-badge='together']")
+      badge = response.parsed_body.at_css(".allure-page-header__badges [data-badge='together']")
       expect(badge.name).to eq("span")
       expect(badge["class"]).to include("bg-secondary-lt")
     end

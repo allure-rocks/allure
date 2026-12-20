@@ -2425,7 +2425,6 @@ nl:
       cancel:
         requested: Annulering aangevraagd. Nog niet verwerkte activiteiten worden niet gewijzigd.
       review:
-        pretitle: Controleren
         titles:
           sport_change:
             one: De sport van 1 activiteit wijzigen
@@ -2457,7 +2456,6 @@ nl:
         sport_hint: "Als je de sport van %{count} activiteiten wijzigt, worden ze opnieuw geanalyseerd (bewegingstijd, hoogtemeters, voor helling gecorrigeerd tempo) en worden hun beste prestaties, records en segmenten opnieuw berekend. Bestaande publicaties veranderen niet. Activiteiten zonder origineel bestand worden overgeslagen."
         delete_notice: "De %{count} activiteiten, hun originele bestanden, hun opnamedelen en hun pogingen op segmenten worden definitief verwijderd. Verwijderde publicaties kunnen op andere servers niet worden teruggehaald."
       progress:
-        pretitle: Bulkbewerking
         title: Voortgang
         status_title: Voortgang
         progress: "%{processed} / %{total} verwerkt"
@@ -2709,8 +2707,6 @@ nl:
       description: Beschrijving
       no_position: Geen gps-positie
       by_author_html: "Door %{author}"
-      actions:
-        menu: Meer acties
       sections:
         summary: Overzicht
       confirm:
@@ -2912,7 +2908,6 @@ nl:
         badge_short: Record
     edit:
       title: Activiteit bewerken
-      pretitle: Bewerken
       submit: Wijzigingen opslaan
       published_notice: Deze activiteit is gepubliceerd. Het wijzigen van de titel, beschrijving of sport verandert de bestaande publicatie niet. Verwijder die en publiceer opnieuw om de bijgewerkte versie te delen.
     form:
@@ -2996,7 +2991,6 @@ nl:
       list_title: "Publicaties"
       actions: "Acties voor de publicatie (%{audience})"
       publish_title: Activiteit publiceren
-      back_to_workout: Terug naar de activiteit
       choose_profile: Kies een profiel
       profile_option: "%{name} — %{audience}"
       audience_label: "Publiek:"

@@ -1,18 +1,12 @@
 <% title = t(@replaced ? "workouts.publication.replace" : "workouts.publication.publish_title") %>
-<% content_for :title, title %>
 <% content_for :head do %>
   <meta name="turbo-cache-control" content="no-cache">
 <% end %>
 
-<% content_for :page_header do %>
-  <div>
-    <%= link_to workout_path(@workout, anchor: "section-sharing"), class: "btn btn-ghost-primary mb-2" do %>
-      <i class="ti ti-arrow-left me-1" aria-hidden="true"></i><%= t("workouts.publication.back_to_workout") %>
-    <% end %>
-    <h1 class="page-title"><%= title %></h1>
-    <p class="text-secondary text-break mt-1 mb-0"><%= @workout.title %> · <%= format_started_at(@workout.started_at) %></p>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: title,
+            parent: { label: workout_display_title(@workout),
+                      path: workout_path(@workout, anchor: "section-sharing") },
+            metadata: format_started_at(@workout.started_at) %>
 
 <div class="row row-cards">
   <div class="col-12">

@@ -2425,7 +2425,6 @@ de:
       cancel:
         requested: Abbruch angefordert. Noch nicht bearbeitete Aktivitäten werden nicht geändert.
       review:
-        pretitle: Überprüfen
         titles:
           sport_change:
             one: Sportart von 1 Aktivität ändern
@@ -2457,7 +2456,6 @@ de:
         sport_hint: "Wenn du die Sportart von %{count} Aktivitäten änderst, werden sie neu analysiert (Bewegungszeit, Höhenmeter, steigungsbereinigte Pace) und ihre Bestzeiten, Rekorde und Segmente neu berechnet. Bestehende Veröffentlichungen ändern sich nicht. Aktivitäten ohne Originaldatei werden übersprungen."
         delete_notice: "Die %{count} Aktivitäten, ihre Originaldateien, ihre Aufzeichnungsabschnitte und ihre Segment-Durchgänge werden endgültig gelöscht. Gelöschte Veröffentlichungen können auf anderen Servern nicht zurückgeholt werden."
       progress:
-        pretitle: Sammelvorgang
         title: Fortschritt
         status_title: Fortschritt
         progress: "%{processed} / %{total} bearbeitet"
@@ -2709,8 +2707,6 @@ de:
       description: Beschreibung
       no_position: Ohne GPS-Position
       by_author_html: "Von %{author}"
-      actions:
-        menu: Weitere Aktionen
       sections:
         summary: Übersicht
       confirm:
@@ -2912,7 +2908,6 @@ de:
         badge_short: Rekord
     edit:
       title: Aktivität bearbeiten
-      pretitle: Bearbeiten
       submit: Änderungen speichern
       published_notice: Diese Aktivität ist veröffentlicht. Änderungen an Titel, Beschreibung oder Sportart ändern die bestehende Veröffentlichung nicht. Lösche sie und veröffentliche erneut, um die aktualisierte Fassung zu teilen.
     form:
@@ -2996,7 +2991,6 @@ de:
       list_title: "Veröffentlichungen"
       actions: "Aktionen für die Veröffentlichung (%{audience})"
       publish_title: Aktivität veröffentlichen
-      back_to_workout: Zurück zur Aktivität
       choose_profile: Profil auswählen
       profile_option: "%{name} — %{audience}"
       audience_label: "Publikum:"

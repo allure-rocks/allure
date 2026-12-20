@@ -47,191 +47,172 @@
    elsif reader_photos
      publication_photo_markers(@display_workout).presence
    end %>
-<% content_for :title, @display_workout.title.presence || t("workouts.show.title") %>
 <%# The social row sits inside the page header, on the badge line from `lg` and
     as its own line below, so it no longer costs a band above the map
-    (DESIGN.md §10.17, §20.3). %>
-<% social_row = capture do %>
-  <%= render "comments/social_row", target: @workout, card: comment_card,
-                                    reaction_summary: (reaction_summary_for(@workout) if @active_publications.any?),
-                                    reactable: signed_in? && !owner && !reader_preview %>
+    (DESIGN.md §10.17, §20.3). Check visibility before capturing: development's
+    render annotations would otherwise make an empty row present. %>
+<% reaction_summary = reaction_summary_for(@workout) if @active_publications.any? %>
+<% reactable = signed_in? && !owner && !reader_preview %>
+<% social_visible = comment_card&.visible? || (!reaction_summary.nil? && (reaction_summary.any? || reactable)) %>
+<% if social_visible %>
+  <% social_row = capture do %>
+    <%= render "comments/social_row", target: @workout, card: comment_card,
+                                      reaction_summary: reaction_summary, reactable: reactable %>
+  <% end %>
 <% end %>
-
-<% content_for :page_header do %>
-  <%# The workout header (DESIGN.md §20.3): the sport tile leads the title,
-      the sport and date sit right under it, the places and the badges follow
-      from the left margin, and the owner's actions (Publish, ⋯) stay at the
-      top right — beside the title on phones too. %>
-  <div class="allure-workout-header">
-    <div class="allure-workout-header__top">
-      <div class="allure-workout-header__identity d-flex align-items-start gap-3">
-        <%= sport_tile_tag(@display_workout.sport, size: :md) %>
-        <div>
-          <h1 class="page-title"><%= workout_display_title(@display_workout) %></h1>
-          <% unless owner || reader_preview %>
-            <div class="text-secondary small mt-1">
-              <%= t("workouts.show.by_author_html", author: link_to(@display_workout.user.display_name, profile_path(@display_workout.user.username))) %>
-            </div>
-          <% end %>
-          <div class="allure-workout-header__when text-secondary small mt-1">
-            <%= sport_display_name(@display_workout.sport) %> · <%= format_started_at(@display_workout.started_at) %>
-          </div>
-        </div>
-      </div>
-      <% if owner %>
-        <div class="allure-workout-header__actions d-print-none">
-          <div class="btn-list flex-nowrap align-items-end align-items-md-center">
-            <%# A positionless recording is not publishable yet: the sharing
-                card states it instead of offering the form. %>
-            <% if @active_publications.empty? && @scheduled_publications.empty? && @workout.positioned? %>
-              <%= link_to t("workouts.publication.publish"), new_publication_workout_path(@workout), class: "btn btn-primary" %>
-            <% end %>
-            <%= link_to t("workouts.show.edit"), edit_workout_path(@workout), class: "btn btn-outline-primary d-none d-md-inline-flex" %>
-            <div class="dropdown">
-              <button class="btn btn-outline-secondary btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<%= t("workouts.show.actions.menu") %>">
-                <i class="ti ti-dots" aria-hidden="true"></i>
-              </button>
-              <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-                <%= link_to t("workouts.show.edit"), edit_workout_path(@workout), class: "dropdown-item d-md-none" %>
-                <%# A positionless recording has no geometry to cut a course
-                    from, to draw, or to sample for terrain elevation
-                    (docs/dev/NO-GPS.md). %>
-                <% if @workout.positioned? %>
-                  <%= link_to t("workouts.show.create_segment"), new_workout_segment_path(@workout), class: "dropdown-item" %>
-                  <%= link_to t("workouts.show.save_as_route"), new_workout_route_path(@workout), class: "dropdown-item" %>
-                <% end %>
-                <% if @workout.original_file.attached? %>
-                  <div class="dropdown-divider"></div>
-                  <%= link_to workout_original_file_path(@workout), class: "dropdown-item",
-                              data: { controller: "bridge--download", bridge__download_url_value: workout_original_file_path(@workout) } do %>
-                    <span class="d-flex align-items-start gap-2">
-                      <i class="ti ti-download mt-1" aria-hidden="true"></i>
-                      <span>
-                        <%= t("workouts.show.download_file") %>
-                        <% if @workout.points_count %>
-                          <span class="d-block text-secondary small"><%= t("workouts.show.download_points", count: @workout.points_count, number: number_with_delimiter(@workout.points_count)) %></span>
-                        <% end %>
-                      </span>
-                    </span>
-                  <% end %>
-                <% end %>
-                <% if @workout.positioned? %>
-                  <div class="dropdown-divider"></div>
-                  <%= button_to t("workouts.route_image.regenerate"), workout_regenerate_route_image_path(@workout),
-                                class: "dropdown-item",
-                                form: { data: { turbo_frame: "_top" } } %>
-                  <% if elevation_source_control?(@workout) %>
-                    <div class="dropdown-divider"></div>
-                    <% elevation_source_target = @workout.elevation_source == "dem" ? "device" : "dem" %>
-                    <% if @workout.elevation_source_requested.present? %>
-                      <span class="dropdown-item-text text-secondary small d-flex align-items-center gap-1">
-                        <i class="ti ti-loader" aria-hidden="true"></i><%= t("workouts.elevation.pending") %>
-                      </span>
-                    <% else %>
-                      <% if @workout.elevation&.failed? %>
-                        <span class="dropdown-item-text text-warning small">
-                          <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i><%= t("workouts.elevation.failed") %>
-                        </span>
-                      <% elsif @workout.elevation&.unavailable? %>
-                        <span class="dropdown-item-text text-warning small">
-                          <i class="ti ti-map-off me-1" aria-hidden="true"></i><%= t("workouts.elevation.unavailable") %>
-                        </span>
-                      <% end %>
-                      <%= button_to t("workouts.elevation.menu.switch_to_#{elevation_source_target}"), workout_elevation_source_path(@workout),
-                                    method: :patch, params: { elevation_source: elevation_source_target },
-                                    class: "dropdown-item" %>
-                    <% end %>
-                  <% end %>
-                <% end %>
-                <%# The summary's own action lives here, never in the block
-                    (DESIGN.md §10.26). %>
-                <% if @assistant_summary&.ready? %>
-                  <% summary_waiting = assistant_summary_waiting?(@assistant_summary) %>
-                  <div class="dropdown-divider"></div>
-                  <%= button_to t("workouts.show.regenerate_summary"), workout_summary_path(@workout), method: :post,
-                                class: "dropdown-item", disabled: summary_waiting,
-                                title: (t("workouts.summary.wait", minutes: assistant_summary_wait_minutes(@assistant_summary)) if summary_waiting) %>
-                <% end %>
-                <div class="dropdown-divider"></div>
-                <%= button_to workout_path(@workout), method: :delete,
-                              form: { data: { confirm_title: t("workouts.show.confirm.title"), confirm_body: t("workouts.show.confirm.body"), confirm_verb: t("workouts.show.confirm.verb") } },
-                              class: "dropdown-item text-danger" do %>
-                  <i class="ti ti-trash me-2" aria-hidden="true"></i><%= t("workouts.show.delete") %>
-                <% end %>
-              </div>
-            </div>
-          </div>
-        </div>
-      <% end %>
+<% metadata = capture do %>
+  <% unless owner || reader_preview %>
+    <div class="allure-workout-author">
+      <%= t("workouts.show.by_author_html", author: link_to(@display_workout.user.display_name, profile_path(@display_workout.user.username))) %>
     </div>
-
-    <% place_label = owner ? workout_place_label(@workout) : nil %>
-    <% if place_label.present? %>
-      <div class="allure-workout-header__places text-secondary small mt-2 d-flex align-items-center gap-1">
-        <i class="ti ti-map-pin" aria-hidden="true"></i><%= place_label %>
-      </div>
-    <% end %>
-
-    <% badges = capture do %>
-      <% if owner %>
-        <%= workout_publication_badges(@workout) %>
-      <% elsif @publication %>
-        <%= publication_badge(@publication.audience) %>
-      <% end %>
-      <% if participant %>
-        <%= together_badge(participation_badge_text(@workout)) %>
-      <% end %>
-      <%# Done together shows on both workouts (DESIGN.md §10.18): the source
-          names each confirmed participant, the owner's own recording the
-          source it is linked to. %>
-      <% if owner %>
-        <%= owner_together_badges(@workout) %>
-      <% end %>
-      <% held_labels = if owner
-           held_record_labels(@records_held, @effort_records_held, sport: @workout.sport, power_records: @power_records_held)
-         elsif participant_metrics_only
-           []
-         else
-           snapshot_record_labels(@display_workout.record_types, @display_workout.record_distances,
-                                  @display_workout.record_durations)
-         end %>
-      <%= render "record_badge", labels: held_labels %>
-      <% if owner ? @workout.commute? : (!participant_metrics_only && publication_view && @display_workout.commute) %>
-        <%= render "commute_badge" %>
-      <% end %>
-      <% if owner && @workout.records_excluded? %>
-        <%= render "records_excluded_badge" %>
-      <% end %>
-      <% if owner ? @workout.game_distance? : (@display_workout.respond_to?(:game_distance?) && @display_workout.game_distance?) %>
-        <%= render "game_distance_badge" %>
-      <% end %>
-      <%# The owner's own recording imported without a GPS position
-          (docs/dev/NO-GPS.md). It never appears on a publication: a
-          positionless workout is not publishable yet. %>
-      <% if owner && @workout.recording? && !@workout.positioned? %>
-        <span class="badge bg-secondary-lt">
-          <i class="ti ti-map-off me-1" aria-hidden="true"></i><%= t("workouts.show.no_position") %>
-        </span>
-      <% end %>
-      <% if header_weather %>
-        <%= render "weather/badge", summary: header_weather, href: "#section-weather" %>
-      <% end %>
-      <% if device_name.present? %>
-        <span class="text-secondary d-inline-flex align-items-center gap-1">
-          <i class="ti ti-device-watch" aria-hidden="true"></i><%= device_name %>
-        </span>
-      <% end %>
-    <% end %>
-    <% if badges.strip.present? || social_row.present? %>
-      <div class="allure-workout-header__meta">
-        <% if badges.strip.present? %>
-          <div class="page-pretitle d-flex flex-wrap align-items-center gap-2 mt-2"><%= badges %></div>
-        <% end %>
-        <%= social_row %>
-      </div>
-    <% end %>
+  <% end %>
+  <div class="allure-workout-when">
+    <%= sport_display_name(@display_workout.sport) %> · <%= format_started_at(@display_workout.started_at) %>
   </div>
 <% end %>
+<% place_label = owner ? workout_place_label(@workout) : nil %>
+<% places = capture do %>
+  <% if place_label.present? %>
+    <span class="d-inline-flex align-items-center gap-1">
+      <i class="ti ti-map-pin" aria-hidden="true"></i><%= place_label %>
+    </span>
+  <% end %>
+<% end %>
+<% badges = capture do %>
+  <% if owner %>
+    <%= workout_publication_badges(@workout) %>
+  <% elsif @publication %>
+    <%= publication_badge(@publication.audience) %>
+  <% end %>
+  <% if participant %>
+    <%= together_badge(participation_badge_text(@workout)) %>
+  <% end %>
+  <%# Done together shows on both workouts (DESIGN.md §10.18): the source
+      names each confirmed participant, the owner's own recording the
+      source it is linked to. %>
+  <% if owner %>
+    <%= owner_together_badges(@workout) %>
+  <% end %>
+  <% held_labels = if owner
+       held_record_labels(@records_held, @effort_records_held, sport: @workout.sport, power_records: @power_records_held)
+     elsif participant_metrics_only
+       []
+     else
+       snapshot_record_labels(@display_workout.record_types, @display_workout.record_distances,
+                              @display_workout.record_durations)
+     end %>
+  <%= render "record_badge", labels: held_labels %>
+  <% if owner ? @workout.commute? : (!participant_metrics_only && publication_view && @display_workout.commute) %>
+    <%= render "commute_badge" %>
+  <% end %>
+  <% if owner && @workout.records_excluded? %>
+    <%= render "records_excluded_badge" %>
+  <% end %>
+  <% if owner ? @workout.game_distance? : (@display_workout.respond_to?(:game_distance?) && @display_workout.game_distance?) %>
+    <%= render "game_distance_badge" %>
+  <% end %>
+  <%# The owner's own recording imported without a GPS position
+      (docs/dev/NO-GPS.md). It never appears on a publication: a
+      positionless workout is not publishable yet. %>
+  <% if owner && @workout.recording? && !@workout.positioned? %>
+    <span class="badge bg-secondary-lt">
+      <i class="ti ti-map-off me-1" aria-hidden="true"></i><%= t("workouts.show.no_position") %>
+    </span>
+  <% end %>
+  <% if header_weather %>
+    <%= render "weather/badge", summary: header_weather, href: "#section-weather" %>
+  <% end %>
+  <% if device_name.present? %>
+    <span class="text-secondary d-inline-flex align-items-center gap-1">
+      <i class="ti ti-device-watch" aria-hidden="true"></i><%= device_name %>
+    </span>
+  <% end %>
+<% end %>
+<% actions = capture do %>
+  <% if owner %>
+    <%# A positionless recording is not publishable yet: the sharing
+        card states it instead of offering the form. %>
+    <% if @active_publications.empty? && @scheduled_publications.empty? && @workout.positioned? %>
+      <%= link_to t("workouts.publication.publish"), new_publication_workout_path(@workout), class: "btn btn-primary" %>
+    <% end %>
+    <%= link_to t("workouts.show.edit"), edit_workout_path(@workout),
+          class: "btn btn-outline-secondary d-none d-md-inline-flex" %>
+  <% end %>
+<% end %>
+<% menu = capture do %>
+  <% if owner %>
+    <%= link_to t("workouts.show.edit"), edit_workout_path(@workout), class: "dropdown-item d-md-none" %>
+    <%# A positionless recording has no geometry to cut a course
+        from, to draw, or to sample for terrain elevation
+        (docs/dev/NO-GPS.md). %>
+    <% if @workout.positioned? %>
+      <%= link_to t("workouts.show.create_segment"), new_workout_segment_path(@workout), class: "dropdown-item" %>
+      <%= link_to t("workouts.show.save_as_route"), new_workout_route_path(@workout), class: "dropdown-item" %>
+    <% end %>
+    <% if @workout.original_file.attached? %>
+      <div class="dropdown-divider"></div>
+      <%= link_to workout_original_file_path(@workout), class: "dropdown-item",
+                  data: { controller: "bridge--download", bridge__download_url_value: workout_original_file_path(@workout) } do %>
+        <span class="d-flex align-items-start gap-2">
+          <i class="ti ti-download mt-1" aria-hidden="true"></i>
+          <span>
+            <%= t("workouts.show.download_file") %>
+            <% if @workout.points_count %>
+              <span class="d-block text-secondary small"><%= t("workouts.show.download_points", count: @workout.points_count, number: number_with_delimiter(@workout.points_count)) %></span>
+            <% end %>
+          </span>
+        </span>
+      <% end %>
+    <% end %>
+    <% if @workout.positioned? %>
+      <div class="dropdown-divider"></div>
+      <%= button_to t("workouts.route_image.regenerate"), workout_regenerate_route_image_path(@workout),
+                    class: "dropdown-item",
+                    form: { data: { turbo_frame: "_top" } } %>
+      <% if elevation_source_control?(@workout) %>
+        <div class="dropdown-divider"></div>
+        <% elevation_source_target = @workout.elevation_source == "dem" ? "device" : "dem" %>
+        <% if @workout.elevation_source_requested.present? %>
+          <span class="dropdown-item-text text-secondary small d-flex align-items-center gap-1">
+            <i class="ti ti-loader" aria-hidden="true"></i><%= t("workouts.elevation.pending") %>
+          </span>
+        <% else %>
+          <% if @workout.elevation&.failed? %>
+            <span class="dropdown-item-text text-warning small">
+              <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i><%= t("workouts.elevation.failed") %>
+            </span>
+          <% elsif @workout.elevation&.unavailable? %>
+            <span class="dropdown-item-text text-warning small">
+              <i class="ti ti-map-off me-1" aria-hidden="true"></i><%= t("workouts.elevation.unavailable") %>
+            </span>
+          <% end %>
+          <%= button_to t("workouts.elevation.menu.switch_to_#{elevation_source_target}"), workout_elevation_source_path(@workout),
+                        method: :patch, params: { elevation_source: elevation_source_target },
+                        class: "dropdown-item" %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%# The summary's own action lives here, never in the block
+        (DESIGN.md §10.26). %>
+    <% if @assistant_summary&.ready? %>
+      <% summary_waiting = assistant_summary_waiting?(@assistant_summary) %>
+      <div class="dropdown-divider"></div>
+      <%= button_to t("workouts.show.regenerate_summary"), workout_summary_path(@workout), method: :post,
+                    class: "dropdown-item", disabled: summary_waiting,
+                    title: (t("workouts.summary.wait", minutes: assistant_summary_wait_minutes(@assistant_summary)) if summary_waiting) %>
+    <% end %>
+    <div class="dropdown-divider"></div>
+    <%= button_to workout_path(@workout), method: :delete,
+                  form: { data: { confirm_title: t("workouts.show.confirm.title"), confirm_body: t("workouts.show.confirm.body"), confirm_verb: t("workouts.show.confirm.verb") } },
+                  class: "dropdown-item text-danger" do %>
+      <i class="ti ti-trash me-2" aria-hidden="true"></i><%= t("workouts.show.delete") %>
+    <% end %>
+  <% end %>
+<% end %>
+<%= render "shared/page_header", title: workout_display_title(@display_workout),
+            mark: sport_tile_tag(@display_workout.sport, size: :md),
+            metadata: metadata, places: places, badges: badges, social: social_row,
+            actions: actions, menu: menu %>
 
 <% if owner %>
   <% open_link_suggestions_for(@workout).each do |suggestion| %>
