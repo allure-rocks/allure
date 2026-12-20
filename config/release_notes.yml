@@ -8,11 +8,11 @@
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
   "0.10.7":
-    - "Vous pouvez importer un GPX planifié comme itinéraire privé : prévisualisez chaque tracé avant de confirmer, et Allure l’associe à vos activités passées et futures."
-    - "Sur une activité virtuelle, vous pouvez marquer la distance comme calculée par le jeu — par exemple avec un rameur dans un jeu de vélo : elle reste visible avec le badge « Distance du jeu », l’allure et la vitesse sont masquées, aucun record de distance n’est décerné, et vous pouvez l’inclure dans vos totaux depuis Réglages › Sports."
-    - "Le premier effort sur un segment n’affiche plus de record personnel : le badge « RP » et le trophée apparaissent à partir du deuxième effort sur ce segment et dans ce sport."
-    - "La cadence en aviron s’affiche désormais en coups par minute."
-    - "Les fenêtres de dialogue, les onglets d’analyse des activités et les cartes se contrôlent mieux au clavier et se lisent mieux avec un lecteur d’écran."
+    - "Vous pouvez importer un GPX planifié comme itinéraire privé : prévisualisez chaque tracé avant de confirmer, et Allure l'associe à vos activités passées et futures."
+    - "Sur une activité virtuelle, vous pouvez marquer la distance comme calculée par le jeu — par exemple avec un rameur dans un jeu de vélo : elle reste visible avec le badge « Distance du jeu », l'allure et la vitesse sont masquées, aucun record de distance n'est décerné, et vous pouvez l'inclure dans vos totaux depuis Réglages › Sports par défaut."
+    - "Le premier effort sur un segment n'affiche plus de record personnel : le badge « RP » et le trophée apparaissent à partir du deuxième effort sur ce segment et dans ce sport."
+    - "La cadence en aviron s'affiche désormais en coups par minute."
+    - "Les fenêtres de dialogue, les onglets d'analyse des activités et les cartes se contrôlent mieux au clavier et se lisent mieux avec un lecteur d'écran."
     - "Le catalogue Zwift propose désormais 444 parcours, dont 27 nouveaux itinéraires et les sprints du Big Ring en sens inverse."
   "0.10.6":
     - "Une courbe de puissance apparaît : pour chaque activité qui mesure la puissance, Allure retient votre meilleure puissance moyenne sur 5 s, 1 min, 5 min, 20 min et 60 min, dans l'onglet « Meilleurs efforts », sur la page Records et sur le hub."
@@ -292,7 +292,7 @@ fr:
 en:
   "0.10.7":
     - "You can import a planned GPX as a private route: preview every track before confirming, and Allure matches it to your past and future workouts."
-    - "A virtual workout can be marked as having its distance computed by the game — for example, a rowing machine in a cycling game: the distance stays visible with its ‘Game distance’ badge, pace and speed are hidden, no distance records are earned, and you can optionally include it in your totals from Settings › Sports."
+    - "A virtual workout can be marked as having its distance computed by the game — for example, a rowing machine in a cycling game: the distance stays visible with its ‘Game distance’ badge, pace and speed are hidden, no distance records are earned, and you can optionally include it in your totals from Settings › Default sports."
     - "The first effort on a segment no longer shows a personal record: the PB badge and trophy appear only from the second effort on that segment and sport."
     - "Rowing cadence is now shown in strokes per minute."
     - "Dialogs, workout analysis tabs and maps now work better with a keyboard and a screen reader."
