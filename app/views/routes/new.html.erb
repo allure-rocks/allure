@@ -1,14 +1,5 @@
-<% content_for :title, t("routes.new.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("routes.new.pretitle") %></div>
-      <h1 class="page-title"><%= t("routes.new.title") %></h1>
-      <div class="text-secondary small"><%= link_to workout_display_title(@workout), workout_path(@workout) %></div>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("routes.new.title"),
+            parent: { label: workout_display_title(@workout), path: workout_path(@workout) } %>
 
 <% reference = @route_suggestion&.effective_reference_workout %>
 <% if reference %>

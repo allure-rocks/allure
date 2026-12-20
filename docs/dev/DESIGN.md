@@ -713,6 +713,10 @@ tile, whose name is in the header metadata (§7.4):
 | `sm` | `avatar-sm` | 32px | 24px | 6px | filter chips and compact metadata |
 | `xs` | `avatar-xs` | 20px | 12px | 2px | table rows, records/stats/leaderboard group headings |
 
+Course and remote-object headers use the `md` tile as their subject mark; an
+`xs` or `sm` tile is not repeated in their metadata. Unknown and all-sports
+subjects have no mark, while their name remains in metadata.
+
 The glyph box is Tabler's `--avatar-icon-size`, which the inline sport SVGs
 fill (`.sport-tile svg { width: 1em; height: 1em; }`).
 
@@ -3955,11 +3959,11 @@ asks again. A validation failure states the same consequence in one sentence.
 
 ### 19.15 Course publication — on the segment sharing card
 
-Placement: the owner's publication state is the segment page header badge
-(the §10.4 badge, green with the audience it is published to);
+Placement: the owner's publication state is in the shared segment header's
+badge row (the §10.4 badge, green with the audience it is published to);
 the preview names what leaves the instance and what never does and lives, with
 the stale hint, the blocking warnings, and the private hint, as non-interactive
-text in the page header `⋯` menu above the publish, republish, and withdraw
+text in the shared header's `⋯` menu above the publish, republish, and withdraw
 actions. Withdrawal reuses the §19.2 irrevocability wording.
 
 > **FR** — « Ce qui sera partagé : le tracé, le nom, la description, le sport et
@@ -5295,10 +5299,13 @@ fires (§10.8) and the summary offers "Voir les activités".
 Owner view:
 
 ```
-┌ page header ─────────────────────────────────────────────┐
-│ Segment                                                  │
-│ (◍ md) h1: name                             [Modifier] [⋯]│
-│ [badge d'état]                                           │
+┌ shared/page_header ──────────────────────────────────────┐
+│ context: Segment personnel                               │
+│ (◍ md) h1: name              [Modifier] [Favori ≥ md] [⋯]│
+│ metadata: Course à pied · Créé par… (non-owner)          │
+│ badges: [Non publié] [Obsolète] (owner, when present)    │
+│ ⋯: Favori (< md) · participation · source · copie        │
+│    · publication · Supprimer (last, red, confirmed)      │
 ┌ map (rail collant, gauche) ─┐ ┌ tuiles : Distance · D+ ──┐
 │                             │ │ Mes efforts · Mon rang   │
 │                             │ │ (laurier top 3) ·        │
@@ -5351,25 +5358,30 @@ never an unpublished effort; the secondary line keeps
 pente moyenne, tolérance (owner), and the course metrics the primary grid did
 not use. The
 `[Tout afficher]` action mirrors the personal-efforts one and appears only when
-a board section overflows the preview. The header `⋯` menu leads with the
-participation toggle, then links to the source activity, or states that it was
-deleted, then offers the type-labelled reversed copy of a segment or a route,
-then carries the publication texts and actions — the §19.15 sentence,
-the stale hint, the blocking warnings or private hint, then publish, republish
-when stale, withdraw — and closes with the destructive delete item, behind the
-same confirmation. The owner's publication state is the header badge
-(§10.4, `Non publié`, `Publié : Public/Abonnés`, `Obsolète`). Narrower viewports keep
-the linear details, map, profile order.
+a board section overflows the preview. The shared header keeps regular-size
+controls: Edit is an outline-secondary, the labelled favourite follows from
+`md`, and the overflow closes the group. Below `md`, the favourite moves to the
+first menu item. The menu then leads with the participation toggle, links to
+the source activity or states that it was deleted, offers the type-labelled
+reversed copy of a segment or a route, carries the publication texts and
+actions — the §19.15 sentence, the stale hint, the blocking warnings or private
+hint, then publish, republish when stale, withdraw — and closes with the
+destructive delete item, behind the same confirmation. The owner's publication
+state and stale mark occupy the shared badge row (§10.4, `Non publié`,
+`Publié : Public/Abonnés`, `Obsolète`), never `.page-pretitle`. Narrower
+viewports keep the linear details, map, profile order.
 
-Shared view (visibility permitting): same header, description, map, course
-metrics, stored profile, and Classements container, plus the viewer's own
-efforts; a signed-in viewer gets the §19.6 toggle in the container header and
-in a reduced `⋯` menu that also offers **Copier le segment** and **Copier en
-sens inverse** — a private copy of the course, matched to the copier's own
-workouts, the reversed one mirroring the geometry and elevation — without
-`[Modifier]`, tolerance, or source workout. An all-sports course shows "Tous
-les sports" and its board is split per sport (§20.7). A course received from
-another instance has no stored profile and shows the unavailable state.
+Shared view (visibility permitting): the same shared header names the sport
+and the creator in metadata, with the `md` sport mark when one exists and the
+kind line as context. The labelled favourite is a regular visible secondary;
+the reduced `⋯` menu keeps the §19.6 toggle and offers **Copier le segment**
+and **Copier en sens inverse** — a private copy of the course, matched to the
+copier's own workouts, the reversed one mirroring the geometry and elevation —
+without `[Modifier]`, tolerance, or source workout. Description, map, course
+metrics, stored profile, Classements container and the viewer's own efforts
+follow. An all-sports course shows "Tous les sports" and its board is split per
+sport (§20.7). A course received from another instance has no stored profile
+and shows the unavailable state.
 
 The section is **Parcours** (« Courses » in English, §4): the general term for
 the three kinds of course — a segment to be attempted, a route to follow, a loop
@@ -5400,11 +5412,14 @@ answering one question:
   (§20.6.1, [CATALOGS.md](CATALOGS.md) §9). In the lists that mix kinds (Mes
   parcours, Favoris), a route or a loop carries its kind as a state badge.
 
-The header carries the section title without a tab pretitle. On **Mes parcours
-alone**, the creation actions `[Nouveau parcours]` and `[Importer un itinéraire]`
-follow §7.4; the other tabs carry none, and no secondary link repeats the tabs.
-The tab control follows the header in the body and spans the width in equal
-parts on phones. The creation action opens **Choisir une activité**
+The shared header carries the section title « Parcours » without a tab
+pretitle. The partial owns the document title as well, so every tab uses
+« Parcours » there rather than the active tab's name. On **Mes parcours alone**,
+the primary `[Nouveau parcours]` precedes the outline-secondary
+`[Importer un itinéraire]`; their short phone labels are « Nouveau » and
+« Importer », and both controls may remain visible in the stacked action column. The other tabs carry no actions, and no secondary link repeats the tabs.
+The regular-size tab control follows the header in the body and spans the width
+in equal parts on phones. The creation action opens **Choisir une activité**
 (`/segments/new`), the first of two steps: a segmented control names what is
 created — **Segment** or **Itinéraire** (`?kind=route`), keeping a searched
 place — and the sentence
@@ -5415,8 +5430,14 @@ autocomplete) and the other positioned recordings, newest first, as
 endless-scroll rows whose whole row opens the selection step on that workout's
 own creation page. While a place is searched the shortcut steps aside and the
 list holds every match; without any positioned recording the page offers
-`[Importer une activité]`. The way back is `[Annuler]`, to Mes parcours. The
-courses are a dense list, not a card grid — a course is compared on its
+`[Importer une activité]`. A shared `‹ Mes parcours` parent link replaces the
+old header Cancel button and kind pretitle; the body's segmented kind switch
+continues to name the kind. From a workout, **Créer un segment** and
+**Enregistrer en itinéraire** use that workout as their shared parent;
+**Modifier le segment** uses the course, and **Historique du segment** uses the
+course as parent and title. Static pretitles, subtitle links and header Back
+buttons are gone. The courses are a dense list, not a card grid — a course is
+compared on its
 figures, so a route image per course spends the screen on little (§12):
 
 ```
@@ -5503,10 +5524,10 @@ catalog's page.
 ### 20.6.1 `/segments/catalogs/:key` — Un catalogue
 
 One catalog's courses, on its own address so a sport filter, a sort or the back
-button never leaves it. The tabs step aside: the page header leads with the way
-back — `← Catalogues`, in the pretitle's place, above the title like the
-publication page's shared parent link (§20.3) — then the catalog's name and its
-attribution; there is no creation action. Under the header, a regular-size
+button never leaves it. The tabs step aside: the shared header leads with a
+`‹ Catalogues` parent link to the catalogs tab, then the catalog's name as h1
+and its attribution as metadata; there is no creation action or decorative
+pretitle. Under the header, a regular-size
 `nav-segmented` switch (§10.15) names the kinds the catalog holds, **Segments**,
 **Itinéraires**, **Boucles**, each with its count; it is absent while the
 catalog holds one kind, and lists only the kinds it holds. Then the same
@@ -5520,8 +5541,10 @@ redirect to Mes parcours.
 
 ### 20.6.2 `/segments?tab=discover` — Découvrir
 
-The map and, beneath it, the **Autour de vos lieux** list — no cards, no
-filters, and no action in the header — showing the courses the viewer may see and has never traversed.
+The shared header carries « Parcours » without a tab pretitle or action; the
+map and, beneath it, the **Autour de vos lieux** list — no cards, no filters —
+show the courses the viewer may see and has never traversed. The regular-size
+segmented tabs and the map/list body are unchanged.
 The list (`Segments::NearbyQuery`) holds the readable active segments within
 10 km of the start points of the viewer's recent positioned workouts,
 narrowed to the sports they practiced; a virtual catalog course is a
@@ -5583,11 +5606,13 @@ and shows the error state.
 ### 20.6.3 `/route_imports/new` — Importer un itinéraire
 
 The secondary action on **Mes parcours** opens a two-step planned-GPX import.
-The first form has one visible file label, the 5 MB / 20 000-point limits and
-the §19.41 privacy note. GPX timestamps are optional; each `<trk>` or `<rte>`
-is one candidate itinerary, and a multi-part track is refused rather than
-joined. The upload is parsed before a short-lived, owner-bound temporary file
-is stored.
+Both form and preview use the shared header with a `‹ Mes parcours` parent and
+their existing titles; the « GPX planifié » and old back-link pretitles are
+gone. The first form has one visible file label, the 5 MB / 20 000-point limits
+and the §19.41 privacy note. GPX timestamps are optional; each `<trk>` or
+`<rte>` is one candidate itinerary, and a multi-part track is refused rather
+than joined. The upload is parsed before a short-lived, owner-bound temporary
+file is stored.
 
 The preview lists every accepted candidate with its shape, editable name and
 sport, distance, and whether it is new or already present. Each row has an
@@ -5606,10 +5631,10 @@ sport**, under the `Classements` container, with `[Voir le classement complet]`
 when a section overflows. The full board lives here.
 
 ```
-┌ page header ─────────────────────────────────────────────┐
+┌ shared/page_header ──────────────────────────────────────┐
 │ ‹ Nom du parcours                                        │
 │ h1: Classement                                           │
-│ par @créateur                                            │
+│ metadata: Classement partagé · Créé par… @créateur       │
 ┌ [Tout le monde | Mes abonnements] [Tous | Femmes | Hommes]  Rangs parmi… ┐
 ┌ §19.5 info panel — non-owners, non-dismissible ┐
 ┌ table ───────────────────────────────────────────────────┐
@@ -5618,6 +5643,12 @@ when a section overflows. The full board lives here.
 │  2  Grimpeur 7         12:41    mars 2026   15,2 km/h    │
 └───────────────────────────────────────────────────────────┘
 ```
+
+The segment parent link appears only when the course is viewable; otherwise the
+old board-scope pretitle becomes context and no parent is rendered. Metadata
+starts with « Classement personnel » or « Classement partagé », then the catalog
+credit or creator line. The old header Back button is removed. The effort
+history follows the same parent rule with « Historique du segment » as title.
 
 The last column follows the sport: `Vitesse` for a speed sport, `Allure` for a
 pace sport (min/km or min/mi), and both labels when the sport displays the two.
@@ -5838,11 +5869,14 @@ Viewing still requires membership ([ACCESS.md](ACCESS.md)).
 
 `*` Only when the corresponding local sharing permission is enabled.
 
-- **Header:** the hub's avatar/name/handle order (§8.4), with « Modifier mon
-  profil » / "Edit my profile" for the owner and the existing follow control
-  for another account. Every follow request stays pending until accepted,
-  locally too; « En attente » includes cancellation (§24). The local page keeps
-  its ActivityPub alternate link.
+- **Header:** the shared partial composes the hub's `lg` avatar, name and handle
+  metadata (§8.4), with regular-size « Modifier mon profil » / "Edit my profile"
+  as an outline-secondary for the owner and the existing follow control for
+  another account. Pending-state follow buttons are regular size in this header;
+  the same partial keeps `btn-sm` in people rows and suggestions. Every follow
+  request stays pending until accepted, locally too; « En attente » includes
+  cancellation (§24). The local page keeps its ActivityPub alternate link and
+  the remote federation condition is unchanged.
 - **Presentation:** the bio in the standard card, omitted when empty — no
   placeholder claiming the person forgot it. Local text is escaped with its
   paragraph breaks; remote markup uses the existing sanitized projection.
@@ -6107,8 +6141,9 @@ otherwise offers « Continuer avec <provider> » for its linked providers.
 ### 20.16 `/remote_notes/:id` — Remote publication
 
 ```
-┌ page header ── (◍ md, known sport) h1: title ────────────┐
-│ author · handle · date · sport                           │
+┌ shared/page_header ── (◍ md, known sport) h1: title ─────┐
+│ metadata: author · handle · date · sport · device        │
+│ badges: record / commute, only when present              │
 ┌ metrics: distance · durée · D+ · … ──────────────────────┐
   social row (§10.17): [💬 N] (below lg)      réactions ▸
 ┌ weather · description (sanitized) ───────────────────────┐
@@ -6119,11 +6154,17 @@ otherwise offers « Continuer avec <provider> » for its linked providers.
 ┌ « Copie reçue d'une autre instance : @handle. » ─────────┐
 ```
 
+The author avatar and generic pretitle are gone. A known catalog sport supplies
+the `md` subject mark; an unknown sport has no mark but keeps its label in
+metadata. Record and commute badges share the header's badge row only when
+present, so an empty row renders nothing. The deleted note has a title-only
+shared header.
+
 ### 20.17 `/remote_segments/:id` — Remote course
 
 ```
-┌ page header ── (◍ md, known sport) h1: name ─────────────┐
-│ author · handle · sport                                  │
+┌ shared/page_header ── (◍ md, known sport) h1: name ──────┐
+│ metadata: author · handle · sport                        │
 ┌ metrics: distance · D+ · D− ─────────────────────────────┐
 ┌ description (sanitized) ─────────────────────────────────┐
 ┌ media frame: pending / unavailable / map / files ────────┐
@@ -6131,9 +6172,12 @@ otherwise offers « Continuer avec <provider> » for its linked providers.
 ┌ « Copie reçue d'une autre instance : @handle. » ─────────┐
 ```
 
-A remote course has no elevation chart, no origin leaderboard, and no owner
-actions. A deleted course renders the §19.17 tombstone to former recipients
-only.
+The same shared pattern replaces the author avatar, generic pretitle and old
+`xs` metadata tile with a known sport's `md` subject mark. All-sports and
+unknown courses have no mark and keep their name in metadata. A remote course
+has no elevation chart, no origin leaderboard, and no owner actions. A deleted
+course renders the §19.17 tombstone to former recipients only, with a title-only
+shared header.
 
 ### 20.18 `/settings/api` — API tokens and webhooks
 
@@ -6687,23 +6731,17 @@ questions. Each is a deviation from a rule above.
 
 **Page headers**
 
-24. Remaining differences from §7.4 after the product-list and workout
-   migrations, by family:
-   - **Shared structure and typography:** course, profile, remote, settings,
-     connection and admin headers remain local markup; several retain `btn-sm`
-     or outline-primary secondaries and local phone arrangements. Feed, `/me`,
-     `/workouts`, workout detail and its dependent forms, bulk operations,
-     funding and the migrated product subpages now use the shared partial.
+24. Remaining differences from §7.4 after the product-list, workout, course,
+   remote and profile migrations, by family:
+   - **Shared structure and typography:** settings, connection and admin
+     headers remain local markup; several retain `btn-sm` or outline-primary
+     secondaries and local phone arrangements. Feed, `/me`, `/workouts`,
+     workout detail and its dependent forms, bulk operations, courses and their
+     dependent pages, remote objects, profiles, funding and the migrated
+     product subpages now use the shared partial.
    - **Settings and connections:** the section shell keeps a generic hub `h1`,
      repeats the actual sub-page as an `h2`, and provides a phone-only return
      button instead of the sub-page `h1` and all-width parent link (§8.5, §8.6).
-   - **Courses and route imports:** the course list keeps tab pretitles and
-     secondary-before-primary creation actions; the leaderboard keeps a header
-     Back button. Route-import headers also remain local.
-   - **Remote and remaining dependent pages:** remote publications and courses
-     lead with the author's avatar and a generic pretitle instead of the
-     known-sport subject mark. Profile and other dependent pages retain local
-     context markup rather than the shared parent-link structure.
    - **Administration:** admin headers remain local markup. [ADMIN.md](ADMIN.md)
      §3 currently requires the « Administration » pretitle on every admin page;
      it is the approved exception on top-level panels and existing debt on

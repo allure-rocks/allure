@@ -2330,7 +2330,6 @@ es:
   remote_notes:
     untitled: Publicación sin título
     unknown_sport: Deporte desconocido
-    pretitle: Publicación de otra cuenta
     open: Ver la publicación
     from_instance: "Copia recibida de otra instancia: %{handle}."
     author_unavailable: Esta cuenta ya no está disponible.
@@ -2343,7 +2342,6 @@ es:
       title: Publicación eliminada
       body: Esta publicación se eliminó en su instancia de origen. Las copias ya obtenidas no se pueden recuperar.
   remote_segments:
-    pretitle: Recorrido remoto
     unknown_sport: Deporte desconocido
     open: Abrir el recorrido
     from_instance: "Copia recibida de otra instancia: %{handle}."
@@ -3430,9 +3428,6 @@ es:
   segment_sources:
     new:
       title: Elige una actividad
-      pretitle:
-        segment: Nuevo segmento
-        route: Nueva ruta
       kinds:
         label: Lo que creas
         segment: Segmento
@@ -3440,7 +3435,6 @@ es:
       hint:
         segment: Un segmento es un tramo donde comparar tus esfuerzos. Elige la actividad que lo contiene; seleccionarás su inicio y su final en el siguiente paso.
         route: Una ruta es el recorrido completo de una actividad, para repetirlo tal cual. Elige la actividad cuyo recorrido completo se convierte en la ruta; le pondrás nombre en el siguiente paso.
-      cancel: Cancelar
       latest: Última actividad
       use_latest: Usar esta actividad
       choose: "Elegir «%{title}»"
@@ -3466,7 +3460,6 @@ es:
       button_short: Importar
     new:
       title: Importar una ruta
-      pretitle: GPX planificado
     form:
       file: Archivo GPX
       hint: "Las marcas de tiempo son opcionales. Hasta %{max_bytes} MB y %{max_points} puntos por track."
@@ -3501,7 +3494,6 @@ es:
       duplicate_key: Dos tracks del archivo tienen la misma clave derivada de su nombre.
     preview:
       title: Vista previa de la importación de rutas
-      back: Volver a mis recorridos
       include: Importar
       include_course: "Importar %{name}"
       name: Nombre
@@ -3555,14 +3547,9 @@ es:
         title: Aún no hay favoritos
         subtitle: Marca con la estrella de su línea o de su página los recorridos que quieras tener a mano.
       title: Recorridos
-      pretitle: Recorridos personales
       new_button: Nuevo recorrido
       new_button_short: Nuevo
-      mine_pretitle: Recorridos por ti o creados por ti
-      favorites_pretitle: Recorridos que tienes a mano
-      catalogs_pretitle: Los catálogos de la instancia
       catalog_list_back: Catálogos
-      catalog_back_label: Volver a los catálogos
       tabs:
         label: Vistas de recorridos
         discover: Descubrir
@@ -3582,7 +3569,6 @@ es:
         route: Rutas
         loop: Circuitos
       discover_title: Descubrir
-      discover_pretitle: Cerca de tus lugares
       discover_empty_title: Aún no hay nada que descubrir
       discover_empty_subtitle: Aquí aparecen tus recorridos y los de las cuentas que sigues.
       discover_empty_action: Buscar cuentas
@@ -3677,10 +3663,8 @@ es:
           distance: Distancia
     new:
       title: Crear un segmento
-      pretitle: Nuevo segmento
     edit:
       title: Editar segmento
-      pretitle: Ajustes del segmento
     form:
       details_title: Detalles del segmento
       matching_title: Ajustes de coincidencia
@@ -3722,8 +3706,6 @@ es:
           loop: Circuito del catálogo
       edit: Editar
       delete: Eliminar
-      actions:
-        menu: Más acciones
       confirm:
         title: ¿Eliminar este segmento?
         body: El segmento y todos sus esfuerzos se eliminan de forma permanente.
@@ -3765,7 +3747,6 @@ es:
       title: Mis esfuerzos
       pretitle: Historial del segmento
       view_all: Ver todos
-      back: Volver al segmento
       empty_title: Aún no hay esfuerzos
       empty_subtitle: Haz este segmento y verás aquí tus tiempos.
       workout: Actividad
@@ -3818,12 +3799,12 @@ es:
         success: Has vuelto a la clasificación de este segmento.
     leaderboard:
       title: "Clasificación: %{name}"
+      page_title: Clasificación
       container_title: Clasificaciones
       view_all: Ver todas
       sport_title: "%{name} (%{sport})"
       pretitle: Clasificación personal
       shared_pretitle: Clasificación compartida
-      back: Volver al segmento
       rank: Puesto
       athlete: Deportista
       date: Fecha
@@ -3920,7 +3901,6 @@ es:
   routes:
     new:
       title: Guardar como ruta
-      pretitle: Nueva ruta
       suggestion_note: "Según tu actividad del %{date}: las %{count} actividades de esta ruta se adjuntarán a ella."
     form:
       name: Nombre

@@ -98,8 +98,11 @@ RSpec.describe "Discover page" do
     tabs = page.css(".allure-segments-kind-switch .nav-link")
     active = tabs.find { |node| node["aria-current"] == "true" }
     expect(active&.text&.strip).to eq(I18n.t("segments.index.tabs.discover"))
-    expect(page.at_css(".page-header h1").text).to eq(I18n.t("segments.index.title"))
+    header = page.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("segments.index.title"))
+    expect(header.at_css(".page-pretitle, .allure-page-header__actions")).to be_nil
     expect(page.css(".page-header a")).to be_empty
+    expect(page.at_css("title").text).to start_with("#{I18n.t("segments.index.title")} · ")
   end
 
   it "carries the nearby section, anchored to the frame's own read" do

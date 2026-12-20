@@ -1,27 +1,19 @@
-<% content_for :title, @view.name %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col-auto"><%= actor_avatar_tag(@segment.actor, size: "lg") %></div>
-    <div class="col">
-      <div class="page-pretitle"><%= t("remote_segments.pretitle") %></div>
-      <h1 class="page-title"><%= @view.name %></h1>
-      <div class="text-secondary small">
-        <% if @segment.actor.tombstoned? %>
-          <%= actor_name(@segment.actor) %> · <%= t("remote_segments.author_unavailable") %>
-        <% else %>
-          <%= link_to actor_name(@segment.actor), actor_profile_path(@segment.actor), class: "text-reset" %>
-          · <%= actor_handle(@segment.actor) %>
-        <% end %>
-        <% if @view.all_sports? %>
-          · <%= t("segments.details.all_sports") %>
-        <% else %>
-          · <span class="d-inline-flex align-items-center"><%= sport_tile_tag(@view.sport, size: :xs) %><span class="ms-1"><%= sport_display_name(@view.sport) %></span></span>
-        <% end %>
-      </div>
-    </div>
-  </div>
+<% metadata = capture do %>
+  <% if @segment.actor.tombstoned? %>
+    <%= actor_name(@segment.actor) %> · <%= t("remote_segments.author_unavailable") %>
+  <% else %>
+    <%= link_to actor_name(@segment.actor), actor_profile_path(@segment.actor), class: "text-reset" %>
+    · <%= actor_handle(@segment.actor) %>
+  <% end %>
+  <% if @view.all_sports? %>
+    · <%= t("segments.details.all_sports") %>
+  <% else %>
+    · <%= sport_display_name(@view.sport) %>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: @view.name,
+            mark: (sport_tile_tag(@view.sport, size: :md) if @view.sport.is_a?(Sport)),
+            metadata: metadata %>
 
 <div class="row row-deck row-cards">
   <div class="col-12">

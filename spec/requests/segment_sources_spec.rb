@@ -39,7 +39,8 @@ RSpec.describe "Segment source picker" do
 
     get new_segment_path(kind: "route")
 
-    expect(response.body).to include(I18n.t("segment_sources.new.pretitle.route"))
+    expect(page_html.at_css("nav[aria-label='#{I18n.t("segment_sources.new.kinds.label")}'] a[aria-current='true']").text.strip)
+      .to eq(I18n.t("segment_sources.new.kinds.route"))
     expect(page_html.at_css("section a.btn-primary")["href"]).to eq(new_workout_route_path(workout))
   end
 
@@ -111,14 +112,22 @@ RSpec.describe "Segment source picker" do
       expect(nav.at_css("a[aria-current='true']").text.strip).to eq(I18n.t("segment_sources.new.kinds.segment"))
       expect(nav.at_css("a[href='#{new_segment_path(kind: "route")}']")).to be_present
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("segment_sources.new.hint.segment")))
-      expect(page_html.at_css(".page-header a")["href"]).to eq(segments_path(tab: "mine"))
+      parent = page_html.at_css(".page-header .allure-page-header__parent")
+      expect(parent["href"]).to eq(segments_path(tab: "mine"))
+      expect(parent.at_css("span").text).to eq(I18n.t("segments.index.tabs.mine"))
+      expect(page_html.at_css(".page-header h1.page-title").text).to eq(I18n.t("segment_sources.new.title"))
+      expect(page_html.at_css(".page-header .page-pretitle, .page-header .btn-ghost-secondary")).to be_nil
 
       get new_segment_path(kind: "route")
 
       expect(page_html.at_css("nav[aria-label='#{I18n.t("segment_sources.new.kinds.label")}'] a[aria-current='true']").text.strip)
         .to eq(I18n.t("segment_sources.new.kinds.route"))
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("segment_sources.new.hint.route")))
-      expect(page_html.at_css(".page-header a")["href"]).to eq(segments_path(tab: "mine"))
+      parent = page_html.at_css(".page-header .allure-page-header__parent")
+      expect(parent["href"]).to eq(segments_path(tab: "mine"))
+      expect(parent.at_css("span").text).to eq(I18n.t("segments.index.tabs.mine"))
+      expect(page_html.at_css(".page-header h1.page-title").text).to eq(I18n.t("segment_sources.new.title"))
+      expect(page_html.at_css(".page-header .page-pretitle, .page-header .btn-ghost-secondary")).to be_nil
     end
 
     it "keeps a searched place when the kind changes" do

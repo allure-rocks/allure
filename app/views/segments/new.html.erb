@@ -1,14 +1,5 @@
-<% content_for :title, t("segments.new.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("segments.new.pretitle") %></div>
-      <h1 class="page-title"><%= t("segments.new.title") %></h1>
-      <div class="text-secondary small"><%= link_to workout_display_title(@workout), workout_path(@workout) %></div>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("segments.new.title"),
+            parent: { label: workout_display_title(@workout), path: workout_path(@workout) } %>
 
 <div class="segment-creation-workspace"
      data-controller="segment-selection"

@@ -67,6 +67,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- Course indexes, detail and creation pages, route imports and leaderboards,
+  remote notes and courses, and local and remote profiles now use the shared
+  page header, with sport or avatar marks, structured metadata, parent links
+  and regular responsive actions.
 - Workout detail, credit rows and manual entries, their edit and publication
   forms, and bulk-operation pages now use the shared page header, with sport
   marks, structured metadata and badges, parent links and responsive overflow

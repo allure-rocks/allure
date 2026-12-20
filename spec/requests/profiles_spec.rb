@@ -206,6 +206,12 @@ RSpec.describe "Public profiles" do
       I18n.t("follows.states.pending"), I18n.t("follows.actions.cancel_request")
     )
     expect(response.body).not_to include(I18n.t("follows.actions.retry"))
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css(".allure-page-header__title > .avatar.avatar-lg")).to be_present
+    expect(header.at_css(".allure-page-header__metadata").text).to include("@paul")
+    cancel = header.at_css(".allure-page-header__actions button")
+    expect(cancel.text).to include(I18n.t("follows.actions.cancel_request"))
+    expect(cancel["class"]).not_to include("btn-sm")
   end
 
   it "offers editing only on one's own profile and omits an empty biography" do
@@ -216,6 +222,14 @@ RSpec.describe "Public profiles" do
 
     page = response.parsed_body
     expect(page.at_css("a[href='#{settings_profile_path}']").text).to include(I18n.t("profile.edit"))
+    header = page.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(owner.display_name)
+    expect(header.at_css(".allure-page-header__title > .avatar.avatar-lg")).to be_present
+    expect(header.at_css(".allure-page-header__metadata").text).to include(owner.username)
+    edit = header.at_css(".allure-page-header__actions > a[href='#{settings_profile_path}']")
+    expect(edit["class"]).to include("btn-outline-secondary")
+    expect(edit["class"]).not_to include("btn-sm")
+    expect(header.at_css(".page-pretitle")).to be_nil
     expect(page.at_css(".profile-about")).to be_nil
 
     sign_in_as(create(:user))

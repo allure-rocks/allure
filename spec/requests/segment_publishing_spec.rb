@@ -34,7 +34,7 @@ RSpec.describe "Segment publishing" do
       get segment_path(segment)
 
       page = response.parsed_body
-      menu = page.at_css("button[aria-label='#{I18n.t('segments.show.actions.menu')}'] + .dropdown-menu")
+      menu = page.at_css("button[aria-label='#{I18n.t('common.more_actions')}'] + .dropdown-menu")
       expect(menu).to be_present
       expect(menu.text).to include(I18n.t("segments.publication.preview"))
       expect(menu.at_css("form[action='#{publish_segment_path(segment)}']")).to be_present
@@ -44,7 +44,7 @@ RSpec.describe "Segment publishing" do
     it "shows the publication state as a header badge" do
       get segment_path(segment)
       expect(response.body).to include(I18n.t("segments.publication.unpublished"))
-      expect(response.parsed_body.at_css(%(.page-header [data-audience-state="unpublished"].allure-badge-responsive))).to be_present
+      expect(response.parsed_body.at_css(%(.allure-page-header__badges [data-audience-state="unpublished"].allure-badge-responsive))).to be_present
 
       Segments::Publisher.new(user:, segment:).call!
       get segment_path(segment)
@@ -53,7 +53,7 @@ RSpec.describe "Segment publishing" do
       )
       # The same badge as a workout's: green, the publication mark, the course's
       # own wording (§10.4).
-      published = response.parsed_body.at_css(%(.page-header [data-audience-state="public"].allure-badge-responsive))
+      published = response.parsed_body.at_css(%(.allure-page-header__badges [data-audience-state="public"].allure-badge-responsive))
       expect(published["class"]).to include("bg-success-lt")
       expect(published.at_css(".ti-broadcast")).to be_present
       expect(published.at_css(".allure-badge-responsive__label").text).to eq(
@@ -63,6 +63,8 @@ RSpec.describe "Segment publishing" do
       segment.update!(name: "Nouveau nom")
       get segment_path(segment)
       expect(response.body).to include(I18n.t("segments.publication.stale"))
+      expect(response.parsed_body.at_css(".allure-page-header__badges .bg-yellow-lt").text)
+        .to eq(I18n.t("segments.publication.stale"))
     end
 
     it "offers republish and withdraw from the menu once published and edited" do
@@ -71,10 +73,14 @@ RSpec.describe "Segment publishing" do
 
       get segment_path(segment)
 
-      menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('segments.show.actions.menu')}'] + .dropdown-menu")
+      menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('common.more_actions')}'] + .dropdown-menu")
       expect(menu.at_css("form[action='#{republish_segment_path(segment)}']")).to be_present
-      expect(menu.at_css("form[action='#{publication_segment_path(segment)}']")).to be_present
+      withdrawal = menu.at_css("form[action='#{publication_segment_path(segment)}']")
+      expect(withdrawal).to be_present
+      expect(withdrawal["data-confirm-title"]).to eq(I18n.t("segments.publication.confirm.title"))
+      expect(withdrawal.at_css("button")["class"]).to include("dropdown-item", "text-danger")
       expect(menu.at_css("form[action='#{publish_segment_path(segment)}']")).to be_nil
+      expect(menu.element_children.last["action"]).to eq(segment_path(segment))
     end
 
     it "offers no publication action on a private course" do
@@ -84,7 +90,7 @@ RSpec.describe "Segment publishing" do
 
       page = response.parsed_body
       expect(page.at_css("form[action='#{publish_segment_path(private_segment)}']")).to be_nil
-      menu = page.at_css("button[aria-label='#{I18n.t('segments.show.actions.menu')}'] + .dropdown-menu")
+      menu = page.at_css("button[aria-label='#{I18n.t('common.more_actions')}'] + .dropdown-menu")
       expect(menu.text).to include(I18n.t("segments.publication.private_hint"))
     end
 

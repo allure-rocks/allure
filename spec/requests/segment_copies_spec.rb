@@ -19,7 +19,7 @@ RSpec.describe "Segment copies" do
 
     get segment_path(source)
 
-    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('segments.show.actions.menu')}'] + .dropdown-menu")
+    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('common.more_actions')}'] + .dropdown-menu")
     expect(menu.text).to include(I18n.t("segments.copy.action"), I18n.t("segments.copy.reverse"))
     expect(menu.css("form[action='#{segment_copy_path(source)}']").size).to eq(2)
   end
@@ -62,16 +62,16 @@ RSpec.describe "Segment copies" do
     sign_in(owner)
 
     get segment_path(source)
-    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('segments.show.actions.menu')}'] + .dropdown-menu")
+    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('common.more_actions')}'] + .dropdown-menu")
     expect(menu.text).to include(I18n.t("segments.copy.reverse_own.segment"))
     expect(menu.text).not_to include(I18n.t("segments.copy.action"), I18n.t("segments.copy.reverse"))
 
     get segment_path(route)
-    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('segments.show.actions.menu')}'] + .dropdown-menu")
+    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('common.more_actions')}'] + .dropdown-menu")
     expect(menu.text).to include(I18n.t("segments.copy.reverse_own.route"))
 
     get segment_path(loop_segment)
-    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('segments.show.actions.menu')}'] + .dropdown-menu")
+    menu = response.parsed_body.at_css("button[aria-label='#{I18n.t('common.more_actions')}'] + .dropdown-menu")
     expect(menu.css("form[action='#{segment_copy_path(loop_segment)}']")).to be_empty
   end
 

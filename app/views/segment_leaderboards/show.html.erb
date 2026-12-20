@@ -1,25 +1,20 @@
-<% content_for :title, t("segments.leaderboard.title", name: @segment.name) %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= @owner_view ? t("segments.leaderboard.pretitle") : t("segments.leaderboard.shared_pretitle") %></div>
-      <h1 class="page-title"><%= @segment.name %></h1>
-      <% if @segment.catalog_course? %>
-        <%= render "segments/catalog_credit", catalog: @segment.catalog %>
-      <% else %>
-        <div class="text-secondary small">
-          <%= t("segments.created_by") %>
-          <%= link_to @segment.user.display_name, profile_path(@segment.user.username), class: "text-reset fw-medium" %>
-          <span>@<%= @segment.user.username %></span>
-        </div>
-      <% end %>
+<% viewable = @segment.viewable_by?(current_user) %>
+<% scope_label = @owner_view ? t("segments.leaderboard.pretitle") : t("segments.leaderboard.shared_pretitle") %>
+<% metadata = capture do %>
+  <div class="allure-leaderboard-scope"><%= scope_label %></div>
+  <% if @segment.catalog_course? %>
+    <%= render "segments/catalog_credit", catalog: @segment.catalog %>
+  <% else %>
+    <div class="allure-leaderboard-creator">
+      <%= t("segments.created_by") %>
+      <%= link_to @segment.user.display_name, profile_path(@segment.user.username), class: "text-reset fw-medium" %>
+      <span>@<%= @segment.user.username %></span>
     </div>
-    <% if @segment.viewable_by?(current_user) %>
-      <div class="col-auto"><%= link_to t("segments.leaderboard.back"), segment_path(@segment), class: "btn btn-outline-secondary" %></div>
-    <% end %>
-  </div>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: t("segments.leaderboard.page_title"),
+            parent: ({ label: @segment.name, path: segment_path(@segment) } if viewable),
+            context: (scope_label unless viewable), metadata: metadata %>
 
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
   <%= segment_board_scope_nav(@board_scope) { |board| segment_leaderboard_path(@segment, board:, category: @category) } %>
