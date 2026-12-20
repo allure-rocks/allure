@@ -5806,7 +5806,15 @@ fr:
       distance: Distance
       ascent: Dénivelé
       heart_rate: Fréquence cardiaque
-      absent: non mesurée
+      cases:
+        normal: Tuile standard
+        compact: Version compacte
+        long_text: Libellé et valeur longs
+        text_value: Valeur textuelle
+        record: Record
+        absent: Valeur non mesurée
+        caption: Avec une légende
+        alignment: Alignement avec ou sans légende
     badges:
       icon_only: Forme icône seule (cartes, lignes de téléphone)
     buttons:

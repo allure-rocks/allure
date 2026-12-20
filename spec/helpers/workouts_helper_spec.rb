@@ -22,6 +22,26 @@ RSpec.describe WorkoutsHelper do
     end
   end
 
+  describe "#workout_metric_value" do
+    it "keeps the unit attached in HTML only when requested" do
+      result = helper.workout_metric_value({ value: "1 234,5 km", has_unit: true }, non_breaking: true)
+
+      expect(result).to eq("1 234,5\u00A0<small class=\"text-secondary fw-normal\">km</small>")
+      expect(Nokogiri::HTML.fragment(result).text).to eq("1 234,5\u00A0km")
+    end
+
+    it "preserves ordinary spaces in programmatic projections by default" do
+      result = helper.workout_metric_value({ value: "1 234,5 km", has_unit: true })
+
+      expect(Nokogiri::HTML.fragment(result).text).to eq("1 234,5 km")
+      expect(result).not_to include("\u00A0")
+    end
+
+    it "leaves a value without a unit separator unchanged" do
+      expect(helper.workout_metric_value({ value: "42", has_unit: true })).to eq("42")
+    end
+  end
+
   describe "#workout_missing_metric_labels" do
     it "names each unrecorded channel once, in display order" do
       items = [

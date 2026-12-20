@@ -1550,10 +1550,26 @@ beneath.
 
 - Values use tabular figures so columns of tiles align.
 - Units are part of the value, muted and smaller than it — `0.7em` in the
-  primary grid — never a superscript, never a separate line.
-- A primary tile's label may wrap to a second line; its value sits on the
-  tile's bottom edge, so every value in a row shares one baseline however the
-  labels break.
+  primary grid — never a superscript, never a separate line. HTML tile rendering
+  uses a non-breaking space before the unit; programmatic JSON projections keep
+  an ordinary space.
+- Labels, values and captions wrap instead of being clipped or ellipsized.
+  Textual values keep word boundaries (`overflow-wrap: anywhere` and
+  `word-break: normal`); only numeric values with a rendered unit `<small>`
+  use `word-break: break-all` for extreme tokens, in primary and secondary
+  grids alike. The non-breaking space keeps the unit with the preceding
+  character.
+- A primary tile's label may wrap onto multiple lines when its locale requires
+  it; its value sits at the bottom of the shared value row, so every value in a
+  row shares one baseline however the labels break and whether a caption follows.
+- The value and its optional caption are separate `dd` elements. Primary grids
+  share three rows through `subgrid` — label, value, caption — and a tile without
+  a caption spans the empty caption row. Values therefore keep one baseline
+  without reserving a fixed caption height.
+- The gap between tile rows stays external to the subgrid: `0.75rem`, or
+  `0.5rem` below `sm`. The grid compensates the final external margin itself,
+  independently of Bootstrap utility classes, so feed loading skeletons keep
+  the same bottom spacing as real tiles.
 - A tile or chart label that needs framing may carry a compact ⓘ hint
   directly after it (`.hub-tile-hint`, `ti-info-circle`): a real button whose
   tooltip explains the value or the chart, keyboard-reachable, with its
@@ -6260,12 +6276,15 @@ every component in this document:
 - each component in all its variants;
 - each of the four states (§11) for every stateful surface;
 - both themes, switchable in place;
-- both locales, switchable in place;
+- all five locales (`fr`, `en`, `de`, `es`, `nl`), switchable in place;
 - the sport identity system for all 38 sports, so a missing or wrong icon is
   visible at a glance — which is how the `ti-skiing` defect should have been
   caught;
 - the generated-avatar palette and the chart ramp against both backgrounds, with
   their contrast ratios printed.
+
+The metric-tile pilot renders seven cases plus a standard/caption alignment
+pair through the shared partial.
 
 It exists because there is **no general JavaScript test suite**: the browser is
 the only end-to-end check for anything in `app/frontend/`, and three MapLibre
@@ -6420,6 +6439,11 @@ questions. Each is a deviation from a rule above.
     on a phone — laps, splits, efforts, shared efforts, records, equipment
     workouts and import entries. §12 requires declared column priorities and a
     stacked card mode instead.
+18. Closed: metric tiles wrap long labels, values and captions instead of
+    clipping them, and values share a baseline with or without a caption. A
+    non-breaking space keeps each unit with the preceding character, and the
+    styleguide renders seven cases plus an alignment pair through the shared
+    partial (§§10.2, 22).
 
 **Dead code and generator defaults**
 
@@ -6458,7 +6482,7 @@ questions. Each is a deviation from a rule above.
 
 A visual or interaction decision that will outlive one screen belongs here
 before it is implemented. A change lands in the same patch as the code that
-depends on it, in both locales, with the styleguide updated.
+depends on it, in all five locales, with the styleguide updated.
 
 When a rule here conflicts with a data or protocol contract in
 [WORKOUT.md](WORKOUT.md), [PUBLISHING.md](PUBLISHING.md), [FEDERATION.md](FEDERATION.md),

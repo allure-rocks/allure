@@ -5805,7 +5805,15 @@ de:
       distance: Distanz
       ascent: Aufstieg
       heart_rate: Herzfrequenz
-      absent: nicht aufgezeichnet
+      cases:
+        normal: Standardkachel
+        compact: Kompakte Version
+        long_text: Lange Beschriftung und langer Wert
+        text_value: Textwert
+        record: Rekord
+        absent: Fehlender Wert
+        caption: Mit Zusatztext
+        alignment: Ausrichtung mit und ohne Zusatztext
     badges:
       icon_only: Nur Symbol (Karten, Zeilen auf dem Smartphone)
     buttons:
