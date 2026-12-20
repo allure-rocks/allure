@@ -63,6 +63,27 @@ RSpec.describe "Remote profiles" do
 
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(I18n.t("follows.actions.follow"))
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq("Demo Remote")
+    expect(header.at_css(".allure-page-header__title > .avatar.avatar-lg")).to be_present
+    expect(header.at_css(".allure-page-header__metadata").text).to include("demo@remote.example")
+    expect(header.at_css(".page-pretitle")).to be_nil
+  end
+
+  it "keeps pending follow controls regular in the header" do
+    member = create(:user)
+    following = create(:following, follower_actor: Federation::ActorProvisioner.new(user: member).call!,
+                                   followed_actor: actor)
+    sign_in_as(member)
+
+    get remote_profile_path(actor.acct)
+
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css(".allure-page-header__actions").text).to include(I18n.t("follows.states.pending"))
+    buttons = header.css(".allure-page-header__actions button")
+    expect(buttons.map(&:text).join(" ")).to include(I18n.t("follows.actions.retry"), I18n.t("follows.actions.cancel_request"))
+    expect(buttons).to all(satisfy { |button| !button["class"].include?("btn-sm") })
+    expect(following).to be_pending
   end
 
   it "follows the actor with the target the profile button renders" do

@@ -62,6 +62,14 @@ RSpec.describe "Remote segments" do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("Col du Test", "Demo Remote", remote_segment_track_path(segment))
     expect(response.body).to include(I18n.t("remote_segments.copy.action"))
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css(".page-pretitle")).to be_nil
+    expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+    expect(header.at_css(".allure-page-header__title > .avatar-lg")).to be_nil
+    expect(header.at_css(".allure-page-header__metadata .sport-tile")).to be_nil
+    metadata = header.at_css(".allure-page-header__metadata")
+    expect(metadata.at_css("a[href='#{remote_profile_path(author.acct)}']").text).to eq("Demo Remote")
+    expect(metadata.text).to include("demo@remote.example", catalog_sport("cycling").translated_name)
   end
 
   it "does not leak remote URLs, storage paths, or coordinates" do
@@ -114,6 +122,9 @@ RSpec.describe "Remote segments" do
     get remote_segment_path(segment)
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(I18n.t("remote_segments.deleted.title"))
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("remote_segments.deleted.title"))
+    expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
 
     stranger = create(:user)
     sign_in_as(stranger)

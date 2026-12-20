@@ -116,15 +116,17 @@ RSpec.describe "Catalogs tab" do
       expect(row_names).to eq([ "Col du catalogue" ])
     end
 
-    it "names the catalog and its attribution, with the way back above the title" do
+    it "names the catalog and its attribution, with a shared parent link above the title" do
       get segments_catalog_path(catalog.key)
 
-      header = page.at_css(".page-header")
-      expect(header.at_css("h1").text).to eq("Cols du club")
-      expect(header.text).to include("Club data")
-      back = header.at_css(".page-pretitle a")
-      expect(back["href"]).to eq(segments_path(tab: "catalogs"))
-      expect(back.text.strip).to eq(I18n.t("segments.index.catalog_list_back"))
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq("Cols du club")
+      expect(header.at_css(".allure-page-header__metadata").text).to include("Club data")
+      expect(header.at_css(".page-pretitle")).to be_nil
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(segments_path(tab: "catalogs"))
+      expect(parent.at_css("span").text).to eq(I18n.t("segments.index.catalog_list_back"))
+      expect(page.at_css("title").text).to start_with("Cols du club · #{I18n.t("segments.index.catalog_list_back")} · ")
     end
 
     it "steps the general tabs and the creation action aside" do
@@ -290,8 +292,13 @@ RSpec.describe "Catalogs tab" do
 
       get segment_path(course)
 
-      expect(page.at_css(".page-pretitle").text).to include(I18n.t("segments.show.pretitles.catalog.route"))
-      expect(page.at_css(".page-header a[href='#{segments_catalog_path(catalog.key)}']")).to be_present
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__context").text).to include(I18n.t("segments.show.pretitles.catalog.route"))
+      expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+      expect(header.at_css(".allure-page-header__metadata .sport-tile")).to be_nil
+      expect(header.at_css(".allure-page-header__metadata").text).to include(sport.label)
+      expect(header.at_css(".allure-page-header__metadata a[href='#{segments_catalog_path(catalog.key)}']")).to be_present
+      expect(header.at_css(".page-pretitle")).to be_nil
     end
   end
 end

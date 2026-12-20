@@ -1,23 +1,10 @@
 <%# One catalog's page (docs/dev/CATALOGS.md §9, DESIGN.md §20.6.1): its own
     address, so the general tabs step aside and a sport filter or a sort never
-    leaves it. The way back to the Catalogues cards is the pretitle, where the
-    tab's own name used to sit; the attribution reads under the title. %>
-<% content_for :title, @chosen_catalog.name %>
-
-<% content_for :page_header do %>
-  <div class="min-w-0">
-    <div class="page-pretitle">
-      <%= link_to segments_path(tab: "catalogs"), class: "text-reset text-decoration-none",
-            aria: { label: t("segments.index.catalog_back_label") } do %>
-        <i class="ti ti-arrow-left me-1" aria-hidden="true"></i><%= t("segments.index.catalog_list_back") %>
-      <% end %>
-    </div>
-    <h1 class="page-title"><%= @chosen_catalog.name %></h1>
-    <% if @chosen_catalog.attribution %>
-      <p class="text-secondary small text-break mt-1 mb-0"><%= @chosen_catalog.attribution %></p>
-    <% end %>
-  </div>
-<% end %>
+    leaves it. The shared parent link returns to the Catalogues cards; the
+    attribution reads as metadata under the title. %>
+<%= render "shared/page_header", title: @chosen_catalog.name,
+            parent: { label: t("segments.index.catalog_list_back"), path: segments_path(tab: "catalogs") },
+            metadata: @chosen_catalog.attribution %>
 
 <%= render "segments/catalog_type_switch" %>
 

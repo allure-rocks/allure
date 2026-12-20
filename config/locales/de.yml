@@ -2330,7 +2330,6 @@ de:
   remote_notes:
     untitled: Veröffentlichung ohne Titel
     unknown_sport: Unbekannte Sportart
-    pretitle: Veröffentlichung eines anderen Kontos
     open: Veröffentlichung ansehen
     from_instance: "Kopie, erhalten von einer anderen Instanz: %{handle}."
     author_unavailable: Dieses Konto ist nicht mehr verfügbar.
@@ -2343,7 +2342,6 @@ de:
       title: Veröffentlichung gelöscht
       body: Diese Veröffentlichung wurde auf ihrer Ursprungsinstanz entfernt. Bereits abgerufene Kopien lassen sich nicht zurückholen.
   remote_segments:
-    pretitle: Entfernte Strecke
     unknown_sport: Unbekannte Sportart
     open: Strecke öffnen
     from_instance: "Kopie, erhalten von einer anderen Instanz: %{handle}."
@@ -3430,9 +3428,6 @@ de:
   segment_sources:
     new:
       title: Aktivität auswählen
-      pretitle:
-        segment: Neues Segment
-        route: Neue Route
       kinds:
         label: Was du erstellst
         segment: Segment
@@ -3440,7 +3435,6 @@ de:
       hint:
         segment: Ein Segment ist ein Abschnitt, auf dem du deine Zeiten vergleichst. Wähle die Aktivität, die ihn enthält. Start und Ende legst du im nächsten Schritt fest.
         route: Eine Route ist der gesamte Track einer Aktivität, zum Nachfahren. Wähle die Aktivität, deren gesamter Track zur Route wird. Den Namen vergibst du im nächsten Schritt.
-      cancel: Abbrechen
       latest: Letzte Aktivität
       use_latest: Diese Aktivität verwenden
       choose: "„%{title}“ auswählen"
@@ -3466,7 +3460,6 @@ de:
       button_short: Importieren
     new:
       title: Route importieren
-      pretitle: Geplante GPX-Datei
     form:
       file: GPX-Datei
       hint: "Zeitstempel sind optional. Bis zu %{max_bytes} MB und %{max_points} Punkte pro Track."
@@ -3501,7 +3494,6 @@ de:
       duplicate_key: Zwei Tracks in der Datei haben denselben aus dem Namen abgeleiteten Schlüssel.
     preview:
       title: Importvorschau für Routen
-      back: Zurück zu meinen Strecken
       include: Importieren
       include_course: "%{name} importieren"
       name: Name
@@ -3555,14 +3547,9 @@ de:
         title: Noch keine Favoriten
         subtitle: Markiere die Strecken, die du griffbereit haben willst, mit dem Stern ihrer Zeile oder ihrer Seite.
       title: Strecken
-      pretitle: Eigene Strecken
       new_button: Neue Strecke
       new_button_short: Neu
-      mine_pretitle: Von dir gelaufen oder erstellt
-      favorites_pretitle: Strecken, die du griffbereit hältst
-      catalogs_pretitle: Die Kataloge der Instanz
       catalog_list_back: Kataloge
-      catalog_back_label: Zurück zu den Katalogen
       tabs:
         label: Streckenansichten
         discover: Entdecken
@@ -3582,7 +3569,6 @@ de:
         route: Routen
         loop: Rundkurse
       discover_title: Entdecken
-      discover_pretitle: Rund um deine Orte
       discover_empty_title: Noch nichts zu entdecken
       discover_empty_subtitle: Hier erscheinen deine Strecken und die der Konten, denen du folgst.
       discover_empty_action: Konten finden
@@ -3677,10 +3663,8 @@ de:
           distance: Distanz
     new:
       title: Segment erstellen
-      pretitle: Neues Segment
     edit:
       title: Segment bearbeiten
-      pretitle: Segment-Einstellungen
     form:
       details_title: Segmentdetails
       matching_title: Zuordnung
@@ -3722,8 +3706,6 @@ de:
           loop: Katalog-Rundkurs
       edit: Bearbeiten
       delete: Löschen
-      actions:
-        menu: Weitere Aktionen
       confirm:
         title: Dieses Segment löschen?
         body: Das Segment und alle seine Durchgänge werden endgültig gelöscht.
@@ -3765,7 +3747,6 @@ de:
       title: Meine Durchgänge
       pretitle: Segmentverlauf
       view_all: Alle ansehen
-      back: Zurück zum Segment
       empty_title: Noch keine Durchgänge
       empty_subtitle: Absolviere dieses Segment, dann stehen deine Zeiten hier.
       workout: Aktivität
@@ -3818,12 +3799,12 @@ de:
         success: Du stehst wieder in der Bestenliste dieses Segments.
     leaderboard:
       title: "Bestenliste: %{name}"
+      page_title: Bestenliste
       container_title: Bestenlisten
       view_all: Alle ansehen
       sport_title: "%{name} (%{sport})"
       pretitle: Eigene Bestenliste
       shared_pretitle: Geteilte Bestenliste
-      back: Zurück zum Segment
       rank: Rang
       athlete: Athlet
       date: Datum
@@ -3920,7 +3901,6 @@ de:
   routes:
     new:
       title: Als Route speichern
-      pretitle: Neue Route
       suggestion_note: "Nach deiner Aktivität vom %{date}: die %{count} Aktivitäten dieser Strecke werden daran angehängt."
     form:
       name: Name

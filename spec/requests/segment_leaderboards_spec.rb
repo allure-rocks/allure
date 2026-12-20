@@ -47,6 +47,23 @@ RSpec.describe "Segment leaderboards" do
     end
   end
 
+  it "uses personal metadata and context rather than a parent when the course is not viewable" do
+    owner = create(:user)
+    segment = create(:segment, user: owner, sport:)
+    sign_in_as(owner)
+    allow_any_instance_of(Segment).to receive(:viewable_by?).and_return(false)
+    allow_any_instance_of(Segment).to receive(:leaderboard_viewable_by?).and_return(true)
+
+    get segment_leaderboard_path(segment)
+
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css(".allure-page-header__parent")).to be_nil
+    expect(header.at_css(".allure-page-header__context").text)
+      .to eq(I18n.t("segments.leaderboard.pretitle"))
+    expect(header.at_css(".allure-leaderboard-scope").text)
+      .to eq(I18n.t("segments.leaderboard.pretitle"))
+  end
+
   describe "followers_only visibility" do
     it "shows the listed rows to the owner's accepted followers, aliased unless followed, and 404s the others" do
       owner = create(:user)
@@ -281,6 +298,20 @@ RSpec.describe "Segment leaderboards" do
       get segment_leaderboard_path(segment)
 
       expect(response.body).to include("Créateur du segment", "@#{owner.username}", profile_path(owner.username))
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("segments.leaderboard.page_title"))
+      expect(header.at_css(".page-pretitle, .btn-outline-secondary")).to be_nil
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(segment_path(segment))
+      expect(parent.at_css("span").text).to eq(segment.name)
+      metadata = header.at_css(".allure-page-header__metadata")
+      expect(metadata.at_css(".allure-leaderboard-scope").text)
+        .to eq(I18n.t("segments.leaderboard.shared_pretitle"))
+      expect(metadata.at_css(".allure-leaderboard-creator").text)
+        .to include("Créateur du segment", "@#{owner.username}")
+      expect(page.at_css("title").text)
+        .to start_with("#{I18n.t("segments.leaderboard.page_title")} · #{segment.name} · ")
     end
   end
 

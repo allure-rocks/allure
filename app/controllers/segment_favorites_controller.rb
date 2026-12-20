@@ -36,7 +36,8 @@ class SegmentFavoritesController < ApplicationController
   def respond(favorited:)
     if request.xhr?
       return render partial: "segments/favorite_button",
-                    locals: { segment: @segment, favorited:, icon_only: icon_only? }
+                    locals: { segment: @segment, favorited:, icon_only: icon_only?,
+                              size: favorite_size, menu_item: favorite_menu_item? }
     end
 
     flash[:notice] = t("segments.favorite.#{favorited ? :create : :destroy}.success", name: @segment.name)
@@ -45,5 +46,13 @@ class SegmentFavoritesController < ApplicationController
 
   def icon_only?
     ActiveModel::Type::Boolean.new.cast(params[:icon_only]) == true
+  end
+
+  def favorite_size
+    params[:size] == "md" ? :md : :sm
+  end
+
+  def favorite_menu_item?
+    ActiveModel::Type::Boolean.new.cast(params[:menu_item]) == true
   end
 end

@@ -1,9 +1,5 @@
-<% content_for :title, t("route_imports.preview.title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= link_to t("route_imports.preview.back"), segments_path(tab: "mine") %></div>
-  <h1 class="page-title"><%= t("route_imports.preview.title") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("route_imports.preview.title"),
+            parent: { label: t("segments.index.tabs.mine"), path: segments_path(tab: "mine") } %>
 
 <% if @errors.any? %>
   <div class="alert alert-danger" role="alert" data-unsaved-changes="forced" id="route-import-errors">

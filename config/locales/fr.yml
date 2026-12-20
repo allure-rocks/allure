@@ -2331,7 +2331,6 @@ fr:
   remote_notes:
     untitled: Publication sans titre
     unknown_sport: Sport inconnu
-    pretitle: Publication d'un autre compte
     open: Voir la publication
     from_instance: "Copie reçue d'une autre instance : %{handle}."
     author_unavailable: Ce compte n'est plus disponible.
@@ -2344,7 +2343,6 @@ fr:
       title: Publication retirée
       body: Cette publication a été retirée sur son instance d'origine. Les copies déjà récupérées ne peuvent pas être rappelées.
   remote_segments:
-    pretitle: Parcours distant
     unknown_sport: Sport inconnu
     open: Ouvrir le parcours
     from_instance: "Copie reçue d'une autre instance : %{handle}."
@@ -3431,9 +3429,6 @@ fr:
   segment_sources:
     new:
       title: Choisir une activité
-      pretitle:
-        segment: Nouveau segment
-        route: Nouvel itinéraire
       kinds:
         label: Ce que vous créez
         segment: Segment
@@ -3441,7 +3436,6 @@ fr:
       hint:
         segment: "Un segment est une portion où comparer vos efforts. Choisissez l'activité qui contient le tronçon ; vous en sélectionnerez le début et la fin à l'étape suivante."
         route: "Un itinéraire est le tracé complet d'une activité, à refaire tel quel. Choisissez l'activité dont le tracé deviendra l'itinéraire ; vous le nommerez à l'étape suivante."
-      cancel: Annuler
       latest: Dernière activité
       use_latest: Utiliser cette activité
       choose: "Choisir « %{title} »"
@@ -3467,7 +3461,6 @@ fr:
       button_short: Importer
     new:
       title: Importer un itinéraire
-      pretitle: GPX planifié
     form:
       file: Fichier GPX
       hint: "Les horodatages sont facultatifs. Jusqu’à %{max_bytes} Mo et %{max_points} points par tracé."
@@ -3502,7 +3495,6 @@ fr:
       duplicate_key: Deux tracés du fichier ont la même clé dérivée de leur nom.
     preview:
       title: Aperçu de l’import d’itinéraires
-      back: Retour à mes parcours
       include: Importer
       include_course: "Importer %{name}"
       name: Nom
@@ -3556,14 +3548,9 @@ fr:
         title: Aucun favori pour le moment
         subtitle: Épinglez les parcours que vous voulez retrouver, avec l'étoile de leur ligne ou de leur page.
       title: Parcours
-      pretitle: Parcours personnels
       new_button: Nouveau parcours
       new_button_short: Nouveau
-      mine_pretitle: Parcourus ou créés par vous
-      favorites_pretitle: Parcours que vous suivez de près
-      catalogs_pretitle: Les catalogues de l'instance
       catalog_list_back: Catalogues
-      catalog_back_label: Retour aux catalogues
       tabs:
         label: Vues des parcours
         discover: Découvrir
@@ -3583,7 +3570,6 @@ fr:
         route: Itinéraires
         loop: Boucles
       discover_title: Découvrir
-      discover_pretitle: Autour de vos lieux
       discover_empty_title: Aucun parcours à découvrir pour le moment
       discover_empty_subtitle: Vos parcours et ceux des comptes que vous suivez apparaîtront ici.
       discover_empty_action: Découvrir des comptes
@@ -3678,10 +3664,8 @@ fr:
           distance: Distance
     new:
       title: Créer un segment
-      pretitle: Nouveau segment
     edit:
       title: Modifier le segment
-      pretitle: Paramètres du segment
     form:
       details_title: Détails du segment
       matching_title: Paramètres de correspondance
@@ -3723,8 +3707,6 @@ fr:
           loop: Boucle du catalogue
       edit: Modifier
       delete: Supprimer
-      actions:
-        menu: Autres actions
       confirm:
         title: Supprimer ce segment ?
         body: Le segment et tous ses efforts sont définitivement supprimés.
@@ -3766,7 +3748,6 @@ fr:
       title: Mes efforts
       pretitle: Historique du segment
       view_all: Tout afficher
-      back: Retour au segment
       empty_title: Aucun effort pour le moment
       empty_subtitle: Courez ce segment pour voir vos temps ici.
       workout: Activité
@@ -3819,12 +3800,12 @@ fr:
         success: Vous figurez de nouveau au classement de ce segment.
     leaderboard:
       title: "Classement : %{name}"
+      page_title: Classement
       container_title: Classements
       view_all: Tout afficher
       sport_title: "%{name} (%{sport})"
       pretitle: Classement personnel
       shared_pretitle: Classement partagé
-      back: Retour au segment
       rank: Rang
       athlete: Athlète
       date: Date
@@ -3921,7 +3902,6 @@ fr:
   routes:
     new:
       title: Enregistrer en itinéraire
-      pretitle: Nouvel itinéraire
       suggestion_note: "D'après votre activité du %{date} : les %{count} activités de ce parcours y seront rattachées."
     form:
       name: Nom

@@ -2330,7 +2330,6 @@ nl:
   remote_notes:
     untitled: Publicatie zonder titel
     unknown_sport: Onbekende sport
-    pretitle: Publicatie van een ander account
     open: Publicatie bekijken
     from_instance: "Kopie ontvangen van een andere instantie: %{handle}."
     author_unavailable: Dit account is niet meer beschikbaar.
@@ -2343,7 +2342,6 @@ nl:
       title: Publicatie verwijderd
       body: Deze publicatie is verwijderd op de instantie van herkomst. Al opgehaalde kopieën kunnen niet worden teruggehaald.
   remote_segments:
-    pretitle: Extern parcours
     unknown_sport: Onbekende sport
     open: Parcours openen
     from_instance: "Kopie ontvangen van een andere instantie: %{handle}."
@@ -3430,9 +3428,6 @@ nl:
   segment_sources:
     new:
       title: Kies een activiteit
-      pretitle:
-        segment: Nieuw segment
-        route: Nieuwe route
       kinds:
         label: Wat je maakt
         segment: Segment
@@ -3440,7 +3435,6 @@ nl:
       hint:
         segment: Een segment is een stuk om je inspanningen op te vergelijken. Kies de activiteit met dat stuk; in de volgende stap kies je het begin en het einde.
         route: Een route is het volledige spoor van een activiteit, om precies zo opnieuw te doen. Kies de activiteit waarvan het volledige spoor de route wordt; in de volgende stap geef je die een naam.
-      cancel: Annuleren
       latest: Laatste activiteit
       use_latest: Deze activiteit gebruiken
       choose: "‘%{title}’ kiezen"
@@ -3466,7 +3460,6 @@ nl:
       button_short: Importeren
     new:
       title: Route importeren
-      pretitle: Geplande GPX
     form:
       file: GPX-bestand
       hint: "Tijdstempels zijn optioneel. Tot %{max_bytes} MB en %{max_points} punten per track."
@@ -3501,7 +3494,6 @@ nl:
       duplicate_key: Twee tracks in het bestand hebben dezelfde van de naam afgeleide sleutel.
     preview:
       title: Voorbeeld van route-import
-      back: Terug naar mijn parcours
       include: Importeren
       include_course: "%{name} importeren"
       name: Naam
@@ -3555,14 +3547,9 @@ nl:
         title: Nog geen favorieten
         subtitle: Zet met de ster van hun regel of hun pagina een ster bij de parcoursen die je bij de hand wilt houden.
       title: Parcoursen
-      pretitle: Eigen parcoursen
       new_button: Nieuw parcours
       new_button_short: Nieuw
-      mine_pretitle: Door je gelopen of door je gemaakt
-      favorites_pretitle: Parcoursen die je bij de hand houdt
-      catalogs_pretitle: De catalogi van de instantie
       catalog_list_back: Catalogi
-      catalog_back_label: Terug naar de catalogi
       tabs:
         label: Parcoursweergaven
         discover: Ontdekken
@@ -3582,7 +3569,6 @@ nl:
         route: Routes
         loop: Lussen
       discover_title: Ontdekken
-      discover_pretitle: Rond je plekken
       discover_empty_title: Nog niets te ontdekken
       discover_empty_subtitle: Hier verschijnen je eigen parcoursen en die van accounts die je volgt.
       discover_empty_action: Accounts zoeken
@@ -3677,10 +3663,8 @@ nl:
           distance: Afstand
     new:
       title: Segment maken
-      pretitle: Nieuw segment
     edit:
       title: Segment bewerken
-      pretitle: Segmentinstellingen
     form:
       details_title: Segmentgegevens
       matching_title: Koppelinstellingen
@@ -3722,8 +3706,6 @@ nl:
           loop: Lus van de catalogus
       edit: Bewerken
       delete: Verwijderen
-      actions:
-        menu: Meer acties
       confirm:
         title: Dit segment verwijderen?
         body: Het segment en al zijn pogingen worden definitief verwijderd.
@@ -3765,7 +3747,6 @@ nl:
       title: Mijn pogingen
       pretitle: Segmentgeschiedenis
       view_all: Alles bekijken
-      back: Terug naar het segment
       empty_title: Nog geen pogingen
       empty_subtitle: Leg dit segment af om hier je tijden te zien.
       workout: Activiteit
@@ -3818,12 +3799,12 @@ nl:
         success: Je staat weer in het klassement van dit segment.
     leaderboard:
       title: "Klassement: %{name}"
+      page_title: Klassement
       container_title: Klassementen
       view_all: Alles bekijken
       sport_title: "%{name} (%{sport})"
       pretitle: Persoonlijk klassement
       shared_pretitle: Gedeeld klassement
-      back: Terug naar het segment
       rank: Positie
       athlete: Sporter
       date: Datum
@@ -3920,7 +3901,6 @@ nl:
   routes:
     new:
       title: Opslaan als route
-      pretitle: Nieuwe route
       suggestion_note: "Op basis van je activiteit van %{date}: de %{count} activiteiten van deze route worden eraan gekoppeld."
     form:
       name: Naam

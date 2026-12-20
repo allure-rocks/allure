@@ -51,6 +51,27 @@ RSpec.describe "Member planned-route imports" do
     expect(response).to redirect_to(new_session_path)
   end
 
+  it "uses Mes parcours as the parent on the form and preview" do
+    get new_route_import_path
+
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("route_imports.new.title"))
+    expect(header.at_css(".page-pretitle")).to be_nil
+    parent = header.at_css(".allure-page-header__parent")
+    expect(parent["href"]).to eq(segments_path(tab: "mine"))
+    expect(parent.at_css("span").text).to eq(I18n.t("segments.index.tabs.mine"))
+
+    post route_imports_path, params: { file: upload }
+    follow_redirect!
+
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("route_imports.preview.title"))
+    expect(header.at_css(".page-pretitle")).to be_nil
+    expect(header.at_css(".allure-page-header__parent")["href"]).to eq(segments_path(tab: "mine"))
+    expect(response.parsed_body.at_css("title").text)
+      .to start_with("#{I18n.t("route_imports.preview.title")} · #{I18n.t("segments.index.tabs.mine")} · ")
+  end
+
   it "previews without writing, then creates the confirmed private route" do
     post route_imports_path, params: { file: upload }
 

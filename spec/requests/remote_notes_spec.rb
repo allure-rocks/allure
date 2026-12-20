@@ -67,6 +67,25 @@ RSpec.describe "Remote notes" do
     expect(response.body).to include(remote_note_track_path(note), remote_note_gpx_path(note))
   end
 
+  it "uses a known sport mark and full metadata without an empty badge row" do
+    hiking = catalog_sport("hiking")
+    marked = create(:remote_note, actor: author, title:, sport_label: hiking.label,
+                                  representation: representation.merge("device" => "Garmin Edge 530"))
+    sign_in_as(viewer)
+
+    get remote_note_path(marked)
+
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css(".page-pretitle")).to be_nil
+    expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+    expect(header.at_css(".allure-page-header__title > .avatar-lg")).to be_nil
+    expect(header.at_css("h1.page-title").text).to eq(title)
+    metadata = header.at_css(".allure-page-header__metadata")
+    expect(metadata.at_css("a[href='#{remote_profile_path(author.acct)}']").text).to eq("Demo Remote")
+    expect(metadata.text).to include("demo@remote.example", "2026", hiking.translated_name, "Garmin Edge 530")
+    expect(header.at_css(".allure-page-header__badges")).to be_nil
+  end
+
   it "shows published record markers to a signed-in viewer" do
     marked = create(:remote_note, actor: author, sport_label: "Hiking",
                                   representation: representation.merge(
@@ -80,6 +99,7 @@ RSpec.describe "Remote notes" do
     expect(response.body).to include(I18n.t("workouts.show.records.badge_short"))
     expect(response.body).to include(I18n.t("records.types.fd"), I18n.t("records.distances.km5"))
     expect(response.body).to include(I18n.t("medals.record", record: I18n.t("records.types.fd")))
+    expect(response.parsed_body.at_css(".allure-page-header__badges .allure-record-badge")).to be_present
   end
 
   it "names the shared power durations to a signed-in viewer" do
@@ -111,9 +131,11 @@ RSpec.describe "Remote notes" do
 
     get remote_note_path(commuting)
     expect(response.body).to include("ti-briefcase", I18n.t("workouts.commute.badge"))
+    expect(response.parsed_body.at_css(".allure-page-header__badges .ti-briefcase")).to be_present
 
     get remote_note_path(note)
     expect(response.body).not_to include("ti-briefcase")
+    expect(response.parsed_body.at_css(".allure-page-header__badges")).to be_nil
   end
 
   it "leaks no origin URL, storage URL, or coordinates into the HTML" do
@@ -163,6 +185,9 @@ RSpec.describe "Remote notes" do
     get remote_note_path(note)
     expect(response).to have_http_status(:ok)
     expect(response.body).to include(I18n.t("remote_notes.deleted.title"))
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("remote_notes.deleted.title"))
+    expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
 
     other = create(:user)
     sign_in_as(other)

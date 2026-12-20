@@ -60,6 +60,17 @@ RSpec.describe "People" do
     expect(response.body).to include(ERB::Util.html_escape(I18n.t("people.incoming.title")))
   end
 
+  it "keeps pending follow controls compact in people rows" do
+    sign_in_as(user)
+    create(:following, follower_actor: local, followed_actor: remote)
+
+    get people_path(tab: "requests")
+
+    buttons = response.parsed_body.css(".allure-actions button.btn-ghost-secondary")
+    expect(buttons).to be_present
+    expect(buttons).to all(satisfy { |button| button["class"].include?("btn-sm") })
+  end
+
   it "renders a local follower's account avatar on the people page" do
     sign_in_as(user)
     follower = create(:user, username: "paul")

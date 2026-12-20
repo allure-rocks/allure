@@ -84,6 +84,34 @@ RSpec.describe "Segments" do
       )
     end
 
+    it "uses shared workout and segment parent links on creation and edit" do
+      add_source_points
+      segment = create(:segment, user:, sport:, name: "Col parent")
+      sign_in_user
+
+      get new_workout_segment_path(workout)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("segments.new.title"))
+      expect(header.at_css(".page-pretitle")).to be_nil
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(workout_path(workout))
+      expect(parent.at_css("span").text).to eq(workout.title)
+
+      get new_workout_route_path(workout)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("routes.new.title"))
+      expect(header.at_css(".allure-page-header__parent")["href"]).to eq(workout_path(workout))
+      expect(header.at_css(".page-pretitle")).to be_nil
+
+      get edit_segment_path(segment)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("segments.edit.title"))
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(segment_path(segment))
+      expect(parent.at_css("span").text).to eq(segment.name)
+      expect(header.at_css(".page-pretitle")).to be_nil
+    end
+
     it "exposes indexed selection data only to the workout owner" do
       add_source_points
       sign_in_user
@@ -281,7 +309,16 @@ RSpec.describe "Segments" do
       page = Nokogiri::HTML(response.body)
       nav = page.at_css(".allure-segments-kind-switch")
 
-      expect(response.body).to include("<h1 class=\"page-title\">#{I18n.t('segments.index.title')}</h1>")
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("segments.index.title"))
+      expect(header.at_css(".page-pretitle")).to be_nil
+      actions = header.at_css(".allure-page-header__actions")
+      expect(actions.element_children.map { |link| link["href"] }).to eq([ new_segment_path, new_route_import_path ])
+      expect(actions.element_children[0]["class"]).to include("btn-primary")
+      expect(actions.element_children[1]["class"]).to include("btn-outline-secondary")
+      expect(actions.at_css(".d-md-none").text).to eq(I18n.t("segments.index.new_button_short"))
+      expect(actions.css(".d-md-none").map(&:text)).to include(I18n.t("route_imports.index.button_short"))
+      expect(page.at_css("title").text).to start_with("#{I18n.t("segments.index.title")} · ")
       expect(nav).to be_present
       expect(nav["aria-label"]).to eq(I18n.t("segments.index.tabs.label"))
       expect(response.body).to match(/class="nav-link active"[^>]*aria-current="true"/)
@@ -336,6 +373,38 @@ RSpec.describe "Segments" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(segment.name, effort.workout.title, segment_efforts_path(segment))
       expect(response.body).to include(%(<th scope="col" class="text-end">#{I18n.t("segments.leaderboard.speed")}</th>))
+    end
+
+    it "uses the shared course header with regular owner actions and a confirmed last deletion" do
+      get segment_path(segment)
+
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      expect(page.css(".page-header h1").size).to eq(1)
+      expect(header.at_css(".page-pretitle")).to be_nil
+      expect(header.at_css(".allure-page-header__context").text).to include(I18n.t("segments.show.pretitles.owner.segment"))
+      expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+      expect(header.at_css("h1.page-title").text).to eq(segment.name)
+      expect(header.at_css(".allure-page-header__metadata .allure-segment-sport").text).to include(sport.label)
+      expect(header.at_css(".allure-page-header__metadata .sport-tile")).to be_nil
+      expect(header.at_css(".allure-page-header__badges")).to be_nil
+      expect(header.css(".btn-sm")).to be_empty
+
+      actions = header.at_css(".allure-page-header__actions")
+      expect(actions.element_children[0]["href"]).to eq(edit_segment_path(segment))
+      expect(actions.element_children[0]["class"]).to include("btn-outline-secondary")
+      expect(actions.element_children[1]["class"]).to include("d-none", "d-md-inline-flex")
+      expect(actions.element_children[1].at_css("button")["class"]).to include("btn-outline-secondary")
+      expect(actions.element_children[2]["class"]).to include("allure-page-header__overflow")
+
+      menu = header.at_css(".allure-page-header__overflow .dropdown-menu")
+      favorite = menu.element_children.first
+      expect(favorite.at_css("form[action='#{segment_favorite_path(segment)}']")).to be_present
+      expect(favorite.at_css("button")["class"]).to include("dropdown-item", "d-md-none")
+      deletion = menu.element_children.last
+      expect(deletion["action"]).to eq(segment_path(segment))
+      expect(deletion["data-confirm-title"]).to eq(I18n.t("segments.show.confirm.title"))
+      expect(deletion.at_css("button")["class"]).to include("dropdown-item", "text-danger")
     end
 
     it "renders the detail card as summary tiles without a ranking on a private course" do
@@ -410,6 +479,14 @@ RSpec.describe "Segments" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(own_workout.title)
       expect(response.body).not_to include(other_workout.title)
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("segments.efforts.pretitle"))
+      expect(header.at_css(".page-pretitle, .btn-outline-secondary")).to be_nil
+      parent = header.at_css(".allure-page-header__parent")
+      expect(parent["href"]).to eq(segment_path(segment))
+      expect(parent.at_css("span").text).to eq(segment.name)
+      expect(response.parsed_body.at_css("title").text)
+        .to start_with("#{I18n.t("segments.efforts.pretitle")} · #{segment.name} · ")
     end
 
     it "draws no progression chart for a single effort" do
@@ -569,6 +646,25 @@ RSpec.describe "Segments" do
         expect(response.body).not_to include("Secret source workout")
         expect(response.body).not_to include(edit_segment_path(segment))
         expect(response.body).not_to include(I18n.t("segments.show.delete"))
+      end
+
+      it "uses the shared header with creator metadata and regular non-owner actions" do
+        sign_in_viewer
+        get segment_path(segment)
+
+        header = response.parsed_body.at_css(".page-header .allure-page-header")
+        expect(header.at_css(".allure-page-header__context").text).to include(I18n.t("segments.show.pretitles.shared.segment"))
+        expect(header.at_css(".allure-page-header__title > .sport-tile.avatar-md")).to be_present
+        expect(header.at_css(".allure-page-header__metadata .allure-segment-creator").text)
+          .to include(owner.display_name, "@#{owner.username}")
+        expect(header.at_css(".allure-page-header__badges")).to be_nil
+        expect(header.css(".btn-sm")).to be_empty
+        favorite = header.at_css(".allure-page-header__actions button.allure-favorite-button")
+        expect(favorite["class"]).to include("btn-outline-secondary")
+        expect(header.at_css(".allure-page-header__actions > .allure-page-header__overflow")).to be_present
+        expect(header.at_css("a[href='#{edit_segment_path(segment)}']")).to be_nil
+        menu = header.at_css(".allure-page-header__overflow .dropdown-menu")
+        expect(menu.css("form[action='#{segment_copy_path(segment)}']").size).to eq(2)
       end
 
       it "counts only the participants the viewer sees ranked, never an unpublished effort" do

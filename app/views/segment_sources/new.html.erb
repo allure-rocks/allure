@@ -1,20 +1,8 @@
 <%# Course creation, step one (DESIGN.md §20.6): choose the source activity.
     The most recent one leads as a shortcut; the others follow, newest first,
     filtered by a recorded place. Choosing one opens the selection step. %>
-<% back_path = segments_path(tab: "mine") %>
-<% content_for :title, t("segment_sources.new.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("segment_sources.new.pretitle.#{source_kind}") %></div>
-      <h1 class="page-title"><%= t("segment_sources.new.title") %></h1>
-    </div>
-    <div class="col-auto">
-      <%= link_to t("segment_sources.new.cancel"), back_path, class: "btn btn-ghost-secondary" %>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("segment_sources.new.title"),
+            parent: { label: t("segments.index.tabs.mine"), path: segments_path(tab: "mine") } %>
 
 <% if @any_source %>
   <%# The two things a member can create from an activity, each named by what

@@ -1,9 +1,5 @@
-<% content_for :title, t("route_imports.new.title") %>
-
-<% content_for :page_header do %>
-  <div class="page-pretitle"><%= t("route_imports.new.pretitle") %></div>
-  <h1 class="page-title"><%= t("route_imports.new.title") %></h1>
-<% end %>
+<%= render "shared/page_header", title: t("route_imports.new.title"),
+            parent: { label: t("segments.index.tabs.mine"), path: segments_path(tab: "mine") } %>
 
 <div class="row row-deck row-cards">
   <div class="col-lg-8">

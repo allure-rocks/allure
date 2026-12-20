@@ -80,10 +80,34 @@ RSpec.describe SegmentFavorite do
       expect(response.body).to include(I18n.t("segments.favorite.remove"))
       page = Nokogiri::HTML(response.body)
       expect(page.css("button.allure-favorite-button.is-on[aria-pressed='true']").size).to eq(1)
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.css(".btn-sm")).to be_empty
+      expect(header.at_css(".allure-page-header__actions button.allure-favorite-button")["class"])
+        .to include("btn-outline-secondary")
+      expect(header.at_css(".allure-page-header__overflow button.dropdown-item.d-md-none")).to be_present
 
       get segments_path(tab: "mine")
       expect(Nokogiri::HTML(response.body).css("form[action='#{segment_favorite_path(segment)}']").size).to eq(2)
       expect(Nokogiri::HTML(response.body).at_css("button.allure-favorite-button.is-on")).to be_present
+    end
+
+    it "keeps regular header and mobile-menu variants in the out-of-band answer" do
+      post segment_favorite_path(segment), headers: { "X-Requested-With" => "XMLHttpRequest" },
+                                           params: { icon_only: false, size: "md", menu_item: false }
+
+      page = Nokogiri::HTML(response.body)
+      button = page.at_css("button.allure-favorite-button.is-on")
+      expect(button["class"]).to include("btn-outline-secondary")
+      expect(button["class"]).not_to include("btn-sm")
+      expect(page.at_css("form input[name='size']")["value"]).to eq("md")
+
+      delete segment_favorite_path(segment), headers: { "X-Requested-With" => "XMLHttpRequest" },
+                                             params: { icon_only: false, size: "md", menu_item: true }
+
+      page = Nokogiri::HTML(response.body)
+      button = page.at_css("button.dropdown-item.d-md-none")
+      expect(button).to be_present
+      expect(page.at_css("form input[name='menu_item']")["value"]).to eq("true")
     end
 
     it "answers the out-of-band star with the star's own markup, and only the plain form redirects" do

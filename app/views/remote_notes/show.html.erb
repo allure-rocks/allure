@@ -1,34 +1,30 @@
-<% content_for :title, @view.title %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col-auto"><%= actor_avatar_tag(@note.actor, size: "lg") %></div>
-    <div class="col">
-      <div class="page-pretitle"><%= t("remote_notes.pretitle") %></div>
-      <h1 class="page-title"><%= @view.title %></h1>
-      <div class="text-secondary small">
-        <% if @note.actor.tombstoned? %>
-          <%= actor_name(@note.actor) %> · <%= t("remote_notes.author_unavailable") %>
-        <% else %>
-          <%= link_to actor_name(@note.actor), actor_profile_path(@note.actor), class: "text-reset" %>
-          · <%= actor_handle(@note.actor) %>
-        <% end %>
-        <% if @view.started_at %>
-          · <%= format_started_at(@view.started_at) %>
-        <% end %>
-        <% if @view.device.present? %>
-          · <span class="text-nowrap"><i class="ti ti-device-watch me-1" aria-hidden="true"></i><%= @view.device %></span>
-        <% end %>
-      </div>
-      <div class="mt-1 d-flex flex-wrap align-items-center gap-2">
-        <%= render "workouts/record_badge", labels: snapshot_record_labels(@view.record_types, @view.record_distances, @view.record_durations) %>
-        <% if @view.commute %>
-          <%= render "workouts/commute_badge" %>
-        <% end %>
-      </div>
-    </div>
-  </div>
+<% record_labels = snapshot_record_labels(@view.record_types, @view.record_distances, @view.record_durations) %>
+<% metadata = capture do %>
+  <% if @note.actor.tombstoned? %>
+    <%= actor_name(@note.actor) %> · <%= t("remote_notes.author_unavailable") %>
+  <% else %>
+    <%= link_to actor_name(@note.actor), actor_profile_path(@note.actor), class: "text-reset" %>
+    · <%= actor_handle(@note.actor) %>
+  <% end %>
+  <% if @view.started_at %>
+    · <%= format_started_at(@view.started_at) %>
+  <% end %>
+  · <%= sport_display_name(@view.sport) %>
+  <% if @view.device.present? %>
+    · <span class="text-nowrap"><i class="ti ti-device-watch me-1" aria-hidden="true"></i><%= @view.device %></span>
+  <% end %>
 <% end %>
+<% badges = capture do %>
+  <% if record_labels.any? %>
+    <%= render "workouts/record_badge", labels: record_labels %>
+  <% end %>
+  <% if @view.commute %>
+    <%= render "workouts/commute_badge" %>
+  <% end %>
+<% end %>
+<%= render "shared/page_header", title: @view.title,
+            mark: (sport_tile_tag(@view.sport, size: :md) if @view.sport.is_a?(Sport)),
+            metadata: metadata, badges: badges %>
 
 <div class="row row-deck row-cards">
   <div class="col-12">

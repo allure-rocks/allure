@@ -2294,7 +2294,6 @@ en:
   remote_notes:
     untitled: Untitled publication
     unknown_sport: Unknown sport
-    pretitle: Publication from another account
     open: View publication
     from_instance: "Copy received from another instance: %{handle}."
     author_unavailable: This account is no longer available.
@@ -2307,7 +2306,6 @@ en:
       title: Publication withdrawn
       body: This publication was removed on its origin instance. Copies already fetched cannot be recalled.
   remote_segments:
-    pretitle: Remote course
     unknown_sport: Unknown sport
     open: Open course
     from_instance: "Copy received from another instance: %{handle}."
@@ -3394,9 +3392,6 @@ en:
   segment_sources:
     new:
       title: Choose a workout
-      pretitle:
-        segment: New segment
-        route: New route
       kinds:
         label: What you create
         segment: Segment
@@ -3404,7 +3399,6 @@ en:
       hint:
         segment: A segment is a stretch to compare your efforts on. Choose the workout that contains it; you will select its start and end in the next step.
         route: "A route is a workout's complete track, to ride or run again as it is. Choose the workout whose full track becomes the route; you will name it in the next step."
-      cancel: Cancel
       latest: Latest workout
       use_latest: Use this workout
       choose: "Choose “%{title}”"
@@ -3430,7 +3424,6 @@ en:
       button_short: Import
     new:
       title: Import a route
-      pretitle: Planned GPX
     form:
       file: GPX file
       hint: "Timestamps are optional. Up to %{max_bytes} MB and %{max_points} points per track."
@@ -3465,7 +3458,6 @@ en:
       duplicate_key: Two tracks in the file have the same name-derived key.
     preview:
       title: Preview route import
-      back: Back to my courses
       include: Import
       include_course: "Import %{name}"
       name: Name
@@ -3519,14 +3511,9 @@ en:
         title: No favorites yet
         subtitle: Star the courses you want to keep at hand, from their row or their page.
       title: Courses
-      pretitle: Personal courses
       new_button: New course
       new_button_short: New
-      mine_pretitle: Run by you or created by you
-      favorites_pretitle: The courses you keep at hand
-      catalogs_pretitle: The instance's catalogs
       catalog_list_back: Catalogs
-      catalog_back_label: Back to the catalogs
       tabs:
         label: Course views
         discover: Discover
@@ -3546,7 +3533,6 @@ en:
         route: Routes
         loop: Loops
       discover_title: Discover
-      discover_pretitle: Around your places
       discover_empty_title: Nothing to discover yet
       discover_empty_subtitle: Your courses and those from accounts you follow appear here.
       discover_empty_action: Find accounts
@@ -3641,10 +3627,8 @@ en:
           distance: Distance
     new:
       title: Create a segment
-      pretitle: New segment
     edit:
       title: Edit segment
-      pretitle: Segment settings
     form:
       details_title: Segment details
       matching_title: Matching settings
@@ -3686,8 +3670,6 @@ en:
           loop: Catalog loop
       edit: Edit
       delete: Delete
-      actions:
-        menu: More actions
       confirm:
         title: Delete this segment?
         body: The segment and all its efforts are permanently deleted.
@@ -3729,7 +3711,6 @@ en:
       title: My efforts
       pretitle: Segment history
       view_all: View all
-      back: Back to segment
       empty_title: No efforts yet
       empty_subtitle: Run this segment to see your times here.
       workout: Workout
@@ -3782,12 +3763,12 @@ en:
         success: You are back on this segment's leaderboard.
     leaderboard:
       title: "Leaderboard: %{name}"
+      page_title: Leaderboard
       container_title: Leaderboards
       view_all: View all
       sport_title: "%{name} (%{sport})"
       pretitle: Personal leaderboard
       shared_pretitle: Shared leaderboard
-      back: Back to segment
       rank: Rank
       athlete: Athlete
       date: Date
@@ -3884,7 +3865,6 @@ en:
   routes:
     new:
       title: Save as a route
-      pretitle: New route
       suggestion_note: "Based on your activity of %{date}: the %{count} activities of this route will be attached to it."
     form:
       name: Name

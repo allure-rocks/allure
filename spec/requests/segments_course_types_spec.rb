@@ -184,13 +184,17 @@ RSpec.describe "Course types on Mes parcours" do
       page.css(".page-header a").map { it["href"] }
     end
 
-    it "sits in the header of Mes parcours alone" do
+    it "puts primary creation before secondary import on Mes parcours alone" do
       get segments_path(tab: "mine")
-      expect(header_links).to include(new_segment_path)
+      expect(header_links).to eq([ new_segment_path, new_route_import_path ])
+      actions = page.at_css(".allure-page-header__actions")
+      expect(actions.element_children[0]["class"]).to include("btn-primary")
+      expect(actions.element_children[1]["class"]).to include("btn-outline-secondary")
 
       [ segments_path, segments_path(tab: "favorites"), segments_path(tab: "catalogs") ].each do |path|
         get path
-        expect(header_links).not_to include(new_segment_path)
+        expect(header_links).to be_empty
+        expect(page.at_css(".allure-page-header__actions")).to be_nil
       end
     end
 

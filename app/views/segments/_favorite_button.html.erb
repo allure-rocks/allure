@@ -6,18 +6,30 @@
     its scroll and the token is always fresh; without JavaScript the form
     posts and the server redirects back. Locals: `segment`, `favorited`,
     `icon_only` (the list rows carry the icon alone and name the action for
-    assistive technology). %>
-<span class="d-inline-flex" data-controller="favorite-toggle"
+    assistive technology), `size` (`:sm` by default; `:md` is the regular
+    outline-secondary header button), and `menu_item` (the mobile dropdown
+    item). The last two travel with the form so an out-of-band answer keeps
+    the same presentation. %>
+<% size = local_assigns.fetch(:size, :sm) %>
+<% menu_item = local_assigns.fetch(:menu_item, false) %>
+<span class="<%= class_names("d-inline-flex", "d-md-none": menu_item, "w-100": menu_item) %>"
+      data-controller="favorite-toggle"
       data-action="submit->favorite-toggle#submit">
   <%= button_to segment_favorite_path(segment),
         method: favorited ? :delete : :post,
-        params: { icon_only: icon_only },
-        class: class_names("btn", "btn-ghost-secondary", "btn-sm", "allure-favorite-button",
-                           { "btn-icon" => icon_only, "is-on" => favorited }),
+        params: { icon_only: icon_only, size: size, menu_item: menu_item },
+        class: class_names(
+          ("dropdown-item d-md-none" if menu_item),
+          ("btn btn-outline-secondary" if !menu_item && size.to_sym == :md),
+          ("btn btn-ghost-secondary" if !menu_item && size.to_sym != :md),
+          ("btn-sm" if !menu_item && size.to_sym == :sm),
+          ("allure-favorite-button" unless menu_item),
+          { "btn-icon" => (icon_only && !menu_item), "is-on" => (favorited && !menu_item) }
+        ),
         aria: { pressed: favorited,
                 label: favorited ? t("segments.favorite.remove_label", name: segment.name) : t("segments.favorite.add_label", name: segment.name) },
-        form: { class: "d-inline" } do %>
-    <i class="ti ti-star<%= " me-1" unless icon_only %>" aria-hidden="true"></i>
+        form: { class: (menu_item ? "m-0" : "d-inline") } do %>
+    <i class="ti ti-star<%= " me-1" unless icon_only || menu_item %><%= " me-2" if menu_item %>" aria-hidden="true"></i>
     <% unless icon_only %>
       <span><%= favorited ? t("segments.favorite.remove") : t("segments.favorite.add") %></span>
     <% end %>
