@@ -1,30 +1,23 @@
-<% content_for :title, t("notifications.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("notifications.pretitle") %></div>
-      <h1 class="page-title"><%= t("notifications.title") %></h1>
-    </div>
-    <% if @unread_count.positive? %>
-      <div class="col-auto">
-        <%= button_to t("notifications.mark_all_read.action"), mark_all_read_notifications_path,
-                      method: :post, class: "btn btn-outline-secondary" %>
-      </div>
-    <% end %>
-  </div>
+<% actions = capture do %>
+  <% if @unread_count.positive? %>
+    <%= button_to t("notifications.mark_all_read.action"), mark_all_read_notifications_path,
+                  method: :post, class: "btn btn-outline-secondary" %>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: t("notifications.title"), actions: actions %>
 
 <div class="row row-deck row-cards">
   <div class="col-12">
     <div class="card">
       <div class="card-header">
-        <div class="btn-list">
+        <nav class="nav nav-segmented nav-sm" aria-label="<%= t("notifications.filters.label") %>">
           <%= link_to t("notifications.filters.all"), notifications_path,
-                class: "btn btn-sm #{@filter == 'all' ? 'btn-primary' : 'btn-ghost-secondary'}" %>
+                class: class_names("nav-link", active: @filter == "all"),
+                aria: { current: (@filter == "all" ? "true" : nil) } %>
           <%= link_to t("notifications.filters.unread"), notifications_path(filter: "unread"),
-                class: "btn btn-sm #{@filter == 'unread' ? 'btn-primary' : 'btn-ghost-secondary'}" %>
-        </div>
+                class: class_names("nav-link", active: @filter == "unread"),
+                aria: { current: (@filter == "unread" ? "true" : nil) } %>
+        </nav>
       </div>
 
       <% if @notifications.any? %>

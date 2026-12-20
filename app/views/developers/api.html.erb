@@ -1,20 +1,11 @@
-<% content_for :title, t("developers.api.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("developers.api.pretitle") %></div>
-      <h1 class="page-title"><%= t("developers.api.title") %></h1>
-    </div>
-    <% unless hotwire_native_app? %>
-      <div class="col-auto ms-auto">
-        <%= link_to settings_api_path, class: "btn" do %>
-          <i class="ti ti-key me-1" aria-hidden="true"></i><%= t("developers.api.tokens_link") %>
-        <% end %>
-      </div>
+<% actions = capture do %>
+  <% unless hotwire_native_app? %>
+    <%= link_to settings_api_path, class: "btn btn-outline-secondary" do %>
+      <i class="ti ti-key me-1" aria-hidden="true"></i><%= t("developers.api.tokens_link") %>
     <% end %>
-  </div>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: t("developers.api.title"), actions: actions %>
 
 <div class="row row-cards">
   <div class="col-12">

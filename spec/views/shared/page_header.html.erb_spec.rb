@@ -30,6 +30,13 @@ RSpec.describe "shared/page_header", type: :view do # rubocop:disable RSpec/Desc
     expect(view.page_title).to eq("Équipements · Allure")
   end
 
+  it "puts an optional title_id on the heading for a labelled section" do
+    render_header(title: "Records", title_id: "records-title")
+
+    heading = header_fragment.at_css("h1.page-title#records-title")
+    expect(heading&.text).to eq("Records")
+  end
+
   it "renders a readable parent link and puts the subject before its parent in the document title" do
     render_header(title: "Modifier l'équipement", parent: { label: "Hoka Speedgoat", path: "/equipments/1" })
     header = header_fragment

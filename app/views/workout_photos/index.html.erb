@@ -1,17 +1,5 @@
-<% content_for :title, t("photos.page.title", title: workout_display_title(@workout)) %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle">
-        <%= link_to workout_path(@workout), class: "text-reset d-inline-flex align-items-center gap-1" do %>
-          <i class="ti ti-chevron-left" aria-hidden="true"></i><%= t("photos.page.back", title: workout_display_title(@workout)) %>
-        <% end %>
-      </div>
-      <h1 class="page-title"><%= t("photos.page.heading") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("photos.page.heading"),
+            parent: { label: workout_display_title(@workout), path: workout_path(@workout) } %>
 
 <%# The route stays beside the list from lg up (DESIGN.md §20.24); below it,
     the map leads the single column, as on the workout page. A positionless

@@ -1,24 +1,13 @@
-<% content_for :title, t("stats.by_time.title") %>
+<%= render "shared/page_header", title: t("stats.by_time.title"),
+            parent: { label: t("stats.hub.title"), path: stats_path } %>
 
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("stats.by_time.pretitle") %></div>
-      <h1 class="page-title"><%= t("stats.by_time.title") %></h1>
-    </div>
-  </div>
-<% end %>
-
-<div class="card mb-3">
-  <div class="card-body">
-    <div class="btn-list">
-      <% %w[day week month year].each do |granularity| %>
-        <%= link_to t("stats.granularities.#{granularity}"), by_time_stats_path(time: granularity),
-              class: "btn #{granularity == @granularity ? 'btn-primary' : 'btn-outline-primary'}" %>
-      <% end %>
-    </div>
-  </div>
-</div>
+<nav class="nav nav-segmented nav-sm flex-wrap mb-3" aria-label="<%= t("stats.by_time.granularity_label") %>">
+  <% %w[day week month year].each do |granularity| %>
+    <%= link_to t("stats.granularities.#{granularity}"), by_time_stats_path(time: granularity),
+          class: class_names("nav-link", active: granularity == @granularity),
+          aria: { current: (granularity == @granularity ? "true" : nil) } %>
+  <% end %>
+</nav>
 
 <div class="card mb-3">
   <div class="card-header">

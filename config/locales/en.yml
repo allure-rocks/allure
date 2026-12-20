@@ -97,9 +97,7 @@ en:
       other: "%{count} photos"
     privacy: "These photos stay private. Originals are kept for you with their metadata, including any GPS location."
     page:
-      title: "Photos · %{title}"
       heading: Photos
-      back: "Back to “%{title}”"
     manage: Manage
     sort: Sort by capture time
     sort_hint: "Order chosen by hand: new photos go to the end."
@@ -1360,7 +1358,6 @@ en:
         icon: heartbeat
   developers:
     api:
-      pretitle: Developers
       title: API
       tokens_link: My API tokens
       intro: "The Allure REST API lets your own programs read and manage your account: import files, read, edit and delete your workouts, their tracks and analysis, your records and equipment. The reference below lists every operation; you can try them with one of your tokens."
@@ -1434,7 +1431,6 @@ en:
     admin_events: Audit log
   notifications:
     title: Notifications
-    pretitle: Activity
     bell:
       label: Notifications
       label_unread:
@@ -1448,6 +1444,7 @@ en:
       action: Mark all as read
       success: All notifications were marked as read.
     filters:
+      label: Filter notifications
       all: All
       unread: Unread
     unread: Unread
@@ -1587,9 +1584,7 @@ en:
         one: View the comment
         other: "View the %{count} comments"
     page:
-      title: "Comments · %{title}"
       heading: Comments
-      back: "Back to “%{title}”"
     empty: No comments yet. Start the conversation.
     closed: Comments are closed on this workout.
     closed_by_profile: "The publishing profile “%{profile}” closes comments. Replace the publication to open them."
@@ -2227,7 +2222,6 @@ en:
       accepted: Following
   people:
     title: Accounts
-    pretitle: Relationships
     search:
       title: Find an account
       placeholder: "@user@instance"
@@ -3115,7 +3109,6 @@ en:
         submit: Import
       show:
         title: Import progress
-        pretitle: Import
         triggers:
           scheduled: Automatic sync
           webhook: Automatic sync
@@ -5126,7 +5119,6 @@ en:
   records:
     index:
       title: Records
-      pretitle: Best performances
       classic_title: Records
       sport_label: Record sport
       swipe_hint: Choose a sport, or swipe through the records on mobile.
@@ -5249,7 +5241,6 @@ en:
   stats:
     heart_rate:
       title: Heart-rate zones
-      pretitle: Statistics
       granularities:
         week: Weeks
         month: Months
@@ -5284,7 +5275,6 @@ en:
       empty: Workouts recorded with a heart-rate monitor will appear here.
     hub:
       title: Statistics
-      pretitle: Personal
       by_time:
         title: Over time
         subtitle: Totals grouped by day, week, month or year.
@@ -5298,12 +5288,11 @@ en:
         subtitle: Time spent in each zone, per week or month.
         action: See the zones
     by_time:
-      title: Statistics
-      pretitle: Trends over time
+      title: Trends over time
+      granularity_label: Grouping
       period: Period
     by_sport:
-      title: Statistics
-      pretitle: Totals by sport
+      title: Totals by sport
       sport: Sport
     granularities:
       day: Day

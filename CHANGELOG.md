@@ -67,6 +67,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- Product lists and subpages now use the shared page header: subject titles and
+  parent links replace decorative pretitles, while display switches, live
+  counts, import badges and accessible section relationships stay intact.
 - The four equipment screens have clearer headers: **Edit** stays beside
   the item title, while refresh totals and confirmed deletion move into **⋯**;
   creation and editing pages link back to the list or item.

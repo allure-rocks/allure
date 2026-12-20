@@ -41,6 +41,31 @@ RSpec.describe "Notifications" do
       expect(response.body).to include(%(data-turbo-prefetch="false"), %(data-turbo-frame="_top"))
     end
 
+    it "uses the shared header and segmented filters, with mark-all-read only while unread" do
+      get notifications_path
+
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("notifications.title"))
+      expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
+      action = header.at_css(".allure-page-header__actions form[action='#{mark_all_read_notifications_path}'] > button")
+      expect(action["class"]).to include("btn", "btn-outline-secondary")
+
+      nav = page.at_css(".card-header nav.nav.nav-segmented.nav-sm")
+      expect(nav["aria-label"]).to eq(I18n.t("notifications.filters.label"))
+      expect(nav.at_css("a.active[aria-current='true']").text).to eq(I18n.t("notifications.filters.all"))
+      expect(nav.css(".btn-primary, .btn-ghost-secondary")).to be_empty
+
+      get notifications_path(filter: "unread")
+      nav = response.parsed_body.at_css(".card-header nav.nav-segmented")
+      expect(nav.at_css("a.active[aria-current='true']").text).to eq(I18n.t("notifications.filters.unread"))
+
+      notification.mark_read!
+      get notifications_path
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".allure-page-header__actions")).to be_nil
+    end
+
     it "filters to unread notifications" do
       notification.mark_read!
       second = create(

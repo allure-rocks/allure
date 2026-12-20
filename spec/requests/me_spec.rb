@@ -31,6 +31,34 @@ RSpec.describe "Me hub" do
     Nokogiri::HTML(response.body).css(".hub-toolbar__sports input[name=sport_id]").map { |input| input["aria-label"] }
   end
 
+  describe "header" do
+    before { sign_in_as(user) }
+
+    it "uses the large account avatar, a wrapping display name and handle/count metadata" do
+      user.update!(display_name: "Marie Dufour")
+      create(:workout, user:, sport: running)
+
+      get me_path
+
+      page = response.parsed_body
+      header = page.at_css(".page-header .allure-page-header")
+      heading = header.at_css(".allure-page-header__title > h1.page-title")
+      expect(header.at_css(".allure-page-header__title > .avatar.avatar-lg")).to be_present
+      expect(heading.text).to eq("Marie Dufour")
+      expect(heading["class"]).not_to include("text-truncate")
+      expect(header.at_css(".allure-page-header__metadata").text.squish)
+        .to eq("@#{user.username} · #{I18n.t('me.sports.workouts', count: 1)}")
+      expect(page.at_css(".hub-toolbar")).to be_present
+    end
+
+    it "omits the workout count when the account has none" do
+      get me_path
+
+      metadata = response.parsed_body.at_css(".allure-page-header__metadata").text.squish
+      expect(metadata).to eq("@#{user.username}")
+    end
+  end
+
   describe "toolbar" do
     before do
       create_list(:workout, 3, user:, sport: running, started_at: 2.days.ago)

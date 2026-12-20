@@ -1,49 +1,36 @@
-<% content_for :title, t("workouts.index.title") %>
-
 <% total_count = @practiced_sports.sum { |entry| entry[:count] } %>
 
-<% content_for :page_header do %>
-  <%# The list header (DESIGN.md §20.4): the section tile leads the title like
-      the workout page's sport tile, the live result count sits under it, and
-      only the view switch stays at the top right. %>
-  <div class="d-flex align-items-center gap-3">
-    <span class="avatar avatar-square avatar-md sport-tile" aria-hidden="true">
-      <i class="ti ti-activity"></i>
-    </span>
-    <div class="flex-fill min-w-0">
-      <h1 class="page-title"><%= t("workouts.index.title") %></h1>
-      <% if total_count.positive? %>
-        <div class="text-secondary small mt-1 allure-table-nums" aria-live="polite">
-          <% if workout_filters_active? %>
-            <%= t("workouts.index.filters.count_filtered", count: @pagy.count, total: total_count) %>
-          <% else %>
-            <%= t("workouts.index.filters.count", count: @pagy.count) %>
-          <% end %>
-        </div>
+<% if total_count.positive? %>
+  <% metadata = capture do %>
+    <span class="text-secondary small mt-1 allure-table-nums" aria-live="polite">
+      <% if workout_filters_active? %>
+        <%= t("workouts.index.filters.count_filtered", count: @pagy.count, total: total_count) %>
+      <% else %>
+        <%= t("workouts.index.filters.count", count: @pagy.count) %>
       <% end %>
-    </div>
-    <% if total_count.positive? %>
-      <div class="ms-auto">
-        <%# The view switch is a plain Tabler segmented control (§10.15):
-            icon-only segments with tooltips, never restyled buttons. %>
-        <nav class="nav nav-segmented nav-sm" aria-label="<%= t("workouts.index.view.label") %>">
-          <%= link_to workouts_path(workout_filter_params(view: nil)),
-                class: class_names("nav-link", active: @view == "card"),
-                aria: { current: (@view == "card" ? "true" : nil), label: t("workouts.index.view.card") },
-                data: tooltip_data(t("workouts.index.view.card")) do %>
-            <i class="ti ti-layout-grid nav-link-icon" aria-hidden="true"></i>
-          <% end %>
-          <%= link_to workouts_path(workout_filter_params(view: "table", page: @pagy.page)),
-                class: class_names("nav-link", active: @view == "table"),
-                aria: { current: (@view == "table" ? "true" : nil), label: t("workouts.index.view.table") },
-                data: tooltip_data(t("workouts.index.view.table")) do %>
-            <i class="ti ti-list nav-link-icon" aria-hidden="true"></i>
-          <% end %>
-        </nav>
-      </div>
-    <% end %>
-  </div>
+    </span>
+  <% end %>
+  <%# The view switch is a plain Tabler segmented control (§10.15):
+      icon-only segments with tooltips, never restyled buttons. %>
+  <% display = capture do %>
+    <nav class="nav nav-segmented nav-sm" aria-label="<%= t("workouts.index.view.label") %>">
+      <%= link_to workouts_path(workout_filter_params(view: nil)),
+            class: class_names("nav-link", active: @view == "card"),
+            aria: { current: (@view == "card" ? "true" : nil), label: t("workouts.index.view.card") },
+            data: tooltip_data(t("workouts.index.view.card")) do %>
+        <i class="ti ti-layout-grid nav-link-icon" aria-hidden="true"></i>
+      <% end %>
+      <%= link_to workouts_path(workout_filter_params(view: "table", page: @pagy.page)),
+            class: class_names("nav-link", active: @view == "table"),
+            aria: { current: (@view == "table" ? "true" : nil), label: t("workouts.index.view.table") },
+            data: tooltip_data(t("workouts.index.view.table")) do %>
+        <i class="ti ti-list nav-link-icon" aria-hidden="true"></i>
+      <% end %>
+    </nav>
+  <% end %>
 <% end %>
+<%= render "shared/page_header", title: t("workouts.index.title"),
+            metadata: metadata, display: display %>
 
 <%= render "filters", practiced_sports: @practiced_sports if total_count.positive? %>
 

@@ -1,7 +1,4 @@
-<% content_for :title, t("funding.title") %>
-<% content_for :page_header do %>
-  <div class="page-header"><h1 class="page-title"><%= t("funding.title") %></h1></div>
-<% end %>
+<%= render "shared/page_header", title: t("funding.title") %>
 <p><%= t("funding.explanation") %></p>
 <% if @automatic_flow %>
   <div class="alert alert-info" role="note"><%= t("funding.automatic_renewal") %></div>

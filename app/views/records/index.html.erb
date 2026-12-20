@@ -1,13 +1,4 @@
-<% content_for :title, t("records.index.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("records.index.pretitle") %></div>
-      <h1 class="page-title" id="records-title"><%= t("records.index.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("records.index.title"), title_id: "records-title" %>
 
 <% if @sports.any? %>
   <section class="card paged-panels" aria-labelledby="records-title"

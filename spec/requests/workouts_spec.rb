@@ -43,6 +43,9 @@ RSpec.describe "Workouts" do
       expect(response.body).to include(I18n.t("workouts.index.empty.title"))
       expect(response.body).to include(%(href="#{new_workout_import_path}"))
       expect(response.body).to include(I18n.t("workouts.index.new_button"))
+      header = response.parsed_body.at_css(".page-header .allure-page-header")
+      expect(header.at_css("h1.page-title").text).to eq(I18n.t("workouts.index.title"))
+      expect(header.at_css(".allure-page-header__metadata, .allure-page-header__actions")).to be_nil
     end
 
     it "marks a commute workout with its badge" do
@@ -114,18 +117,19 @@ RSpec.describe "Workouts" do
       expect(chip.at_css("a[href='#{workouts_path}']")).to be_present
     end
 
-    it "leads the header with the section tile and the count, and keeps the rare filters in a drawer" do
+    it "leads the shared header with the title, live count and view switch, without a section tile" do
       create(:workout, user: user, sport: sport, title: "Visible ride")
       sign_in_user
 
       get workouts_path
 
       page = Nokogiri::HTML(response.body)
-      header = page.at_css(".page-header")
-      expect(header.at_css(".sport-tile .ti-activity")).to be_present
-      expect(header.at_css("h1").text.strip).to eq(I18n.t("workouts.index.title"))
+      header = page.at_css(".page-header .allure-page-header")
+      expect(header.at_css(".sport-tile, .avatar, .ti-activity")).to be_nil
+      expect(header.at_css(".allure-page-header__title > h1.page-title").text.strip).to eq(I18n.t("workouts.index.title"))
       expect(header.at_css(".page-pretitle")).to be_nil
-      expect(header.at_css("[aria-live='polite']").text.strip).to eq(I18n.t("workouts.index.filters.count", count: 1))
+      count = header.at_css(".allure-page-header__metadata > span[aria-live='polite'].text-secondary.small.mt-1.allure-table-nums")
+      expect(count.text.strip).to eq(I18n.t("workouts.index.filters.count", count: 1))
       expect(header.at_css("a[href='#{new_workout_import_path}']")).to be_nil
       expect(header.at_css("a[href*='view=table']")).to be_present
       expect(header.at_css("button.filter-toggle")).to be_nil

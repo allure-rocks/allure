@@ -16,7 +16,11 @@ RSpec.describe "Instance funding", :funding do
     get funding_path
     expect(response).to have_http_status(:ok)
     expect(response.body).to include("https://payments.example/coffee")
-    expect(Nokogiri::HTML(response.body).text).to include(I18n.t("funding.manual_confirmation"))
+    page = Nokogiri::HTML(response.body)
+    expect(page.text).to include(I18n.t("funding.manual_confirmation"))
+    expect(page.at_css(".page-header > .container-xl > .allure-page-header h1.page-title").text)
+      .to eq(I18n.t("funding.title"))
+    expect(page.css(".page-header .page-header")).to be_empty
   end
 
   it "hides pages and settings when disabled, retaining preferences" do
@@ -63,6 +67,11 @@ RSpec.describe "Instance funding", :funding do
       expect(link["href"]).to start_with(StripeFundingHelpers::STRIPE_TEST_LINK)
       get funding_thanks_path
       expect(response).to have_http_status(:ok)
+      page = response.parsed_body
+      expect(page.at_css(".page-header > .container-xl > .allure-page-header h1.page-title").text)
+        .to eq(I18n.t("funding.thanks.title"))
+      expect(page.css(".page-header .page-header, .allure-page-header__context")).to be_empty
+      expect(page.at_css(".card-footer a[href='#{funding_path}']")).to be_present
     end
 
     it "opens the provider's hosted portal only for the account's own live subscription" do

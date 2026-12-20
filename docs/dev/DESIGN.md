@@ -853,7 +853,8 @@ are not forced into this wrapper.
   20 px, or 18 px below `md` (768 px). Flexible columns have `min-width: 0`;
   long labels wrap, including within an unbroken string when necessary. No
   truncation, ellipsis, line clamp, `text-nowrap`, forced `<br>` or fixed title
-  height.
+  height. A caller may pass `title_id:` when a body section's `aria-labelledby`
+  must resolve to this heading, as on Records.
 - **Context above the title.** At most one context row appears as a full-width
   first sibling above the main column, so the title and actions start together
   on the following row with aligned tops: either an accessible `‹ Parent` link,
@@ -1245,9 +1246,10 @@ filled button outside its empty state.
 The owner's analytical home, the signed-in landing page, and the counterpart of
 the public `/@username`.
 
-The header leads with the account avatar (`lg`, in the iOS companion too),
-the display name as the title and, under it, the handle and the account's
-workout count (« @marie · 178 activités »); there is no pretitle.
+The shared header leads with the account avatar (`lg`, in the iOS companion
+too), the display name as the title and, under it, the handle and, only when
+the account has workouts, their count (« @marie · 178 activités »). The name
+wraps rather than truncating; there is no pretitle or other context.
 
 The toolbar is the page's own control row, not a card. From `md` up it
 reuses the workout list's **sport pills** (§10.6): *Tous* first, then every sport practised on
@@ -1564,9 +1566,11 @@ keeps its dimensions; the overlay scales with it. Its accessible label is
 §19.37 when the avatar is not decorative.
 
 The web account menu links to `/funding` while funding is enabled. This page
-explains the voluntary contribution before three equal tier cards (one column
-on phones, three from `md`), each naming its drink and linking to the
-operator's hosted checkout. Unconfigured tiers have no payment button. No
+uses the shared header without nesting another `.page-header`, then explains
+the voluntary contribution before three equal tier cards (one column on phones,
+three from `md`), each naming its drink and linking to the operator's hosted
+checkout. The thanks page keeps its own title, no parent context, and its body
+link back to `/funding`. Unconfigured tiers have no payment button. No
 amount is invented locally. A persistent notice explains manual confirmation.
 The automated annual-subscription contract is [FUNDING.md](FUNDING.md) (not yet
 implemented). Before enabling an automated provider, the page must explicitly
@@ -2005,7 +2009,12 @@ full, paginated list is `/notifications`.
   `aria-hidden`, so a poll cannot cause repeated announcements (§18.8). The
   badge never becomes an `aria-live` region.
 - Opening a row reads it and opens the account or decision it belongs to.
-  "Mark all as read" is explicit and never happens by opening the dropdown.
+  "Mark all as read" is explicit and never happens by opening the dropdown. On
+  the full page it is the shared header's outline-secondary action, rendered
+  only while unread notifications exist; the title has no category pretitle.
+- The full page's All/Unread choice is a `nav nav-segmented nav-sm` in the card
+  header, with `aria-current` on the selected link, not a pair of primary and
+  ghost buttons.
 - Copy obeys §24: a follow event is "wants to follow you" / "accepted your
   follow request", never "Follow activity"; a deleted account renders as
   "a deleted account", not as an error.
@@ -2319,9 +2328,10 @@ page carries no card: the thread lives on its own page (see **Phones**).
   pill atom: `ti-message-circle` and the count, or « Commenter » while the
   thread is empty; its accessible name is « Commenter », « Voir le
   commentaire » or « Voir les N commentaires ». It opens the thread's own
-  page (`/workouts/:id/comments`, `/remote_notes/:id/comments`): « ‹ Retour à
-  « titre » » as the pretitle, « Commentaires » as the title, then this card
-  alone with every gesture it carries on the workout page. The page serves
+  page (`/workouts/:id/comments`, `/remote_notes/:id/comments`): the shared
+  header's accessible `‹` parent link names the workout or publication and
+  leads to it, « Commentaires » is the title, then this card alone with every
+  gesture it carries on the workout page. The page serves
   exactly the readers the card serves, on every screen, and answers 404 to
   anyone else; a reader reads the publication's title, never the workout's.
   The feed's count pill and the comment notifications open that page too.
@@ -4804,8 +4814,9 @@ top-to-bottom; each block is a card unless noted.
 ### 20.1 `/feed` — Feed
 
 ```
-┌ page header ────────────────────────────────────────────┐
-│ h1: Publications                    [ Public ◯ ⓘ ]       │
+┌ shared/page_header ─────────────────────────────────────┐
+│ h1: Publications                                         │
+│                         display: [ Public ◯ ⓘ ] [noscript OK] │
 └──────────────────────────────────────────────────────────┘
    centered single column (≈ 720px)
 ──────────────────── h2: Aujourd'hui ──────────────────────
@@ -4828,9 +4839,11 @@ top-to-bottom; each block is a card unless noted.
 The author header is mandatory: avatar, display name and `@username`, all
 linked to the profile (`@user@instance` and the « Autre instance » badge for
 remote accounts). The full item anatomy and the day separators are specified
-in §8.3. The `Public` switch sits in the header, applies on change, and is a
-URL parameter so back/forward and sharing keep the choice; its ⓘ tooltip
-explains what it adds and is keyboard-reachable.
+in §8.3. The shared header has no context or mark. Its `display:` slot holds
+the whole `Public` switch form, including the ⓘ hint button and the
+`<noscript>` submit. The switch applies on change and is a URL parameter so
+back/forward and sharing keep the choice; its tooltip explains what it adds
+and is keyboard-reachable.
 
 Empty: *"Aucune publication pour le moment. Les activités publiées de cette
 instance apparaîtront ici."* → `Importer une activité`. The feed is
@@ -4841,9 +4854,9 @@ members-only ([ACCESS.md](ACCESS.md)), so there is no signed-out empty state.
 Signed-in home: `/` redirects here.
 
 ```
-┌ page header ─────────────────────────────────────────────┐
-│ (avatar) h1: Marie Dufour                                │
-│          @marie · 178 activités                          │
+┌ shared/page_header ──────────────────────────────────────┐
+│ (avatar lg) h1: Marie Dufour (wraps, never truncates)    │
+│             metadata: @marie · 178 activités (if any)    │
 └──────────────────────────────────────────────────────────┘
   (Tous 16) (Vélo 7) (Course 5) …   [semaine|30j|année|tout]
   sport pills, no card; phones: one row of two native selects
@@ -5098,9 +5111,10 @@ badge row.
 ### 20.4 `/workouts` — Workout list
 
 ```
-┌ page header ─────────────────────────────────────────────┐
-│ h1: Mes activités                              [▦|☰]       │
-│ 37 activités sur 178 (live)                                │
+┌ shared/page_header ──────────────────────────────────────┐
+│ h1: Mes activités (no section tile or other mark)        │
+│ metadata: 37 activités sur 178 (live)                    │
+│                         display: [▦|☰] nav-segmented       │
 └────────────────────────────────────────────────────────────┘
   sport pills: (Course à pied 42) (Vélo 37) …  ← scrolls on phones
   [📅 Cette année ▾] [⇅ Date (plus récentes) ▾]  [⚙ Filtres 2]
@@ -5132,13 +5146,14 @@ card — never the card grid, so the view switch keeps its meaning on a phone.
 Its sortable headers write the same `sort` value as the sort select (§10.5);
 rows a fetched page appends join the bulk selection's count and tri-state,
 and arrive selected under the « select all filtered » scope. The live result
-count sits under the title, and the only header control is the card/table
-switch as a `nav-segmented` icon pair (§10.15) — no import or new-workout
-action: the topbar import button is the standing entry. The toolbar and the
-drawer follow §10.6 in the body. The period presets are the hub's calendar
+count sits in the shared header's metadata as a polite live region, and the
+only header control is the `display:` card/table switch as a `nav-segmented`
+icon pair (§10.15). There is no generic section tile, mark, pretitle, import
+or new-workout action: the topbar import button is the standing entry. The
+toolbar and the drawer follow §10.6 in the body. The period presets are the hub's calendar
 windows, so « Voir tout » on `/me` opens the list on the same window and sport.
-An account with no workout gets the empty state alone, without the toolbar or
-the view switch.
+An account with no workout gets the empty state alone, without the toolbar,
+live count or view switch.
 
 The table view also carries the bulk workflow (§10.19). Its two follow-on
 screens are ordinary pages, never modals:
@@ -5182,7 +5197,7 @@ and the upload form — panels, options and footer — hides while it is
 selected.
 
 ```
-┌ page header ── h1: Importer ─────────────────────────────┐
+┌ shared/page_header ── h1: Importer ──────────────────────┐
 ┌ sources ── [Fichiers] [Archive Strava] [iGPSPORT]        │
 │            [Saisie manuelle] ────────────────────────────┐
 ┌ source panel ────────────────────────────────────────────┐
@@ -5241,10 +5256,13 @@ applies the title only when the batch holds one entry, so a batch never titles
 every workout alike. The equipment, the commute flag and the notes apply to
 every imported workout, and each hint says so.
 
-While running, the same page becomes the progress view: overall progress bar,
-counts (importées / échouées / doublons / annulées), per-entry table (§12.2),
-cancel. Polling drives an `aria-live` region announcing transitions only. On
-completion a toast fires (§10.8) and the summary offers "Voir les activités".
+While running, the batch's progress page has a shared header with `‹ Importer`
+as its parent and `h1: Progression de l'import`. For a non-file source, the
+source and trigger badges sit in the header's separate details row, never inside
+the `h1`. The body carries the overall progress bar, counts (importées /
+échouées / doublons / annulées), per-entry table (§12.2) and cancel. Polling
+drives an `aria-live` region announcing transitions only. On completion a toast
+fires (§10.8) and the summary offers "Voir les activités".
 
 ### 20.6 `/segments/:id` — Segment detail
 
@@ -5633,7 +5651,8 @@ directory.
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ page header ── h1: Records                               │
+│ shared/page_header ── h1#records-title: Records          │
+│ (no pretitle; the section's aria-labelledby resolves here)│
 ├──────────────────────────────────────────────────────────┤
 │ sport pills: (◍) Course à pied · (◍) Vélo · …            │
 │ Choisissez un sport, ou balayez les records sur mobile.  │
@@ -5714,12 +5733,36 @@ subject-specific `h1`, linking to the item.
 
 ### 20.10 `/me/stats`
 
+Statistics are a hub plus three dependent pages, not one page with a single
+control bar. The hub has a plain shared `h1: Statistiques`, with no « Personnel »
+pretitle or context, and three cards:
+« Dans le temps », « Par sport » and « Zones cardiaques », each with its summary
+and link. Every subpage has an all-width `‹ Statistiques` parent link and puts
+the subject before that parent in the document title:
+
 ```
-┌ page header ── h1: Statistiques ─────────────────────────┐
-┌ controls: par période | par sport · période ▾ · sport ▾ ─┐
-┌ chart card + « Voir les données » disclosure ────────────┐
-┌ totals table (the same data, always present) ────────────┐
+┌ /me/stats/by_time ───────────────────────────────────────┐
+│ ‹ Statistiques                                           │
+│ h1: Tendances                                            │
+│ [Jour| Semaine | Mois | Année] ← bare nav-segmented row  │
+│ chart card, then per-sport tables                        │
+└──────────────────────────────────────────────────────────┘
+┌ /me/stats/by_sport ──────────────────────────────────────┐
+│ ‹ Statistiques                                           │
+│ h1: Totaux par sport                                     │
+│ distance chart, then one totals table per sport          │
+└──────────────────────────────────────────────────────────┘
+┌ /me/stats/heart_rate ────────────────────────────────────┐
+│ ‹ Statistiques                                           │
+│ h1: Zones cardiaques                                     │
+│ introduction, then the existing period/sport/scale tools │
+│ and zone distribution cards in the body                  │
+└──────────────────────────────────────────────────────────┘
 ```
+
+The granularity links use `active` and `aria-current`, never primary buttons;
+the control sits below the header without a card. Heart-rate filters remain
+body toolbars rather than moving into the header.
 
 ### 20.11 `/settings` — Universal hub
 
@@ -6120,15 +6163,18 @@ for publishing profiles.
 ### 20.19 `/developers/api` — API reference
 
 ```
-┌ page header: « API » · [Mes jetons →] ───────────────────┐
+┌ shared/page_header: h1 « API » · [Mes jetons d'API] ─────┐
+│ action: btn btn-outline-secondary, key icon aria-hidden  │
 ┌ intro card: base URL (copyable) · authentication in one  │
 │ sentence · link to openapi.json · §19.26 first text      │
 ┌ Scalar reference, full width ────────────────────────────┐
 ```
 
-The reference is the embedded Scalar component ([API.md](API.md)): it
-follows the light/dark theme, uses the brand tokens for its accent, never
-fetches outside the instance and never stores a pasted token. It lives in a
+The header has no « Développeurs » pretitle. « Mes jetons d'API » is its
+outline-secondary action, with a decorative `aria-hidden` key icon, and stays
+hidden in the iOS companion. The reference is the embedded Scalar component
+([API.md](API.md)): it follows the light/dark theme, uses the brand tokens for
+its accent, never fetches outside the instance and never stores a pasted token. It lives in a
 same-origin frame filling the viewport's height, because Tabler and Scalar
 share utility class names; Scalar shows its own loading state there, and the
 intro card's `openapi.json`/`openapi.yaml` links remain the way to the
@@ -6143,11 +6189,11 @@ French-locale account by design.
 ### 20.20 `/help` — Help
 
 ```
-┌ page header: « Aide » ───────────────────────────────────┐
+┌ shared/page_header: h1 « Aide » ─────────────────────────┐
 │ intro sentence                                           │
 ┌ list group: icon · title · one-line summary → topic ─────┐
 
-┌ page header: pretitle « Aide » (link) · topic title ─────┐
+┌ shared/page_header: ‹ Aide · h1: topic title ────────────┐
 ┌ article card, col-lg-8: h2 sections, lists, §19 panels ──┐
 ```
 
@@ -6222,8 +6268,9 @@ an ordinary instance shows nothing of either surface.
 ### 20.22 `/people` — Accounts
 
 ```
-┌ page header ─────────────────────────────────────────────┐
-│ h1: Comptes                                              │
+┌ shared/page_header ──────────────────────────────────────┐
+│ h1: Comptes (no « Relations » pretitle or context)       │
+└──────────────────────────────────────────────────────────┘
 
 ┌ search card ─────────────────────────────────────────────┐
 │ « Trouver un compte »                                    │
@@ -6252,8 +6299,9 @@ an ordinary instance shows nothing of either surface.
   relationship badge (« Vous suivez », « Demande envoyée », « Vous suit »,
   « Demande reçue ») and the follow control. Nothing else is rendered, not even
   as hidden markup.
-- **Tabs carry their count** in a `badge bg-secondary-lt`; the active tab is a
-  `nav-link active` with `aria-current="page"` inside a
+- **The card-header tabs stay card-scoped** and unchanged by the shared page
+  header. **Tabs carry their count** in a `badge bg-secondary-lt`; the active
+  tab is a `nav-link active` with `aria-current="page"` inside a
   `nav-tabs card-header-tabs` list in the card header. The views are pages, not
   an ARIA tab widget, so the list carries an `aria-label` and no `role="tab"`.
   `?tab=` is the whole state, so a tab is linkable and survives a reload.
@@ -6317,12 +6365,13 @@ l'opérateur » sentence alone.
 ### 20.24 `/workouts/:id/photos` — Photos
 
 The owner's photo manager ([PHOTOS.md](PHOTOS.md)), reached from the workout's
-Photos card (« Gérer ») and from its lightbox (« Modifier »). The page header
-is the way back to the workout, then « Photos ».
+Photos card (« Gérer ») and from its lightbox (« Modifier »). The shared page
+header's accessible parent link is the bare workout title and leads back to
+the workout; « Photos » is the title, with no redundant « Retour à » wording.
 
 ```
-┌ ‹ Retour à « Sortie du matin » ─────────────────────────────┐
-│ Photos                                                      │
+┌ ‹ Sortie du matin ──────────────────────────────────────────┐
+│ h1: Photos                                                  │
 ├───────────────────────────────┬─────────────────────────────┤
 │ [Carte]  sticky from lg       │ Ces photos restent privées… │
 │                               │ [Ajouter des photos]        │
@@ -6612,24 +6661,23 @@ questions. Each is a deviation from a rule above.
 
 **Page headers**
 
-24. Remaining differences from §7.4 after this slice, by family:
-   - **Shared structure and typography:** other product and admin headers remain
-     local markup; `/me` truncates its title, several headers use `btn-sm` or
-     outline-primary secondaries, and funding nests `.page-header` inside the
-     layout wrapper. Feed, hub and profile headers also remain local.
+24. Remaining differences from §7.4 after the product-list migration, by family:
+   - **Shared structure and typography:** workout, course, profile, remote,
+     settings, connection, bulk-operation and admin headers remain local
+     markup; several retain `btn-sm` or outline-primary secondaries and local
+     phone arrangements. Feed, `/me`, `/workouts`, funding and the migrated
+     product subpages now use the shared partial.
    - **Settings and connections:** the section shell keeps a generic hub `h1`,
      repeats the actual sub-page as an `h2`, and provides a phone-only return
      button instead of the sub-page `h1` and all-width parent link (§8.5, §8.6).
-   - **Workouts and courses:** `/workouts` keeps its generic navigation tile;
-     workout/manual/credit badge rows use `.page-pretitle`; the course list
-     keeps tab pretitles and secondary-before-primary creation actions; the
-     leaderboard keeps a header Back button. Local action sizes and phone
-     arrangements also differ from §7.4.
-   - **People, remote and dependent pages:** `/people` keeps its « Relations »
-     pretitle; remote publications and courses lead with the author's avatar
-     and a generic pretitle instead of the known-sport subject mark. Other
-     dependent pages retain local context markup rather than the shared
-     parent-link structure.
+   - **Workouts and courses:** workout/manual/credit badge rows use
+     `.page-pretitle`; the course list keeps tab pretitles and
+     secondary-before-primary creation actions; the leaderboard keeps a header
+     Back button. Route-import and bulk-operation headers also remain local.
+   - **Remote and remaining dependent pages:** remote publications and courses
+     lead with the author's avatar and a generic pretitle instead of the
+     known-sport subject mark. Profile and other dependent pages retain local
+     context markup rather than the shared parent-link structure.
    - **Administration:** admin headers remain local markup. [ADMIN.md](ADMIN.md)
      §3 currently requires the « Administration » pretitle on every admin page;
      it is the approved exception on top-level panels and existing debt on

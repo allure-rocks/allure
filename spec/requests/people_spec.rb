@@ -32,6 +32,9 @@ RSpec.describe "People" do
 
     get people_path
 
+    header = response.parsed_body.at_css(".page-header .allure-page-header")
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("people.title"))
+    expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
     tabs = response.parsed_body.at_css(".card-header .nav-tabs")
     expect(tabs["class"]).to eq("nav nav-tabs card-header-tabs")
     expect(tabs["aria-label"]).to eq(I18n.t("people.tabs.label"))

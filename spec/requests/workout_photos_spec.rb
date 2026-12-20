@@ -145,6 +145,19 @@ RSpec.describe "Workout photos" do
     expect(card["data-photo-upload-remaining-value"]).to eq(Allure::Photos::Config::MAX_PER_WORKOUT.to_s)
   end
 
+  it "links the shared header's parent to the workout" do
+    get workout_photos_path(workout)
+
+    page = response.parsed_body
+    header = page.at_css(".page-header .allure-page-header")
+    parent = header.at_css(".allure-page-header__parent")
+    expect(parent["href"]).to eq(workout_path(workout))
+    expect(parent.text.strip).to eq(workout.title)
+    expect(header.at_css("h1.page-title").text).to eq(I18n.t("photos.page.heading"))
+    expect(page.at_css("title").text).to start_with("#{I18n.t('photos.page.heading')} · #{workout.title} · ")
+    expect(header.at_css(".page-pretitle")).to be_nil
+  end
+
   it "names storage in the locale's units" do
     get workout_photos_path(workout)
 

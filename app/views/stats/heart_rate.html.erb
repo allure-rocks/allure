@@ -1,13 +1,5 @@
-<% content_for :title, t("stats.heart_rate.title") %>
-
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <div class="page-pretitle"><%= t("stats.heart_rate.pretitle") %></div>
-      <h1 class="page-title"><%= t("stats.heart_rate.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("stats.heart_rate.title"),
+            parent: { label: t("stats.hub.title"), path: stats_path } %>
 
 <% if @zones.nil? %>
   <div class="card">

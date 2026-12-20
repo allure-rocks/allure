@@ -170,7 +170,12 @@ RSpec.describe "Comments" do
       # A reader reads the publication's frozen title, never the workout's.
       expect(page.at_css("title").text).to start_with("Commentaires · ")
       expect(page.at_css("title").text).not_to include("Col du Galibier")
-      expect(page.at_css(".page-pretitle a")["href"]).to eq(workout_path(workout))
+      parent = page.at_css(".page-header .allure-page-header__parent")
+      expect(parent["href"]).to eq(workout_path(workout))
+      expect(parent.text.strip).to be_present
+      expect(page.at_css("title").text).to include(parent.text.strip)
+      expect(page.at_css(".allure-page-header__title > h1.page-title").text).to eq(I18n.t("comments.page.heading"))
+      expect(page.at_css(".page-pretitle")).to be_nil
       expect(page.at_css("section#comments")["class"]).not_to include("d-none")
       expect(card.text).to include("Merci d'être passés")
       expect(card.at_css("textarea[name='comment[body]']")).to be_present
@@ -500,7 +505,10 @@ RSpec.describe "Comments" do
 
       get remote_note_comments_path(note)
       expect(response).to have_http_status(:ok)
-      expect(response.parsed_body.at_css(".page-pretitle a")["href"]).to eq(remote_note_path(note))
+      parent = response.parsed_body.at_css(".page-header .allure-page-header__parent")
+      expect(parent["href"]).to eq(remote_note_path(note))
+      expect(parent.text.strip).to eq(note.title)
+      expect(response.parsed_body.at_css(".allure-page-header__title > h1.page-title").text).to eq(I18n.t("comments.page.heading"))
       expect(note_card.at_css("textarea[name='comment[body]']")).to be_present
 
       post remote_note_comments_path(note), params: { comment: { body: "Superbe !" } }

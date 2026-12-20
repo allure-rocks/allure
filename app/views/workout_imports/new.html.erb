@@ -1,15 +1,8 @@
-<% content_for :title, t("workouts.batch_import.new.title") %>
 <% content_for :head do %>
   <meta name="turbo-cache-control" content="no-cache">
 <% end %>
 
-<% content_for :page_header do %>
-  <div class="row g-2 align-items-center">
-    <div class="col">
-      <h1 class="page-title"><%= t("workouts.batch_import.new.title") %></h1>
-    </div>
-  </div>
-<% end %>
+<%= render "shared/page_header", title: t("workouts.batch_import.new.title") %>
 
 <% sources = Allure::ImportSources.enabled %>
 <% initial_source = @initial_source.presence || sources.first.key %>
