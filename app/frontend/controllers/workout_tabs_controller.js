@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { analysisTabStops } from "../lib/analysis_tab_stops.js";
 
 // Client-side tabs for the merged laps card. All panes are server-rendered;
 // switching only toggles classes and hidden, then broadcasts the active pane's
@@ -230,19 +231,24 @@ export default class extends Controller {
     }
   }
 
-  // One roving stop inside the tablist. The independent « Plus » toggle stays
-  // reachable with Tab whenever it is shown, including when the selected tab
-  // is visible; it is not part of the tablist's arrow-key cycle.
+  // One roving stop inside the tablist: the selected tab when it is visible,
+  // otherwise the first visible tab. The independent « Plus » toggle stays
+  // reachable with Tab whenever it is shown; it is not part of the arrow-key
+  // cycle.
   #updateRovingStops() {
-    const selected = this.#selectedTab();
-    const selectedHidden = Boolean(selected && this.hiddenPanes.has(selected.dataset.pane));
+    const { tabStop, moreButtonTabIndex, moreButtonActive } = analysisTabStops({
+      tabs: this.tabTargets,
+      selectedTab: this.#selectedTab(),
+      hiddenPanes: this.hiddenPanes,
+      moreVisible: this.moreVisible,
+    });
 
     for (const tab of this.tabTargets) {
-      tab.tabIndex = tab === selected && !selectedHidden ? 0 : -1;
+      tab.tabIndex = tab === tabStop ? 0 : -1;
     }
     if (this.hasMoreButtonTarget) {
-      this.moreButtonTarget.tabIndex = this.moreVisible ? 0 : -1;
-      this.moreButtonTarget.classList.toggle("active", selectedHidden);
+      this.moreButtonTarget.tabIndex = moreButtonTabIndex;
+      this.moreButtonTarget.classList.toggle("active", moreButtonActive);
     }
   }
 

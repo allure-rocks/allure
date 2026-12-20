@@ -409,11 +409,10 @@ locked Ruby environment.
 
 `package.json` has focused Node tests for static-map input validation,
 simplification, interactive-map accessibility, the confirmation focus, the
-iGPSPORT protocol, shared
-files, the import-source contract and the served icon font, but no general
-frontend test, lint, formatter, typecheck, or build script. Do not claim broader
-frontend checks ran unless the application was verified through Vite/browser
-loading.
+iGPSPORT protocol, shared files, the import-source contract, the analysis-tabs
+keyboard stops and the served icon font, but no general frontend test, lint,
+formatter, typecheck, or build script. Do not claim broader frontend checks ran
+unless the application was verified through Vite/browser loading.
 
 ### Playwright
 
@@ -424,11 +423,10 @@ Compose. Navigate that browser to `http://rails:3001`, not
 
 There is no general JavaScript test suite; the focused Node tests cover the
 static route renderer, interactive-map accessibility, the confirmation focus,
-the iGPSPORT protocol,
-shared files, the import-source contract and the served icon font. The browser
-remains the only end-to-end check for anything in `app/frontend/`. Verify
-frontend work in the browser and read the console; do not infer from a green
-RSpec run.
+the iGPSPORT protocol, shared files, the import-source contract, the
+analysis-tabs keyboard stops and the served icon font. The browser remains the
+only end-to-end check for anything in `app/frontend/`. Verify frontend work in
+the browser and read the console; do not infer from a green RSpec run.
 
 Known environment noise to separate from real failures:
 
@@ -1125,9 +1123,10 @@ sensitive headers/data, and keep cassettes pinned.
 Brakeman. `.github/workflows/ci.yml` runs those checks against PostgreSQL
 18/PostGIS 3.6 on every pull request and on `main`, and also performs an
 explicit Vite build and the focused static-route renderer, iGPSPORT protocol,
-confirmation-focus, shared-files, import-source and icon-font tests with Node 24. Its `docs` job builds the
-operator documentation on every pull request and on `main`, and the `docs` job
-of `.github/workflows/release.yml` publishes it to GitHub Pages on release tags.
+confirmation-focus, shared-files, import-source, analysis-tabs keyboard and
+icon-font tests with Node 24. Its `docs` job builds the operator documentation
+on every pull request and on `main`, and the `docs` job of
+`.github/workflows/release.yml` publishes it to GitHub Pages on release tags.
 GitHub is the source host; `.github/workflows/release.yml` publishes the
 application and route-image worker images to Docker Hub and creates the GitHub
 release from `CHANGELOG.md`.
@@ -1147,6 +1146,7 @@ dip npm run test:igpsport
 dip npm run test:shared-files
 dip npm run test:import-source
 dip npm run test:icon-font
+dip npm run test:analysis-tabs
 dip docs_build
 ```
 

@@ -77,6 +77,7 @@ jobs:
           npm run test:shared-files
           npm run test:import-source
           npm run test:icon-font
+          npm run test:analysis-tabs
 
       - name: Run RSpec
         run: bundle exec rspec

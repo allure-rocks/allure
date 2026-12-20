@@ -4897,8 +4897,12 @@ lists it as a metric.
               the folded tabs, the toggle stays « Plus » with their count as
               its badge (a tab name would outgrow a phone's line), and a
               folded active tab keeps the line readable through the toggle's
-              active state alone; the line stops scrolling sideways once the
-              controller has measured it; a `#workout-laps-<key>` fragment
+              active state alone. Keyboard navigation keeps one roving `Tab`
+              stop on the selected visible tab, or on the first visible tab
+              when the selected one is folded; « Plus » remains a separate
+              `Tab` stop, and arrow keys, `Home` and `End` cycle through the
+              visible tabs only (§18.3). The line stops scrolling sideways once
+              the controller has measured it; a `#workout-laps-<key>` fragment
               opens that tab, focuses it and brings the card into view, so
               any tab can be linked:
               Segments · Tours détectés · Montées · Descentes · Arrêts ·
