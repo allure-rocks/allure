@@ -5805,7 +5805,15 @@ nl:
       distance: Afstand
       ascent: Stijging
       heart_rate: Hartslag
-      absent: niet vastgelegd
+      cases:
+        normal: Standaardtegel
+        compact: Compacte versie
+        long_text: Lang label en lange waarde
+        text_value: Tekstwaarde
+        record: Record
+        absent: Ontbrekende waarde
+        caption: Met onderschrift
+        alignment: Uitlijning met en zonder onderschrift
     badges:
       icon_only: Alleen pictogram (kaarten, rijen op de telefoon)
     buttons:

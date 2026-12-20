@@ -52,26 +52,76 @@
 <div class="card mb-3" id="sg-tiles">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.tiles") %></h2></div>
   <div class="card-body">
-    <div class="row row-deck row-cards">
-      <div class="col-6 col-md-4">
-        <div class="card"><div class="card-body">
-          <div class="text-secondary small text-uppercase"><%= t("styleguide.tiles.distance") %></div>
-          <div class="h2 mb-0 allure-table-nums">42,2 <small class="text-secondary fw-normal">km</small></div>
-        </div></div>
-      </div>
-      <div class="col-6 col-md-4">
-        <div class="card"><div class="card-body">
-          <div class="text-secondary small text-uppercase"><%= t("styleguide.tiles.ascent") %></div>
-          <div class="h2 mb-0 allure-table-nums">1 180 <small class="text-secondary fw-normal">m</small></div>
-        </div></div>
-      </div>
-      <div class="col-6 col-md-4">
-        <div class="card"><div class="card-body">
-          <div class="text-secondary small text-uppercase"><%= t("styleguide.tiles.heart_rate") %></div>
-          <div class="h2 mb-0" aria-label="<%= t("styleguide.tiles.absent") %>">—</div>
-        </div></div>
-      </div>
-    </div>
+    <% distance_metric = { label: t("styleguide.tiles.distance"), value: format_distance(42_200, unit_system: "metric", precision: 1), has_unit: true } %>
+    <% ascent_metric = { label: t("styleguide.tiles.ascent"), value: format_elevation(1180, unit_system: "metric"), has_unit: true } %>
+    <% text_metric = { label: t("segments.details.ranking"), value: t("segments.listing.unranked"), has_unit: false } %>
+    <% caption_metric = {
+         label: t("segments.details.ranking"),
+         value: t("segments.card.rank", rank: 2, total: 12),
+         has_unit: false,
+         caption: t("segments.details.category_rank", rank: 1, total: 4,
+                     category: t("segments.leaderboard.categories.women"))
+       } %>
+
+    <section class="mb-4" data-styleguide-tile-case="normal">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.normal") %></h3>
+      <dl class="allure-primary-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: distance_metric %>
+        <%= render "workouts/metric_tile", metric: ascent_metric %>
+      </dl>
+    </section>
+
+    <section class="mb-4" data-styleguide-tile-case="compact">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.compact") %></h3>
+      <dl class="allure-primary-metrics allure-feed-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: distance_metric %>
+        <%= render "workouts/metric_tile", metric: ascent_metric %>
+      </dl>
+    </section>
+
+    <section class="mb-4" data-styleguide-tile-case="long_text">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.long_text") %></h3>
+      <dl class="allure-primary-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: { label: t("workouts.show.metrics.grade_adjusted_pace"), value: format_pace(3_600_000_000, unit_system: "metric"), has_unit: true } %>
+      </dl>
+    </section>
+
+    <section class="mb-4" data-styleguide-tile-case="text_value">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.text_value") %></h3>
+      <dl class="allure-primary-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: text_metric %>
+      </dl>
+    </section>
+
+    <section class="mb-4" data-styleguide-tile-case="record">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.record") %></h3>
+      <dl class="allure-primary-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: { label: t("styleguide.tiles.distance"), value: format_distance(12_000, unit_system: "metric", precision: 1), has_unit: true },
+                   trophy_label: t("medals.record", record: t("records.types.fd")) %>
+      </dl>
+    </section>
+
+    <section class="mb-4" data-styleguide-tile-case="absent">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.absent") %></h3>
+      <dl class="allure-primary-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: { label: t("styleguide.tiles.heart_rate"), value: "—", has_unit: false } %>
+      </dl>
+    </section>
+
+    <section class="mb-4" data-styleguide-tile-case="caption">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.caption") %></h3>
+      <dl class="allure-primary-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: caption_metric %>
+      </dl>
+    </section>
+
+    <section class="mb-0" data-styleguide-tile-case="alignment">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.alignment") %></h3>
+      <dl class="allure-primary-metrics mb-0">
+        <%= render "workouts/metric_tile", metric: distance_metric %>
+        <%= render "workouts/metric_tile", metric: caption_metric %>
+      </dl>
+    </section>
   </div>
 </div>
 

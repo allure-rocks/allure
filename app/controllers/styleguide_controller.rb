@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 # Component styleguide (DESIGN.md §22). Development and test
-# only — never production. The deterministic Playwright target for all
-# frontend work: every shared component in every variant and state, both
-# themes (via the topbar toggle) and both locales (via ?locale=).
+# only — never production. The deterministic Playwright target for frontend
+# work: every shared component in every variant and state, both themes and all
+# five locales (via ?locale=).
 class StyleguideController < ApplicationController
   allow_unauthenticated_access
   before_action :resume_session

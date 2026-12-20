@@ -169,6 +169,7 @@ RSpec.describe "Workout publication preview" do
     expect(previewed["title"]).to eq(publication.representation["title"])
     expect(previewed["description"]).to eq(publication.representation["description"])
     expect(previewed["metrics"].to_h { |metric| [ metric["key"], metric["value"] ] }).to eq(expected_metrics)
+    expect(previewed["metrics"].map { |metric| metric["value"] }.join).not_to include("\u00A0")
     expect(previewed["metrics"].map { |metric| metric["key"] }).to match_array(publication.representation.fetch("metrics", {}).keys)
     expect(previewed["route"]["geojson"]).to eq(publication.representation["track"])
   end

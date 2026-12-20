@@ -5769,7 +5769,15 @@ en:
       distance: Distance
       ascent: Ascent
       heart_rate: Heart rate
-      absent: not recorded
+      cases:
+        normal: Standard tile
+        compact: Compact version
+        long_text: Long label and value
+        text_value: Text value
+        record: Record
+        absent: Missing value
+        caption: With a caption
+        alignment: Alignment with and without a caption
     badges:
       icon_only: Icon-only form (cards, phone rows)
     buttons:

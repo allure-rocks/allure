@@ -5805,7 +5805,15 @@ es:
       distance: Distancia
       ascent: Desnivel positivo
       heart_rate: Frecuencia cardíaca
-      absent: no registrada
+      cases:
+        normal: Tarjeta estándar
+        compact: Versión compacta
+        long_text: Etiqueta y valor largos
+        text_value: Valor textual
+        record: Récord
+        absent: Valor no registrado
+        caption: Con leyenda
+        alignment: Alineación con y sin leyenda
     badges:
       icon_only: Solo icono (tarjetas, filas en el móvil)
     buttons:

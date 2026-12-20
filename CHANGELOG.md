@@ -34,6 +34,9 @@ The developer contracts are published under `docs/dev/`; see
   sport only), through the bulk quick actions, or through the REST API's
   `game_distance`. A publication freezes no derived figure and keeps the mark
   on its own row for the badge; the federated payload is unchanged.
+- The styleguide presents seven metric-tile cases through the shared component:
+  standard, compact, long text, textual value, record, missing value and
+  caption, plus a standard/caption alignment pair.
 
 ### Fixed
 
@@ -52,6 +55,15 @@ The developer contracts are published under `docs/dev/`; see
   of a localized, keyboard-focusable region and the existing text equivalents.
   Start/finish markers expose translated image names without giving up
   arrow-key panning or zoom.
+- Metric tiles wrap long labels, values and captions instead of clipping them.
+  Textual values keep word boundaries; only numeric values with a unit use
+  character-level wrapping. HTML rendering uses a non-breaking space to keep
+  each unit with the preceding character, including when an extreme numeric
+  value needs several lines; programmatic JSON projections keep ordinary spaces.
+- Metric values now share a baseline when a captioned tile sits beside a standard
+  tile. Value and caption use separate `dd` rows in the shared grid, and the
+  styleguide includes a dedicated alignment pair to prevent regressions. Feed
+  loading skeletons keep the same bottom spacing without relying on `mb-0`.
 
 ### Changed
 

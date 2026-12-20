@@ -943,7 +943,7 @@ module WorkoutsHelper
     end.uniq
   end
 
-  def workout_metric_value(item)
+  def workout_metric_value(item, non_breaking: false)
     value = item.fetch(:value).to_s
     return tag.span("—", aria: { label: t("workouts.show.metrics.not_recorded") }) if value == "—"
     return value unless item.fetch(:has_unit)
@@ -951,7 +951,7 @@ module WorkoutsHelper
     number, separator, unit = value.rpartition(" ")
     return value if separator.empty?
 
-    safe_join([ number, " ", tag.small(unit, class: "text-secondary fw-normal") ])
+    safe_join([ number, non_breaking ? "\u00A0" : " ", tag.small(unit, class: "text-secondary fw-normal") ])
   end
 
   def workout_map_summary(workout, segment_count:)
