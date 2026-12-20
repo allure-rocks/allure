@@ -71,6 +71,13 @@ The developer contracts are published under `docs/dev/`; see
 - crass 1.0.10 replaces 1.0.8 and fixes two CSS sanitizer bypasses in
   tokenization and serialization (GHSA-cpc4-vxpc-8mf7 and
   GHSA-r354-rvfx-wqvc).
+- omniauth 2.4.3 replaces 2.4.2 and fixes a quadratic-time denial of service
+  when an auth hash is built from provider data with nested info keys
+  (GHSA-hrv3-7rwv-g99h).
+- action_text-trix 2.1.21 replaces 2.1.19 and fixes a stored XSS through pasted
+  HTML and an unsanitized `template` element (GHSA-9r93-g3mq-3hqw and
+  GHSA-gvfx-pgvh-w672). Allure does not load Action Text; the gem is only a
+  locked dependency of Rails.
 
 ## [0.10.6] - 2026-12-12
 
