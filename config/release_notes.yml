@@ -7,6 +7,13 @@
 # One locale root, one exact Allure::VERSION key per release, a list of short
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
+  "0.10.7":
+    - "Vous pouvez importer un GPX planifié comme itinéraire privé : prévisualisez chaque tracé avant de confirmer, et Allure l’associe à vos activités passées et futures."
+    - "Sur une activité virtuelle, vous pouvez marquer la distance comme calculée par le jeu — par exemple avec un rameur dans un jeu de vélo : elle reste visible avec le badge « Distance du jeu », l’allure et la vitesse sont masquées, aucun record de distance n’est décerné, et vous pouvez l’inclure dans vos totaux depuis Réglages › Sports."
+    - "Le premier effort sur un segment n’affiche plus de record personnel : le badge « RP » et le trophée apparaissent à partir du deuxième effort sur ce segment et dans ce sport."
+    - "La cadence en aviron s’affiche désormais en coups par minute."
+    - "Les fenêtres de dialogue, les onglets d’analyse des activités et les cartes se contrôlent mieux au clavier et se lisent mieux avec un lecteur d’écran."
+    - "Le catalogue Zwift propose désormais 444 parcours, dont 27 nouveaux itinéraires et les sprints du Big Ring en sens inverse."
   "0.10.6":
     - "Une courbe de puissance apparaît : pour chaque activité qui mesure la puissance, Allure retient votre meilleure puissance moyenne sur 5 s, 1 min, 5 min, 20 min et 60 min, dans l'onglet « Meilleurs efforts », sur la page Records et sur le hub."
     - "Les activités importées avant cette version obtiennent leur courbe au prochain rattrapage, lancé par l'instance ou depuis Réglages › Données et recalculs."
@@ -283,6 +290,13 @@ fr:
     - "Le badge de record de l'en-tête couvre désormais tous les records détenus par l'activité : types classiques, meilleurs efforts et plus grande ascension. Les tuiles de résumé portent le même trophée."
     - "Un nouveau réglage « records » des profils de publication, désactivé par défaut, partage ces marqueurs avec vos abonnés. Aucun chiffre n'est publié, et les marqueurs ne se mettent à jour qu'à la republication."
 en:
+  "0.10.7":
+    - "You can import a planned GPX as a private route: preview every track before confirming, and Allure matches it to your past and future workouts."
+    - "A virtual workout can be marked as having its distance computed by the game — for example, a rowing machine in a cycling game: the distance stays visible with its ‘Game distance’ badge, pace and speed are hidden, no distance records are earned, and you can optionally include it in your totals from Settings › Sports."
+    - "The first effort on a segment no longer shows a personal record: the PB badge and trophy appear only from the second effort on that segment and sport."
+    - "Rowing cadence is now shown in strokes per minute."
+    - "Dialogs, workout analysis tabs and maps now work better with a keyboard and a screen reader."
+    - "The Zwift catalog now offers 444 courses, including 27 new routes and the Big Ring reverse sprints."
   "0.10.6":
     - "A power curve arrives: for every activity that measures power, Allure keeps your best average power over 5 s, 1 min, 5 min, 20 min and 60 min, in the ‘Best efforts’ tab, on the Records page and on the hub."
     - "Activities imported before this release get their curve at the next backfill, run by the instance or from Settings › Data and rebuilds."
@@ -561,6 +575,13 @@ en:
 # Release 0.9.4 adds native notes for the remaining supported locales; older
 # releases continue to use the English fallback when no translation exists.
 de:
+  "0.10.7":
+    - "Du kannst eine geplante GPX-Datei als private Route importieren: Sieh dir jeden Track in der Vorschau an, bevor du bestätigst, und Allure ordnet die Route deinen vergangenen und zukünftigen Aktivitäten zu."
+    - "Bei einer virtuellen Aktivität kannst du die Distanz als vom Spiel berechnet markieren – etwa beim Rudern in einem Radspiel: die Distanz bleibt mit dem Badge „Spieldistanz“ sichtbar, Pace und Geschwindigkeit werden ausgeblendet, die Aktivität erhält keine Distanzrekorde, und du kannst sie unter Einstellungen › Standardsportarten optional in deine Summen aufnehmen."
+    - "Der erste Durchgang auf einem Segment wird nicht mehr als persönlicher Rekord angezeigt: PB-Badge und Trophäe erscheinen erst ab dem zweiten Durchgang auf demselben Segment und in derselben Sportart."
+    - "Die Trittfrequenz beim Rudern wird jetzt in Schlägen pro Minute angezeigt."
+    - "Dialoge, die Analyse-Tabs einer Aktivität und Karten lassen sich besser mit der Tastatur bedienen und mit einem Screenreader lesen."
+    - "Der Zwift-Katalog bietet jetzt 444 Strecken, darunter 27 neue Routen und die Sprints auf dem Big Ring in Gegenrichtung."
   "0.10.6":
     - "Eine Leistungskurve erscheint: Für jede Aktivität, die Leistung misst, merkt sich Allure deine beste Durchschnittsleistung über 5 s, 1 min, 5 min, 20 min und 60 min – im Tab „Bestzeiten“ und auf der Seite Rekorde."
     - "Aktivitäten, die vor dieser Version importiert wurden, erhalten ihre Kurve beim nächsten Nachlauf, gestartet von der Instanz oder unter Einstellungen › Daten und Neuberechnungen."
@@ -634,6 +655,13 @@ de:
     - "Eine vollständige Runde reicht jetzt aus, um einen bekannten Rundkurs wiederzuerkennen, auch nach einem Anlaufweg. Für einen neuen Rundkurs sind weiterhin zwei Runden nötig."
     - "Ältere Aktivitäten werden im Hintergrund neu berechnet: Doppelte Rundkurse werden zusammengeführt, ihr Name und ihr Verlauf bleiben erhalten. Deine Veröffentlichungen ändern sich nicht."
 es:
+  "0.10.7":
+    - "Puedes importar un GPX planificado como ruta privada: revisa cada track en la vista previa antes de confirmar, y Allure asocia la ruta a tus actividades pasadas y futuras."
+    - "En una actividad virtual puedes marcar la distancia como calculada por el juego —por ejemplo, remar en un juego de ciclismo—: seguirá visible con la insignia «Distancia del juego», el ritmo y la velocidad se ocultan, la actividad no obtiene récords de distancia y puedes incluirla opcionalmente en tus totales desde Ajustes › Deportes predeterminados."
+    - "El primer esfuerzo en un segmento ya no se muestra como récord personal: la insignia «RP» y el trofeo aparecen a partir del segundo esfuerzo en ese segmento y deporte."
+    - "La cadencia de remo ahora se muestra en brazadas por minuto."
+    - "Los diálogos, las pestañas de análisis de la actividad y los mapas se manejan mejor con teclado y se leen mejor con un lector de pantalla."
+    - "El catálogo de Zwift ahora ofrece 444 recorridos, con 27 rutas nuevas y los sprints del Big Ring en sentido inverso."
   "0.10.6":
     - "Llega una curva de potencia: en cada actividad que mide potencia, Allure guarda tu mejor potencia media en 5 s, 1 min, 5 min, 20 min y 60 min, en la pestaña «Mejores esfuerzos» y en la página Récords."
     - "Las actividades importadas antes de esta versión reciben su curva en el siguiente recálculo, lanzado por la instancia o desde Ajustes › Datos y recálculos."
@@ -707,6 +735,13 @@ es:
     - "Una vuelta completa ya basta para reconocer un circuito conocido, incluso tras un tramo de aproximación. Para descubrir un circuito nuevo siguen haciendo falta dos vueltas."
     - "Las actividades antiguas se recalculan en segundo plano: los circuitos duplicados se agrupan conservando su nombre y su historial. Tus publicaciones no cambian."
 nl:
+  "0.10.7":
+    - "Je kunt een gepland GPX-bestand als privéroute importeren: bekijk elke track in het voorbeeld vóór je bevestigt, en Allure koppelt de route aan je eerdere en toekomstige activiteiten."
+    - "Bij een virtuele activiteit kun je de afstand markeren als door het spel berekend — bijvoorbeeld roeien in een wielerspel: hij blijft zichtbaar met de badge ‘Spelafstand’, tempo en snelheid worden verborgen, de activiteit levert geen afstandsrecords op, en via Instellingen › Standaardsporten kun je de afstand optioneel in je totalen meetellen."
+    - "De eerste poging op een segment wordt niet meer als persoonlijk record getoond: de PR-badge en de trofee verschijnen pas vanaf de tweede poging op dat segment en in die sport."
+    - "De cadans bij roeien wordt nu weergegeven in halen per minuut."
+    - "Dialoogvensters, de analyzetabbladen van een activiteit en kaarten werken beter met een toetsenbord en zijn beter te lezen met een schermlezer."
+    - "De Zwift-catalogus biedt nu 444 parcoursen, met 27 nieuwe routes en de sprints in omgekeerde richting op de Big Ring."
   "0.10.6":
     - "Een vermogenscurve verschijnt: voor elke activiteit die vermogen meet, onthoudt Allure je beste gemiddelde vermogen over 5 s, 1 min, 5 min, 20 min en 60 min, in het tabblad „Beste prestaties” en op de pagina Records."
     - "Activiteiten die vóór deze versie zijn geïmporteerd, krijgen hun curve bij de volgende herberekening, gestart door de instantie of via Instellingen › Gegevens en herberekeningen."
