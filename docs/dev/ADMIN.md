@@ -65,10 +65,10 @@ this document is silent.
   account menu with the self-link suppressed.
 - The standard footer is kept, so instance identity and the version line stay
   visible.
-- Each admin page uses `shared/page_header` for exactly one `<h1>`. Top-level
-  panels carry the « Administration » context; a dependent page names its
-  parent panel as a `‹ Parent` link. Cards and `DESIGN.md` §12 tables follow.
-  Auth, error and standalone-document layouts keep their own title rules.
+- Each admin page uses `shared/page_header` for exactly one `<h1>`
+  (`DESIGN.md` §7.4): top-level panels carry « Administration » context;
+  dependent pages link to their parent. Cards and `DESIGN.md` §12 tables follow;
+  auth, error and standalone layouts keep their own title rules.
 
 ## 4. Panels
 

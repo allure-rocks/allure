@@ -9,13 +9,19 @@
     - parent: { label:, path: } renders the all-width ‹ Parent link and appends
       its label to the document title after the subject. context: renders
       object-type text instead (pass only one of parent/context).
-    - mark: one captured, safe subject mark, sibling of the text-only heading.
+    - mark: one captured, safe subject mark, sibling of the text-only heading:
+      an `md` sport tile for a workout/course, an `lg` avatar for a person, or
+      the service's own mark. For sport subjects, do not repeat a smaller tile
+      in metadata.
     - title_id: an optional id on the heading for a section's aria-labelledby.
     - metadata:, badges:, places:, social: plain text or captured safe markup;
       blank rows are omitted. Badges and social share a full-width details row.
     - actions: captured controls in visual/markup order (primary, secondaries).
     - menu: captured dropdown items; the translated ⋯ control is appended last.
     - display: a captured page-wide setting, replacing both actions and menu.
+
+    The overflow tooltip and confirmation focus restoration live in
+    `page_header_menu_controller.js` and `lib/confirm_focus.js`.
 
     Below md the action slot stacks at the right. Keep the main task visible and
     move every additional secondary into menu explicitly: put
