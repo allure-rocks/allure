@@ -34,13 +34,14 @@ module Allure
           # The FIT `sport`/`sub_sport` pair already names the virtual sport, so
           # the entry has no fallback.
           #
-          # No world is catalogued. MyWhoosh re-creates real places loosely and
-          # moves them between releases, so a fixed anchor would rename a
-          # recorded point to a world it no longer belongs to; the ordinary
-          # basemap stays, which is roughly right because the game places its
-          # worlds near the real places they name. Its maps are neither
-          # published nor licensed for redistribution, so no image ships either
-          # (docs/dev/VIRTUAL-PLATFORMS.md).
+          # No world/venue anchor or map image is catalogued. MyWhoosh re-creates
+          # real places loosely and moves them between releases, so a fixed
+          # anchor would rename a recorded point to a world it no longer belongs
+          # to; the ordinary basemap stays, which is roughly right because the
+          # game places its worlds near the real places they name. Its maps are
+          # neither published nor licensed for redistribution, so no image ships
+          # either (docs/dev/VIRTUAL-PLATFORMS.md). The bundled course catalog
+          # covers the calibrated worlds (docs/dev/CATALOGS.md §7).
           key: "my_whoosh",
           name: "MyWhoosh",
           fit_fingerprints: [ { manufacturer: 331 } ],

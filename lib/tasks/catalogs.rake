@@ -46,4 +46,36 @@ namespace :catalogs do
            "(#{kinds.map { |kind, count| "#{count} #{kind}s" }.join(', ')}, #{File.size(destination) / 1024} KB)"
     end
   end
+
+  # Regenerates the bundled MyWhoosh catalog (docs/dev/CATALOGS.md §7) from a
+  # local mywhoosh-data checkout. Both the release and its GeoJSON digest are
+  # pinned; a mismatch refuses to write anything.
+  #
+  #   dip rails catalogs:mywhoosh MYWHOOSH_DATA=tmp/mywhoosh-data
+  desc "Rewrite the bundled MyWhoosh catalog from the pinned mywhoosh-data release"
+  task mywhoosh: :environment do
+    version = "0.2.0"
+    sha256 = "01d8bc3ff1975a08c367c9b9d9c4d6a0a1ac9ad4206decabed1dcb809dc02cf8"
+    data_dir = ENV["MYWHOOSH_DATA"].presence or abort "catalogs:mywhoosh: MYWHOOSH_DATA is required"
+    geojson_path = File.join(data_dir, "dist/mywhoosh.geojson")
+    manifest = JSON.parse(File.read(File.join(data_dir, "manifest.json")))
+
+    abort "catalogs:mywhoosh: manifest version does not match the pinned #{version}" unless manifest["version"] == version
+    file = manifest["files"]&.find { |entry| entry["path"] == "dist/mywhoosh.geojson" }
+    abort "catalogs:mywhoosh: manifest does not list dist/mywhoosh.geojson" unless file
+    unless file["sha256"] == sha256
+      abort "catalogs:mywhoosh: manifest digest #{file['sha256']} does not match the pinned #{sha256}"
+    end
+    digest = Digest::SHA256.file(geojson_path).hexdigest
+    abort "catalogs:mywhoosh: GeoJSON digest #{digest} does not match the pinned #{sha256}" unless digest == sha256
+
+    document = Allure::Catalogs::MyWhooshData.document(
+      geojson: JSON.parse(File.read(geojson_path)), manifest:
+    )
+    destination = Rails.root.join("lib/allure/catalogs/my_whoosh.json")
+    File.write(destination, "#{JSON.generate(document)}\n")
+    kinds = document["courses"].group_by { it["kind"] }.transform_values(&:size)
+    puts "catalogs:mywhoosh: wrote #{destination.relative_path_from(Rails.root)} " \
+         "(#{kinds.map { |kind, count| "#{count} #{kind}s" }.join(', ')}, #{File.size(destination) / 1024} KB)"
+  end
 end

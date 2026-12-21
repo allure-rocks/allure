@@ -55,17 +55,18 @@ MyWhoosh entry: fingerprint `manufacturer: 331` alone — MyWhoosh's own FIT cod
 with a product number that follows the game build (3570 on the January 2026
 sample), so pinning it would break on the next build — aliases `mywhoosh` and
 `my_whoosh`, no sport fallback (the FIT `sub_sport: virtual_activity` already
-detects `cycling_virtual`), and **no world**. MyWhoosh re-creates real places
-loosely and shifts them between releases, so a fixed anchor would name a
-recorded point after a world it no longer belongs to; the ordinary basemap stays
-instead, which is roughly right because a world sits near the real place it
-names. A world is catalogued only once a reference geometry that stays stable
-across releases exists. No map image ships either: MyWhoosh publishes no
-bounds and licenses no artwork for redistribution, so the recognition and the
-image are both withheld rather than guessed (§2, "Selection"). The entry still
-buys the teleport split and, whenever a file carries a lap distance, the
-recorded-distance calibration (§7, §7.1); the MyWhoosh files measured so far
-carry none, and their drawn length matched the listed distance within 0.2 %,
+detects `cycling_virtual`), and **no world/venue anchor**. MyWhoosh re-creates
+real places loosely and shifts them between releases, so a fixed anchor would
+name a recorded point after a world it no longer belongs to; the ordinary
+basemap stays instead, which is roughly right because a world sits near the
+real place it names. No world/venue or map image is catalogued: MyWhoosh
+publishes no bounds and licenses no artwork for redistribution, so the
+recognition and the image are both withheld rather than guessed (§2,
+"Selection"); the bundled course catalog covers the calibrated worlds
+([CATALOGS.md](CATALOGS.md) §7). The entry still buys the teleport split and,
+whenever a file carries a lap distance, the recorded-distance calibration
+(§7, §7.1); the MyWhoosh files measured so far carry none, and their drawn
+length matched the listed distance within 0.2 %,
 so the calibration stays fail-closed and changes nothing.
 
 The entry bumps no generation marker, although §6 asks for one when a provider

@@ -14,6 +14,11 @@ The developer contracts are published under `docs/dev/`; see
 
 - Add the one-time `/setup` guided wizard, re-runnable from the account menu and
   settings, covering preferences through notifications ([SETUP.md](docs/dev/SETUP.md)).
+- The bundled MyWhoosh catalog ships 98 courses (47 routes and 51 segments)
+  across the five worlds calibrated against FIT rides or Strava segments. It is
+  generated from the SHA-256-pinned `mywhoosh-data` 0.2.0 release and installed
+  disabled by `db:seed`; the proprietary data is redistributed by permission,
+  with MyWhoosh attribution ([CATALOGS.md](docs/dev/CATALOGS.md) §7).
 
 ### Fixed
 
