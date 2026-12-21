@@ -10,10 +10,18 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-21
+
 ### Added
 
-- Add the one-time `/setup` guided wizard, re-runnable from the account menu and
-  settings, covering preferences through notifications ([SETUP.md](docs/dev/SETUP.md)).
+- A guided setup at `/setup` walks an account through its important settings in
+  one pass: preferences, sports and leaderboards, enrichments, privacy zones,
+  public profile sharing and notifications ([SETUP.md](docs/dev/SETUP.md)). It
+  is offered once to every account — new accounts and existing ones after the
+  upgrade — through a one-time redirect from a landing page, and can be re-run
+  from the account menu and the settings hub. It edits only existing settings
+  and privacy zones, stores no progress, and never publishes or federates
+  anything. `setup` becomes a reserved username.
 - The bundled MyWhoosh catalog ships 98 courses (47 routes and 51 segments)
   across the five worlds calibrated against FIT rides or Strava segments. It is
   generated from the SHA-256-pinned `mywhoosh-data` 0.2.0 release and installed

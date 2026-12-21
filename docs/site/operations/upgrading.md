@@ -93,6 +93,23 @@ the migration. A rebuild is idempotent, so retrying it is safe.
 
 ## Release notes for operators
 
+### After 0.11.0: the guided setup and the MyWhoosh catalog
+
+The migration adds `users.setup_prompted_at` without backfilling it, by design.
+After the upgrade, each existing member is redirected once to the guided setup
+on their next visit to a landing page. Demo shared accounts are excluded, and
+there is nothing to run.
+
+The bundled MyWhoosh catalog is installed disabled by `db:seed` at start. If
+your members ride MyWhoosh, enable it from **Administration → Catalogs**;
+existing activities are then matched in the background.
+
+The name `setup` is reserved for new accounts, but an existing account that
+already has it needs no action. Reserved-name validation applies only when an
+account is created, and the username is immutable, so the account can still
+save its other settings. Its profile remains `/@setup` and its actor
+`/users/setup`, both distinct from the `/setup` wizard.
+
 ### After 0.10.6: the power curve of the existing recordings
 
 0.10.6 gives every recording of a sport that measures power a power-duration
