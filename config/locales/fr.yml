@@ -1196,6 +1196,11 @@ fr:
         distance: Distance
         deviation_meters: Écart
     errors:
+      messages:
+        record_invalid: "La validation a échoué : %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Suppression impossible : l'enregistrement dépendant (%{record}) existe encore"
+          has_many: "Suppression impossible : les enregistrements dépendants (%{record}) existent encore"
       models:
         webhook_endpoint:
           attributes:
@@ -1221,7 +1226,10 @@ fr:
             heart_rate_zone_bounds:
               invalid_bounds: "doivent être quatre pourcentages entre 30 et 99, croissants de zone en zone"
               indistinct: "laissent une zone vide une fois convertis en battements : écartez-les davantage"
+            max_heart_rate:
+              range: doit être comprise entre %{min} et %{max} bpm
             resting_heart_rate:
+              range: doit être comprise entre %{min} et %{max} bpm
               not_below_maximum: doit être inférieure à la fréquence maximale
               required_for_reserve: est nécessaire pour calculer les zones en réserve cardiaque
             username:
@@ -1249,6 +1257,10 @@ fr:
               must_be_nil: doit être vide pour un acteur distant
             private_key_ciphertext:
               must_be_nil: doit être vide pour un acteur distant
+        privacy_zone:
+          attributes:
+            radius_meters:
+              range: doit être compris entre %{min} et %{max} mètres
         publishing_profile:
           attributes:
             audience:
@@ -5691,6 +5703,40 @@ fr:
     next: Suivant
     position: Page %{page} sur %{last}
   errors:
+    format: "%{attribute} %{message}"
+    messages:
+      model_invalid: "La validation a échoué : %{errors}"
+      inclusion: "ne figure pas dans la liste des valeurs possibles"
+      exclusion: "n'est pas disponible"
+      invalid: "n'est pas valide"
+      confirmation: "ne correspond pas à %{attribute}"
+      accepted: "doit être accepté"
+      empty: "ne peut pas être vide"
+      blank: "est obligatoire"
+      present: "doit être vide"
+      too_long:
+        one: "ne peut pas dépasser 1 caractère"
+        other: "ne peut pas dépasser %{count} caractères"
+      password_too_long: "ne peut pas dépasser la longueur maximale"
+      too_short:
+        one: "doit contenir au moins 1 caractère"
+        other: "doit contenir au moins %{count} caractères"
+      wrong_length:
+        one: "doit contenir exactement 1 caractère"
+        other: "doit contenir exactement %{count} caractères"
+      not_a_number: "n'est pas un nombre"
+      not_an_integer: "doit être un nombre entier"
+      greater_than: "doit être une valeur supérieure à %{count}"
+      greater_than_or_equal_to: "doit être une valeur supérieure ou égale à %{count}"
+      equal_to: "doit avoir la valeur %{count}"
+      less_than: "doit être une valeur inférieure à %{count}"
+      less_than_or_equal_to: "doit être une valeur inférieure ou égale à %{count}"
+      other_than: "doit avoir une valeur différente de %{count}"
+      in: "doit être compris dans %{count}"
+      odd: "doit être un nombre impair"
+      even: "doit être un nombre pair"
+      required: "doit exister"
+      taken: "est déjà utilisé"
     back_home: Retour à l'accueil
     not_found:
       title: Page introuvable

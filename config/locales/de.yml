@@ -1195,6 +1195,11 @@ de:
         distance: Distanz
         deviation_meters: Abweichung
     errors:
+      messages:
+        record_invalid: "Validierung fehlgeschlagen: %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Der Datensatz kann nicht gelöscht werden, da noch ein abhängiger Datensatz (%{record}) vorhanden ist"
+          has_many: "Der Datensatz kann nicht gelöscht werden, da noch abhängige Datensätze (%{record}) vorhanden sind"
       models:
         webhook_endpoint:
           attributes:
@@ -1220,7 +1225,10 @@ de:
             heart_rate_zone_bounds:
               invalid_bounds: "müssen vier Prozentwerte zwischen 30 und 99 sein, von Zone zu Zone steigend"
               indistinct: "lassen nach der Umrechnung in Schläge eine Zone leer. Setze sie weiter auseinander"
+            max_heart_rate:
+              range: muss zwischen %{min} und %{max} bpm liegen
             resting_heart_rate:
+              range: muss zwischen %{min} und %{max} bpm liegen
               not_below_maximum: muss unter der maximalen Herzfrequenz liegen
               required_for_reserve: wird für Zonen nach Herzfrequenzreserve benötigt
             username:
@@ -1248,6 +1256,10 @@ de:
               must_be_nil: muss bei einem entfernten Akteur leer sein
             private_key_ciphertext:
               must_be_nil: muss bei einem entfernten Akteur leer sein
+        privacy_zone:
+          attributes:
+            radius_meters:
+              range: muss zwischen %{min} und %{max} Metern liegen
         publishing_profile:
           attributes:
             audience:
@@ -5690,6 +5702,40 @@ de:
     next: Weiter
     position: Seite %{page} von %{last}
   errors:
+    format: "%{attribute} %{message}"
+    messages:
+      model_invalid: "Validierung fehlgeschlagen: %{errors}"
+      inclusion: "ist nicht in der Liste enthalten"
+      exclusion: "ist reserviert"
+      invalid: "ist ungültig"
+      confirmation: "stimmt nicht mit %{attribute} überein"
+      accepted: "muss akzeptiert werden"
+      empty: "darf nicht leer sein"
+      blank: "muss ausgefüllt werden"
+      present: "muss leer sein"
+      too_long:
+        one: "ist zu lang (maximal 1 Zeichen)"
+        other: "ist zu lang (maximal %{count} Zeichen)"
+      password_too_long: "ist zu lang"
+      too_short:
+        one: "ist zu kurz (mindestens 1 Zeichen)"
+        other: "ist zu kurz (mindestens %{count} Zeichen)"
+      wrong_length:
+        one: "hat die falsche Länge (genau 1 Zeichen)"
+        other: "hat die falsche Länge (genau %{count} Zeichen)"
+      not_a_number: "ist keine Zahl"
+      not_an_integer: "muss eine ganze Zahl sein"
+      greater_than: "muss größer als %{count} sein"
+      greater_than_or_equal_to: "muss größer oder gleich %{count} sein"
+      equal_to: "muss gleich %{count} sein"
+      less_than: "muss kleiner als %{count} sein"
+      less_than_or_equal_to: "muss kleiner oder gleich %{count} sein"
+      other_than: "muss einen anderen Wert als %{count} haben"
+      in: "muss in %{count} liegen"
+      odd: "muss ungerade sein"
+      even: "muss gerade sein"
+      required: "muss vorhanden sein"
+      taken: "ist bereits vergeben"
     back_home: Zur Startseite
     not_found:
       title: Seite nicht gefunden

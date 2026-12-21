@@ -1195,6 +1195,11 @@ nl:
         distance: Afstand
         deviation_meters: Afwijking
     errors:
+      messages:
+        record_invalid: "Validatie mislukt: %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Het record kan niet worden verwijderd omdat er nog een afhankelijk record (%{record}) bestaat"
+          has_many: "Het record kan niet worden verwijderd omdat er nog afhankelijke records (%{record}) bestaan"
       models:
         webhook_endpoint:
           attributes:
@@ -1220,7 +1225,10 @@ nl:
             heart_rate_zone_bounds:
               invalid_bounds: "moeten vier percentages tussen 30 en 99 zijn, oplopend van zone tot zone"
               indistinct: "laten na omrekening naar slagen een zone leeg. Zet ze verder uit elkaar"
+            max_heart_rate:
+              range: moet tussen %{min} en %{max} bpm liggen
             resting_heart_rate:
+              range: moet tussen %{min} en %{max} bpm liggen
               not_below_maximum: moet lager zijn dan de maximale hartslag
               required_for_reserve: is nodig om zones op basis van de hartslagreserve te berekenen
             username:
@@ -1248,6 +1256,10 @@ nl:
               must_be_nil: moet leeg zijn voor een externe actor
             private_key_ciphertext:
               must_be_nil: moet leeg zijn voor een externe actor
+        privacy_zone:
+          attributes:
+            radius_meters:
+              range: moet tussen %{min} en %{max} meter liggen
         publishing_profile:
           attributes:
             audience:
@@ -5690,6 +5702,40 @@ nl:
     next: Volgende
     position: Pagina %{page} van %{last}
   errors:
+    format: "%{attribute} %{message}"
+    messages:
+      model_invalid: "Validatie mislukt: %{errors}"
+      inclusion: "staat niet in de lijst"
+      exclusion: "is gereserveerd"
+      invalid: "is ongeldig"
+      confirmation: "komt niet overeen met %{attribute}"
+      accepted: "moet worden geaccepteerd"
+      empty: "mag niet leeg zijn"
+      blank: "moet worden ingevuld"
+      present: "moet leeg zijn"
+      too_long:
+        one: "is te lang (maximaal 1 teken)"
+        other: "is te lang (maximaal %{count} tekens)"
+      password_too_long: "is te lang"
+      too_short:
+        one: "is te kort (minstens 1 teken)"
+        other: "is te kort (minstens %{count} tekens)"
+      wrong_length:
+        one: "heeft de verkeerde lengte (precies 1 teken)"
+        other: "heeft de verkeerde lengte (precies %{count} tekens)"
+      not_a_number: "is geen getal"
+      not_an_integer: "moet een geheel getal zijn"
+      greater_than: "moet groter zijn dan %{count}"
+      greater_than_or_equal_to: "moet groter of gelijk aan %{count} zijn"
+      equal_to: "moet gelijk zijn aan %{count}"
+      less_than: "moet kleiner zijn dan %{count}"
+      less_than_or_equal_to: "moet kleiner of gelijk aan %{count} zijn"
+      other_than: "moet een andere waarde dan %{count} hebben"
+      in: "moet binnen %{count} vallen"
+      odd: "moet oneven zijn"
+      even: "moet even zijn"
+      required: "moet bestaan"
+      taken: "is al in gebruik"
     back_home: Terug naar home
     not_found:
       title: Pagina niet gevonden
