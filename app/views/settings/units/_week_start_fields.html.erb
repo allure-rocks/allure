@@ -1,0 +1,5 @@
+<div class="mb-0">
+  <%= form.label :week_start, t("settings.units.week_start"), class: "form-label" %>
+  <%= form.select :week_start, User::WEEK_STARTS.map { |value| [ t("settings.units.week_starts.#{value}"), value ] }, {}, class: "form-select" %>
+  <small class="form-text"><%= t("settings.units.week_start_hint") %></small>
+</div>

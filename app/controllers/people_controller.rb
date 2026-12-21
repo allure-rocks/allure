@@ -8,6 +8,7 @@
 # request.
 class PeopleController < ApplicationController
   include Pagy::Method
+  prompts_guided_setup only: :index
 
   TABS = %w[following followers requests].freeze
   PEOPLE_PER_PAGE = 20

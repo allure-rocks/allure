@@ -1,0 +1,7 @@
+<% field_options = { class: "form-control", maxlength: 120, size: nil } %>
+<% field_options[:value] = local_assigns[:value] if local_assigns.key?(:value) %>
+<div class="mb-3">
+  <%= form.label :name, t("privacy_zones.form.name"), class: "form-label" %>
+  <%= form.text_field :name, **field_options %>
+  <small class="form-text"><%= t("privacy_zones.form.name_hint") %></small>
+</div>

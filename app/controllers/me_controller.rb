@@ -17,6 +17,8 @@
 # used for the deltas mirrors each semantic (previous calendar week, previous
 # 30 days, same elapsed period last year).
 class MeController < ApplicationController
+  prompts_guided_setup only: :show
+
   TRENDS = Allure::Stats::Trends
 
   PERIODS = [ *Allure::Stats::Periods::KEYS, "all" ].freeze

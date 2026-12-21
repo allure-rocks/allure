@@ -74,6 +74,12 @@ module DevTools
       super
     end
 
+    # Looking around as the target must not consume the target's one-time
+    # guided-setup offer (docs/dev/SETUP.md §2.2).
+    def guided_setup_prompt_suppressed?
+      impersonating? || super
+    end
+
     # The parked session, or nil once it expired or is gone. A parked session
     # that is no longer usable is forgotten: the browser is then plainly
     # signed in as the target.

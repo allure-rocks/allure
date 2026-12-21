@@ -12,12 +12,7 @@
           <h2 class="card-title h3"><%= t("settings.appearance.theme_title") %></h2>
         </div>
         <div class="card-body">
-          <% User::THEMES.each do |theme| %>
-            <label class="form-check">
-              <%= form.radio_button :theme, theme, class: "form-check-input" %>
-              <span class="form-check-label"><%= t("settings.appearance.themes.#{theme}") %></span>
-            </label>
-          <% end %>
+          <%= render "settings/appearance/theme_fields", form: form %>
         </div>
       </div>
     <% end %>
@@ -27,10 +22,7 @@
         <h2 class="card-title h3"><%= t("settings.appearance.locale_title") %></h2>
       </div>
       <div class="card-body">
-        <div class="mb-0">
-          <%= form.label :locale, t("settings.appearance.locale_label"), class: "form-label" %>
-          <%= form.select :locale, User::LOCALES.map { |value| [ t("settings.appearance.locales.#{value}"), value, { lang: value } ] }, {}, class: "form-select" %>
-        </div>
+        <%= render "settings/appearance/locale_fields", form: form %>
       </div>
     </div>
 

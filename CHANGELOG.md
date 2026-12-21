@@ -10,6 +10,11 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- Add the one-time `/setup` guided wizard, re-runnable from the account menu and
+  settings, covering preferences through notifications ([SETUP.md](docs/dev/SETUP.md)).
+
 ## [0.10.7] - 2026-12-20
 
 ### Added

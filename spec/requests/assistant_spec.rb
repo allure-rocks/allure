@@ -41,10 +41,12 @@ RSpec.describe "Assistant settings" do
     it "offers the layout switch only once consent is given" do
       get settings_assistant_path
       expect(response.body).not_to include(I18n.t("settings.assistant.layout.label"))
+      expect(response.parsed_body.at_css(%(input[type="checkbox"][name="user[ai_summary_with_description]"]))).to be_nil
 
       user.update!(ai_enabled: true)
       get settings_assistant_path
       expect(response.body).to include(ERB::Util.html_escape(I18n.t("settings.assistant.layout.label")))
+      expect(response.parsed_body.at_css(%(input[type="checkbox"][name="user[ai_summary_with_description]"]))).to be_present
     end
 
     it "stores the layout switch without changing the consent notice" do

@@ -135,6 +135,10 @@ the supporter badge and the provider seam.
 `docs/dev/BULK-ACTIONS.md` is the bulk-actions contract: the selection, the
 quick actions and the reviewable background operations.
 
+`docs/dev/SETUP.md` is the guided-setup contract: the one-time offer and its
+exclusions, the `/setup` URLs, the ordered steps and their availability, the
+saving rules, the re-run entries and the privacy boundary.
+
 The developer contracts are published under `docs/dev/`; each document above is
 the current reference for its area. A new contract is written in its own file
 before the code that depends on it lands.

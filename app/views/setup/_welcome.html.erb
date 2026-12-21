@@ -1,0 +1,23 @@
+<div class="card">
+  <div class="card-body">
+    <div class="setup-welcome__brand mb-3"><%= render "shared/brand_mark", size: "display-1" %></div>
+    <h2 class="card-title"><%= t("setup.show.heading", name: current_user.display_name) %></h2>
+    <p><%= t("setup.show.intro") %></p>
+    <ul class="list-unstyled setup-welcome__bullets">
+      <% %i[private privacy_zones editable].each do |bullet| %>
+        <li class="d-flex align-items-start gap-2 mb-2">
+          <i class="ti ti-check text-secondary" aria-hidden="true"></i>
+          <span><%= t("setup.show.bullets.#{bullet}") %></span>
+        </li>
+      <% end %>
+    </ul>
+    <p class="text-secondary setup-welcome__duration">
+      <i class="ti ti-clock me-2" aria-hidden="true"></i><%= t("setup.show.duration") %>
+    </p>
+    <p class="text-secondary"><%= t("setup.show.menu_hint") %></p>
+    <div class="allure-actions setup-actions setup-welcome__actions mt-4">
+      <%= link_to t("setup.show.later"), me_path, class: "btn btn-outline-secondary" %>
+      <%= link_to t("setup.show.start"), @next_step_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+</div>

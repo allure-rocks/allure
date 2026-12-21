@@ -1,0 +1,16 @@
+<% hint_key = local_assigns.fetch(:hint, :settings).to_sym == :setup ? "setup.sports.hint" : "settings.sports.hint" %>
+<% User::SPORT_DEFAULT_KEYS.each do |generic_slug, attribute| %>
+  <% generic = Sport.find_by(slug: generic_slug) %>
+  <% next unless generic %>
+
+  <div class="mb-3">
+    <%= form.label :"#{attribute}_id", sport_display_name(generic), class: "form-label" %>
+    <%= form.select :"#{attribute}_id",
+          sport_default_options_for(generic_slug),
+          { selected: form.object.public_send(:"#{attribute}_id") || generic.id },
+          class: "form-select" %>
+    <small class="form-text">
+      <%= t(hint_key, sport: sport_display_name(generic)) %>
+    </small>
+  </div>
+<% end %>

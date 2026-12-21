@@ -1443,6 +1443,7 @@ fr:
     people: Personnes
     notifications: Notifications
     settings: Paramètres
+    setup: Configuration guidée
     connections: Services connectés
     overview: Aperçu
     appearance: Apparence
@@ -5851,3 +5852,73 @@ fr:
       empty_new_action: Importer une activité
       empty_filtered: Aucune activité ne correspond à ces filtres.
       empty_filtered_action: Effacer les filtres
+  setup:
+    title: Configuration guidée
+    dialog:
+      back: Précédent
+      close: Fermer et terminer plus tard
+    progress:
+      label: Étapes de la configuration
+      current: "Étape %{current} sur %{total} — %{name}"
+    show:
+      heading: "Bienvenue, %{name}"
+      intro: En quelques minutes, adaptez Allure à vos habitudes et à ce que vous acceptez de partager.
+      bullets:
+        private: Vos activités restent privées tant que vous ne les publiez pas.
+        privacy_zones: Les zones de confidentialité masquent vos lieux privés dans ce que vous publiez.
+        editable: Tout reste modifiable dans les Paramètres, à tout moment.
+      duration: Environ 2 minutes
+      start: Commencer
+      later: Plus tard
+      menu_hint: Vous pouvez rouvrir cette configuration à tout moment depuis le menu du compte.
+    steps:
+      preferences:
+        title: Préférences
+        intro: Des unités familières et la bonne heure évitent les conversions et les activités affichées au mauvais moment.
+      sports:
+        title: Sports et classements
+        intro: Quand votre appareil ne précise qu'un sport général, ce choix permet à Allure de classer l'activité dans la bonne variante.
+      enrichments:
+        title: Enrichissements
+        intro: L'altitude, la météo et une synthèse peuvent vous aider à comprendre une activité, à condition d'accepter les données envoyées pour cela.
+      privacy_zones:
+        title: Zones de confidentialité
+        intro: Masquer les points autour de chez vous ou d'un lieu privé réduit ce que vos activités publiées révèlent de vos habitudes.
+      sharing:
+        title: Ce que les autres voient de vous
+        intro: Vous décidez qui peut consulter votre historique ou vous trouver ; rien ne change sans votre choix.
+      notifications:
+        title: Notifications
+        intro: Choisir les alertes utiles vous permet de suivre les échanges et vos imports sans recevoir chaque événement.
+    sports:
+      hint: Quand votre montre indique seulement « %{sport} », Allure utilisera ce choix.
+    enrichments:
+      intro_note: Des services externes peuvent compléter vos activités, mais rien ne leur est envoyé sans votre accord.
+      unavailable: Non disponible sur cette instance
+    privacy_zones:
+      add: Ajouter cette zone
+      add_another: Ajouter une autre zone
+      coordinates_toggle: Saisir les coordonnées
+      default_name: Domicile
+      no_zone_warning: Sans zone de confidentialité, le départ et l'arrivée de vos activités publiées peuvent révéler où vous habitez.
+      place_hint: Recherchez une adresse ou cliquez sur la carte pour placer le centre, puis ajustez le rayon.
+    notifications:
+      groups:
+        follows: Abonnements
+        interactions: Réactions et commentaires
+        publications: Publications et imports
+    done:
+      title: C'est configuré
+      body: Votre compte est prêt.
+      import: Importer une activité
+      go_to_me: Aller à mon espace
+      settings_reminder_html: "Tout reste modifiable dans les %{settings}."
+    actions:
+      continue: Continuer
+      save_and_continue: Enregistrer et continuer
+      skip_step: Passer cette étape
+    flash:
+      zone_created: Zone de confidentialité ajoutée.
+    time_zone:
+      detected: "Fuseau détecté : %{zone}"
+      use: Utiliser ce fuseau

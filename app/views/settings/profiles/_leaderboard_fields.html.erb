@@ -1,0 +1,11 @@
+<fieldset>
+  <legend class="form-label"><%= t("settings.profile.leaderboard_category") %></legend>
+  <% User::LEADERBOARD_CATEGORIES.each do |category| %>
+    <label class="form-check">
+      <%= form.radio_button :leaderboard_category, category, class: "form-check-input" %>
+      <span class="form-check-label"><%= t("settings.profile.leaderboard_categories.#{category}") %></span>
+    </label>
+  <% end %>
+</fieldset>
+<small class="form-text"><%= t("settings.profile.leaderboard_category_hint", count: Segments::Categories::MIN_ATHLETES) %></small>
+<div class="alert alert-info mt-3 mb-0" role="note"><%= t("settings.profile.leaderboard_category_privacy") %></div>

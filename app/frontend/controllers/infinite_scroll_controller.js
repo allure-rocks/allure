@@ -46,7 +46,7 @@ export default class extends Controller {
     this.showSkeleton();
     try {
       const response = await fetch(this.urlValue, {
-        headers: { Accept: "text/html" },
+        headers: { Accept: "text/html", "X-Requested-With": "XMLHttpRequest" },
         signal: this.abortController.signal,
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);

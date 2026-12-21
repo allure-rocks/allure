@@ -1,0 +1,4 @@
+<div class="mb-0">
+  <%= form.label :locale, t("settings.appearance.locale_label"), class: "form-label" %>
+  <%= form.select :locale, User::LOCALES.map { |value| [ t("settings.appearance.locales.#{value}"), value, { lang: value } ] }, {}, class: "form-select" %>
+</div>

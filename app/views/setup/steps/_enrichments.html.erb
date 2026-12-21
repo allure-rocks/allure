@@ -1,0 +1,54 @@
+<p class="text-secondary setup-enrichments__intro"><%= t("setup.enrichments.intro_note") %></p>
+
+<% elevation_configured = Allure::Elevation::Config.configured? %>
+<section class="card card-sm setup-consent mb-3<%= " opacity-50 text-secondary" unless elevation_configured %>" data-enrichment="elevation">
+  <div class="card-body">
+    <h3 class="card-title h4 d-flex align-items-center gap-2"><i class="ti ti-mountain" aria-hidden="true"></i><%= t("settings.elevation.enrichment_title") %></h3>
+    <% if elevation_configured %>
+      <%= render "settings/elevation/fields", form: form %>
+    <% else %>
+      <label class="form-check form-switch">
+        <%= form.check_box :elevation_enrichment_enabled, class: "form-check-input", role: "switch", disabled: true %>
+        <span class="form-check-label"><%= t("settings.elevation.enrichment_label") %></span>
+      </label>
+      <p class="form-text text-secondary mt-2 mb-0" data-enrichment-unavailable><%= t("setup.enrichments.unavailable") %></p>
+    <% end %>
+  </div>
+</section>
+
+<% weather_enabled = Allure::Weather::Config.enabled? %>
+<section class="card card-sm setup-consent mb-3<%= " opacity-50 text-secondary" unless weather_enabled %>" data-enrichment="weather">
+  <div class="card-body">
+    <h3 class="card-title h4 d-flex align-items-center gap-2"><i class="ti ti-cloud" aria-hidden="true"></i><%= t("settings.weather.enrichment_title") %></h3>
+    <% if weather_enabled %>
+      <%= render "settings/weather/fields", form: form %>
+    <% else %>
+      <label class="form-check form-switch">
+        <%= form.check_box :weather_enrichment_enabled, class: "form-check-input", role: "switch", disabled: true %>
+        <span class="form-check-label"><%= t("settings.weather.enrichment_label") %></span>
+      </label>
+      <p class="form-text text-secondary mt-2 mb-0" data-enrichment-unavailable><%= t("setup.enrichments.unavailable") %></p>
+    <% end %>
+  </div>
+</section>
+
+<% assistant_enabled = Allure::Assistant::Config.enabled? %>
+<section class="card card-sm setup-consent mb-3<%= " opacity-50 text-secondary" unless assistant_enabled %>" data-enrichment="assistant">
+  <div class="card-body">
+    <h3 class="card-title h4 d-flex align-items-center gap-2"><i class="ti ti-sparkles" aria-hidden="true"></i><%= t("settings.assistant.summary_title") %></h3>
+    <% if assistant_enabled %>
+      <%= render "settings/assistant/fields", form: form, include_retention_notice: false,
+            always_show_description_switch: true %>
+    <% else %>
+      <label class="form-check form-switch">
+        <%= form.check_box :ai_enabled, class: "form-check-input", role: "switch", disabled: true %>
+        <span class="form-check-label"><%= t("settings.assistant.enrichment_label") %></span>
+      </label>
+      <label class="form-check form-switch mt-3">
+        <%= form.check_box :ai_summary_with_description, class: "form-check-input", role: "switch", disabled: true %>
+        <span class="form-check-label"><%= t("settings.assistant.layout.label") %></span>
+      </label>
+      <p class="form-text text-secondary mt-2 mb-0" data-enrichment-unavailable><%= t("setup.enrichments.unavailable") %></p>
+    <% end %>
+  </div>
+</section>

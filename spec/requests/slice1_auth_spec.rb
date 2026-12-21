@@ -105,7 +105,7 @@ RSpec.describe "Slice 1 authentication" do
       expect(response.body).to include(%(data-availability-url-value="#{availability_registration_path}"))
     end
 
-    it "creates the account and signs in" do
+    it "creates the account, signs in, and offers the guided setup" do
       expect do
         post registration_path, params: {
           user: { username: "newrider", email_address: "newrider@allure.test",
@@ -115,7 +115,11 @@ RSpec.describe "Slice 1 authentication" do
 
       expect(response).to redirect_to(me_url)
       follow_redirect!
-      expect(response.body).to include("Bienvenue sur Allure")
+      expect(response).to redirect_to(setup_url)
+      expect(User.find_by!(username: "newrider").setup_prompted_at).to be_present
+
+      follow_redirect!
+      expect(response.body).to include(I18n.t("setup.show.intro"))
     end
 
     it "renders inline and summary errors on invalid input" do

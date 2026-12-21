@@ -15,6 +15,53 @@
 
 <%= render "styleguide/page_headers" %>
 
+<div class="card mb-3" id="sg-setup-progress">
+  <div class="card-header"><h2 class="card-title h3"><%= t("setup.progress.label") %></h2></div>
+  <div class="card-body">
+    <section class="mb-4">
+      <h3 class="h5"><%= t("setup.steps.preferences.title") %></h3>
+      <%= render "setup/progress", steps: %i[preferences sports sharing], current_step: :sports %>
+    </section>
+    <section class="mb-0">
+      <h3 class="h5"><%= t("setup.steps.sports.title") %></h3>
+      <%= render "setup/progress", steps: %i[sports], current_step: :sports %>
+    </section>
+  </div>
+</div>
+
+<div class="card mb-3" id="sg-setup-graphics">
+  <div class="card-header"><h2 class="card-title h3"><%= t("setup.title") %></h2></div>
+  <div class="card-body">
+    <div class="d-flex flex-wrap gap-3 mb-4" id="sg-setup-emblems">
+      <% SetupController::STEP_EMBLEMS.each_key do |step| %>
+        <div class="d-flex align-items-center gap-2">
+          <%= render "setup/emblem", step: step %>
+          <span><%= t("setup.steps.#{step}.title") %></span>
+        </div>
+      <% end %>
+    </div>
+
+    <section id="sg-setup-dialog-sample">
+      <h3 class="h5"><%= t("setup.title") %></h3>
+      <div class="setup-backdrop setup-backdrop--sample" id="sg-setup-dialog">
+        <div class="setup-dialog-container">
+          <section class="setup-dialog" aria-labelledby="sg-setup-dialog-title">
+            <%= render "setup/dialog_header", heading_level: :h3, title_id: "sg-setup-dialog-title",
+                  previous_step_path: setup_path(step: :preferences) %>
+            <div class="setup-dialog__body">
+              <p><%= t("setup.show.intro") %></p>
+              <div class="form-footer setup-actions mb-0">
+                <span class="btn btn-primary"><%= t("setup.actions.save_and_continue") %></span>
+                <span class="btn btn-outline-secondary"><%= t("setup.actions.skip_step") %></span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
 <div class="card mb-3" id="sg-cards">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.cards") %></h2></div>
   <div class="card-body">

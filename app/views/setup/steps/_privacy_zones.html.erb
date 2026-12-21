@@ -1,0 +1,55 @@
+<% has_zones = @privacy_zones.any? %>
+<% coordinates_open = @privacy_zone.errors[:latitude].any? || @privacy_zone.errors[:longitude].any? %>
+
+<%= render "privacy_zones/panel" %>
+
+<% if has_zones %>
+  <ul id="setup-privacy-zones-list" class="list-unstyled mb-3" aria-label="<%= t("setup.steps.privacy_zones.title") %>">
+    <% @privacy_zones.each do |zone| %>
+      <li class="d-flex align-items-center gap-2 py-2">
+        <i class="ti ti-circle-check text-success" aria-hidden="true"></i>
+        <span class="text-break"><%= zone.name.presence || t("privacy_zones.unnamed") %></span>
+        <span class="ms-auto text-secondary text-nowrap">
+          <%= number_with_delimiter(zone.radius_meters) %> <%= t("privacy_zones.units.meters") %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <div class="alert alert-warning" role="note">
+    <i class="ti ti-alert-triangle me-2" aria-hidden="true"></i><%= t("setup.privacy_zones.no_zone_warning") %>
+  </div>
+<% end %>
+
+<% zone_form = capture do %>
+  <%= form_with model: @privacy_zone, url: setup_privacy_zones_path, method: :post,
+        data: zone_picker_form_data(focus_search: false) do |form| %>
+    <%= render "shared/form_errors", form: form %>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <p class="text-secondary small"><%= t("setup.privacy_zones.place_hint") %></p>
+        <div class="mb-3">
+          <%= render "privacy_zones/map_fields" %>
+        </div>
+        <%= render "privacy_zones/radius_field", form: form %>
+        <%= render "privacy_zones/name_field", form: form,
+              value: @privacy_zone.name.presence || t("setup.privacy_zones.default_name") %>
+        <%= render "privacy_zones/coordinates_fields", form: form,
+              disclosure: true, disclosure_open: coordinates_open %>
+      </div>
+      <div class="card-footer text-end">
+        <%= form.submit t("setup.privacy_zones.add"), class: "btn btn-primary" %>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+
+<% if has_zones %>
+  <details id="setup-privacy-zone-form-disclosure" class="mb-3"<%= " open" if @privacy_zone.errors.any? %>>
+    <summary class="fw-medium py-3 mb-2"><%= t("setup.privacy_zones.add_another") %></summary>
+    <%= zone_form %>
+  </details>
+<% else %>
+  <%= zone_form %>
+<% end %>

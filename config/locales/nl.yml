@@ -1442,6 +1442,7 @@ nl:
     people: Mensen
     notifications: Meldingen
     settings: Instellingen
+    setup: Begeleide configuratie
     connections: Gekoppelde diensten
     overview: Overzicht
     appearance: Weergave
@@ -5850,3 +5851,73 @@ nl:
       empty_new_action: Activiteit importeren
       empty_filtered: Geen activiteiten die bij deze filters passen.
       empty_filtered_action: Filters wissen
+  setup:
+    title: Begeleide configuratie
+    dialog:
+      back: Vorige
+      close: Sluiten en later verdergaan
+    progress:
+      label: Stappen van de configuratie
+      current: "Stap %{current} van %{total} — %{name}"
+    show:
+      heading: "Welkom, %{name}"
+      intro: In een paar minuten stem je Allure af op je gewoonten en op wat je wilt delen.
+      bullets:
+        private: Je activiteiten blijven privé tot je ze publiceert.
+        privacy_zones: Privacyzones verbergen je privélocaties in wat je publiceert.
+        editable: Alles blijft altijd aanpasbaar in Instellingen.
+      duration: Ongeveer 2 minuten
+      start: Beginnen
+      later: Later
+      menu_hint: Je kunt deze configuratie altijd opnieuw openen via het accountmenu.
+    steps:
+      preferences:
+        title: Voorkeuren
+        intro: Vertrouwde eenheden en de juiste tijdzone voorkomen omrekeningen en activiteiten die op het verkeerde tijdstip worden getoond.
+      sports:
+        title: Sporten en klassementen
+        intro: Als je apparaat alleen een algemene sport aangeeft, kan Allure met deze keuze de activiteit in de juiste variant indelen.
+      enrichments:
+        title: Verrijkingen
+        intro: Hoogte, weer en een samenvatting helpen je een activiteit te begrijpen, als je akkoord gaat met de gegevens die daarvoor worden verzonden.
+      privacy_zones:
+        title: Privacyzones
+        intro: Door gps-punten rond je huis of een andere privélocatie te verbergen, laten je gepubliceerde activiteiten minder van je gewoonten zien.
+      sharing:
+        title: Wat anderen van je zien
+        intro: Jij bepaalt wie je activiteitsgegevens kan zien of jou kan vinden; zonder jouw keuze blijven deze gegevens privé.
+      notifications:
+        title: Meldingen
+        intro: Met nuttige meldingen volg je gesprekken en imports zonder voor elke gebeurtenis een melding te krijgen.
+    sports:
+      hint: Als je horloge alleen « %{sport} » aangeeft, gebruikt Allure deze keuze.
+    enrichments:
+      intro_note: Externe diensten kunnen je activiteiten aanvullen, maar zonder jouw toestemming wordt er niets naar hen verzonden.
+      unavailable: Niet beschikbaar op deze instantie
+    privacy_zones:
+      add: Deze zone toevoegen
+      add_another: Nog een zone toevoegen
+      coordinates_toggle: Coördinaten invoeren
+      default_name: Thuis
+      no_zone_warning: Zonder privacyzone kunnen de start en finish van je gepubliceerde activiteiten laten zien waar je woont.
+      place_hint: Zoek een adres of klik op de kaart om het middelpunt te plaatsen en pas daarna de straal aan.
+    notifications:
+      groups:
+        follows: Volgen
+        interactions: Reacties en opmerkingen
+        publications: Publicaties en imports
+    done:
+      title: Alles ingesteld
+      body: Je account is klaar.
+      import: Activiteit importeren
+      go_to_me: Naar mijn ruimte
+      settings_reminder_html: "Alles blijft aanpasbaar in %{settings}."
+    actions:
+      continue: Doorgaan
+      save_and_continue: Opslaan en doorgaan
+      skip_step: Deze stap overslaan
+    flash:
+      zone_created: Privacyzone toegevoegd.
+    time_zone:
+      detected: "Gedetecteerde tijdzone: %{zone}"
+      use: Deze tijdzone gebruiken

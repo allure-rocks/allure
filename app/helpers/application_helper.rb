@@ -208,6 +208,8 @@ module ApplicationHelper
   end
 
   def release_notes_unseen?
+    return false if controller_path == "setup"
+
     signed_in? && current_release_notes.present? &&
       current_user.release_notes_seen_version != Allure::VERSION
   end

@@ -1406,6 +1406,7 @@ en:
     people: People
     notifications: Notifications
     settings: Settings
+    setup: Guided setup
     connections: Connected services
     overview: Overview
     appearance: Appearance
@@ -5814,3 +5815,73 @@ en:
       empty_new_action: Import a workout
       empty_filtered: No workouts match these filters.
       empty_filtered_action: Clear filters
+  setup:
+    title: Guided setup
+    dialog:
+      back: Back
+      close: Close and finish later
+    progress:
+      label: Setup steps
+      current: "Step %{current} of %{total} — %{name}"
+    show:
+      heading: "Welcome, %{name}"
+      intro: In a few minutes, make Allure fit your habits and what you are comfortable sharing.
+      bullets:
+        private: Your workouts stay private until you publish them.
+        privacy_zones: Privacy zones hide your private places in what you publish.
+        editable: Everything stays editable in Settings at any time.
+      duration: About 2 minutes
+      start: Start
+      later: Later
+      menu_hint: You can reopen this setup anytime from the account menu.
+    steps:
+      preferences:
+        title: Preferences
+        intro: Familiar units and the right time zone prevent mental conversions and workouts shown at the wrong time.
+      sports:
+        title: Sports and leaderboards
+        intro: When your device only identifies a general sport, this choice lets Allure file the workout under the right variant.
+      enrichments:
+        title: Enrichments
+        intro: Elevation, weather and a summary can help you understand a workout, as long as you agree to what is sent.
+      privacy_zones:
+        title: Privacy zones
+        intro: Hiding GPS points around your home or another private place limits what your published workouts reveal about your routines.
+      sharing:
+        title: What others see about you
+        intro: You decide who can see your history or find you; nothing changes without your choice.
+      notifications:
+        title: Notifications
+        intro: Choosing useful alerts lets you follow conversations and imports without being notified about every event.
+    sports:
+      hint: When your watch only says “%{sport}”, Allure will use this choice.
+    enrichments:
+      intro_note: External services can complete your workouts, but nothing is sent to them without your consent.
+      unavailable: Not available on this instance
+    privacy_zones:
+      add: Add this zone
+      add_another: Add another zone
+      coordinates_toggle: Enter coordinates
+      default_name: Home
+      no_zone_warning: Without a privacy zone, the start and finish of your published workouts can reveal where you live.
+      place_hint: Search for an address or click the map to place the centre, then adjust the radius.
+    notifications:
+      groups:
+        follows: Follows
+        interactions: Reactions and comments
+        publications: Publications and imports
+    done:
+      title: All set
+      body: Your account is ready.
+      import: Import a workout
+      go_to_me: Go to my space
+      settings_reminder_html: "Everything stays editable in %{settings}."
+    actions:
+      continue: Continue
+      save_and_continue: Save and continue
+      skip_step: Skip this step
+    flash:
+      zone_created: Privacy zone added.
+    time_zone:
+      detected: "Detected time zone: %{zone}"
+      use: Use this time zone

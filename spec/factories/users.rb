@@ -11,6 +11,12 @@ FactoryBot.define do
     time_zone { "Europe/Paris" }
     profile_statistics_audience { "none" }
     profile_records_audience { "none" }
+    # Existing request specs must not be redirected into the one-time offer.
+    setup_prompted_at { Time.current }
+
+    trait :setup_pending do
+      setup_prompted_at { nil }
+    end
 
     # An enrolled authenticator app (docs/dev/AUTH.md); the global
     # `sign_in_as` answers the second step with its current code.

@@ -105,6 +105,7 @@ module NavigationHelper
     [
       [ { id: "profile", title: t("navigation.profile"), icon: "user", path: profile_path(current_user.username) },
         { id: "settings", title: t("navigation.settings"), icon: "settings", path: settings_path },
+        { id: "setup", title: t("navigation.setup"), icon: "list-check", path: setup_path },
         ({ id: "connections", title: t("navigation.connections"), icon: "plug-connected", path: connections_path } if connections_available?),
         { id: "help", title: t("navigation.help"), icon: "help-circle", path: help_path },
         { id: "about", title: t("navigation.about"), icon: "info-circle" } ].compact,

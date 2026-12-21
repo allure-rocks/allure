@@ -23,6 +23,42 @@ RSpec.describe "Styleguide" do
     expect(response.body).not_to include("ti-run")
   end
 
+  it "renders multi-step and single-step progress indicators" do
+    get styleguide_path
+
+    expect(response).to have_http_status(:ok)
+    page = response.parsed_body.at_css("#sg-setup-progress")
+    cases = page.css("section")
+    expect(cases.length).to eq(2)
+    expect(cases[0].css("ol.steps.steps-counter > li.step-item").length).to eq(3)
+    expect(cases[0].at_css("li.step-item.active")).to be_present
+    expect(cases[0].at_css("[aria-current='step']")["href"]).to eq(setup_path(step: :sports))
+    expect(cases[1].css("ol.steps.steps-counter > li.step-item").length).to eq(1)
+    expect(cases[1].at_css("li.step-item.active")).to be_present
+    expect(cases[1].at_css("[aria-current='step']")["href"]).to eq(setup_path(step: :sports))
+  end
+
+  it "renders the setup emblems and dialog card without a preview well" do
+    get styleguide_path
+
+    expect(response).to have_http_status(:ok)
+    page = response.parsed_body
+    emblems = page.css("#sg-setup-emblems .setup-step__emblem")
+    expect(emblems.length).to eq(6)
+    SetupController::STEP_EMBLEMS.each_value do |glyph|
+      expect(page.at_css("#sg-setup-emblems .setup-step__emblem .ti-#{glyph}")).to be_present
+    end
+    expect(page.at_css("#sg-setup-preview-sample")).to be_nil
+    expect(page.css(".setup-preview")).to be_empty
+
+    dialog = page.at_css("#sg-setup-dialog .setup-dialog")
+    expect(dialog.at_css(".setup-dialog__title").name).to eq("h3")
+    expect(dialog.at_css(".setup-dialog__title").text).to eq(I18n.t("setup.title"))
+    expect(dialog.at_css(".setup-dialog__back-link")["href"]).to eq(setup_path(step: :preferences))
+    expect(dialog.at_css(".setup-dialog__close-link")["aria-label"]).to eq(I18n.t("setup.dialog.close"))
+    expect(dialog.at_css(".form-footer")["class"]).to include("setup-actions")
+  end
+
   it "renders seven metric tile cases and an alignment pair through the shared partial in every locale" do
     expected_cases = %w[normal compact long_text text_value record absent caption alignment]
 

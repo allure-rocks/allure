@@ -1,0 +1,9 @@
+<section class="border-top mt-4 pt-3">
+  <h3 class="h4"><%= t("settings.sports.card_title") %></h3>
+  <%= render "settings/sports/default_sport_fields", form: form, hint: :setup %>
+</section>
+
+<section class="border-top mt-4 pt-3">
+  <h3 class="h4"><%= t("settings.profile.leaderboard_title") %></h3>
+  <%= render "settings/profiles/leaderboard_fields", form: form %>
+</section>

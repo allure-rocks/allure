@@ -1,0 +1,28 @@
+<% panel_first = local_assigns.fetch(:panel_first, false) %>
+<% sharing_privacy_panel = capture do %>
+  <div class="alert alert-info mb-0" role="note" id="profile-sharing-privacy"><%= t("settings.profile.sharing.privacy") %></div>
+<% end %>
+<%= sharing_privacy_panel if panel_first %>
+<%= form.label :profile_statistics_audience, t("settings.profile.sharing.statistics"), class: "form-label" %>
+<%= form.select :profile_statistics_audience, User::PROFILE_SHARING_AUDIENCES.map { |audience| [t("settings.profile.sharing.audiences.#{audience}"), audience] }, {},
+      class: "form-select", aria: { describedby: "profile-statistics-hint profile-sharing-privacy" } %>
+<p class="form-text mb-3" id="profile-statistics-hint"><%= t("settings.profile.sharing.statistics_hint") %></p>
+<%= form.label :profile_records_audience, t("settings.profile.sharing.records"), class: "form-label" %>
+<%= form.select :profile_records_audience, User::PROFILE_SHARING_AUDIENCES.map { |audience| [t("settings.profile.sharing.audiences.#{audience}"), audience] }, {},
+      class: "form-select", aria: { describedby: "profile-records-hint profile-sharing-privacy" } %>
+<p class="form-text mb-3" id="profile-records-hint"><%= t("settings.profile.sharing.records_hint") %></p>
+<fieldset class="mb-3">
+  <legend class="form-label"><%= t("settings.profile.discoverability.title") %></legend>
+  <% User::DISCOVERABILITY.each do |value| %>
+    <label class="form-check">
+      <%= form.radio_button :discoverable, value, class: "form-check-input",
+            aria: { describedby: "profile-discoverability-hint" } %>
+      <span class="form-check-label">
+        <%= t("settings.profile.discoverability.options.#{value}") %>
+        <span class="d-block text-secondary small"><%= t("settings.profile.discoverability.descriptions.#{value}") %></span>
+      </span>
+    </label>
+  <% end %>
+  <p class="form-text mb-0" id="profile-discoverability-hint"><%= t("settings.profile.discoverability.hint") %></p>
+</fieldset>
+<%= sharing_privacy_panel unless panel_first %>

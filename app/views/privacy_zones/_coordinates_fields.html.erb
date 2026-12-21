@@ -1,0 +1,23 @@
+<% disclosure = local_assigns.fetch(:disclosure, false) %>
+<% disclosure_open = local_assigns.fetch(:disclosure_open, false) %>
+<%# Native validation cannot focus a control in a closed disclosure; leave it
+    to the server so the error render can open the coordinates. %>
+<% if disclosure %>
+  <details id="privacy_zone_coordinates" class="mb-0"<%= " open" if disclosure_open %>>
+    <summary class="fw-medium py-3 mb-2"><%= t("setup.privacy_zones.coordinates_toggle") %></summary>
+<% end %>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <%= form.label :latitude, t("privacy_zones.form.latitude"), class: "form-label required" %>
+    <%= form.number_field :latitude, class: "form-control", min: -90, max: 90, step: "any", required: !disclosure,
+          data: { zone_picker_target: "latitude", action: "input->zone-picker#coordinatesChanged change->zone-picker#coordinatesChanged" } %>
+  </div>
+  <div class="col-md-6 mb-3">
+    <%= form.label :longitude, t("privacy_zones.form.longitude"), class: "form-label required" %>
+    <%= form.number_field :longitude, class: "form-control", min: -180, max: 180, step: "any", required: !disclosure,
+          data: { zone_picker_target: "longitude", action: "input->zone-picker#coordinatesChanged change->zone-picker#coordinatesChanged" } %>
+  </div>
+</div>
+<% if disclosure %>
+  </details>
+<% end %>

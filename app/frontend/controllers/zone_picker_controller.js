@@ -8,10 +8,11 @@ import { exposeMapRegion } from "../lib/map_accessibility";
 //
 // A hand-typed digit silently fails to mask a home address, so the zone
 // editor is a map: a draggable centre marker draws a live radius circle in
-// the warning colour. The numeric fields are never hidden — they are the
-// accessible, keyboard-operable equivalent and remain the source of truth on
-// submit. With JavaScript unavailable the map stays hidden and the numeric
-// form still works and still validates.
+// the warning colour. No marker or circle is drawn until a position exists.
+// The numeric fields are the accessible, keyboard-operable equivalent and
+// remain the source of truth on submit (visible in Settings, in a disclosure
+// in the guided setup). With JavaScript unavailable the map stays hidden and
+// the numeric form still works and still validates.
 const FRANCE_CENTER = [2.5, 46.6];
 const CLOSE_ZOOM = 13;
 const SEARCH_ZOOM = 16;
@@ -45,8 +46,17 @@ export default class extends Controller {
 
   async connect() {
     this.connected = true;
+    this.writingCoordinates = false;
     applyBasemapTheme(this.mapTarget, this.#basemapTheme());
     this.abortController = new AbortController();
+    // The wizard collapses the whole form after a zone has been created. A
+    // map initialized in that closed disclosure has no dimensions, so resize
+    // it when the member opens the form (including after a slow import).
+    this.disclosure = this.element.closest("details");
+    this.disclosureToggle = () => {
+      if (this.disclosure?.open) this.map?.resize();
+    };
+    this.disclosure?.addEventListener("toggle", this.disclosureToggle);
     this.searchOptions = [];
     this.searchIndex = -1;
     this.mapTarget.hidden = false;
@@ -66,30 +76,26 @@ export default class extends Controller {
     if (!this.connected) return;
     maplibre.setWorkerUrl(workerUrl);
 
-    const center = this.#coordinates() ?? FRANCE_CENTER;
     const style = await this.#loadStyle(this.#styleUrlForTheme(this.#basemapTheme()));
     if (!this.connected) return;
 
+    // Read the fields after the asynchronous imports: a position typed while
+    // the map was loading must be the initial one.
+    const coordinates = this.#coordinates();
+    const center = coordinates ?? FRANCE_CENTER;
     this.maplibre = maplibre;
     this.map = new maplibre.Map({
       container: this.mapTarget,
       style,
       center,
-      zoom: this.#coordinates() ? CLOSE_ZOOM : FAR_ZOOM,
+      zoom: coordinates ? CLOSE_ZOOM : FAR_ZOOM,
       locale: this.localeValue,
     });
     exposeMapRegion(this.map, { label: this.regionLabelValue });
     this.currentStyleUrl = this.#styleUrlForTheme(this.#basemapTheme());
 
-    const markerElement = document.createElement("div");
-    markerElement.className = "allure-map-marker allure-map-marker--zone";
-    // The adjacent numeric fields are the accessible source of truth; the
-    // pointer-draggable marker must not promise a keyboard interaction it lacks.
-    markerElement.setAttribute("aria-hidden", "true");
-    this.marker = new maplibre.Marker({ element: markerElement, draggable: true })
-      .setLngLat(center)
-      .addTo(this.map);
-    this.marker.on("dragend", () => this.#markerMoved());
+    if (coordinates) this.#syncMarker(coordinates);
+    this.map.on("click", (event) => this.#mapClicked(event));
 
     this.map.on("style.load", () => {
       if (this.connected) this.#drawCircle();
@@ -103,10 +109,14 @@ export default class extends Controller {
       new ScaleControl({ unit: this.unitSystemValue === "imperial" ? "imperial" : "metric" }),
       "bottom-left"
     );
+    if (this.disclosure?.open) this.map.resize();
   }
 
   disconnect() {
     this.connected = false;
+    this.disclosure?.removeEventListener("toggle", this.disclosureToggle);
+    this.disclosure = null;
+    this.disclosureToggle = null;
     this.abortController?.abort();
     this.searchAbortController?.abort();
     this.searchAbortController = null;
@@ -128,12 +138,18 @@ export default class extends Controller {
     this.#applyTheme(theme);
   }
 
-  // Numeric fields are the source of truth: editing them moves the marker.
+  // Numeric fields are the source of truth: editing them moves the marker,
+  // creates it with the first valid pair, and removes it when the pair stops
+  // being valid.
   coordinatesChanged() {
+    if (this.writingCoordinates) return;
     const coordinates = this.#coordinates();
-    if (!coordinates || !this.marker) return;
-    this.marker.setLngLat(coordinates);
-    this.map?.flyTo({ center: coordinates, animate: false });
+    if (coordinates) {
+      this.#syncMarker(coordinates);
+      this.map?.flyTo({ center: coordinates, animate: false });
+    } else {
+      this.#removeMarker();
+    }
     this.#drawCircle();
   }
 
@@ -266,15 +282,13 @@ export default class extends Controller {
     const result = this.searchOptions[index];
     if (!result) return;
 
-    if (this.hasLatitudeTarget) this.latitudeTarget.value = result.latitude.toFixed(5);
-    if (this.hasLongitudeTarget) this.longitudeTarget.value = result.longitude.toFixed(5);
+    const coordinates = [result.longitude, result.latitude];
+    this.#writeCoordinates(coordinates);
     this.searchInputTarget.value = result.label;
     this.#closeResults();
     this.#searchStatus("selected", result.label);
 
-    const coordinates = this.#coordinates();
-    if (!coordinates) return;
-    this.marker?.setLngLat(coordinates);
+    this.#syncMarker(coordinates);
     this.map?.jumpTo({ center: coordinates, zoom: SEARCH_ZOOM });
     this.#drawCircle();
   }
@@ -299,12 +313,64 @@ export default class extends Controller {
     this.searchStatusTarget.textContent = message.replace("%{label}", () => label);
   }
 
+  #mapClicked(event) {
+    if (!this.connected || !this.map) return;
+    const lngLat = event.lngLat.wrap();
+    const coordinates = [lngLat.lng, lngLat.lat];
+    this.#writeCoordinates(coordinates);
+    this.#syncMarker(coordinates);
+    this.#drawCircle();
+  }
+
   #markerMoved() {
     if (!this.marker) return;
-    const { lng, lat } = this.marker.getLngLat();
-    if (this.hasLatitudeTarget) this.latitudeTarget.value = lat.toFixed(5);
-    if (this.hasLongitudeTarget) this.longitudeTarget.value = lng.toFixed(5);
+    const lngLat = this.marker.getLngLat().wrap();
+    this.#writeCoordinates([lngLat.lng, lngLat.lat]);
     this.#drawCircle();
+  }
+
+  #syncMarker(coordinates) {
+    if (!this.map || !this.maplibre) return;
+    if (this.marker) {
+      this.marker.setLngLat(coordinates);
+      return;
+    }
+
+    const markerElement = document.createElement("div");
+    markerElement.className = "allure-map-marker allure-map-marker--zone";
+    // The numeric fields are the accessible source of truth; the
+    // pointer-draggable marker must not promise a keyboard interaction it lacks.
+    markerElement.setAttribute("aria-hidden", "true");
+    this.marker = new this.maplibre.Marker({ element: markerElement, draggable: true })
+      .setLngLat(coordinates)
+      .addTo(this.map);
+    this.marker.on("dragend", () => this.#markerMoved());
+  }
+
+  #removeMarker() {
+    this.marker?.remove();
+    this.marker = null;
+  }
+
+  #writeCoordinates([longitude, latitude]) {
+    this.writingCoordinates = true;
+    try {
+      if (this.hasLatitudeTarget) {
+        this.latitudeTarget.value = latitude.toFixed(5);
+        this.#dispatchCoordinateEvents(this.latitudeTarget);
+      }
+      if (this.hasLongitudeTarget) {
+        this.longitudeTarget.value = longitude.toFixed(5);
+        this.#dispatchCoordinateEvents(this.longitudeTarget);
+      }
+    } finally {
+      this.writingCoordinates = false;
+    }
+  }
+
+  #dispatchCoordinateEvents(field) {
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
   #coordinates() {

@@ -104,6 +104,17 @@ RSpec.describe "DevTools impersonation" do
       expect(response.body).to include(I18n.t("dev_tools.bar.stop", operator: "operator"))
     end
 
+    it "does not consume the target's guided-setup offer" do
+      member.update!(setup_prompted_at: nil)
+
+      post devtools_impersonation_path, params: { user_id: member.id }
+      follow_redirect!
+
+      expect(response).to have_http_status(:ok)
+      expect(response).not_to redirect_to(setup_path)
+      expect(member.reload.setup_prompted_at).to be_nil
+    end
+
     it "renders the bar in the other locale" do
       post devtools_impersonation_path, params: { user_id: member.id }
 

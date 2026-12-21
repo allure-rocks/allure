@@ -31,6 +31,10 @@ Rails.application.routes.draw do
   # Release notes: the footer's what's-new dialog acknowledges the running
   # version once per account. State only, no HTML form, hence :update alone.
   resource :release_notes, only: :update, path: "release-notes"
+  # Guided setup (docs/dev/SETUP.md): one account-settings wizard and its
+  # inline privacy-zone creation, which deliberately keeps the zone param names.
+  resource :setup, only: %i[show update], controller: "setup"
+  post "/setup/privacy-zones", to: "setup#create_privacy_zone", as: :setup_privacy_zones
   get "/funding", to: "funding#show", as: :funding
   get "/funding/thanks", to: "funding#thanks", as: :funding_thanks
   post "/funding/portal/:subscription_id", to: "funding#portal", as: :funding_portal
