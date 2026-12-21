@@ -110,7 +110,10 @@ module DemoSeed
         profile_records_audience: attributes.fetch(:profile_records_audience, "none"),
         # Name search and suggestions are opt-in (docs/dev/PEOPLE.md); the demo
         # opts its personas in so the directory is not empty.
-        discoverable: attributes.fetch(:discoverable, "none")
+        discoverable: attributes.fetch(:discoverable, "none"),
+        # Demo accounts never receive the one-time offer; preserve the first
+        # stamp on re-seeds while repairing an account that predates the column.
+        setup_prompted_at: user.setup_prompted_at || Time.current
       )
       Sport::GENERIC_SLUGS.each do |generic|
         slug = attributes.dig(:default_sports, generic.to_sym)

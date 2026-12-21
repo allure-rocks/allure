@@ -3,6 +3,7 @@
 class ApplicationController < ActionController::Base
   include Authentication
   include DemoAccounts
+  include GuidedSetupPrompt
 
   allow_browser versions: :modern
 

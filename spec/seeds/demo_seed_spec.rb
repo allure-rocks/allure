@@ -117,6 +117,7 @@ RSpec.describe DemoSeed::Runner do
     expect(paul.unit_system).to eq("imperial")
     expect(marie.equipments.pluck(:label)).to contain_exactly("Lapierre", "Hoka")
     expect(marie.privacy_zones.pluck(:name)).to eq([ "Maison" ])
+    expect(User.pluck(:setup_prompted_at)).to all(be_present)
 
     public_profile = marie.publishing_profiles.find_by!(built_in_key: "public")
     expect(public_profile.settings).to include("gpx" => true, "mask_start" => false, "mask_finish" => false)
@@ -283,6 +284,19 @@ RSpec.describe DemoSeed::Runner do
     expect(scheduled.published_at).to eq(scheduled.scheduled_for)
 
     expect { runner.call }.not_to change { WorkoutPublication.pluck(:id, :status, :published_at, :scheduled_for).sort }
+  end
+
+  it "repairs a missing setup stamp without changing an existing one" do
+    run
+    marie = User.find_by!(username: "marie")
+    paul = User.find_by!(username: "paul")
+    paul_stamp = paul.setup_prompted_at
+    marie.update_column(:setup_prompted_at, nil)
+
+    run
+
+    expect(marie.reload.setup_prompted_at).to be_present
+    expect(paul.reload.setup_prompted_at).to eq(paul_stamp)
   end
 
   describe DemoSeed::Dating do

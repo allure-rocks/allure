@@ -1,0 +1,14 @@
+<% list_group = local_assigns.fetch(:list_group, false) %>
+<% first = local_assigns.fetch(:first, false) %>
+<% translation_key = key.to_s.delete_prefix("notify_").delete_suffix("_enabled") %>
+<% if list_group %>
+  <div class="list-group-item">
+<% end %>
+<label class="form-check form-switch<%= " mt-2" unless list_group || first %>">
+  <%= form.check_box key, class: "form-check-input", role: "switch" %>
+  <span class="form-check-label"><%= t("settings.notifications.#{translation_key}_label") %></span>
+</label>
+<small class="form-text<%= " d-block" if list_group %>"><%= t("settings.notifications.#{translation_key}_hint") %></small>
+<% if list_group %>
+  </div>
+<% end %>

@@ -1,0 +1,61 @@
+<% list_group = local_assigns.fetch(:list_group, false) %>
+<% groups = local_assigns.fetch(:groups, false) %>
+<% include_together_detection = local_assigns.fetch(:include_together_detection, true) %>
+<% notification_visible = lambda do |key|
+  case key
+  when :together_detection_enabled
+    include_together_detection
+  when :notify_import_connections
+    Allure::RemoteImports::Config.any_enabled? || current_user.import_connections.exists?
+  when :notify_webhooks
+    current_user.webhook_endpoints.exists?
+  else
+    true
+  end
+end %>
+<% notification_groups = {
+     follows: %i[notify_follow_requests notify_follow_accepted],
+     interactions: %i[notify_reactions notify_comments notify_participation_requests notify_participation_confirmed],
+     publications: %i[notify_publication_activated notify_auto_published notify_auto_publication_failed
+                      notify_import_connections notify_webhooks]
+   } %>
+<%# Keep the settings page's original order when groups are not requested. %>
+<% notification_keys = %i[notify_follow_requests notify_follow_accepted notify_publication_activated
+                          notify_auto_published notify_auto_publication_failed notify_reactions notify_comments
+                          notify_participation_requests notify_participation_confirmed together_detection_enabled
+                          notify_import_connections notify_webhooks] %>
+
+<% if groups %>
+  <% notification_groups.each do |group, keys| %>
+    <% visible_keys = keys.select { |key| notification_visible.call(key) } %>
+    <% next if visible_keys.empty? %>
+
+    <section class="border-top mt-4 pt-3" data-notification-group="<%= group %>">
+      <h3 class="h4"><%= t("setup.notifications.groups.#{group}") %></h3>
+      <% if list_group %>
+        <div class="list-group">
+      <% end %>
+      <% visible_keys.each_with_index do |key, index| %>
+        <%= render "settings/notifications/switch", form: form, key: key,
+              list_group: list_group, first: index.zero? %>
+      <% end %>
+      <% if list_group %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+<% else %>
+  <% if list_group %>
+    <div class="list-group">
+  <% end %>
+  <% notification_keys.each_with_index do |key, index| %>
+    <%# Detection is an account preference, not an in-app notice switch. %>
+    <% next unless notification_visible.call(key) %>
+
+    <%= render "settings/notifications/switch", form: form, key: key,
+          list_group: list_group, first: index.zero? %>
+  <% end %>
+  <% if list_group %>
+    </div>
+  <% end %>
+<% end %>

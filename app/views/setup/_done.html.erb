@@ -1,0 +1,14 @@
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title"><%= t("setup.done.title") %></h2>
+    <p><%= t("setup.done.body") %></p>
+    <p class="text-secondary"><%= t("setup.done.settings_reminder_html", settings: link_to(t("navigation.settings"), settings_path)) %></p>
+    <div class="setup-actions setup-done__actions">
+      <% if @has_workouts %>
+        <%= link_to t("setup.done.go_to_me"), me_path, class: "btn btn-primary" %>
+      <% else %>
+        <%= link_to t("setup.done.import"), new_workout_import_path, class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<% current_index = steps.index(current_step) %>
+<nav class="setup-progress mb-4" aria-label="<%= t("setup.progress.label") %>">
+  <p class="visually-hidden"><%= t("setup.progress.current", current: current_index + 1, total: steps.length,
+                                      name: t("setup.steps.#{current_step}.title")) %></p>
+  <ol class="steps steps-counter setup-progress__list">
+    <% steps.each do |step| %>
+      <% title = t("setup.steps.#{step}.title") %>
+      <li class="<%= class_names("step-item px-1 setup-progress__item", active: step == current_step) %>">
+        <%= link_to setup_path(step:),
+              class: "stretched-link text-decoration-none text-reset",
+              aria: { current: ("step" if step == current_step) } do %>
+          <%# One accessible label at every width: visually hidden below md,
+              visible from md up. Only the numbered circles remain on phones. %>
+          <span class="visually-hidden d-md-none"><%= title %></span>
+          <span class="d-none d-md-inline setup-progress__label"><%= title %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+</nav>

@@ -1,0 +1,11 @@
+<div class="mb-3">
+  <%= form.label :radius_meters, t("privacy_zones.form.radius"), class: "form-label required" %>
+  <div class="d-flex gap-2 align-items-center">
+    <input type="range" min="1" max="10000" step="1" value="<%= form.object.radius_meters || 100 %>"
+           class="form-range flex-grow-1" aria-label="<%= t("privacy_zones.form.radius") %>"
+           data-zone-picker-target="radiusRange" data-action="input->zone-picker#radiusFromSlider">
+    <%= form.number_field :radius_meters, class: "form-control", style: "max-width: 8rem;", min: 1, max: 10_000, step: 1, required: true,
+          data: { zone_picker_target: "radius", action: "change->zone-picker#radiusFromNumber" } %>
+  </div>
+  <small class="form-text"><%= t("privacy_zones.form.radius_hint") %></small>
+</div>

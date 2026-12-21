@@ -1,0 +1,25 @@
+<% heading_level = local_assigns.fetch(:heading_level, :h2) %>
+<div class="card mb-3">
+  <div class="card-header">
+    <%= content_tag(heading_level, t("privacy_zones.form.map_title"), class: "card-title h3") %>
+  </div>
+  <div class="card-body">
+    <p class="text-secondary small"><%= t("privacy_zones.form.map_hint") %></p>
+    <%= render "privacy_zones/map_fields" %>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <%= render "privacy_zones/name_field", form: form %>
+    <%= render "privacy_zones/coordinates_fields", form: form %>
+    <%= render "privacy_zones/radius_field", form: form %>
+
+    <% unless form.object.new_record? %>
+      <label class="form-check">
+        <%= form.check_box :active, class: "form-check-input" %>
+        <span class="form-check-label"><%= t("privacy_zones.form.active") %></span>
+      </label>
+    <% end %>
+  </div>
+</div>

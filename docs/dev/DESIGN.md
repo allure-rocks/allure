@@ -222,6 +222,10 @@ only for emphasis.
   signature" or an exception class. §24 defines the plain-language equivalents.
 - **Errors say what happened and what to do next**, in that order, in one or two
   sentences.
+- **Guided-setup copy is didactic before it is descriptive.** Step intros and
+  the wizard's own hints state a concrete consequence for the member in plain
+  language, not a list of fields. They never replace or paraphrase a §19 text:
+  every mandatory text stays verbatim wherever it is shown.
 - Every user-visible string exists in **every** locale file —
   `config/locales/{fr,en,de,es,nl}.yml` — in the same patch. Missing
   translations raise in development and test; that is a feature, not an
@@ -304,6 +308,7 @@ stays `1 793 m`).
 | What a token is allowed to do | permission | permission | The `read`/`write`/… scopes; the UI names each in words (« Lire mes activités »), never the scope code alone. |
 | A URL Allure notifies of account events | webhook | webhook | [API.md](API.md). Same word in both languages. |
 | One signed notification sent to a webhook | delivery | envoi | Never "call" or « appel ». |
+| The one-time settings wizard | guided setup | configuration guidée | [SETUP.md](SETUP.md). Offered once, re-runnable from the account menu and `/settings`; never a mandatory gate. |
 
 Discovering a new loop requires at least two complete same-direction tours,
 including after an approach. Recognizing an active loop already owned by the
@@ -397,6 +402,7 @@ table above defines the concept; the notes there apply here too. A row's
 | weather | Wetter | meteorología | weer | es « tiempo » (that is time) |
 | username | Benutzername | nombre de usuario | gebruikersnaam | The one compound where « Benutzer », « usuario », « gebruiker » stay. |
 | comment thread | Diskussion | conversación | discussie | |
+| guided setup | Geführte Einrichtung | Configuración guiada | Begeleide configuratie | a mandatory gate or a "tutorial" |
 
 The §3.5 internals list applies unchanged: no German, Spanish or Dutch string
 names a protocol or an implementation detail either.
@@ -521,7 +527,10 @@ Borders carry structure; shadows carry stacking.
 | Modal, off-canvas, toast | Tabler's elevated shadow + backdrop where applicable |
 | Map, chart canvas | inside a card; the canvas itself carries no border |
 
-A shadow on a resting card is a defect.
+A shadow on a resting card is a defect. The one exception is the guided
+setup's dialog card (§10.29), which deliberately borrows the modal layer's
+shadow: the page is drawn as a dialog, so its single card reads as elevated
+above the sunken backdrop.
 
 ### 5.6 Spacing and density
 
@@ -823,7 +832,9 @@ wrapper; each page renders `shared/page_header` for this inner anatomy:
 - **Title.** One left-aligned, text-only `h1` names the page's own subject;
   title and parent are plain, wrapping text; nothing else nests inside.
 - **Context.** One optional row: an accessible `‹ Parent` link or object type,
-  never decorative; no header Back/Cancel (§10.3). Top-level admin panels use
+  never decorative; no header Back/Cancel (§10.3). That rule binds page
+  headers: the guided setup's standalone `setup` layout carries its own dialog
+  header with a « ‹ Précédent » link (§10.29). Top-level admin panels use
   « Administration »; dependent pages use their parent ([ADMIN.md](ADMIN.md) §3).
 - **Mark.** A sport tile, person avatar or service mark may sit beside, not
   inside, the `h1`. Never a section icon, author avatar or placeholder; unknown,
@@ -844,7 +855,8 @@ sit in the header; URL tabs (active, `aria-current`) and the toolbar follow it
 
 The partial owns `content_for :title` (subject · parent) and `content_for
 :page_header`; `page_title` appends ` · Allure` on web, omitted on iOS (§7.7).
-Auth, error and standalone layouts keep their own title rules.
+Auth, error and standalone layouts keep their own title rules; the guided
+setup's `setup` layout is one of them (§10.29).
 
 ### 7.5 Footer
 
@@ -989,6 +1001,15 @@ and a client that does not advertise a bridge keeps the web counterpart.
   no data or action becomes unavailable, because the entire workflow is
   pointer-and-keyboard driven and every endpoint stays owner-scoped and
   user-agent blind.
+- The guided setup (`/setup`, [SETUP.md](SETUP.md)) runs the same flow in the
+  companion. Its path is registered with pull-to-refresh **disabled** in the
+  companion's path configuration (separate repository, separate release), so a
+  pull cannot discard entries the way §14.3 guards the web. The theme field of
+  the preferences step is hidden there, exactly as on `/settings/appearance`.
+  The companion keeps the normal `application` layout — the native screen is
+  the frame, so the browser's dialog backdrop and card (§10.29) are not
+  rendered there; a native modal sheet (`"context": "modal"` in the path
+  configuration) is a later companion follow-up, not part of this contract.
 
 - First launch opens one native server-address form: heading, explanatory
   sentence, visible field label, format example, and one `Continuer` /
@@ -1054,6 +1075,9 @@ Deliberately **not** in the primary navigation:
   section of the app.
 - publishing profiles and privacy zones — they live under settings, where every
   other policy lives.
+- `/setup` — the guided setup ([SETUP.md](SETUP.md)) is a one-time offer and a
+  re-run entry from the account menu and the `/settings` hub, never a topbar
+  destination.
 
 ### 8.2 The navigation contract
 
@@ -1308,7 +1332,12 @@ Two rules:
   compact `card-table` list: name (linking to the editor) with its avatar and
   state badge, the key figure right-aligned, and ghost icon buttons for edit
   and delete whose `aria-label` names the row. The zone list shows the radius
-  and, from `md`, the centre.
+  and, from `md`, the centre. **The single exception** is the guided setup's
+  zone step ([SETUP.md](SETUP.md) §4.5), which creates a zone inline through
+  the same map picker and model; the hub's `extra` slot also carries the
+  wizard's re-run entry, « Configuration guidée » / "Guided setup". The
+  account-menu entry has **no icon**; the companion bridge payload may keep
+  its icon ([SETUP.md](SETUP.md) §6).
 
 `/settings/data` is not a preferences form: it is a small maintenance console.
 Each of its four cards states what the rebuild does, how many of the account's
@@ -1645,12 +1674,23 @@ rule, set in `components/_actions.scss` and nowhere else:
 | from `md` (768 px) | left | **primary** · cancel / secondary |
 | below `md` | right | cancel / secondary · **primary** (under the thumb) |
 
-The primary action is always **first in the markup**; only CSS
-(`row-reverse` below `md`) changes the visual order, so the tab order, the
-screen-reader order and the implicit Enter submit stay the same at every width.
-Never add `justify-content-end`, `ms-auto` or a reversed markup order to an
-action group. Page-header actions, toolbars, filter bars and pagination are not
-action groups.
+Except for the guided-setup exception below, the primary action is always
+**first in the markup**; only CSS (`row-reverse` below `md`) changes the visual
+order, so the tab order, the screen-reader order and the implicit Enter submit
+stay the same at every width.
+Outside the guided-setup exception below, never add `justify-content-end`,
+`ms-auto` or a reversed markup order to an action group. Page-header actions,
+toolbars, filter bars and pagination are not action groups.
+
+**Guided-setup exception (§10.29).** The wizard footer and the welcome actions
+are right-aligned **on every platform and at every width**. Their visual order
+is secondary (« Passer cette étape » / « Plus tard ») then primary at the far
+right; the done screen's single forward action is also right-aligned. This
+exception changes the group's placement and markup order as well: secondary is
+first in the markup and primary is last, so Tab and screen-reader order match
+the visual order at every width. « Passer » remains a link, so Enter still
+submits the primary. It does not license reversed markup or per-view alignment
+rules elsewhere.
 
 ### 10.4 Badges and status pills
 
@@ -1764,7 +1804,9 @@ that would otherwise lose page context (adding equipment from a workout page),
 and the **release notes dialog** below.
 
 Everything else is a page. Modals are hostile to deep links, Turbo caching and
-small screens.
+small screens. The guided setup is a page drawn as a dialog (§10.29), not a
+modal use: it keeps its own URLs, its own standalone layout and no overlay
+behaviour.
 
 A dialog header keeps vertical padding, so a title that wraps never touches
 the dialog's edge. On phones a dialog keeps a 1rem margin plus the device safe
@@ -2493,6 +2535,97 @@ Résumé
 - **Live:** the block re-renders on the next page load; a live replacement
   needs the server-side Turbo Streams stack, which this instance does not ship.
 
+### 10.27 Step indicator
+
+The guided setup's progress component ([SETUP.md](SETUP.md) §5). A `<nav>`
+with an accessible label (`setup.progress.label`) containing an `<ol>` of the
+available step links, the current one carrying `aria-current="step"`.
+The indicator is Tabler's Steps component (`.steps.steps-counter`, `.step-item`,
+`.active`), horizontal at every width. The separate visible « Étape %{current}
+sur %{total} — %{name} » line is removed because it duplicated the indicator;
+`setup.progress.current` remains as **visually hidden** position text for
+assistive technology only.
+
+- **Counted over available steps only.** Welcome and done are excluded; a step
+  the instance does not configure (the enrichments step when no provider is
+  set) is absent from both the list and the count.
+- **Every entry is a link** to `GET /setup?step=<key>`; the way back to the
+  previous step is the dialog header's « ‹ Précédent » link (§10.29), and the
+  list remains a direct jump to any available step.
+- **The current step** carries `aria-current="step"` and a visible active
+  state; the others are plain links.
+- **The position text is visually hidden.** It names the position and the
+  current step's title for assistive technology; the `<ol>` and
+  `aria-current` also carry that position (§18.5). No visible duplicate line
+  accompanies the indicator.
+- **Phones.** Below `md` the step labels are visually hidden and only the
+  numbered circles are shown; the indicator never scrolls horizontally — the
+  circles wrap or shrink instead, so no sideways scrolling is ever needed.
+- **Never a form control.** The indicator navigates; it never submits.
+
+### 10.28 Step emblem
+
+Each guided-setup step's `h2` is preceded by an emblem ([SETUP.md](SETUP.md)
+§4–§5): Tabler's `avatar avatar-lg avatar-square` on a neutral surface
+(`bg-secondary-lt`) with an icon-font glyph — preferences `ti-adjustments`,
+sports `ti-bike`, enrichments `ti-wand`, privacy zones `ti-shield-lock`,
+sharing `ti-users`, notifications `ti-bell`. No commercial material ever enters
+the repository: **Tabler Illustrations are excluded by licence**, so the emblem
+uses the MIT Tabler icon font.
+
+The emblem is decorative (`aria-hidden="true"`): the `h2` names the step. It is
+**not** the sport-tile brand tint (§6.5 reserves that tint for sports) and
+**not** a circle (§9.5 reserves the circle for people); the square shape and
+the neutral surface keep it reading as chrome. The guided setup has **no preview
+well**: preferences, sports and sharing use plain fields (§10.29).
+
+### 10.29 Wizard dialog page
+
+`/setup` is **a page drawn as a dialog**, not a modal use (§10.9): it keeps
+its own URLs, its one-time redirect and its atomic stamp ([SETUP.md](SETUP.md)
+§2–§3), and adds a standalone `setup` layout in browsers.
+
+- **Layout.** No topbar, no bottom bar, no footer. A sunken backdrop
+  (`--allure-surface-sunken`) carries ONE centred elevated card. The card
+  borrows the modal layer's shadow — the explicit §5.5 exception — takes
+  roughly Bootstrap `modal-lg` as its max width, and keeps its **natural
+  height**: the page scrolls, there is no inner scroller and no
+  viewport-pinned footer (§14.3). The skip link, the flash, the demo strip
+  (§20.21), the dev-tools bar hook and the unsaved-changes dialog (§14.3)
+  still render in this layout.
+- **Dialog header.** A « ‹ Précédent » link on the left when a previous
+  available step exists — absent on the first step; on done it goes to the
+  last step —, the title « Configuration guidée » as the page's `h1`, and a
+  `×` close link on the right whose accessible name means "Close — later"
+  (`setup.dialog.close`), linking to `/me`. There is **no Escape binding**:
+  this is a page, and leaving is always a link. Back is a link too, so the
+  §14.3 guard asks before it drops a dirty form.
+- **Body.** The §10.27 step indicator, then the step body: the §10.28 emblem,
+  the step's `h2` and a plain-language intro explaining why the choice matters.
+  Fields reuse existing settings labels; the wizard substitutes its own short
+  didactic hints where settings hints are written for experts. Every §19 panel
+  shown stays verbatim. There is **no preview well** on any step.
+- **Wizard footer.** The explicit §10.3 exception applies here and to the
+  welcome actions: right-aligned on every platform and at every width, visual
+  order secondary « Passer cette étape » then primary « Enregistrer et
+  continuer » at the far right. The DOM follows that same order, so Tab and
+  screen-reader order match the visual order; CSS does not reverse it. The zones step follows
+  [SETUP.md](SETUP.md) §4.5: « Passer cette étape » stays secondary while no
+  zone exists; once at least one zone exists, primary « Continuer »
+  (`setup.actions.continue`) moves forward.
+- **Feedback.** No per-step « Réglages enregistrés » flash any more: advancing
+  is the confirmation. The zone-created flash stays.
+- **Focus.** Each step's `h2` receives focus on load (`tabindex="-1"`,
+  autofocus) unless an error summary is present — then the summary takes
+  focus, as today. Step changes and focus moves carry **no transition or
+  animation** (§16).
+- **Phones.** The card is full-width with minimal margins; the step labels are
+  visually hidden below `md` and only the numbered circles show (§10.27); no
+  horizontal scroll at any width.
+- **Companion.** The normal `application` layout is kept — the native screen
+  is the frame (§7.7); a native modal sheet (`"context": "modal"`) is a later
+  companion follow-up.
+
 ---
 
 ## 11. The four states
@@ -2827,10 +2960,13 @@ The zone editor is a map, preceded by a place search:
 
 Rules:
 
-- dragging the marker updates the numeric fields; editing the numeric fields
-  moves the marker. The numbers are never hidden — they are the accessible,
-  keyboard-operable equivalent of the map, and they remain the source of truth
-  on submit;
+- clicking the map chooses an initial centre and places the marker; dragging
+  the marker updates the numeric fields, and editing the numeric fields moves
+  the marker. No marker is drawn before an initial position has been chosen.
+  On `/settings/privacy-zones` the numbers stay visible. In the guided setup
+  they sit inside a collapsed « Saisir les coordonnées » disclosure
+  (`setup.privacy_zones.coordinates_toggle`), but remain the accessible,
+  keyboard-operable equivalent of the map and the source of truth on submit;
 - the radius is a slider **and** a number input, in metres, bounded 1–10 000 to
   match the model;
 - the circle, at low opacity, and the centre marker are drawn in the theme's
@@ -3705,7 +3841,8 @@ never sees another athlete's efforts outside the board. The publishing
 profile's **Parcours** setting is the general consent — its hint says it also
 puts passages on segment boards; the per-segment exclusion lives here.
 
-**Leaderboard category — on `/settings/profile`.** A « Classements » card
+**Leaderboard category — on `/settings/profile` and the guided setup's
+sports step ([SETUP.md](SETUP.md) §4.3).** A « Classements » card
 holds three radios (Non précisé, Femmes, Hommes; `unspecified` by default),
 a hint naming the threshold, and a persistent info panel:
 
@@ -3719,9 +3856,10 @@ a hint naming the threshold, and a persistent info panel:
 > and is part of no publication. Switching back to “Not specified” removes you
 > from those views at once."
 
-### 19.7 Privacy zones — on the zone index and editor
+### 19.7 Privacy zones — on the zone index, the editor and the guided setup
 
-Placement: persistent info panel.
+Placement: persistent info panel. Also rendered verbatim on the guided
+setup's privacy-zones step ([SETUP.md](SETUP.md) §4.5).
 
 > **FR** — « Une zone de confidentialité supprime les points GPS situés à
 > l'intérieur de son rayon dans tout ce que vous publiez. Le départ et l'arrivée
@@ -3909,10 +4047,12 @@ Placement: the tombstone empty state, shown to former recipients only.
 > **EN** — "This course was removed on its origin instance. Copies already
 > fetched cannot be recalled."
 
-### 19.18 Elevation enrichment — on the elevation setting
+### 19.18 Elevation enrichment — on the elevation setting and the guided setup
 
 Placement: the elevation settings page, under the opt-in toggle. Persistent and
-non-dismissible while the setting is editable. `%{provider}` is the configured
+non-dismissible while the setting is editable. Also rendered verbatim on the
+guided setup's enrichments step when the instance configures a provider
+([SETUP.md](SETUP.md) §4.4). `%{provider}` is the configured
 service URL, rendered as plain text.
 
 > **FR** — « Activer l'altitude estimée autorise cette instance à envoyer les
@@ -4446,11 +4586,13 @@ that the entry cannot be published.
 > equipment wear, but not in your records, your best efforts or on segments.
 > Without a route, it cannot be published."
 
-### 19.31 Weather — on `/settings/weather` and the weather card
+### 19.31 Weather — on `/settings/weather`, the weather card and the guided setup
 
 Placement: under the consent switch of `/settings/weather` ([WEATHER.md](WEATHER.md)), the sentence naming what leaves the instance; on the profile form,
 the `weather` setting's hint; on a sensor-only card, the warning that a
-device's reading is not the air temperature.
+device's reading is not the air temperature. Also rendered verbatim on the
+guided setup's enrichments step when the instance enables weather
+([SETUP.md](SETUP.md) §4.4).
 
 > **FR** — « Activer la météo autorise cette instance à envoyer à Open-Meteo,
 > pour chaque activité, des positions arrondies à environ 10 km, leur altitude
@@ -4621,17 +4763,21 @@ No distinction, nag or negative signal identifies a non-contributing account.
 Badge accessible label: « Soutient cette instance » / "Supports this instance".
 No distinction, nag or negative signal identifies a non-contributing account.
 
-### 19.38 Sharing whole-history statistics and records — on profile settings
+### 19.38 Sharing whole-history statistics and records — on profile settings and the guided setup
 
 Placement: the persistent info panel in the independently saved
 « Statistiques et records partagés » / "Shared statistics and records" card.
+Also rendered verbatim on the guided setup's sharing step
+([SETUP.md](SETUP.md) §4.6).
 Each block has an independent native audience select: « Ne pas partager » /
 "Do not share" (`none`, the default), « Mes abonnés acceptés » / "My accepted
 followers" (`followers`), « Tous les membres de cette instance » / "All members
 of this instance" (`members`). Choosing one is not consent to the other.
-The intro, labelled selects and hints precede the panel; the card's submit
-explicitly saves these sharing choices. Existing enabled boolean preferences
-migrate to `members`, disabled ones to `none`, never to a broader audience.
+On `/settings/profile`, the intro, labelled selects and hints precede the
+panel; the card's submit explicitly saves these sharing choices. On the guided
+setup's sharing step, the panel comes **before the choices** instead
+([SETUP.md](SETUP.md) §4.6). Existing enabled boolean preferences migrate to
+`members`, disabled ones to `none`, never to a broader audience.
 An « En savoir plus » link after the panel opens the publishing help (§20.20),
 which distinguishes these optional whole-history figures from publications.
 
@@ -4652,11 +4798,12 @@ Nothing is calculated or embedded in the public profile while its corresponding
 audience is `none` or the viewer is not allowed, including chart payloads and
 fallback tables. No hidden placeholder or owner-only preview implies sharing.
 
-### 19.39 Being found by name — on profile settings and `/people`
+### 19.39 Being found by name — on profile settings, `/people` and the guided setup
 
 Placement: the « Découvrabilité » / "Discoverability" fieldset of the
 independently saved sharing card on `/settings/profile`, and the note under the
-search box on `/people` while the viewer is hidden. The fieldset is a radio
+search box on `/people` while the viewer is hidden. Also rendered verbatim on
+the guided setup's sharing step ([SETUP.md](SETUP.md) §4.6). The fieldset is a radio
 group, `none` selected by default for every account: « Personne » / "Nobody"
 and « Les membres de cette instance » / "Members of this instance". Each option
 carries its own consequence line, and one hint states what a result shows.
@@ -4680,11 +4827,13 @@ It ends with a link to the settings card. The German, Spanish and Dutch texts
 faithfully translate both sentences. A hidden account is never presented as
 incomplete or as having lost something; the exact handle always works.
 
-### 19.40 Assistant summary — on `/settings/assistant` and the summary block
+### 19.40 Assistant summary — on `/settings/assistant`, the summary block and the guided setup
 
 Placement: under the consent switch of `/settings/assistant` ([AI.md](AI.md)),
 then in the small info icon that closes the summary's last line; its tooltip
-and accessible name carry the text. The first sentence is the same key on both
+and accessible name carry the text. Also rendered verbatim on the guided
+setup's enrichments step when the instance configures a model
+([SETUP.md](SETUP.md) §4.4). The first sentence is the same key on both
 surfaces; the second appears only on the settings page.
 
 > **FR** — « Cette synthèse est rédigée automatiquement à partir des mesures de
@@ -6359,11 +6508,141 @@ redundant « Retour à » wording.
 - **Camera clock.** The correction field (minutes) shows once a photo carries
   a capture time; it says what moves and what stays (§10.22).
 
+### 20.25 `/setup` — Configuration guidée
+
+The guided setup wizard ([SETUP.md](SETUP.md)). One controller, one step per
+page; the contract for the trigger, the URLs and the saving rules is
+SETUP.md. In browsers it is a page drawn as a dialog (§10.29): a standalone
+`setup` layout, a sunken backdrop and one centred elevated card.
+
+Desktop, a step:
+
+```
+┌ sunken backdrop ──────────────────────────────────────────────────┐
+│                                                                   │
+│    ┌ dialog card (modal-layer shadow, §5.5 exception) ─────────┐   │
+│    │ ‹ Précédent          Configuration guidée             ×    │   │
+│    ├ step indicator (§10.27) ──────────────────────────────────┤   │
+│    │ 1 Préférences · 2 Sports et classements · 3 …             │   │
+│    ├ step body ────────────────────────────────────────────────┤   │
+│    │ ▢ h2: step title (emblem §10.28, focused on load)         │   │
+│    │ plain-language why-it-matters intro                       │   │
+│    │ fields, short didactic hints, §19 panels verbatim         │   │
+│    │ no preview well                                           │   │
+│    ├ wizard footer (§10.3 exception) ──────────────────────────┤   │
+│    │                    Passer cette étape  [Enregistrer]      │   │
+│    └───────────────────────────────────────────────────────────┘   │
+│                                                                   │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+Phone (below `md`): the card is full-width with minimal margins, the step
+labels are visually hidden and only the numbered circles show, and nothing
+scrolls sideways. The footer keeps the same right-aligned secondary → primary
+order as desktop:
+
+```
+┌ sunken backdrop ────────────┐
+│ ┌ dialog card ────────────┐ │
+│ │ ‹ Précédent    h1     × │ │
+│ │ ① ② ③ ④ ⑤ ⑥              │ │
+│ │ ▢ h2: step title        │ │
+│ │ why-it-matters intro    │ │
+│ │ fields, single column   │ │
+│ │      Passer  [Enregistrer] │ │
+│ └─────────────────────────┘ │
+└─────────────────────────────┘
+```
+
+- **Welcome (`GET /setup`).** No step indicator and **no step list**. The brand
+  mark (`shared/_brand_mark`) is large above the greeting; an `h2` greets the
+  account by its display name, falling back to its username. A one-line promise
+  (`setup.show.intro`) is followed by exactly three short bullets
+  (`setup.show.bullets.*`): activities stay private until published; privacy
+  zones hide private places in what is published; everything stays editable in
+  Settings. The estimated duration (« Environ 2 minutes »,
+  `setup.show.duration`) and the account-menu hint (`setup.show.menu_hint`)
+  follow. « Plus tard » (secondary, to `/me`) then « Commencer » (primary) are
+  right-aligned, with the primary at the far right on every platform.
+- **A step (`GET /setup?step=<key>`).** The dialog header (the « ‹ Précédent »
+  link when a previous available step exists, the `h1`, the × close link to
+  `/me`), the §10.27 indicator, the §10.28 emblem, the step's `h2` — focused
+  on load unless an error summary is present — and a didactic intro stating a
+  concrete consequence, not a description of the fields. Existing settings
+  labels and every shown §19 panel stay verbatim; expert-oriented settings
+  hints may be replaced by the wizard's own short help. There is no preview.
+  The footer follows the §10.3 exception: secondary « Passer cette étape »,
+  then primary « Enregistrer et continuer » at the far right. No per-step saved
+  flash: advancing is the confirmation. An unknown or unavailable step
+  redirects to `/setup`.
+- **Preferences.** Plain fields and no unit/theme preview. The theme is a
+  Tabler `form-selectgroup` with `ti-sun` / « Clair » and `ti-moon` / « Sombre »
+  (reusing `settings.appearance.themes.*`). Selection applies the theme live to
+  the page and persists it to the account at once, like the topbar toggle.
+  « Automatique » is out of scope. Language is saved at once on change and the
+  step reloads in that language. The theme remains hidden in the companion.
+- **Sports and leaderboards.** Simple selects for the three generic sports,
+  each with the same short `setup.sports.hint` and its `%{sport}` name
+  interpolated — not sport tile radio cards. The leaderboard category keeps
+  its existing label, hint and §19.6 panel unchanged.
+- **Enrichments.** The emblem glyph is `ti-wand`. One introductory sentence
+  (`setup.enrichments.intro_note`) says that external services complete
+  activities and nothing is sent without consent. If at least one of elevation,
+  weather and assistant is configured, all three appear; an unconfigured one is
+  greyed and disabled with « Non disponible sur cette instance »
+  (`setup.enrichments.unavailable`). Configured features keep their §19.18,
+  §19.31 and §19.40 texts verbatim. The step is absent when none is configured,
+  and the server still refuses unconfigured keys.
+- **Privacy-zones step.** One goal: at least one zone, strongly encouraged but
+  never blocking. The §19.7 panel stays verbatim. The member searches an address
+  when geocoding is configured or clicks/drags on the §14.4 map to choose the
+  centre; no marker appears before a position is chosen. A radius slider shows
+  the circle. Latitude/longitude sit in a collapsed « Saisir les coordonnées »
+  disclosure and remain the accessible source of truth. The editable name starts
+  as « Domicile » and « Ajouter cette zone » creates it. Created zones form a
+  simple check-icon/name/radius list with « Ajouter une autre zone » and **no**
+  « Gérer mes zones » link. With no zone, a clear warning explains that start
+  and finish can reveal where the member lives and « Passer cette étape » stays
+  secondary; with at least one zone, primary « Continuer » moves forward.
+- **Sharing.** The title is « Ce que les autres voient de vous ». There is no
+  mock-profile preview. The §19.38 panel comes before the choices; §19.38 and
+  §19.39 remain verbatim.
+- **Notifications.** Switches keep their existing conditional rendering and are
+  grouped under « Abonnements » (follow requests, follow accepted), « Réactions
+  et commentaires » (reactions, comments, participation requests, participation
+  confirmed), and « Publications et imports » (publication activated,
+  auto-published, auto-publication failed, import connections, webhooks), using
+  `setup.notifications.groups.*`. The iOS push card and together detection stay
+  excluded.
+- **Done (`step=done`).** Unchanged except for right-aligned actions. No form. A
+  short closing message, the everything-is-in-Settings reminder, and one link:
+  « Importer une activité » when the account has no workout, « Aller à mon
+  espace » otherwise. Finishing is a link, never a button (§14.3). The Back link
+  goes to the last step.
+- **Re-run entry.** The account-menu item has no icon; the companion bridge
+  payload may keep its icon (§8.5, [SETUP.md](SETUP.md) §6).
+- **Register.** Neutral (§3.2) everywhere, with plain-language didactic intros
+  and hints (§3.5); the §19 panels keep their sober register verbatim. The
+  welcome and done copy may use the playful register's rhythm but never its
+  volume.
+- **Companion.** The same flow and right-aligned actions in the normal
+  `application` layout (§7.7); pull-to-refresh disabled on the path, the theme
+  field hidden on the preferences step; a native modal sheet is a later
+  follow-up.
+
 ---
 
 ## 21. First run
-No wizard. Onboarding is carried by empty states, each naming exactly one next
-action, forming a path a new account walks naturally.
+A guided setup wizard ([SETUP.md](SETUP.md)) is offered **once** to every
+account — new accounts and existing accounts at release — through a one-time
+redirect from a landing action (`/me`, `/feed`, `/workouts`, `/segments`,
+`/people`). It configures the important settings in one pass; every choice
+stays editable in Settings, and it can be re-run anytime from the account
+menu and the `/settings` hub. Abandoning it is just navigating away: there is
+no "completed" or "skipped" state.
+
+The empty-state path below stays valid: the wizard never replaces it, and an
+account that dismissed the offer walks it naturally.
 
 | Surface | State | Action |
 |---|---|---|
@@ -6407,7 +6686,12 @@ every component in this document:
   their contrast ratios printed.
 
 The metric-tile pilot renders seven cases plus a standard/caption alignment
-pair through the shared partial.
+pair through the shared partial. The step indicator (§10.27) renders a
+multi-step case with the current step marked and a single-step case, each in
+its desktop and phone (labels hidden) form. The guided setup's graphics
+render too: the six step emblems (§10.28) and the wizard dialog card on its
+sunken backdrop (§10.29). There is no preview-well example: the wizard has no
+previews.
 
 It exists because there is **no general JavaScript test suite**: the browser is
 the only end-to-end check for anything in `app/frontend/`, and three MapLibre
@@ -6607,7 +6891,8 @@ questions. Each is a deviation from a rule above.
 **Page headers**
 
 24. Closed: product, admin and `devtools` headers follow §7.4, including admin
-    context/parent rules; auth, error and standalone layouts keep their own rules.
+    context/parent rules; auth, error and standalone layouts — including the
+    guided setup's `setup` layout (§10.29) — keep their own rules.
 
 ---
 

@@ -1,0 +1,6 @@
+<% User::UNIT_SYSTEMS.each do |system| %>
+  <label class="form-check">
+    <%= form.radio_button :unit_system, system, class: "form-check-input" %>
+    <span class="form-check-label"><%= t("settings.units.systems.#{system}") %></span>
+  </label>
+<% end %>

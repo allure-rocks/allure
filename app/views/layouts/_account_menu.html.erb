@@ -25,6 +25,8 @@
                 data: { bridge_item: "profile" } %>
     <%= link_to t("navigation.settings"), settings_path, class: "dropdown-item",
                 data: { bridge_item: "settings" } %>
+    <%= link_to t("navigation.setup"), setup_path, class: "dropdown-item",
+                data: { bridge_item: "setup" } %>
     <% if connections_available? %>
       <%= link_to t("navigation.connections"), connections_path, class: "dropdown-item",
                   data: { bridge_item: "connections" } %>

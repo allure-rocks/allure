@@ -1,0 +1,4 @@
+<div class="mb-3">
+  <%= form.label :time_zone, t("settings.units.time_zone"), class: "form-label" %>
+  <%= form.select :time_zone, time_zone_options_for(form.object.time_zone), {}, class: "form-select" %>
+</div>

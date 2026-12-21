@@ -1,0 +1,22 @@
+<% if local_assigns.fetch(:selectgroup, false) %>
+  <% theme_attributes = theme_controller_attributes %>
+  <% theme_attributes[:data][:action] = "change->theme#choose" %>
+  <div class="form-selectgroup" <%= tag.attributes(theme_attributes) %>>
+    <% User::THEMES.each do |theme| %>
+      <label class="form-selectgroup-item">
+        <%= form.radio_button :theme, theme, class: "form-selectgroup-input" %>
+        <span class="form-selectgroup-label d-flex align-items-center justify-content-center gap-2">
+          <i class="ti ti-<%= theme == "dark" ? "moon" : "sun" %>" aria-hidden="true"></i>
+          <span><%= t("settings.appearance.themes.#{theme}") %></span>
+        </span>
+      </label>
+    <% end %>
+  </div>
+<% else %>
+  <% User::THEMES.each do |theme| %>
+    <label class="form-check">
+      <%= form.radio_button :theme, theme, class: "form-check-input" %>
+      <span class="form-check-label"><%= t("settings.appearance.themes.#{theme}") %></span>
+    </label>
+  <% end %>
+<% end %>

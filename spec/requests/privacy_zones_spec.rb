@@ -174,6 +174,12 @@ RSpec.describe "Privacy zones" do
 
     page = response.parsed_body
     controller = page.at_css('[data-controller="zone-picker"]')
+    map_heading = controller.at_css(".card-header .card-title")
+    expect(map_heading.name).to eq("h2")
+    expect(map_heading.text).to eq(I18n.t("privacy_zones.form.map_title"))
+    expect(controller.css("details")).to be_empty
+    expect(controller.css("#privacy_zone_name, #privacy_zone_latitude, #privacy_zone_radius_meters").map { it["id"] })
+      .to eq(%w[privacy_zone_name privacy_zone_latitude privacy_zone_radius_meters])
     map = page.at_css('[data-zone-picker-target="map"]')
     expect(controller["data-zone-picker-region-label-value"]).to eq(I18n.t("privacy_zones.form.map_title"))
     expect(map["role"]).to be_nil

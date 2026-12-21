@@ -1442,6 +1442,7 @@ de:
     people: Personen
     notifications: Benachrichtigungen
     settings: Einstellungen
+    setup: Geführte Einrichtung
     connections: Verbundene Dienste
     overview: Übersicht
     appearance: Darstellung
@@ -5850,3 +5851,73 @@ de:
       empty_new_action: Aktivität importieren
       empty_filtered: Keine Aktivität passt zu diesen Filtern.
       empty_filtered_action: Filter zurücksetzen
+  setup:
+    title: Geführte Einrichtung
+    dialog:
+      back: Zurück
+      close: Schließen und später fortfahren
+    progress:
+      label: Schritte der Einrichtung
+      current: "Schritt %{current} von %{total} — %{name}"
+    show:
+      heading: "Willkommen, %{name}"
+      intro: In ein paar Minuten stellst du Allure nach deinen Gewohnheiten ein und legst fest, was du teilen möchtest.
+      bullets:
+        private: Deine Aktivitäten bleiben privat, bis du sie veröffentlichst.
+        privacy_zones: Privatsphäre-Zonen verbergen deine privaten Orte in dem, was du veröffentlichst.
+        editable: Alles bleibt jederzeit in den Einstellungen änderbar.
+      duration: Etwa 2 Minuten
+      start: Loslegen
+      later: Später
+      menu_hint: Du kannst diese Einrichtung jederzeit über das Kontomenü wieder öffnen.
+    steps:
+      preferences:
+        title: Einstellungen
+        intro: Vertraute Einheiten und die richtige Zeitzone ersparen dir Umrechnungen und Aktivitäten zur falschen Uhrzeit.
+      sports:
+        title: Sportarten und Bestenlisten
+        intro: Wenn dein Gerät nur eine allgemeine Sportart angibt, sorgt diese Auswahl dafür, dass Allure die Aktivität der passenden Variante zuordnet.
+      enrichments:
+        title: Erweiterungen
+        intro: Höhenmeter, Wetter und eine Zusammenfassung geben deiner Aktivität mehr Kontext, wenn du den dafür nötigen Datenübertragungen zustimmst.
+      privacy_zones:
+        title: Privatsphäre-Zonen
+        intro: Wenn du GPS-Punkte rund um dein Zuhause oder andere private Orte ausblendest, verraten deine veröffentlichten Aktivitäten weniger über deine Gewohnheiten.
+      sharing:
+        title: Was andere über dich sehen
+        intro: Du entscheidest, wer deine Aktivitätsdaten sehen oder dich finden kann; ohne deine Auswahl bleiben diese Angaben privat.
+      notifications:
+        title: Benachrichtigungen
+        intro: Mit passenden Benachrichtigungen verfolgst du Unterhaltungen und Importe, ohne für jedes Ereignis einen Hinweis zu erhalten.
+    sports:
+      hint: Wenn deine Uhr nur „%{sport}“ angibt, verwendet Allure diese Auswahl.
+    enrichments:
+      intro_note: Externe Dienste können deine Aktivitäten ergänzen, aber ohne deine Zustimmung wird nichts an sie gesendet.
+      unavailable: Auf dieser Instanz nicht verfügbar
+    privacy_zones:
+      add: Diese Zone hinzufügen
+      add_another: Weitere Zone hinzufügen
+      coordinates_toggle: Koordinaten eingeben
+      default_name: Zuhause
+      no_zone_warning: Ohne Privatsphäre-Zone können Start und Ziel deiner veröffentlichten Aktivitäten verraten, wo du wohnst.
+      place_hint: Suche nach einer Adresse oder klicke auf die Karte, um den Mittelpunkt zu setzen, und passe dann den Radius an.
+    notifications:
+      groups:
+        follows: Follows
+        interactions: Reaktionen und Kommentare
+        publications: Veröffentlichungen und Importe
+    done:
+      title: Alles eingerichtet
+      body: Dein Konto ist bereit.
+      import: Aktivität importieren
+      go_to_me: Zu meinem Bereich
+      settings_reminder_html: "Alles bleibt in den %{settings} änderbar."
+    actions:
+      continue: Weiter
+      save_and_continue: Speichern und weiter
+      skip_step: Schritt überspringen
+    flash:
+      zone_created: Privatsphäre-Zone hinzugefügt.
+    time_zone:
+      detected: "Erkannte Zeitzone: %{zone}"
+      use: Diese Zeitzone verwenden

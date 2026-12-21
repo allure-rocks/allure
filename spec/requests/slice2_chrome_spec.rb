@@ -83,8 +83,8 @@ RSpec.describe "Slice 2 chrome" do
         .to include("title" => "Activités", "icon" => "activity", "active" => true, "path" => workouts_path)
       expect(menu.find { it["id"] == "nav-people" }).to include("active" => false, "path" => people_path)
       expect(account.to_h { [ it["id"], it["path"] ] })
-        .to eq("profile" => profile_path(user.username), "settings" => settings_path, "help" => help_path,
-               "about" => nil, "server" => nil, "sign_out" => nil)
+        .to eq("profile" => profile_path(user.username), "settings" => settings_path, "setup" => setup_path,
+               "help" => help_path, "about" => nil, "server" => nil, "sign_out" => nil)
       expect(payload["account"]).to include("label" => "Menu du compte", "title" => user.display_name)
       expect(header.at_css(%([data-bridge--topbar-target="avatar"] svg))).to be_present
       expect(payload["notifications"]).to include("id" => "notifications", "unread" => false)

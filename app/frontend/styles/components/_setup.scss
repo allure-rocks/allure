@@ -1,0 +1,180 @@
+// Guided setup (DESIGN.md §§10.27–10.29): a natural-height page drawn as a
+// dialog in browsers. The companion uses the application layout, so only the
+// unframed dialog header/body rules apply there.
+.setup-layout {
+  background: var(--allure-surface-sunken);
+}
+
+.setup-backdrop {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2rem 1rem;
+  background: var(--allure-surface-sunken);
+}
+
+.setup-dialog-container {
+  width: 100%;
+  max-width: $modal-lg;
+  min-width: 0;
+  margin: auto;
+}
+
+.setup-dialog {
+  min-width: 0;
+}
+
+// The one resting-card shadow exception (DESIGN.md §5.5): this page is drawn
+// as a dialog and deliberately borrows Tabler's modal-layer shadow.
+.setup-backdrop .setup-dialog {
+  background: var(--allure-surface-raised);
+  border: 1px solid var(--allure-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: $modal-content-box-shadow-sm-up;
+}
+
+.setup-dialog__header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--allure-border);
+}
+
+.setup-dialog__back,
+.setup-dialog__close {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+}
+
+.setup-dialog__close {
+  justify-content: flex-end;
+}
+
+.setup-dialog__back-link {
+  display: inline-flex;
+  gap: .25rem;
+  align-items: center;
+  min-height: 2.75rem;
+  white-space: nowrap;
+}
+
+.setup-dialog__title {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.setup-dialog__close-link {
+  box-sizing: border-box;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  margin: 0;
+  background-position: center;
+  background-size: 1rem;
+  border-radius: var(--border-radius);
+}
+
+.setup-dialog__body {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.setup-step__header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  min-width: 0;
+  margin-bottom: 1.5rem;
+}
+
+.setup-step__emblem {
+  flex: 0 0 auto;
+  color: var(--secondary-text);
+}
+
+.setup-step__heading,
+.setup-step__fields {
+  min-width: 0;
+}
+
+// The heading receives programmatic focus, not interactive focus.
+.setup-step__heading h2:focus {
+  outline: none;
+}
+
+.setup-step__footer {
+  margin-top: 1.5rem;
+}
+
+// Guided-setup exception (DESIGN.md §10.3): secondary → primary is both the
+// DOM and visual order, packed at the right edge at every width.
+.setup-actions {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .5rem;
+}
+
+.setup-progress .setup-progress__list {
+  overflow: visible;
+}
+
+.setup-progress__item {
+  min-width: 0;
+  min-height: 2.75rem;
+}
+
+.setup-progress__label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.setup-welcome__brand {
+  line-height: 1;
+}
+
+// Styleguide-only natural-height backdrop; the real setup page keeps the
+// viewport minimum above and lets the document, never the card, scroll.
+.setup-backdrop--sample {
+  min-height: 0;
+  border: 1px solid var(--allure-border);
+  border-radius: var(--border-radius-lg);
+}
+
+@include media-breakpoint-down(md) {
+  .setup-backdrop {
+    padding: .5rem;
+  }
+
+  .setup-dialog__header {
+    gap: .5rem;
+    padding: .75rem;
+  }
+
+  .setup-dialog__back,
+  .setup-dialog__close {
+    flex: 0 0 auto;
+    min-width: 2.75rem;
+  }
+
+  .setup-dialog__title {
+    flex: 1 1 auto;
+  }
+
+  .setup-dialog__body {
+    padding: 1rem;
+  }
+
+  .setup-step__header {
+    gap: .75rem;
+  }
+}

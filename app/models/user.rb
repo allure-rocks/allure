@@ -63,7 +63,7 @@ class User < ApplicationRecord
     remote_notes remote_segments remote_participations developers mcp metrics
     cable auth session passwords registration onboarding invitations release_notes
     privacy_zones publishing_profiles account appearance units elevation
-    connections sports data feedback styleguide manifest push funding
+    connections sports data feedback styleguide manifest push funding setup
   ].freeze
 
   # Generated-avatar palette (DESIGN.md §9.2). A fixed curated pink set — never

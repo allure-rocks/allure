@@ -19,9 +19,21 @@ export default class extends Controller {
   toggle(event) {
     event.preventDefault();
     this.currentValue = this.currentValue === "dark" ? "light" : "dark";
+    this.#apply();
+    this.#persist();
+  }
+
+  choose(event) {
+    if (!event.target.checked) return;
+
+    this.currentValue = event.target.value;
+    this.#apply();
+    this.#persist();
+  }
+
+  #apply() {
     document.documentElement.setAttribute("data-bs-theme", this.currentValue);
     window.dispatchEvent(new CustomEvent("allure:theme-changed", { detail: { theme: this.currentValue } }));
-    this.#persist();
   }
 
   #persist() {

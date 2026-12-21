@@ -105,17 +105,7 @@
         <h2 class="card-title h3"><%= t("settings.profile.leaderboard_title") %></h2>
       </div>
       <div class="card-body">
-        <fieldset>
-          <legend class="form-label"><%= t("settings.profile.leaderboard_category") %></legend>
-          <% User::LEADERBOARD_CATEGORIES.each do |category| %>
-            <label class="form-check">
-              <%= form.radio_button :leaderboard_category, category, class: "form-check-input" %>
-              <span class="form-check-label"><%= t("settings.profile.leaderboard_categories.#{category}") %></span>
-            </label>
-          <% end %>
-        </fieldset>
-        <small class="form-text"><%= t("settings.profile.leaderboard_category_hint", count: Segments::Categories::MIN_ATHLETES) %></small>
-        <div class="alert alert-info mt-3 mb-0" role="note"><%= t("settings.profile.leaderboard_category_privacy") %></div>
+        <%= render "settings/profiles/leaderboard_fields", form: form %>
       </div>
     </div>
 
@@ -146,29 +136,7 @@
       </div>
       <div class="card-body">
         <p class="text-secondary"><%= t("settings.profile.sharing.intro") %></p>
-        <%= form.label :profile_statistics_audience, t("settings.profile.sharing.statistics"), class: "form-label" %>
-        <%= form.select :profile_statistics_audience, User::PROFILE_SHARING_AUDIENCES.map { |audience| [t("settings.profile.sharing.audiences.#{audience}"), audience] }, {},
-              class: "form-select", aria: { describedby: "profile-statistics-hint profile-sharing-privacy" } %>
-        <p class="form-text mb-3" id="profile-statistics-hint"><%= t("settings.profile.sharing.statistics_hint") %></p>
-        <%= form.label :profile_records_audience, t("settings.profile.sharing.records"), class: "form-label" %>
-        <%= form.select :profile_records_audience, User::PROFILE_SHARING_AUDIENCES.map { |audience| [t("settings.profile.sharing.audiences.#{audience}"), audience] }, {},
-              class: "form-select", aria: { describedby: "profile-records-hint profile-sharing-privacy" } %>
-        <p class="form-text mb-3" id="profile-records-hint"><%= t("settings.profile.sharing.records_hint") %></p>
-        <fieldset class="mb-3">
-          <legend class="form-label"><%= t("settings.profile.discoverability.title") %></legend>
-          <% User::DISCOVERABILITY.each do |value| %>
-            <label class="form-check">
-              <%= form.radio_button :discoverable, value, class: "form-check-input",
-                    aria: { describedby: "profile-discoverability-hint" } %>
-              <span class="form-check-label">
-                <%= t("settings.profile.discoverability.options.#{value}") %>
-                <span class="d-block text-secondary small"><%= t("settings.profile.discoverability.descriptions.#{value}") %></span>
-              </span>
-            </label>
-          <% end %>
-          <p class="form-text mb-0" id="profile-discoverability-hint"><%= t("settings.profile.discoverability.hint") %></p>
-        </fieldset>
-        <div class="alert alert-info mb-0" role="note" id="profile-sharing-privacy"><%= t("settings.profile.sharing.privacy") %></div>
+        <%= render "settings/profiles/sharing_fields", form: form %>
         <p class="small mt-2 mb-0"><%= help_link("publishing") %></p>
       </div>
       <div class="card-footer allure-actions">

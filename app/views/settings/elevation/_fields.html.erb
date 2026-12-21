@@ -1,0 +1,10 @@
+<label class="form-check form-switch">
+  <%= form.check_box :elevation_enrichment_enabled, class: "form-check-input", role: "switch" %>
+  <span class="form-check-label"><%= t("settings.elevation.enrichment_label") %></span>
+</label>
+<small class="form-text"><%= t("settings.elevation.enrichment_hint") %></small>
+
+<p class="text-secondary mt-3 mb-0">
+  <%= t("settings.elevation.privacy", provider: Allure::Elevation::Config.base_url) %>
+</p>
+<p class="text-secondary mt-2 mb-0"><%= t("settings.elevation.segments_privacy") %></p>

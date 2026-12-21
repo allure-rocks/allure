@@ -2,6 +2,7 @@
 
 class WorkoutsController < ApplicationController
   include Pagy::Method
+  prompts_guided_setup only: :index
 
   before_action :set_workout_for_show, only: :show
   before_action :set_owned_workout, only: %i[edit update destroy new_publication new_replacement publish destroy_publication republish publication_preview delivery_refresh activate_publication reschedule_publication destroy_scheduled_publication destroy_auto_publication]

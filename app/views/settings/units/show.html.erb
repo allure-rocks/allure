@@ -9,12 +9,7 @@
         <h2 class="card-title h3"><%= t("settings.units.system_title") %></h2>
       </div>
       <div class="card-body">
-        <% User::UNIT_SYSTEMS.each do |system| %>
-          <label class="form-check">
-            <%= form.radio_button :unit_system, system, class: "form-check-input" %>
-            <span class="form-check-label"><%= t("settings.units.systems.#{system}") %></span>
-          </label>
-        <% end %>
+        <%= render "settings/units/unit_system_fields", form: form %>
       </div>
     </div>
 
@@ -23,15 +18,8 @@
         <h2 class="card-title h3"><%= t("settings.units.time_title") %></h2>
       </div>
       <div class="card-body">
-        <div class="mb-3">
-          <%= form.label :time_zone, t("settings.units.time_zone"), class: "form-label" %>
-          <%= form.select :time_zone, time_zone_options_for(@user.time_zone), {}, class: "form-select" %>
-        </div>
-        <div class="mb-0">
-          <%= form.label :week_start, t("settings.units.week_start"), class: "form-label" %>
-          <%= form.select :week_start, User::WEEK_STARTS.map { |value| [ t("settings.units.week_starts.#{value}"), value ] }, {}, class: "form-select" %>
-          <small class="form-text"><%= t("settings.units.week_start_hint") %></small>
-        </div>
+        <%= render "settings/units/time_zone_fields", form: form %>
+        <%= render "settings/units/week_start_fields", form: form %>
       </div>
     </div>
 

@@ -8,14 +8,7 @@
         <h2 class="card-title h3"><%= t("settings.weather.enrichment_title") %></h2>
       </div>
       <div class="card-body">
-        <p class="text-secondary"><%= t("settings.weather.description") %></p>
-        <label class="form-check form-switch">
-          <%= form.check_box :weather_enrichment_enabled, class: "form-check-input", role: "switch" %>
-          <span class="form-check-label"><%= t("settings.weather.enrichment_label") %></span>
-        </label>
-        <p class="text-secondary mt-3 mb-0">
-          <i class="ti ti-shield-lock me-1" aria-hidden="true"></i><%= t("settings.weather.privacy") %>
-        </p>
+        <%= render "settings/weather/fields", form: form %>
       </div>
       <div class="card-footer">
         <%= form.submit t("settings.weather.save"), class: "btn btn-primary" %>

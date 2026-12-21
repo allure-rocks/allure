@@ -1,0 +1,37 @@
+<% step_has_errors = @user.errors.any? || @privacy_zone&.errors&.any? %>
+<section class="setup-step" aria-labelledby="setup-step-title">
+  <div class="setup-step__header">
+    <%= render "setup/emblem", step: @current_step %>
+    <div class="setup-step__heading">
+      <%= tag.h2 t("setup.steps.#{@current_step}.title"), id: "setup-step-title",
+            class: "h3 mb-1", tabindex: "-1", autofocus: ("autofocus" unless step_has_errors) %>
+      <p class="text-secondary mb-0"><%= t("setup.steps.#{@current_step}.intro") %></p>
+    </div>
+  </div>
+
+  <% if @current_step == :privacy_zones %>
+    <%# This step owns its zone-creation form; never nest it in the account form. %>
+    <% fields = render "setup/steps/privacy_zones" %>
+    <%= render "setup/step_fields", fields: fields %>
+    <div class="form-footer setup-step__footer setup-actions">
+      <% if @has_privacy_zones %>
+        <%= link_to t("setup.actions.continue"), @next_step_path, class: "btn btn-primary" %>
+      <% else %>
+        <%= link_to t("setup.actions.skip_step"), @next_step_path, class: "btn btn-outline-secondary" %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= form_with model: @user, url: setup_path, method: :patch do |form| %>
+      <%= hidden_field_tag :step, @current_step %>
+      <%= render "shared/form_errors", form: form %>
+
+      <% fields = render "setup/steps/#{@current_step}", form: form %>
+      <%= render "setup/step_fields", fields: fields %>
+
+      <div class="form-footer setup-step__footer setup-actions">
+        <%= link_to t("setup.actions.skip_step"), @next_step_path, class: "btn btn-outline-secondary" %>
+        <%= form.submit t("setup.actions.save_and_continue"), class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  <% end %>
+</section>

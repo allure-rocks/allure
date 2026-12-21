@@ -1,0 +1,30 @@
+<section class="border-top mt-4 pt-3" data-controller="setup-locale" data-action="change->setup-locale#submit">
+  <%= render "settings/appearance/locale_fields", form: form %>
+  <button type="submit" name="stay" value="1" hidden data-setup-locale-target="submit"></button>
+</section>
+
+<section class="border-top mt-4 pt-3">
+  <h3 class="h4"><%= t("settings.units.system_title") %></h3>
+  <%= render "settings/units/unit_system_fields", form: form %>
+</section>
+
+<section class="border-top mt-4 pt-3">
+  <h3 class="h4"><%= t("settings.units.time_title") %></h3>
+  <div data-controller="time-zone-suggestion">
+    <%= render "settings/units/time_zone_fields", form: form %>
+    <div class="form-text mb-3" data-time-zone-suggestion-target="suggestion" hidden>
+      <span data-time-zone-suggestion-target="message"><%= t("setup.time_zone.detected", zone: "%{zone}") %></span>
+      <%= tag.button t("setup.time_zone.use"), type: "button", class: "btn btn-outline-primary btn-sm ms-2",
+            data: { action: "time-zone-suggestion#use" } %>
+    </div>
+  </div>
+  <%= render "settings/units/week_start_fields", form: form %>
+</section>
+
+<%# The companion owns its appearance in its own Apparence menu (DESIGN.md §7.7). %>
+<% unless hotwire_native_app? %>
+  <section class="border-top mt-4 pt-3">
+    <h3 class="h4"><%= t("settings.appearance.theme_title") %></h3>
+    <%= render "settings/appearance/theme_fields", form: form, selectgroup: true %>
+  </section>
+<% end %>

@@ -1,0 +1,18 @@
+<% heading_level = local_assigns.fetch(:heading_level, :h1) %>
+<% title_id = local_assigns.fetch(:title_id, "setup-title") %>
+<% previous_step_path = local_assigns[:previous_step_path] %>
+<header class="setup-dialog__header">
+  <div class="setup-dialog__back">
+    <% if previous_step_path.present? %>
+      <%= link_to previous_step_path, class: "setup-dialog__back-link link-secondary text-decoration-none" do %>
+        <span aria-hidden="true">‹</span>
+        <span><%= t("setup.dialog.back") %></span>
+      <% end %>
+    <% end %>
+  </div>
+  <%= content_tag(heading_level, t("setup.title"), id: title_id, class: "setup-dialog__title modal-title mb-0") %>
+  <div class="setup-dialog__close">
+    <%= link_to "", me_path, class: "btn-close setup-dialog__close-link",
+          aria: { label: t("setup.dialog.close") } %>
+  </div>
+</header>

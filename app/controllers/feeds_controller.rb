@@ -7,6 +7,7 @@
 # publications joining through the URL-driven Public switch.
 class FeedsController < ApplicationController
   include Pagy::Method
+  prompts_guided_setup only: :show
 
   def show
     @actor = Federation::ActorProvisioner.new(user: current_user).call!

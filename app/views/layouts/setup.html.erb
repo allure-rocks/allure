@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>" data-bs-theme="<%= current_theme %>" data-bs-layout="fluid">
+  <head>
+    <title><%= page_title %></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#c5426c">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="<%= pwa_manifest_path %>">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <%# Federation discovery. Mastodon and friends follow these from an HTML page
+        to the ActivityPub representation of whatever is being viewed. %>
+    <%= yield :federation_links %>
+
+    <%= vite_development_stylesheet_tag %>
+    <%= vite_client_tag %>
+    <%= vite_javascript_tag "application" %>
+  </head>
+
+  <%= tag.body class: "setup-layout" do %>
+    <%= link_to t("navigation.skip_to_content"), "#main-content", class: "visually-hidden-focusable skip-to-content" %>
+    <%# Development-only impersonation bar (AGENTS.md, "Development tools"):
+        the partial exists only while the devtools engine is loaded. %>
+    <%= render "layouts/dev_tools_bar" if lookup_context.exists?("dev_tools_bar", ["layouts"], true) %>
+    <%= render "layouts/demo_strip" if Allure::Demo.enabled? %>
+
+    <main id="main-content" class="setup-backdrop">
+      <div class="setup-dialog-container">
+        <%= render "layouts/flash" %>
+        <%= yield %>
+      </div>
+    </main>
+
+    <%= render "shared/unsaved_changes" %>
+    <div id="toasts" class="allure-toasts" aria-live="polite" aria-atomic="false" data-controller="toasts"></div>
+  <% end %>
+</html>

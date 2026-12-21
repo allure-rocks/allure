@@ -2,6 +2,7 @@
 
 class SegmentsController < ApplicationController
   include Pagy::Method
+  prompts_guided_setup only: :index
 
   before_action :set_viewable_segment, only: :show
   before_action :set_owned_segment, only: %i[edit update destroy publish republish destroy_publication]

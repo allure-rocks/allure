@@ -1,0 +1,16 @@
+<% content_for :title, t("setup.title") %>
+<section class="setup-dialog" aria-labelledby="setup-title">
+  <%= render "setup/dialog_header", heading_level: :h1, title_id: "setup-title",
+        previous_step_path: @previous_step_path %>
+
+  <div class="setup-dialog__body">
+    <% if @current_step.nil? %>
+      <%= render "setup/welcome" %>
+    <% elsif @current_step == :done %>
+      <%= render "setup/done" %>
+    <% else %>
+      <%= render "setup/progress", steps: @steps, current_step: @current_step %>
+      <%= render "setup/step" %>
+    <% end %>
+  </div>
+</section>
