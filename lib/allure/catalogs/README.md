@@ -39,3 +39,42 @@ To move to a new package version, update the version and the digest in the
 task, run it, review the diff of course counts, and commit the result: the
 next deploy archives the courses the release dropped and replaces the ones
 whose track changed.
+
+## `my_whoosh.json`
+
+The published segments and routes of the calibrated MyWhoosh worlds.
+
+- **Source.** The `mywhoosh-data` project, tag `v0.2.0`, especially
+  `dist/mywhoosh.geojson` and `manifest.json`. The task pins release 0.2.0 and
+  the GeoJSON SHA-256, and requires the manifest to carry the same version and
+  digest.
+- **Provenance of the tracks.** The pinned `mywhoosh-data` release carries
+  MyWhoosh's own names, routes, segments and altitudes. Each world starts in
+  its own image coordinates; the project places those tracks on the globe by
+  calibration against Strava segments or recorded MyWhoosh FIT rides. Only
+  worlds whose manifest method is `strava` or `fit` are included — currently
+  Arabia, Belgium, Colombia, France and Switzerland. Provisional, manual and
+  arbitrary placements are not reference geometry for Allure.
+- **Transformation.** Coordinates already are `[longitude, latitude, altitude]`
+  and keep that order. Douglas–Peucker simplification at 2 m selects the kept
+  points; coordinates are rounded to six decimals and their altitudes to 0.1 m.
+  Event-only routes and lines with fewer than two points are left out. Segments
+  become `kind: segment`, routes `kind: route`; keys and names are kept
+  verbatim, and only the two virtual sport slugs are retained.
+- **Credit.** `© MyWhoosh`, shown on every course of the catalog.
+- **Licence.** The data is proprietary to MyWhoosh and not free; it is
+  redistributed in Allure under the agreement obtained by the `mywhoosh-data`
+  maintainer. The catalog records `Proprietary, redistributed by permission`.
+
+Copy the pinned manifest and GeoJSON from the local `mywhoosh-data` checkout
+into Git-ignored `tmp/mywhoosh-data`, then regenerate in development with:
+
+```sh
+dip rails catalogs:mywhoosh MYWHOOSH_DATA=tmp/mywhoosh-data
+```
+
+A newly calibrated world arrives through a new `mywhoosh-data` release, not by
+relaxing the method filter. Review that release, update the version and digest
+pins in the task, regenerate, review the course-count and geometry diff, and
+commit the JSON. The next deploy applies the new data version, archiving
+removed courses and replacing changed tracks.
