@@ -40,13 +40,21 @@ explicitly from the catalog page.
 
 ## Bundled catalogs
 
-Allure ships the **Zwift** catalog: the published segments and routes of every
-Zwift world, from the MIT-licensed
-[zwift-data](https://github.com/andipaetzold/zwift-data) package, whose tracks
-were collected from Strava segment streams. It is installed by `db:seed` when
-the container starts, disabled, and updated when a new Allure release ships new
-data. It is never downloaded at runtime and cannot be edited, only enabled or
+Allure ships two bundled catalogs, both installed disabled by `db:seed` when
+the container starts, updated when a new Allure release ships new data, and
+never downloaded at runtime. They cannot be edited; each can only be enabled or
 disabled.
+
+The **Zwift** catalog contains the published segments and routes of every Zwift
+world, from the MIT-licensed
+[zwift-data](https://github.com/andipaetzold/zwift-data) package, whose tracks
+were collected from Strava segment streams.
+
+The **MyWhoosh** catalog contains 98 courses — 47 routes and 51 segments —
+across the five worlds calibrated against FIT rides or Strava segments, from
+`mywhoosh-data` 0.2.0. It is matched only against MyWhoosh recordings. Its data
+is not free and is redistributed by permission, with attribution
+« © MyWhoosh ».
 
 ## Enabling and disabling
 
