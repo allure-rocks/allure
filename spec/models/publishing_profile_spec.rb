@@ -128,7 +128,7 @@ RSpec.describe PublishingProfile do
       create(:publishing_profile, user:)
 
       expect { create(:publishing_profile, user:) }
-        .to raise_error(ActiveRecord::RecordInvalid, /already been taken/)
+        .to raise_error(ActiveRecord::RecordInvalid, /est déjà utilisé/)
     end
 
     it "allows multiple custom profiles for the same owner" do

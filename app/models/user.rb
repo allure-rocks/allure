@@ -39,6 +39,9 @@ class User < ApplicationRecord
   # long, with no composition rules. BCrypt hashes at most 72 bytes.
   MINIMUM_PASSWORD_LENGTH = 15
 
+  MAX_HEART_RATE_RANGE = 100..220
+  RESTING_HEART_RATE_RANGE = 25..120
+
   # Reserved because they collide with our own routes, with well-known
   # ActivityPub endpoints, with the instance's own identity, or with names
   # remote software treats specially. Handing one of these out would make the
@@ -204,9 +207,22 @@ class User < ApplicationRecord
   validate :username_not_operator, on: :self_registration
   validate :username_not_instance_name, on: :self_registration
   validate :default_sports_are_allowed
-  # The heart-rate profile (docs/dev/HEART-RATE.md).
-  validates :max_heart_rate, numericality: { only_integer: true, in: 100..220 }, allow_nil: true
-  validates :resting_heart_rate, numericality: { only_integer: true, in: 25..120 }, allow_nil: true
+  # The heart-rate profile (docs/dev/HEART-RATE.md). The second pass adds the
+  # readable range only after the integer check, so other numericality errors
+  # keep their own messages.
+  validates :max_heart_rate, numericality: { only_integer: true }, allow_nil: true
+  validates :max_heart_rate,
+            numericality: {
+              in: MAX_HEART_RATE_RANGE, message: range_error_message(:max_heart_rate, MAX_HEART_RATE_RANGE)
+            },
+            allow_nil: true, if: -> { errors[:max_heart_rate].empty? }
+  validates :resting_heart_rate, numericality: { only_integer: true }, allow_nil: true
+  validates :resting_heart_rate,
+            numericality: {
+              in: RESTING_HEART_RATE_RANGE,
+              message: range_error_message(:resting_heart_rate, RESTING_HEART_RATE_RANGE)
+            },
+            allow_nil: true, if: -> { errors[:resting_heart_rate].empty? }
   validates :heart_rate_zone_basis, inclusion: { in: Allure::HeartRate::Zones::BASES }
   validate :heart_rate_profile_is_consistent
 

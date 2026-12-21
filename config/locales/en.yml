@@ -1159,6 +1159,11 @@ en:
         distance: Distance
         deviation_meters: Deviation
     errors:
+      messages:
+        record_invalid: "Validation failed: %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Cannot delete record because a dependent %{record} exists"
+          has_many: "Cannot delete record because dependent %{record} exist"
       models:
         webhook_endpoint:
           attributes:
@@ -1184,7 +1189,10 @@ en:
             heart_rate_zone_bounds:
               invalid_bounds: "must be four percentages between 30 and 99, rising from zone to zone"
               indistinct: "leave a zone empty once converted to beats: spread them further apart"
+            max_heart_rate:
+              range: must be between %{min} and %{max} bpm
             resting_heart_rate:
+              range: must be between %{min} and %{max} bpm
               not_below_maximum: must be below the maximum heart rate
               required_for_reserve: is needed to compute heart-rate-reserve zones
             username:
@@ -1212,6 +1220,10 @@ en:
               must_be_nil: must be empty for a remote actor
             private_key_ciphertext:
               must_be_nil: must be empty for a remote actor
+        privacy_zone:
+          attributes:
+            radius_meters:
+              range: must be between %{min} and %{max} metres
         publishing_profile:
           attributes:
             audience:
@@ -5654,6 +5666,40 @@ en:
     next: Next
     position: Page %{page} of %{last}
   errors:
+    format: "%{attribute} %{message}"
+    messages:
+      model_invalid: "Validation failed: %{errors}"
+      inclusion: "is not included in the list"
+      exclusion: "is reserved"
+      invalid: "is invalid"
+      confirmation: "doesn't match %{attribute}"
+      accepted: "must be accepted"
+      empty: "can't be empty"
+      blank: "can't be blank"
+      present: "must be blank"
+      too_long:
+        one: "is too long (maximum is 1 character)"
+        other: "is too long (maximum is %{count} characters)"
+      password_too_long: "is too long"
+      too_short:
+        one: "is too short (minimum is 1 character)"
+        other: "is too short (minimum is %{count} characters)"
+      wrong_length:
+        one: "is the wrong length (should be 1 character)"
+        other: "is the wrong length (should be %{count} characters)"
+      not_a_number: "is not a number"
+      not_an_integer: "must be an integer"
+      greater_than: "must be greater than %{count}"
+      greater_than_or_equal_to: "must be greater than or equal to %{count}"
+      equal_to: "must be equal to %{count}"
+      less_than: "must be less than %{count}"
+      less_than_or_equal_to: "must be less than or equal to %{count}"
+      other_than: "must be other than %{count}"
+      in: "must be in %{count}"
+      odd: "must be odd"
+      even: "must be even"
+      required: "must exist"
+      taken: "has already been taken"
     back_home: Back to home
     not_found:
       title: Page not found

@@ -13,8 +13,12 @@ class PrivacyZone < ApplicationRecord
   validates :latitude, :longitude, presence: true
   validates :latitude, numericality: { greater_than_or_equal_to: -90, less_than_or_equal_to: 90 }
   validates :longitude, numericality: { greater_than_or_equal_to: -180, less_than_or_equal_to: 180 }
+  validates :radius_meters, numericality: { only_integer: true }
   validates :radius_meters,
-            numericality: { only_integer: true, in: RADIUS_RANGE }
+            numericality: {
+              in: RADIUS_RANGE, message: range_error_message(:radius_meters, RADIUS_RANGE)
+            },
+            if: -> { errors[:radius_meters].empty? }
   validates :active, inclusion: { in: [ true, false ] }
   validates :center, presence: true
   validate :center_is_wgs84_point

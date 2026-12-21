@@ -15,6 +15,11 @@ The developer contracts are published under `docs/dev/`; see
 - Add the one-time `/setup` guided wizard, re-runnable from the account menu and
   settings, covering preferences through notifications ([SETUP.md](docs/dev/SETUP.md)).
 
+### Fixed
+
+- Validation messages are translated in every language, and range errors name
+  their bounds (privacy-zone radius, heart rates) instead of a raw range.
+
 ## [0.10.7] - 2026-12-20
 
 ### Added

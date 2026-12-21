@@ -175,7 +175,7 @@ RSpec.describe WorkoutPublication do
       publication = create(:workout_publication)
 
       expect { create(:workout_publication, workout: publication.workout) }
-        .to raise_error(ActiveRecord::RecordInvalid, /has already been taken/)
+        .to raise_error(ActiveRecord::RecordInvalid, /est déjà utilisé/)
     end
 
     it "deletes terminally without deleting the source workout" do
@@ -226,11 +226,11 @@ RSpec.describe WorkoutPublication do
     it "permits one live or scheduled publication per workout" do
       active = create(:workout_publication)
       expect { create(:workout_publication, :scheduled, workout: active.workout) }
-        .to raise_error(ActiveRecord::RecordInvalid, /has already been taken/)
+        .to raise_error(ActiveRecord::RecordInvalid, /est déjà utilisé/)
 
       scheduled = create(:workout_publication, :scheduled)
       expect { create(:workout_publication, workout: scheduled.workout) }
-        .to raise_error(ActiveRecord::RecordInvalid, /has already been taken/)
+        .to raise_error(ActiveRecord::RecordInvalid, /est déjà utilisé/)
     end
 
     it "activates in place, rewriting published_at to the actual instant" do
