@@ -35,6 +35,13 @@ The developer contracts are published under `docs/dev/`; see
 - A damaged CSV inside a Strava archive now fails the import with the
   malformed-archive message instead of an unhandled error.
 
+### Security
+
+- rubyzip 3.9.0 replaces 3.7.1 and bounds memory when an archive entry is read,
+  not only extracted (GHSA-fmhr-2h97-2qjq). Allure reads member-supplied
+  archives (batch imports and the Strava archive) through bounded copies; the
+  update closes the gap at the library level.
+
 ## [0.10.7] - 2026-12-20
 
 ### Added
