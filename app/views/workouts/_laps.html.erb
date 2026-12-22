@@ -15,17 +15,17 @@
                            anomalies: local_assigns.fetch(:anomalies, [])) %>
 <div class="card mb-3 allure-analysis-card" data-controller="workout-tabs"
      data-action="mouseover->workout-tabs#rowOver mouseout->workout-tabs#rowOut focusin->workout-tabs#rowOver focusout->workout-tabs#rowOut click->workout-tabs#rowClick keydown.esc->workout-tabs#escape allure:analysis-step-preview@window->workout-tabs#previewStep">
-  <div class="card-header">
+  <div class="card-header border-bottom-0 pb-2">
     <h2 class="card-title"><%= t("workouts.show.laps.title") %></h2>
   </div>
   <div class="card-header pt-0">
     <%# The tabs that do not fit fold behind « Plus » (DESIGN.md §20.3): the
         controller measures the line and moves the tail of the list into the
         menu. Without JavaScript the « Plus » entry stays hidden and the line
-        scrolls sideways as before. The menu stays outside the tablist, while
-        the frame preserves the card-header background and available width. %>
-    <div class="card-header-tabs nav flex-nowrap d-flex allure-analysis-tabs-frame" data-workout-tabs-target="frame">
-      <ul class="nav nav-tabs allure-analysis-tabs" role="tablist"
+        scrolls sideways as before. The menu stays outside the tablist; the
+        frame carries `nav-tabs` so the tabs and « Plus » share one style. %>
+    <div class="card-header-tabs nav nav-tabs flex-nowrap d-flex allure-analysis-tabs-frame" data-workout-tabs-target="frame">
+      <ul class="nav allure-analysis-tabs" role="tablist"
           data-workout-tabs-target="tablist">
         <% tabs.each_with_index do |tab, index| %>
           <% label = t("workouts.show.laps.tabs.#{tab[:key]}") %>

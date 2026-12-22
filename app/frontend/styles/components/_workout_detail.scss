@@ -387,6 +387,10 @@
 // so the narrow right column of the desktop layout gets the list rather than a
 // clipped table.
 .allure-analysis-tabs-frame {
+  // The title sits in its own header above, so Tabler's upward pull would
+  // overlap it; keep this inner header square as well.
+  margin-top: 0;
+  border-radius: 0;
   min-width: 0;
 
   > .allure-analysis-tabs {
