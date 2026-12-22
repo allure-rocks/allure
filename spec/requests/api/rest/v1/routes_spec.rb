@@ -62,6 +62,56 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
     expect(user.segments.count).to eq(1)
   end
 
+  it "accepts query name and import_key with only a multipart file and preserves import replay rules" do
+    query = { name: "Lunch Loop", import_key: "wanderer:abc123def456ghi" }.to_query
+    path = "/api/rest/v1/routes?#{query}"
+
+    post path, params: { file: upload }, headers: headers
+
+    expect(response).to have_http_status(:created)
+    expect_api_contract
+    route = user.segments.sole
+    expect(route).to have_attributes(name: "Lunch Loop", import_key: "wanderer:abc123def456ghi")
+    first_id = response.parsed_body["id"]
+    expect(first_id).to eq(route.to_param)
+
+    post path, params: { file: upload }, headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["id"]).to eq(first_id)
+    expect(user.segments.count).to eq(1)
+
+    post path, params: { file: upload(gpx(second_longitude: 6.4100)) }, headers: headers
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect_api_contract
+    expect(response.parsed_body["errors"]).to include(include("field" => "import_key", "code" => "geometry_changed"))
+    expect(user.segments.count).to eq(1)
+  end
+
+  it "keeps query values when name and import_key are also multipart fields" do
+    query = { name: "Query name", import_key: "wanderer:query" }.to_query
+
+    post "/api/rest/v1/routes?#{query}",
+         params: { file: upload, name: "Form name", import_key: "wanderer:form" }, headers: headers
+
+    expect(response).to have_http_status(:created)
+    expect_api_contract
+    expect(user.segments.sole).to have_attributes(name: "Query name", import_key: "wanderer:query")
+  end
+
+  it "rejects an import_key over 255 characters in the query" do
+    query = { import_key: "x" * 256 }.to_query
+
+    post "/api/rest/v1/routes?#{query}", params: { file: upload }, headers: headers
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect_api_contract(request: false)
+    expect(response.parsed_body["errors"]).to include(include("field" => "import_key", "code" => "too_long"))
+    expect(user.segments.count).to eq(0)
+  end
+
   it "replays an Idempotency-Key response without importing twice" do
     keyed = headers.merge("Idempotency-Key" => "route-upload-1")
     post "/api/rest/v1/routes", params: { file: upload, import_key: "wanderer-42" }, headers: keyed

@@ -320,6 +320,12 @@ Import details:
 | `GET /routes/{id}/gpx` | read | the complete owner reference line as `application/gpx+xml`, without timestamps or privacy-zone filtering (§2.7), ETag and 304 |
 | `POST /routes` | write | one multipart `.gpx` `file`, optional `name`, `description`, `sport` and stable `import_key`; **201** on creation, **200** when the identical import already exists, `Location` and `Idempotency-Key` |
 
+`POST /routes` also accepts `name` and `import_key` as optional query
+parameters, as alternatives to the multipart fields of the same names; when a
+field is sent in both places, the query value wins. Query strings end up in
+access logs, so clients able to send plain multipart fields should prefer the
+form.
+
 The GPX reader is the shared planned-course reader (`SEGMENTS.md` §4.4):
 timestamps are optional, one `<trk>` or `<rte>` is required, multi-part tracks
 are refused, and the limits are 5 MB and 20 000 points. The new row is private,

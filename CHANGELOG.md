@@ -10,6 +10,14 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- Planning clients can send `name` and `import_key` in the query string of
+  `POST /api/rest/v1/routes` as alternatives to the multipart fields, with the
+  query value winning when both are sent. This supports clients that can upload
+  only the GPX file while preserving named routes and stable import retries
+  ([API.md](docs/dev/API.md) §6.3.1).
+
 ### Changed
 
 - A segment leaderboard standing now needs at least two eligible athletes on
