@@ -1371,6 +1371,12 @@ RSpec.describe "Workouts" do
         expect(page.at_css(".allure-analysis-tabs #workout-laps-more")).to be_nil
         expect(page.at_css("[data-workout-tabs-target='frame'] #workout-laps-more")).to be_present
 
+        frame = page.at_css("[data-workout-tabs-target='frame']")
+        tablist = frame.at_css("[role=tablist]")
+        expect(frame["class"].split).to include("nav-tabs")
+        expect(tablist).to be_present
+        expect(tablist["class"].split).not_to include("nav-tabs")
+
         menu = page.at_css("#workout-laps-more-menu")
         panes = menu.css("button[data-pane]").map { |button| button["data-pane"] }
         tabs = page.css(".allure-analysis-tabs [role=tab]").map { |tab| tab["data-pane"] }
