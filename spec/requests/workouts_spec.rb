@@ -1386,6 +1386,10 @@ RSpec.describe "Workouts" do
                                 personal_best: true)
         earlier = create(:workout, user: user, sport: sport, started_at: 2.days.ago)
         create(:segment_effort, segment:, workout: earlier, user:, sport:, elapsed_time: 140, moving_time: 120)
+        rival = create(:user)
+        rival_workout = create(:workout, user: rival, sport: sport)
+        create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
+        create(:segment_effort, segment:, workout: rival_workout, user: rival, sport:, elapsed_time: 150, moving_time: 130)
         sign_in_user
 
         get workout_path(w)
@@ -1396,7 +1400,7 @@ RSpec.describe "Workouts" do
         expect(badge["data-bs-title"]).to eq(I18n.t("medals.record", record: "Col du Test"))
         rank = response.parsed_body.at_css("#workout-laps-segments .allure-segment-effort-rank")
         expect(rank.at_css(".allure-medal--gold")).to be_present
-        expect(rank.text.squish).to include(I18n.t("medals.rank", rank: 1), "/ 1")
+        expect(rank.text.squish).to include(I18n.t("medals.rank", rank: 1), "/ 2")
       end
 
       it "shows the silver rank medal when another athlete is faster, never a silver trophy" do
@@ -1456,6 +1460,22 @@ RSpec.describe "Workouts" do
         expect(gap.text.squish).to eq("—")
         expect(gap.at_css("[data-bs-title]")["data-bs-title"])
           .to eq(I18n.t("workouts.show.segment_efforts.personal_best_gap_none"))
+      end
+
+      it "gives a first effort alone on the board no marker at all" do
+        w = create(:workout, user: user, sport: sport)
+        segment = create(:segment, user: user, sport: sport, name: "Col du Test", visibility: "public")
+        create(:workout_publication, workout: w, publishing_profile: public_publishing_profile_for(user), status: "active")
+        create(:segment_effort, segment:, workout: w, user:, sport:, elapsed_time: 120, moving_time: 100,
+                                personal_best: true)
+        sign_in_user
+
+        get workout_path(w)
+
+        pane = response.parsed_body.at_css("#workout-laps-segments")
+        expect(pane.at_css(".allure-record-badge")).to be_nil
+        expect(pane.at_css(".allure-segment-effort-rank")).to be_nil
+        expect(pane.css("span.text-nowrap.ms-1")).to be_empty
       end
 
       it "keeps the board rank of a first effort without a personal place pill" do

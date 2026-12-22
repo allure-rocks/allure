@@ -3743,6 +3743,8 @@ es:
       tolerance: Tolerancia de coincidencia
       efforts: Mis esfuerzos
       ranking: Mi puesto
+      ranking_alone: Solo en la clasificación
+      ranking_alone_hint: Todavía eres la única persona clasificada en este segmento
       category_rank: "%{rank} / %{total} · %{category}"
       participants: Participantes
       all_sports: Todos los deportes

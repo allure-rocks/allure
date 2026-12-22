@@ -12,7 +12,11 @@ module Segments
   # only reads the same ranking as the leaderboard page, and the view resolves
   # names through the shared alias rules.
   class Podiums
-    Row = Data.define(:segment, :sport, :top, :participants, :viewer_effort, :viewer_rank, :viewer_ranked)
+    Row = Data.define(:segment, :sport, :top, :participants, :viewer_effort, :viewer_rank, :viewer_ranked) do
+      def alone?
+        viewer_ranked && participants < Standings::MIN_PARTICIPANTS
+      end
+    end
 
     TOP_SIZE = 3
 

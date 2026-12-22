@@ -33,6 +33,16 @@ RSpec.describe MedalsHelper do
       expect(fragment.at_css("i")).to be_nil
     end
 
+    it "keeps a lone board's top rank as a plain spoken numeral without a laurel or place tooltip" do
+      fragment = Nokogiri::HTML.fragment(helper.rank_medal(1, laurel: false))
+      numeral = fragment.at_css(".allure-rank-numeral")
+
+      expect(fragment.at_css("i")).to be_nil
+      expect(numeral.at_css("[aria-hidden=true]").text).to eq("1")
+      expect(numeral.at_css(".visually-hidden").text).to eq(I18n.t("medals.rank", rank: 1))
+      expect(numeral["data-bs-title"]).to be_nil
+    end
+
     it "appends the board size when given the participant count" do
       fragment = Nokogiri::HTML.fragment(helper.rank_medal(2, participants: 12))
 

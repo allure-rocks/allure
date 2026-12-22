@@ -1,14 +1,16 @@
 <%# The course record in the index (DESIGN.md §20.6): the leader of the
-    shown board — the gold laurel, the time, and the athlete under the §20.7
-    alias rules, never an avatar or a date. A private course has no board, so
-    no record. Locals:
+    shown board — on a contested board, the gold laurel and rank, then the time
+    and athlete under the §20.7 alias rules, never an avatar or a date. Alone,
+    only the time and athlete remain. A private course has no board, so no
+    record. Locals:
     `segment`, `podium` (a Segments::Podiums::Row), `owner_view`. %>
 <% leader = podium_rows(podium, segment, owner_view:).first %>
+<% contested = podium.participants >= Segments::Standings::MIN_PARTICIPANTS %>
 <% if leader %>
   <span class="d-inline-flex flex-wrap align-items-baseline column-gap-1 flex-md-column align-items-md-end">
     <span class="text-nowrap">
-      <%= rank_medal(1) %>
-      <span class="ms-1"><%= format_duration(leader[:effort].elapsed_time) %></span>
+      <%= rank_medal(1) if contested %>
+      <%= tag.span(format_duration(leader[:effort].elapsed_time), class: ("ms-1" if contested)) %>
     </span>
     <span class="text-secondary small text-truncate allure-segment-record__athlete">
       <%= leader[:athlete] %>

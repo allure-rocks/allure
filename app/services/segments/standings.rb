@@ -9,7 +9,16 @@ module Segments
   # Two queries cover a whole page of segments: the eligible efforts that make
   # up each ranking, and the viewer's own efforts (ranked or not).
   class Standings
-    Row = Data.define(:segment, :sport, :rank, :participants, :elapsed_time, :average_pace, :average_speed, :ranked)
+    MIN_PARTICIPANTS = 2
+
+    Row = Data.define(:segment, :sport, :rank, :participants, :elapsed_time, :average_pace, :average_speed, :ranked) do
+      # Alone is distinct from unranked: the viewer is on the board, but no
+      # other athlete is visible there. An unranked viewer beside one other
+      # athlete is not alone.
+      def alone?
+        ranked && participants < Segments::Standings::MIN_PARTICIPANTS
+      end
+    end
 
     def initialize(segments:, viewer:)
       @segments = segments

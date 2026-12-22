@@ -61,6 +61,34 @@ RSpec.describe "REST API workout analysis and records (docs/dev/API.md)", type: 
     expect(response.parsed_body["data"].first["segment"]).to include("id" => effort.segment.to_param)
   end
 
+  it "returns no leaderboard when the viewer is alone on the segment board" do
+    segment = create(:segment, user:, sport: cycling, visibility: "public")
+    create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(user), status: "active")
+    create(:segment_effort, workout:, segment:, user:, sport: cycling, elapsed_time: 120)
+
+    get "/api/rest/v1/workouts/#{workout.to_param}/segment_efforts", headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["data"].sole["leaderboard"]).to be_nil
+  end
+
+  it "returns the leaderboard once another athlete is visible" do
+    segment = create(:segment, user:, sport: cycling, visibility: "public")
+    create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(user), status: "active")
+    create(:segment_effort, workout:, segment:, user:, sport: cycling, elapsed_time: 120)
+    rival = create(:user)
+    rival_workout = create(:workout, user: rival, sport: cycling)
+    create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
+    create(:segment_effort, workout: rival_workout, segment:, user: rival, sport: cycling, elapsed_time: 150)
+
+    get "/api/rest/v1/workouts/#{workout.to_param}/segment_efforts", headers: headers
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["data"].sole["leaderboard"]).to eq("rank" => 1, "participants" => 2)
+  end
+
   it "lists power-duration efforts with their personal place" do
     create(:power_effort, workout:, user:, sport: cycling, duration_key: "min5", duration_seconds: 300, average_power: 320)
 

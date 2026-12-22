@@ -85,9 +85,9 @@ class WorkoutsController < ApplicationController
       []
     end
     # The board rank of each effort's (segment, sport), owner-only, shown as a
-    # rank medal beside the personal place on the athlete's best effort —
-    # which a first pass is, even though it earns no place. Fail-closed: a
-    # private or ineligible segment has no rank and the marker stands alone.
+    # rank medal beside the personal place on the athlete's best effort when
+    # another athlete is visible. Fail-closed: a private, ineligible or lone
+    # board has no rank marker.
     @segment_ranks = if @segment_efforts.any?
       Segments::Standings.new(segments: @segment_efforts.map(&:segment).uniq, viewer: current_user)
         .call

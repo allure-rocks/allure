@@ -112,6 +112,34 @@ RSpec.describe "Records, segments, social and connection webhook events (docs/de
     expect_valid(event)
   end
 
+  it "announces no segment rank while the owner is alone on the board" do
+    segment = create(:segment, user:, sport: workout.sport, visibility: "public")
+    create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(user), status: "active")
+    effort = create(:segment_effort, workout:, segment:, user:, sport: workout.sport, elapsed_time: 120)
+
+    Webhooks::Events.segment_efforts_created(workout, [ effort ])
+
+    event = events("segment_effort.created").sole
+    expect(event.payload["rank"]).to be_nil
+    expect_valid(event)
+  end
+
+  it "announces the segment rank once another athlete is visible" do
+    segment = create(:segment, user:, sport: workout.sport, visibility: "public")
+    create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(user), status: "active")
+    effort = create(:segment_effort, workout:, segment:, user:, sport: workout.sport, elapsed_time: 120)
+    rival = create(:user)
+    rival_workout = create(:workout, user: rival, sport: workout.sport)
+    create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
+    create(:segment_effort, workout: rival_workout, segment:, user: rival, sport: workout.sport, elapsed_time: 150)
+
+    Webhooks::Events.segment_efforts_created(workout, [ effort ])
+
+    event = events("segment_effort.created").sole
+    expect(event.payload["rank"]).to eq(1)
+    expect_valid(event)
+  end
+
   it "tells the owner when the system disables a webhook, and again after a re-enable" do
     endpoint.disable!("gone")
     notice = Notification.where(user:, kind: "webhook_disabled").sole

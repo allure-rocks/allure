@@ -109,7 +109,7 @@ module Webhooks
         standing = standings[[ effort.segment_id, effort.sport_id ]]
         data = { segment_effort_id: effort.to_param, workout_id: workout.to_param, segment_id: effort.segment.to_param,
                  segment_name: effort.segment.name, elapsed_time: effort.elapsed_time, personal_place: places[effort.id],
-                 rank: (standing.rank if standing&.ranked) }
+                 rank: (standing.rank if standing&.ranked && !standing.alone?) }
         emit(workout.user, "segment_effort.created",
              "segment_effort.created:#{workout.uuid}:#{effort.segment.uuid}:#{effort.occurrence_index}") { data }
       end

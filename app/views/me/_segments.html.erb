@@ -58,7 +58,7 @@
                 </span>
               </td>
               <td class="text-end">
-                <% if entry[:personal_rank] == 1 && standing&.rank %>
+                <% if entry[:personal_rank] == 1 && standing&.rank && !standing.alone? %>
                   <%= rank_medal(standing.rank, participants: standing.participants) %>
                 <% else %>
                   <span class="text-secondary">—</span>
@@ -94,7 +94,7 @@
                 <span class="text-nowrap" title="<%= t("me.segments.personal_rank_hint") %>">
                   <%= personal_place_icon(entry[:personal_rank], segment.name, extra_classes: "me-1") if entry[:personal_total] > 1 %><%= t("me.segments.personal_rank") %> <%= entry[:personal_rank] %>/<%= entry[:personal_total] %>
                 </span>
-                <% if entry[:personal_rank] == 1 && standing&.rank %>
+                <% if entry[:personal_rank] == 1 && standing&.rank && !standing.alone? %>
                   <span class="text-nowrap position-relative z-2"><%= rank_medal(standing.rank, participants: standing.participants) %></span>
                 <% end %>
               </div>

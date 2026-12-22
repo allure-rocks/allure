@@ -574,6 +574,10 @@ RSpec.describe "Me hub" do
                               personal_best: true)
       slower = create(:workout, user:, sport: running, started_at: 1.day.ago)
       create(:segment_effort, workout: slower, segment:, user:, sport: running, elapsed_time: 140)
+      rival = create(:user)
+      rival_workout = create(:workout, user: rival, sport: running)
+      create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
+      create(:segment_effort, workout: rival_workout, segment:, user: rival, sport: running, elapsed_time: 150)
       sign_in_as(user)
 
       get me_path
@@ -585,7 +589,7 @@ RSpec.describe "Me hub" do
         .to eq([ "#{I18n.t('medals.personal_place.second', record: 'Col du Test')} 2 / 2",
                  "#{I18n.t('medals.record', record: 'Col du Test')} 1 / 2" ])
       # The board column wears the numbered medal (visible numeral, spoken rank).
-      expect(cells.map { |row| row[-1] }).to eq([ "—", "1#{I18n.t('medals.rank', rank: 1)} / 1" ])
+      expect(cells.map { |row| row[-1] }).to eq([ "—", "1#{I18n.t('medals.rank', rank: 1)} / 2" ])
       expect(rows.last.at_css("td:last-child .allure-medal--gold")).to be_present
       expect(rows.last.at_css("td:nth-last-child(2) i.ti-trophy.allure-medal--gold")).to be_present
       expect(rows.first.at_css("td:nth-last-child(2) i.ti-trophy.allure-medal--silver")).to be_present
@@ -604,6 +608,24 @@ RSpec.describe "Me hub" do
       row = Nokogiri::HTML(response.body).css("table tbody tr").find { |tr| tr.text.include?("Col du Test") }
       expect(row.text.squish).to include("1 / 1")
       expect(row.at_css("i.ti-trophy")).to be_nil
+    end
+
+    it "shows no board rank when the viewer is the only athlete on the board" do
+      workout = create(:workout, user:, sport: running, started_at: 2.days.ago)
+      segment = create(:segment, user:, sport: running, name: "Col solitaire", visibility: "public")
+      create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(user), status: "active")
+      create(:segment_effort, workout:, segment:, user:, sport: running, elapsed_time: 125,
+                              personal_best: true)
+      sign_in_as(user)
+
+      get me_path
+
+      page = Nokogiri::HTML(response.body)
+      row = page.css("table tbody tr").find { |tr| tr.text.include?("Col solitaire") }
+      expect(row.at_css("td:last-child").text.squish).to eq("—")
+      expect(row.at_css("td:last-child .allure-rank")).to be_nil
+      card = page.css("ul.hub-segment-list li").find { |item| item.text.include?("Col solitaire") }
+      expect(card.at_css(".allure-rank")).to be_nil
     end
 
     it "opens Mes parcours, the viewer's own list, from the card's action" do

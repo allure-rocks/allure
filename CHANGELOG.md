@@ -10,6 +10,15 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Changed
+
+- A segment leaderboard standing now needs at least two eligible athletes on
+  the viewer's `(segment, sport)` board. Being alone earns no laurel, workout,
+  hub or index rank, REST `leaderboard` or webhook `rank`: the detail tile says
+  « Seul classé » with an explanation, while the full board keeps a plain,
+  spoken numeral. « Non classé » still means the viewer's effort is ineligible
+  ([SEGMENTS.md](docs/dev/SEGMENTS.md) §4.6 and §5.2).
+
 ## [0.11.0] - 2026-12-22
 
 ### Added

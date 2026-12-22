@@ -415,7 +415,9 @@ module SegmentsHelper
   end
 
   def ranking_tile(label, efforts, standing)
-    value, stamp = if standing
+    value, stamp = if standing&.dig(:alone)
+      [ t("segments.details.ranking_alone"), nil ]
+    elsif standing
       [ t("segments.card.rank", rank: standing[:rank], total: standing[:total]), rank_stamp(standing[:rank]) ]
     elsif efforts.any?
       [ t("segments.listing.unranked"), nil ]
@@ -423,7 +425,9 @@ module SegmentsHelper
       [ "—", nil ]
     end
 
-    caption = if standing&.dig(:category_rank)
+    caption = if standing&.dig(:alone)
+      t("segments.details.ranking_alone_hint")
+    elsif standing&.dig(:category_rank)
       t("segments.details.category_rank", rank: standing[:category_rank], total: standing[:category_total],
                                           category: t("segments.leaderboard.categories.#{standing[:category]}"))
     end

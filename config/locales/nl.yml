@@ -3743,6 +3743,8 @@ nl:
       tolerance: Koppeltolerantie
       efforts: Mijn pogingen
       ranking: Mijn positie
+      ranking_alone: Alleen in het klassement
+      ranking_alone_hint: Je bent tot nu toe de enige die in het klassement van dit segment staat
       category_rank: "%{rank} / %{total} · %{category}"
       participants: Deelnemers
       all_sports: Alle sporten

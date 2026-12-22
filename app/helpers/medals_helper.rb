@@ -24,9 +24,10 @@ module MedalsHelper
   # A leaderboard place: the numeral alone from fourth place on, preceded for
   # the top three by the laurel of its place in the medal's colour. The
   # numeral speaks its rank; the top three also carry the place tooltip.
-  # `participants` renders the board size as the single `/ 12` suffix.
-  def rank_medal(rank, participants: nil)
-    tier = MEDAL_TIERS[rank]
+  # `participants` renders the board size as the single `/ 12` suffix, and
+  # `laurel: false` keeps a lone board's numeral plain and spoken.
+  def rank_medal(rank, participants: nil, laurel: true)
+    tier = MEDAL_TIERS[rank] if laurel
     spoken = tag.span(rank.to_s, aria: { hidden: true }) + tag.span(t("medals.rank", rank: rank), class: "visually-hidden")
     mark = if tier
       numeral = tag.span(spoken, class: "allure-rank-numeral", data: tooltip_data(t(PLACE_KEYS.fetch(tier))))

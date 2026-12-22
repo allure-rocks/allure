@@ -48,6 +48,7 @@ RSpec.describe Segments::Podiums do
     expect(row.participants).to eq(3)
     expect(row.viewer_rank).to eq(3)
     expect(row.viewer_ranked).to be(true)
+    expect(row.alone?).to be(false)
     expect(row.viewer_effort.elapsed_time).to eq(120)
   end
 
@@ -110,6 +111,18 @@ RSpec.describe Segments::Podiums do
     expect(row.viewer_ranked).to be(false)
   end
 
+  it "does not mark an unranked viewer alone when one other athlete is visible" do
+    segment = make_segment
+    make_effort(segment, user: other, elapsed: 100)
+    make_effort(segment, user: viewer, elapsed: 120, eligible: false)
+
+    row = podiums(segment).fetch([ segment.id, segment.sport_id ])
+
+    expect(row.participants).to eq(1)
+    expect(row.viewer_ranked).to be(false)
+    expect(row.alone?).to be(false)
+  end
+
   it "keeps an opted-out athlete off the board" do
     segment = make_segment
     make_effort(segment, user: other, elapsed: 100)
@@ -121,6 +134,7 @@ RSpec.describe Segments::Podiums do
     expect(row.top.map(&:user)).to eq([ viewer ])
     expect(row.participants).to eq(1)
     expect(row.viewer_rank).to eq(1)
+    expect(row.alone?).to be(true)
   end
 
   it "keys every row by segment and sport and returns nothing without rows" do
