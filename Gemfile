@@ -15,7 +15,7 @@ gem "rgeo-geojson", "~> 2.2"
 gem "nokogiri", "~> 1.19"
 # ZIP batch imports are read in-process so archive paths are never extracted
 # through a shell command.
-gem "rubyzip", "~> 3.7"
+gem "rubyzip", "~> 3.9"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
