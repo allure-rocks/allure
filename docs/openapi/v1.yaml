@@ -2998,14 +2998,14 @@ components:
         personal_best: { type: boolean, description: "`true` on your fastest effort on the segment and sport, even a first one." }
         personal_place: { type: [integer, "null"], description: 1 to 3 among your own eligible efforts once you have at least two; null on a first effort. }
         leaderboard:
-          description: Your place on the segment's leaderboard, when it ranks you.
+          description: Your place on the segment's leaderboard when it ranks you and at least one other athlete is visible; null when ineligible or alone on the board.
           oneOf:
             - type: "null"
             - type: object
               required: [rank, participants]
               properties:
                 rank: { type: integer, minimum: 1 }
-                participants: { type: integer, minimum: 1 }
+                participants: { type: integer, minimum: 2 }
 
     Records:
       type: object
@@ -3487,7 +3487,7 @@ components:
         segment_name: { type: string }
         elapsed_time: { type: integer }
         personal_place: { type: [integer, "null"], description: 1 to 3 among your own eligible efforts on the segment once you have at least two; null on a first effort. }
-        rank: { type: [integer, "null"], description: Your place on the segment's leaderboard, when it ranks you. }
+        rank: { type: [integer, "null"], description: Your place on the segment's leaderboard when it ranks you and at least one other athlete is visible; null when ineligible or alone on the board. }
 
     CommentCreatedData:
       type: object

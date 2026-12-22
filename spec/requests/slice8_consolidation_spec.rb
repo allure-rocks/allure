@@ -102,6 +102,10 @@ RSpec.describe "Slice 8 consolidation" do
       workout = create(:workout, user: athlete, sport:)
       create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(athlete), status: "active")
       create(:segment_effort, segment:, workout:, user: athlete, sport:)
+      rival = create(:user)
+      rival_workout = create(:workout, user: rival, sport:)
+      create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
+      create(:segment_effort, segment:, workout: rival_workout, user: rival, sport:, elapsed_time: 180)
       sign_in_as(create(:user))
 
       get segment_leaderboard_path(segment)

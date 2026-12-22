@@ -3707,6 +3707,8 @@ en:
       tolerance: Match tolerance
       efforts: My efforts
       ranking: My rank
+      ranking_alone: Only one ranked
+      ranking_alone_hint: No one else is ranked on this segment yet
       category_rank: "%{rank} / %{total} · %{category}"
       participants: Participants
       all_sports: All sports

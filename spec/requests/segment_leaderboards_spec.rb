@@ -396,6 +396,22 @@ RSpec.describe "Segment leaderboards" do
       expect(rows[3].at_css("td .visually-hidden").text).to eq(I18n.t("medals.rank", rank: 4))
     end
 
+    it "keeps a lone board's rank as a plain spoken numeral in both responsive variants" do
+      owner = create(:user)
+      segment = shared_segment(owner:, visibility: "public")
+      listed_effort(segment:, athlete: create(:user), elapsed: 60)
+      sign_in_as(create(:user))
+
+      get segment_leaderboard_path(segment)
+
+      page = response.parsed_body
+      numeral = page.at_css("table tbody tr td:first-child .allure-rank-numeral")
+      expect(page.css("i.ti-laurel-wreath-1")).to be_empty
+      expect(numeral.at_css("[aria-hidden=true]").text).to eq("1")
+      expect(numeral.at_css(".visually-hidden").text).to eq(I18n.t("medals.rank", rank: 1))
+      expect(numeral["data-bs-title"]).to be_nil
+    end
+
     it "never shows an ineligible effort" do
       owner = create(:user)
       athlete = create(:user)
@@ -504,14 +520,33 @@ RSpec.describe "Segment leaderboards" do
       athlete = create(:user)
       segment = shared_segment(owner:, visibility: "public")
       listed_effort(segment:, athlete:, elapsed: 60)
+      listed_effort(segment:, athlete: create(:user), elapsed: 70)
       sign_in_as(athlete)
 
       get segment_path(segment)
 
       page = response.parsed_body
-      expect(page.text).to include(I18n.t("segments.details.ranking"), "1 / 1")
+      expect(page.text).to include(I18n.t("segments.details.ranking"), "1 / 2")
       expect(page.at_css(".allure-stamp--gold")).to be_present
       expect(page.at_css(".allure-metric-tile i.ti-laurel-wreath-1")).to be_present
+    end
+
+    it "says the viewer is the only ranked athlete without a stamp or an unranked label" do
+      owner = create(:user)
+      athlete = create(:user)
+      segment = shared_segment(owner:, visibility: "public")
+      listed_effort(segment:, athlete:, elapsed: 60)
+      sign_in_as(athlete)
+
+      get segment_path(segment)
+
+      page = response.parsed_body
+      tile = page.css(".allure-metric-tile").find { |node| node.text.include?(I18n.t("segments.details.ranking")) }
+      expect(tile.text).to include(I18n.t("segments.details.ranking_alone"))
+      expect(tile.at_css(".allure-metric-caption").text)
+        .to eq(I18n.t("segments.details.ranking_alone_hint"))
+      expect(tile.at_css(".card-stamp, i.ti-laurel-wreath-1")).to be_nil
+      expect(tile.text).not_to include(I18n.t("segments.listing.unranked"))
     end
 
     it "marks an unlisted effort as not ranked on the details tile" do
@@ -520,12 +555,13 @@ RSpec.describe "Segment leaderboards" do
       segment = shared_segment(owner:, visibility: "public")
       create(:segment_effort, segment:, workout: create(:workout, user: athlete, sport:),
                               user: athlete, sport:, elapsed_time: 50)
+      listed_effort(segment:, athlete: create(:user), elapsed: 60)
       sign_in_as(athlete)
 
       get segment_path(segment)
 
       expect(response.body).to include(I18n.t("segments.listing.unranked"))
-      expect(response.body).not_to include("allure-stamp--")
+      expect(response.body).not_to include(I18n.t("segments.details.ranking_alone"), "allure-stamp--")
     end
   end
 end

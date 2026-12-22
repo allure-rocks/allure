@@ -75,6 +75,10 @@ RSpec.describe "Slice 3 responsive tables" do
       workout = create(:workout, user: athlete, sport:)
       create(:workout_publication, workout:, publishing_profile: public_publishing_profile_for(athlete), status: "active")
       create(:segment_effort, segment:, workout:, user: athlete, sport:)
+      rival = create(:user)
+      rival_workout = create(:workout, user: rival, sport:)
+      create(:workout_publication, workout: rival_workout, publishing_profile: public_publishing_profile_for(rival), status: "active")
+      create(:segment_effort, segment:, workout: rival_workout, user: rival, sport:, elapsed_time: 180)
       expected_alias = Allure::Leaderboard::Alias.for(user_id: athlete.id, segment_id: segment.id, locale: I18n.locale)
       sign_in_as(create(:user))
 

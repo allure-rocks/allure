@@ -264,7 +264,7 @@ All paths are relative to `/api/rest/v1`. Scope in brackets.
 | `GET /workouts/{id}/splits` | read | `?distance=` metres (default 1000) |
 | `GET /workouts/{id}/best_efforts` | read | |
 | `GET /workouts/{id}/power_efforts` | read | the power-duration curve (5 s, 1 min, 5 min, 20 min, 60 min) with the viewer's personal place; empty on a credit row or a manual entry |
-| `GET /workouts/{id}/segment_efforts` | read | with the viewer's personal place and leaderboard rank |
+| `GET /workouts/{id}/segment_efforts` | read | with the viewer's personal place and leaderboard rank; `leaderboard` is null when ineligible or alone on the board |
 | `GET /records` | read | classic records, best-effort records and power records per sport; a type the sport cannot express is filtered out like `/me/records` does |
 | `GET /equipment`, `GET /equipment/{id}` | read | |
 | `GET /publishing_profiles` | read | id, name, audience, delay, automatic, publishable |
@@ -490,9 +490,11 @@ fetches it through the GPX link.
 `Comment`, `ReactionSummary`, `Account`, `Equipment`, `Record`, `BestEffort`,
 `SegmentEffort`, `Lap`, `Split`, `ImportBatch`, `ImportEntry`,
 `WebhookEndpoint`, `WebhookDelivery`: each mirrors its web card's columns; the
-document is the field list of record. `Comment` carries `state` (`active`,
-`deleted`, `removed`) and never the text of a deleted or removed comment,
-exactly as the web.
+document is the field list of record. `SegmentEffort.leaderboard` is null when
+the effort is ineligible or the viewer is alone on its `(segment, sport)`
+board; a present object has at least two participants. `Comment` carries `state`
+(`active`, `deleted`, `removed`) and never the text of a deleted or removed
+comment, exactly as the web.
 
 ## 8. Imports through the API
 
@@ -577,7 +579,7 @@ subscribed to the type: no row is written for an account without webhooks.
 | `publication.withdrawn` | an active publication was deleted, replaced or withdrawn by the operator; a scheduled one was cancelled | `{ id, workout_id, audience, reason }` |
 | `publication.auto_failed` | an automatic publication failed | `{ workout_id, audience, reason }` |
 | `record.achieved` | a classic record, a best-effort record or a power record changed holder to this workout | `{ kind, workout_id, sport, … }` — `classic` adds `record_type`, `value`; `distance` adds `distance_key`, `distance`, `elapsed_time`; `power` adds `duration_key`, `duration`, `average_power` |
-| `segment_effort.created` | matching created an effort | `{ workout_id, segment_id, elapsed_time, personal_place, rank }` — `personal_place` is null on a first effort, a place needing two eligible efforts on the segment |
+| `segment_effort.created` | matching created an effort | `{ workout_id, segment_id, elapsed_time, personal_place, rank }` — `personal_place` is null on a first effort, a place needing two eligible efforts on the segment; `rank` is also null when the owner is alone on the board, which needs two visible athletes |
 | `comment.created` | a comment the account would be notified of (on their workout, or answering theirs) | `{ comment_id, workout_id | remote_note_id, author, reply_to_id }` — the text is fetched |
 | `reaction.created` | a reaction on the account's workout | `{ workout_id, type, author }` |
 | `follow.requested` / `follow.accepted` | as the notifications of the same kinds | `{ account }` |
@@ -617,7 +619,8 @@ Event details:
 - `segment_effort.created` fires from `Segments::MatchWorkoutJob` for the
   efforts it creates, only for a workout created in the last 7 days, so a
   matcher upgrade or a backfill does not announce old outings. It carries
-  the personal place and, when ranked, the leaderboard rank.
+  the personal place and, when ranked against at least one other visible
+  athlete, the leaderboard rank; `rank` is null on a lone board.
 - Participations have a `uuid` (ShortUUID in payloads).
 
 ### 11.3 Envelope and signature

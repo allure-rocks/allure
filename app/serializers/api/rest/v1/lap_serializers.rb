@@ -105,6 +105,9 @@ module Api
 
         def segment_effort(effort, place, standing)
           segment = effort.segment
+          leaderboard = if standing&.ranked && !standing.alone?
+            { rank: standing.rank, participants: standing.participants }
+          end
           {
             id: effort.to_param,
             segment: { id: segment.to_param, name: segment.name, kind: segment.kind },
@@ -125,7 +128,7 @@ module Api
             max_power: effort.max_power,
             personal_best: effort.personal_best,
             personal_place: place,
-            leaderboard: (standing&.ranked ? { rank: standing.rank, participants: standing.participants } : nil)
+            leaderboard:
           }
         end
       end

@@ -532,8 +532,12 @@ only its creator: a shared course is matched against other accounts' workouts.
 The second and third personal places are not stored; `Segments::PersonalPlaces`
 derives them on read with the same order, owner-only. A personal place starts
 with the second eligible effort: an effort alone on its `(segment, sport)` has
-none, so a first pass never reads as a record, while the leaderboard rank still
-shows on it (the board places the athlete by their best effort, first or not).
+none, so a first pass never reads as a record. A leaderboard standing likewise
+needs another athlete: it shows only when the viewer's `(segment, sport)` board
+has at least `Segments::Standings::MIN_PARTICIPANTS = 2` eligible athletes. An
+athlete alone on that board keeps their effort and `personal_best` flag, but no
+laurel, summary standing, API `leaderboard` or webhook `rank`; the full board
+still prints their plain, spoken ordinal.
 
 A workout its owner excluded from records (`workouts.records_excluded`,
 [BEST-EFFORTS.md](BEST-EFFORTS.md) §1.1) never carries the flag, and neither
@@ -642,6 +646,15 @@ alone, counts every recorded effort (`Segment#participants_count`). The stored
 `athletes_count` is never displayed; it only orders the `Découvrir` cap, which
 names no count.
 
+A rank is contested only from two visible athletes. `Segments::Standings::Row`
+and `Segments::Podiums::Row` expose `alone?` when the viewer is ranked and the
+participant count is below `MIN_PARTICIPANTS = 2`; this is explicitly different
+from `ranked: false`/`viewer_ranked: false`, which means the viewer's own effort
+is ineligible. In particular, an unranked viewer with `participants == 1` sees
+one *other* athlete and is not alone. The workout marker, hub and index best
+hide the standing when alone, the index record keeps only the leader's time and
+name, and the full board keeps a plain spoken rank without the laurel.
+
 Showing a passage to a reader who can already read its publication discloses
 nothing new: the publication shows that reader the route and the time. The
 route condition is the other half of that argument — a publication that hides
@@ -716,13 +729,15 @@ average grade, mini elevation profile (`Allure::Segments::Sparkline` over the
 stored `elevation_profile`), the board's record and the viewer's own best time.
 The record is the leader of the row sport's board the viewer reads
 (`Segments::Podiums`, keyed by course and sport) under the §5.5 alias rules; a
-private course, a route or a loop has no board and no record column. The best
-time is the viewer's fastest effort in the row's sport, with their standing
-when they rank. A sport filter keeps the rows of the chosen sports and the
-all-sports courses nobody ran yet; the sort (newest, name, distance, ascent,
-grade, record, best) puts missing values last both ways, and the record and
-best sorts read the row's sport, under `Segments::Listing`. The list scrolls
-endlessly, 20 rows a page.
+private course, a route or a loop has no board and no record column. On a
+one-athlete board, the record keeps only the leader's time and athlete, without
+a rank numeral or laurel. The best time is the viewer's fastest effort in the
+row's sport, with their standing when they rank against at least one other
+athlete; alone, it shows the time only. A sport filter keeps the rows of the
+chosen sports and the all-sports courses nobody ran yet; the sort (newest,
+name, distance, ascent, grade, record, best) puts missing values last both ways,
+and the record and best sorts read the row's sport, under `Segments::Listing`.
+The list scrolls endlessly, 20 rows a page.
 
 The nearby place is one Nominatim reverse lookup at the course midpoint —
 half-way along its length — made once by `Segments::GeocodePlaceJob` after the
@@ -738,10 +753,13 @@ The viewer's standing lives on the course page: the detail page previews the
 board as the top 10 per sport under the Classements container — with a link to
 the full board when a section overflows — and its *Mon rang* tile reads the
 rank and the participant count (`3 / 12`, with the laurel podium stamp for a
-top-three place), so the former `/leaderboards` directory no longer exists. The
-personal efforts table marks the viewer's three best times per sport with the
-personal-place trophy (gold record, silver, bronze; `DESIGN.md` §10.4). The
-§19.6 opt-out toggle lives in that container's header and in the page `⋯` menu.
+contested top-three place). Alone, it reads « Seul classé », without a stamp,
+and explains in its caption that nobody else is ranked yet; an ineligible
+effort still reads « Non classé ». The former `/leaderboards` directory no
+longer exists. The personal efforts table marks the viewer's three best times
+per sport with the personal-place trophy (gold record, silver, bronze;
+`DESIGN.md` §10.4). The §19.6 opt-out toggle lives in that container's header
+and in the page `⋯` menu.
 Every violation returns **404**, never 403, so no endpoint discloses the
 existence of a record the viewer cannot read.
 

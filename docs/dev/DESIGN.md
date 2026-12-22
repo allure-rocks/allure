@@ -150,8 +150,9 @@ Limited to **copy and micro-celebration**:
   against, the colour says the place**. The **trophy** is a personal place,
   you against yourself — gold for the record, silver and bronze for the
   second and third best time. The **laurel wreath** before a numeral is a
-  leaderboard place, you against others — gold, silver and bronze for the top
-  three, the bare numeral after. The two shapes never swap meanings;
+  contested leaderboard place, you against at least one other athlete — gold,
+  silver and bronze for the top three, the bare numeral after. The two shapes
+  never swap meanings;
 - a record badge on the workout that set it, published only when the profile's
   `records` setting is on; the personal-best (`RP`) pill on the winning effort
   of a segment;
@@ -1245,10 +1246,11 @@ Below the toolbar:
   stands among the viewer's own attempts on that segment (`2 / 5`, led by the
   personal-place trophy — gold, silver, bronze — for the three best), and
   *Classement*, the viewer's leaderboard standing shown on the personal-best
-  row only (`5 / 12`, the laurel for the top three, never the trophy); each
-  header carries a tooltip that says which is which. Below `md` the table
-  becomes the §12.3 stacked rows: the sport tile and the truncated name, then
-  the date, the time, *Perso* and the laurel. Then the latest records: classic
+  row only (`5 / 12`, the laurel for a contested top three, never the trophy);
+  alone on the board, the cell reads `—`. Each header carries a tooltip that
+  says which is which. Below `md` the table becomes the §12.3 stacked rows: the
+  sport tile and the truncated name, then the date, the time, *Perso* and the
+  laurel when contested. Then the latest records: classic
   types and best-effort distances together, newest workout first, filtered
   like `/me/records`, one list row each — the record name over its sport, the
   value at the end — whose whole row opens the workout that holds it;
@@ -1702,8 +1704,8 @@ rules elsewhere.
 | Mine | The viewer's own item: « À moi » on a course of theirs in the Segments list, « Vous » on their own publication in the feed. `BadgesHelper#mine_badge`, `bg-primary-lt` + `ti-user-circle`, the same responsive rule as the audience badge (label from `md` up, icon and tooltip below) |
 | Together | An activity done with someone (§10.18): « Avec @X » on the participant's page, the source's header and card for its owner, the linked recording's header and card, and the credit row's header and card. One badge per workout: every confirmed participant and linked source joins it (« Avec Eva », « Avec Eva et Joan », « Avec Eva et 2 autres », the tooltip naming everyone). `BadgesHelper#together_badge`, `bg-primary-lt` + `ti-users`, a link to the source while it exists and the badge names that single source, never a link to a profile, `bg-secondary-lt` « Avec @X · activité source supprimée » once it is deleted; responsive on headers, icon-only on cards |
 | Personal place (record) | **The trophy, you against yourself** (`ti-trophy`, `MedalsHelper#personal_place_*`). Gold is the record (« Record : 10 km »); silver and bronze are the owner's second and third best time (« 2e meilleur temps : 10 km »), shown only on best efforts and on one's own segment efforts, never published. A power-duration row uses the same trophy with its own wording (« 2e meilleure puissance : 5 min »). A segment place starts with the second eligible effort: a first pass earns no trophy, though the hub's personal column still counts it (« 1 / 1 »). Three sizes, the same everywhere: the **pill** (`bg-secondary-lt`, `personal_place_badge`) holding the trophy and its short label (`Record`, `RP`, `2e`, `3e`) in badge rows — the header and card record pill is gold only and its tooltip names every record held, classic types, best-effort distances and power durations; the **bare trophy** (`personal_place_icon`) beside a label — secondary metrics, best-effort rows, climbs, own efforts, the hub's personal column; the **stamp** (`personal_place_stamp`) on a primary metric tile (§10.2). A list made only of records (`/me/records`, the hub's latest-records card) carries no trophy: every row already is one. The trophy never marks a section, a tab or an empty state in a place colour |
-| Rank marker | **The laurel, you against others.** A leaderboard place renders its **numeral**; the top three lead with the laurel of their place (`ti-laurel-wreath-1/2/3`) in the place colour — there is no round disc. Every numeral speaks its rank (`Rang 4`), the top three also carry the `1re place` / `2e place` / `3e place` tooltip, so colour is never the only encoding. With a board size it reads `2 / 12`, the suffix rendered by `rank_medal`, on every surface (board, the segment index's « Mon RP » column, the hub, the workout's segment tab). A **podium stamp** (`rank_stamp`, the same laurel on its tier's disc) marks a top-three standing on a summary tile (§20.6) |
-| Personal place on a segment effort | The trophy pill of the personal place (`RP` gold, `2e` silver, `3e` bronze), then — only for the athlete's best effort and only when the board ranks the effort — the laurel rank with the board size beside it (trophy `RP`, then laurel `2 / 12`). A first effort earns no place and so no pill, but it is the athlete's best effort: it keeps the laurel rank alone. The rank never tints the pill, the pill never takes a laurel |
+| Rank marker | **The laurel, you against others.** A contested leaderboard place renders its **numeral**; the top three lead with the laurel of their place (`ti-laurel-wreath-1/2/3`) in the place colour — there is no round disc. Every numeral speaks its rank (`Rang 4`), the contested top three also carry the `1re place` / `2e place` / `3e place` tooltip, so colour is never the only encoding. With a board size it reads `2 / 12`, the suffix rendered by `rank_medal`, on every contested surface (board, the segment index's « Mon RP » column, the hub, the workout's segment tab). A board needs at least two visible athletes: alone, the full board keeps a plain spoken numeral without laurel or place tooltip (`rank_medal(..., laurel: false)`), while the workout, hub, index best and index record show no rank. A **podium stamp** (`rank_stamp`, the same laurel on its tier's disc) marks a contested top-three standing on a summary tile (§20.6), never a lone one |
+| Personal place on a segment effort | The trophy pill of the personal place (`RP` gold, `2e` silver, `3e` bronze), then — only for the athlete's best effort and only when another athlete is visible on the board — the laurel rank with the board size beside it (trophy `RP`, then laurel `2 / 12`). A first effort earns no place and so no pill; alone on its board it shows no marker at all, leaving no empty span. A personal-place pill remains on its own when the board is lone or does not rank the effort. The rank never tints the pill, the pill never takes a laurel |
 | Commute | `bg-secondary-lt` with `ti-briefcase` and the translated label; shown wherever the workout (or a publication that shares the flag) is presented |
 | Records exclusion | `bg-secondary-lt` with `ti-trophy-off` and the translated label (« Hors records »), owner-only and tooltipped; shown on the owner's header and cards when the owner excluded the activity from records, personal bests and boards ([BEST-EFFORTS.md](BEST-EFFORTS.md)). The record badge it removes is never rendered beside it, and a publication never carries the flag |
 | Manual entry | « Saisie manuelle » / "Manual entry": `bg-secondary-lt` with `ti-pencil` and the label, on the owner's page header of a workout typed in by hand ([MANUAL-ENTRY.md](MANUAL-ENTRY.md)); its card top states it in place of a route image. Owner-only: a manual entry is never published |
@@ -2731,7 +2733,7 @@ different layout.
 | Stops | stop number | time | distance | D+/D− | HR |
 | Efforts | source + number | time | distance | pace/speed (power for a power-led ride), D+/D−, avg power | HR, cadence |
 | Splits | split number | time | pace/speed (power for a power-led ride) | D+/D− | — (partial flag stays on the title) |
-| Leaderboard | rank (laurel + numeral for the top three) + name/alias | time | date | speed/pace | — |
+| Leaderboard | rank (laurel + numeral for a contested top three, plain spoken numeral when alone) + name/alias | time | date | speed/pace | — |
 | Records | record type | value | date | — | sport (it is the page heading) |
 | Best efforts | distance | time | date | personal-place trophy (gold record, owner's silver/bronze), hover range | sport (it is the page heading) |
 | Workout list | title (with sport, commute, place) | date | distance | duration, state badge | D+ |
@@ -5387,8 +5389,11 @@ Classements container and the personal efforts stay full width below. The
 details card is a summary-tile grid, the workout summary's language (§10.2):
 Distance and D+ lead for every viewer; a signed-in viewer adds **Mes efforts**
 and, on a shared course, **Mon rang** — `3 / 12`, with the laurel-wreath
-podium stamp in the place colour for a top-three place, `Non classé` for an
-unlisted effort, `—` without one. A private course replaces **Mon rang**
+podium stamp in the place colour for a contested top-three place, `Non classé`
+for an unlisted effort, `—` without one. When the viewer is ranked but alone,
+the value is « Seul classé » with no stamp and the caption « Personne d'autre
+n'est encore classé sur ce segment »; this is not the ineligible `Non classé`
+state. A private course replaces **Mon rang**
 with Participants and moves D− to the secondary line. Participants counts the
 athletes the viewer sees ranked on a shared course ([SEGMENTS.md](SEGMENTS.md)),
 never an unpublished effort; the secondary line keeps
@@ -5507,14 +5512,17 @@ carries:
 - the **mini profile** (from `xl` in the table): a 96 × 28 SVG area under a
   primary line, drawn from the stored course profile, labelled
   `Profil d'altitude : de 120 m à 232 m`; nothing for a course without one;
-- the **record**: the gold laurel and `1` (§10.4), the leader's time, and the
-  leader of the row sport's board under the §20.7 alias rules (a real name
-  only for the viewer, the accounts they follow, or on their own course; no
-  avatar, no date). A private course has no board and reads `—`; the record
-  column is absent where the list cannot hold a ranked course;
+- the **record**: the gold laurel and `1` (§10.4) on a contested board, the
+  leader's time, and the leader of the row sport's board under the §20.7 alias
+  rules (a real name only for the viewer, the accounts they follow, or on their
+  own course; no avatar, no date). With one visible athlete, only the time and
+  name remain, without a rank numeral or laurel. A private course has no board
+  and reads `—`; the record column is absent where the list cannot
+  hold a ranked course;
 - **Mon RP**: the viewer's fastest effort in the row's sport, and under it their
-  standing rendered by `rank_medal` (`2 / 12`, the laurel for a top-three
-  place) when they rank on that board; `—` without an effort;
+  standing rendered by `rank_medal` (`2 / 12`, the laurel for a contested
+  top-three place) when they rank against at least one other athlete; alone,
+  only the time shows. `—` without an effort;
 - the **star** (`ti-star`, amber once starred): « Ajouter aux favoris » /
   « Retirer des favoris », `aria-pressed`, in the row and on the course page
   header. The shipped icon webfont has no filled set, so the amber tint —
@@ -5682,9 +5690,12 @@ A sport with a fixed pace basis (rowing) reads its allure over that basis
 (`/500 m`). Its value is the average pace or speed stored on the effort (moving
 time), rendered in the viewer's unit system.
 
-Les trois premières lignes du tableau affichent le rang §10.4 : le laurier de
-la place (or, argent, bronze) devant le numéro ; à partir de la quatrième place,
-le numéro reste seul, toujours annoncé « Rang N ».
+Sur un classement disputé (au moins deux athlètes visibles), les trois
+premières lignes du tableau affichent le rang §10.4 : le laurier de la place
+(or, argent, bronze) devant le numéro ; à partir de la quatrième place, le
+numéro reste seul, toujours annoncé « Rang N ». Une section avec un seul
+athlète garde ce numéro et son libellé parlé, mais sans laurier ni infobulle de
+place (`laurel: false`).
 
 Le classement suit son lecteur ([SEGMENTS.md](SEGMENTS.md)) : chacun y voit les
 athlètes dont il peut lire la publication, parcours partagé, sauf ceux qui ont
@@ -5726,9 +5737,10 @@ identifier of any kind (§9.5, [SEGMENTS.md](SEGMENTS.md)).
 
 The viewer's own standing is read on the course page: the *Mon rang*
 tile carries the rank and the board size (`3 / 12`, with the laurel for a
-top-three place), an unlisted effort reads `Non classé`, and the hub's latest
-segments keep the ranks of recent efforts. There is no separate leaderboard
-directory.
+contested top-three place), an unlisted effort reads `Non classé`, and a lone
+ranked athlete reads « Seul classé » with its explanatory caption and no stamp.
+The hub's latest segments keep the ranks of recent efforts only on contested
+boards and read `—` when alone. There is no separate leaderboard directory.
 
 ### 20.8 `/me/records`
 

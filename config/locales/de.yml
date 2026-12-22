@@ -3743,6 +3743,8 @@ de:
       tolerance: Zuordnungstoleranz
       efforts: Meine Durchgänge
       ranking: Mein Rang
+      ranking_alone: Allein in der Wertung
+      ranking_alone_hint: Du bist bisher die einzige Person in der Wertung dieses Segments
       category_rank: "%{rank} / %{total} · %{category}"
       participants: Teilnehmer
       all_sports: Alle Sportarten

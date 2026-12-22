@@ -47,6 +47,25 @@ RSpec.describe Segments::Standings do
     expect(row.average_pace).to eq(200)
     expect(row.average_speed).to eq(5.0)
     expect(row.ranked).to be(true)
+    expect(row.alone?).to be(false)
+  end
+
+  it "distinguishes a lone ranked viewer from an unranked viewer beside one other athlete" do
+    lone_segment = make_segment
+    make_effort(lone_segment, user: viewer, elapsed: 120)
+
+    unranked_segment = make_segment
+    make_effort(unranked_segment, user: viewer, elapsed: 120, eligible: false)
+    make_effort(unranked_segment, user: other, elapsed: 100)
+
+    lone, unranked = described_class.new(segments: [ lone_segment, unranked_segment ], viewer:).call
+
+    expect(lone.rank).to eq(1)
+    expect(lone.participants).to eq(1)
+    expect(lone.alone?).to be(true)
+    expect(unranked.ranked).to be(false)
+    expect(unranked.participants).to eq(1)
+    expect(unranked.alone?).to be(false)
   end
 
   it "keeps only each athlete's best eligible effort in the ranking" do

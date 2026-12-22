@@ -3744,6 +3744,8 @@ fr:
       tolerance: Tolérance
       efforts: Mes efforts
       ranking: Mon rang
+      ranking_alone: Seul classé
+      ranking_alone_hint: Personne d'autre n'est encore classé sur ce segment
       category_rank: "%{rank} / %{total} · %{category}"
       participants: Participants
       all_sports: Tous les sports

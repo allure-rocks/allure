@@ -236,7 +236,8 @@ class SegmentsController < ApplicationController
 
     @board_sections.filter_map do |_sport, efforts|
       index = efforts.index { |effort| effort.user_id == current_user.id }
-      index && { rank: index + 1, total: efforts.size, **category_standing(efforts) }
+      index && { rank: index + 1, total: efforts.size,
+                 alone: efforts.size < Segments::Standings::MIN_PARTICIPANTS, **category_standing(efforts) }
     end.min_by { |row| row[:rank] }
   end
 

@@ -1,5 +1,6 @@
 <% rows = shared_leaderboard_rows(efforts, segment, owner_view: local_assigns.fetch(:owner_view, false)) %>
 <% sport = local_assigns[:sport] || efforts.first&.sport %>
+<% laurel = rows.size >= Segments::Standings::MIN_PARTICIPANTS %>
 <% if rows.any? %>
   <div class="table-responsive d-none d-md-block">
     <table class="table table-sm table-vcenter card-table allure-table-nums">
@@ -16,7 +17,7 @@
       <tbody>
         <% rows.each_with_index do |row, index| %>
           <tr>
-            <td><%= rank_medal(index + 1) %></td>
+            <td><%= rank_medal(index + 1, laurel:) %></td>
             <td>
               <% if row[:linked] %>
                 <%= link_to row[:athlete], profile_path(row[:effort].user.username) %>
@@ -37,7 +38,7 @@
       <li class="list-group-item">
         <div class="d-flex justify-content-between align-items-baseline">
           <span class="allure-card-title">
-            <%= rank_medal(index + 1) %> ·
+            <%= rank_medal(index + 1, laurel:) %> ·
             <% if row[:linked] %>
               <%= link_to row[:athlete], profile_path(row[:effort].user.username), class: "text-reset" %>
             <% else %>

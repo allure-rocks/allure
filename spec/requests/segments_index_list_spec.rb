@@ -92,6 +92,24 @@ RSpec.describe "Segment index list" do
     expect(row.text).not_to include(I18n.t("segments.card.mine"))
   end
 
+  it "keeps a lone board's record and best times without a laurel or a standing" do
+    segment = create(:segment, user: viewer, sport:, visibility: "public", name: "Col solitaire")
+    run!(segment, user: viewer, elapsed: 125)
+    sign_in_as(viewer)
+
+    get segments_path(tab: "mine")
+
+    page = Nokogiri::HTML(response.body)
+    row = page.at_css("table.allure-segment-table tbody tr")
+    record, best = row.css("td.text-end").to_a.last(3)
+    expect(record.text).to include("2:05", viewer.display_name)
+    expect(record.text).not_to include(I18n.t("medals.rank", rank: 1))
+    expect(record.at_css(".allure-rank-numeral")).to be_nil
+    expect(best.text.squish).to eq("2:05")
+    expect(best.at_css(".allure-rank-numeral")).to be_nil
+    expect(page.css("i.ti-laurel-wreath-1")).to be_empty
+  end
+
   it "names every athlete on the owner's own public board" do
     segment = create(:segment, user: viewer, sport:, visibility: "public")
     other = create(:user)
