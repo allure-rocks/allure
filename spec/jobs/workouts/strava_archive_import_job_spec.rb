@@ -151,6 +151,20 @@ RSpec.describe Workouts::StravaArchiveImportJob do
     expect(batch.source_files).not_to be_attached
   end
 
+  it "fails without re-raising when an archive CSV is damaged" do
+    batch = batch_with(archive_files)
+    allow_any_instance_of(Zip::Entry).to receive(:get_input_stream) # rubocop:disable RSpec/AnyInstance
+      .and_raise(Zip::Error, "damaged CSV")
+
+    expect { described_class.perform_now(batch) }.not_to raise_error
+
+    expect(batch.reload).to have_attributes(
+      status: "failed",
+      error_message: I18n.t("workouts.batch_import.errors.malformed_archive", error: "damaged CSV", locale: user.locale)
+    )
+    expect(batch.source_files).not_to be_attached
+  end
+
   it "frees the archive once it is imported" do
     batch = batch_with(archive_files)
 

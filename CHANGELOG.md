@@ -32,6 +32,8 @@ The developer contracts are published under `docs/dev/`; see
 
 - Validation messages are translated in every language, and range errors name
   their bounds (privacy-zone radius, heart rates) instead of a raw range.
+- A damaged CSV inside a Strava archive now fails the import with the
+  malformed-archive message instead of an unhandled error.
 
 ## [0.10.7] - 2026-12-20
 

@@ -15,6 +15,22 @@ RSpec.describe Workouts::StravaArchiveReader do
 
   def csv(rows) = strava_activities_csv(rows)
 
+  def csv_archive
+    archive_file(strava_archive_zip(
+      "activities.csv" => csv([ { id: 1, name: "Sortie" } ]),
+      "bikes.csv" => "Bike Name,Bike Brand,Bike Model\nCanyon,Canyon,Grail\n",
+      "shoes.csv" => "Shoe Name,Shoe Brand,Shoe Model\nPegasus,Nike,Pegasus\n",
+      "media.csv" => "Nom de fichier du support,Légende du support\nmedia/one.jpg,Au sommet\n"
+    ))
+  end
+
+  def stub_csv_error(reader, name)
+    entry = reader.instance_variable_get(:@zip).find_entry(name)
+    error = Zip::EntrySizeError.new(entry)
+    allow(entry).to receive(:get_input_stream).and_raise(error)
+    error
+  end
+
   it "refuses an archive whose directory declares too many entries before opening it" do
     file = archive_file(zip_declaring(200_000))
     expect(Zip::File).not_to receive(:open)
@@ -58,5 +74,25 @@ RSpec.describe Workouts::StravaArchiveReader do
     end
   ensure
     file&.close!
+  end
+
+  {
+    activities: "activities.csv",
+    gear: "bikes.csv",
+    media_captions: "media.csv"
+  }.each do |method, csv_name|
+    it "reports a damaged #{csv_name} as a malformed archive" do
+      file = csv_archive
+
+      described_class.open(file) do |reader|
+        error = stub_csv_error(reader, csv_name)
+        message = I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+
+        expect { reader.public_send(method) }
+          .to raise_error(Workouts::ArchiveReader::Error, message)
+      end
+    ensure
+      file&.close!
+    end
   end
 end

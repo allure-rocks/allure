@@ -178,6 +178,8 @@ module Workouts
       entry.get_input_stream { |input| copy_limited(input, output, MAX_CSV_BYTES) }
       reserve_uncompressed!(output.string.bytesize)
       output.string
+    rescue Zip::Error => error
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
     end
 
     def with_member_tempfile(entry, format)
