@@ -3471,7 +3471,6 @@ es:
   route_imports:
     index:
       button: Importar una ruta
-      button_short: Importar
     new:
       title: Importar una ruta
     form:

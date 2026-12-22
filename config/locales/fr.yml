@@ -3472,7 +3472,6 @@ fr:
   route_imports:
     index:
       button: Importer un itinéraire
-      button_short: Importer
     new:
       title: Importer un itinéraire
     form:

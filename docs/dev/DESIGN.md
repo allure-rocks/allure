@@ -831,6 +831,12 @@ wrapper; each page renders `shared/page_header` for this inner anatomy:
 
 - **Title.** One left-aligned, text-only `h1` names the page's own subject;
   title and parent are plain, wrapping text; nothing else nests inside.
+- **Title row.** It always reserves the height of one action control (40 px,
+  44 px for coarse pointers) and centers the title's first line on it, so the
+  title and whatever follows the header sit at the same place with or without
+  actions, from one tab of a section to the next. A wrapping title continues
+  below. An avatar or sport tile is at least that tall and fills the row
+  itself: mark, title capitals and actions share its top edge.
 - **Context.** One optional row: an accessible `‹ Parent` link or object type,
   never decorative; no header Back/Cancel (§10.3). That rule binds page
   headers: the guided setup's standalone `setup` layout carries its own dialog
@@ -845,7 +851,9 @@ wrapper; each page renders `shared/page_header` for this inner anatomy:
   then `⋯`. Controls are at least 40 px; `⋯` is 40×40 with translated label and
   tooltip. Coarse pointers get 44 px targets (§18.4). Below `md`, at most two stay
   visible: main task (secondary without a primary) and `⋯` when needed; others
-  move into that menu.
+  move into that menu. The two stack at the right beside the metadata and
+  places; a header with nothing under its title keeps them on the title's row,
+  one control high. A `⋯` holding only those moved actions is hidden from `md`.
 - **Destructive.** Only the separated, red last item in `⋯`, behind the shared
   confirmation (§10.10); cancelling returns focus to the visible `⋯`.
 
@@ -5448,10 +5456,11 @@ answering one question:
 
 Every tab keeps « Parcours » as its header and document title, without tab
 context. On **Mes parcours alone**, primary `[Nouveau parcours]` precedes
-outline-secondary `[Importer un itinéraire]`; their short phone labels are
-« Nouveau » and « Importer », and both may stay visible below `md`. Other tabs
-have no actions or tab-repeating links. The tabs follow the header and span the
-width equally on phones. The creation action opens
+outline-secondary `[Importer un itinéraire]`. Below `md` the primary keeps the
+short label « Nouveau » and the import moves into `⋯` (§7.4), both on the
+title's row. Other tabs have no actions or tab-repeating links, and the header
+is as tall on them: the tabs follow it at the same place on every tab and span
+the width equally on phones. The creation action opens
 **Choisir une activité** (`/segments/new`), the first of two steps: a segmented
 control names what is created — **Segment** or **Itinéraire** (`?kind=route`),
 keeping a searched

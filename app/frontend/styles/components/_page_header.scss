@@ -47,6 +47,9 @@
     align-items: baseline;
     gap: 0.75rem;
     min-width: 0;
+    // The title row always reserves one action control, so the title and what
+    // follows the header sit at the same place with or without actions.
+    min-height: 2.5rem;
 
     // Baseline alignment centers a small service mark on the title's first
     // line. Fixed-size avatars and sport tiles stay at the top and never shrink.
@@ -63,17 +66,22 @@
       flex: 1 1 auto;
       min-width: 0;
       margin: 0;
+      // The first line is centered on the reserved row, and so on the action
+      // controls beside it; a wrapping title continues below.
+      padding-block: calc((2.5rem - 1lh) / 2);
       font-size: 1.25rem;
       line-height: 1.3;
       white-space: normal;
       overflow-wrap: anywhere;
     }
 
-    // A fixed-size subject mark, the title's capitals and the actions all start
-    // at the same top edge. Trim the line's leading where text-box supports it;
-    // elsewhere pull the title up by the same amount.
-    &:has(> :not(.page-title)) .page-title {
+    // A fixed-size subject mark (avatar, sport tile) is at least as tall as a
+    // control and fills the reserved row itself: the mark, the title's capitals
+    // and the actions all start at the same top edge. Trim the line's leading
+    // where text-box supports it; elsewhere pull the title up by the same amount.
+    &:has(> .avatar) .page-title {
       margin-top: -0.45em;
+      padding-block: 0;
 
       @supports (text-box: trim-start cap alphabetic) {
         margin-top: 0;
@@ -152,6 +160,9 @@
     // Tabler subtracts the segmented control's padding from this height for
     // each link; include it here so the links themselves are 40 px high.
     --nav-height: calc(2.5rem + 2 * var(--nav-padding));
+    // Those links are the controls the title row reserves and centers on; the
+    // frame's own padding hangs outside that row.
+    margin-block: calc(-1 * var(--nav-padding));
   }
 
   &__overflow {
@@ -211,11 +222,22 @@
       font-size: 1.125rem;
     }
 
-    &__actions:not(&__actions--display) {
+    // The visible action and ⋯ stack at the right beside the rows under the
+    // title. A header with nothing under its title has no such height to
+    // spare: its controls stay on the title's row, one control high.
+    &__main:has(> .allure-page-header__title ~ *) + &__actions:not(&__actions--display) {
       flex-direction: column;
       flex-wrap: nowrap;
       align-items: flex-end;
     }
+  }
+}
+
+@media (min-width: 768px) {
+  // A menu that only repeats the actions hidden below md (every item is
+  // `d-md-none`) has nothing left to offer from md: its ⋯ leaves with them.
+  .allure-page-header__overflow:not(:has(.dropdown-menu > :not(.d-md-none))) {
+    display: none;
   }
 }
 
@@ -229,6 +251,14 @@
     &__parent {
       min-width: 2.75rem;
       min-height: 2.75rem;
+    }
+
+    &__title {
+      min-height: 2.75rem;
+
+      &:not(:has(> .avatar)) .page-title {
+        padding-block: calc((2.75rem - 1lh) / 2);
+      }
     }
 
     &__actions {

@@ -313,11 +313,15 @@ RSpec.describe "Segments" do
       expect(header.at_css("h1.page-title").text).to eq(I18n.t("segments.index.title"))
       expect(header.at_css(".page-pretitle")).to be_nil
       actions = header.at_css(".allure-page-header__actions")
-      expect(actions.element_children.map { |link| link["href"] }).to eq([ new_segment_path, new_route_import_path ])
+      expect(actions.css("> a").map { |link| link["href"] }).to eq([ new_segment_path, new_route_import_path ])
       expect(actions.element_children[0]["class"]).to include("btn-primary")
-      expect(actions.element_children[1]["class"]).to include("btn-outline-secondary")
       expect(actions.at_css(".d-md-none").text).to eq(I18n.t("segments.index.new_button_short"))
-      expect(actions.css(".d-md-none").map(&:text)).to include(I18n.t("route_imports.index.button_short"))
+      # Below md the import leaves the title's row for the ⋯ menu, which holds
+      # nothing else and so leaves with it from md (DESIGN.md §7.4).
+      expect(actions.element_children[1]["class"]).to include("btn-outline-secondary", "d-none", "d-md-inline-flex")
+      menu_items = actions.css("> .allure-page-header__overflow:last-child .dropdown-menu > *")
+      expect(menu_items.map { |item| [ item["href"], item["class"], item.text ] })
+        .to eq([ [ new_route_import_path, "dropdown-item d-md-none", I18n.t("route_imports.index.button") ] ])
       expect(page.at_css("title").text).to start_with("#{I18n.t("segments.index.title")} · ")
       expect(nav).to be_present
       expect(nav["aria-label"]).to eq(I18n.t("segments.index.tabs.label"))

@@ -3,19 +3,25 @@
 <% catalogs_page = @tab == "catalogs" %>
 <% actions = capture do %>
   <%# The one creation action lives on Mes parcours, where the viewer's own
-      courses are (DESIGN.md §20.6). The primary action leads; both controls
-      keep their short phone labels. The shared partial also owns the document
-      title, so every tab keeps the stable section title. %>
+      courses are (DESIGN.md §20.6). The primary action leads and keeps its
+      short phone label; below md the import moves into the ⋯ menu (§7.4), so
+      the header stays one control high on every tab. The shared partial also
+      owns the document title, so every tab keeps the stable section title. %>
   <% if mine_page %>
     <%= link_to new_segment_path, class: "btn btn-primary", aria: { label: t("segments.index.new_button") } do %>
       <i class="ti ti-plus me-1" aria-hidden="true"></i><span class="d-md-none"><%= t("segments.index.new_button_short") %></span><span class="d-none d-md-inline"><%= t("segments.index.new_button") %></span>
     <% end %>
-    <%= link_to new_route_import_path, class: "btn btn-outline-secondary", aria: { label: t("route_imports.index.button") } do %>
-      <i class="ti ti-upload me-1" aria-hidden="true"></i><span class="d-md-none"><%= t("route_imports.index.button_short") %></span><span class="d-none d-md-inline"><%= t("route_imports.index.button") %></span>
+    <%= link_to new_route_import_path, class: "btn btn-outline-secondary d-none d-md-inline-flex" do %>
+      <i class="ti ti-upload me-1" aria-hidden="true"></i><%= t("route_imports.index.button") %>
     <% end %>
   <% end %>
 <% end %>
-<%= render "shared/page_header", title: t("segments.index.title"), actions: actions %>
+<% menu = capture do %>
+  <% if mine_page %>
+    <%= link_to t("route_imports.index.button"), new_route_import_path, class: "dropdown-item d-md-none" %>
+  <% end %>
+<% end %>
+<%= render "shared/page_header", title: t("segments.index.title"), actions: actions, menu: menu %>
 
 <%# The tab control is the hub's period control (DESIGN.md §8.4/§10.15). %>
 <%= render "segments/tabs" %>
