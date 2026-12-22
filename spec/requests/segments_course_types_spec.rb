@@ -186,10 +186,12 @@ RSpec.describe "Course types on Mes parcours" do
 
     it "puts primary creation before secondary import on Mes parcours alone" do
       get segments_path(tab: "mine")
-      expect(header_links).to eq([ new_segment_path, new_route_import_path ])
+      # The import appears twice: its button from md, its ⋯ menu item below.
+      expect(header_links).to eq([ new_segment_path, new_route_import_path, new_route_import_path ])
       actions = page.at_css(".allure-page-header__actions")
       expect(actions.element_children[0]["class"]).to include("btn-primary")
-      expect(actions.element_children[1]["class"]).to include("btn-outline-secondary")
+      expect(actions.element_children[1]["class"]).to include("btn-outline-secondary", "d-md-inline-flex")
+      expect(actions.at_css(".allure-page-header__overflow a")["class"]).to eq("dropdown-item d-md-none")
 
       [ segments_path, segments_path(tab: "favorites"), segments_path(tab: "catalogs") ].each do |path|
         get path

@@ -3435,7 +3435,6 @@ en:
   route_imports:
     index:
       button: Import a route
-      button_short: Import
     new:
       title: Import a route
     form:

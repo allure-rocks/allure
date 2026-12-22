@@ -23,12 +23,20 @@
     The overflow tooltip and confirmation focus restoration live in
     `page_header_menu_controller.js` and `lib/confirm_focus.js`.
 
-    Below md the action slot stacks at the right. Keep the main task visible and
-    move every additional secondary into menu explicitly: put
-    `d-none d-md-inline-flex` on its visible control and repeat it as a
-    `dropdown-item d-md-none` in menu. Captured markup is not relocated by CSS.
-    Ordinary link_to and button_to markup (including destructive last items and
-    their confirmation data) belongs to the caller.
+    The title row always reserves the height of one action control and centers
+    the title's first line on it, so a header is as tall with actions as
+    without. A fixed-size mark (avatar, sport tile) fills that row instead and
+    keeps the title at its top edge.
+
+    Below md the action slot stacks at the right, beside the metadata and
+    places rows; a header with neither keeps its controls on the title's row.
+    Keep the main task visible and move every additional secondary into menu
+    explicitly: put `d-none d-md-inline-flex` on its visible control and repeat
+    it as a `dropdown-item d-md-none` in menu. Captured markup is not relocated
+    by CSS. A menu whose every item is such a `d-md-none` copy has nothing left
+    from md, and its ⋯ is hidden there. Ordinary link_to and button_to markup
+    (including destructive last items and their confirmation data) belongs to
+    the caller.
 
     Styleguide/worked examples use `inline: true`: the header renders in place,
     writes neither content_for entry, and uses an h3. Real pages use an h1. %>
