@@ -11,7 +11,7 @@ fr:
     - "La « Configuration guidée » vous est proposée une fois pour revoir les réglages importants de votre compte en un seul passage."
     - "Elle réunit les étapes « Préférences », « Sports et classements », « Enrichissements », « Zones de confidentialité », « Ce que les autres voient de vous » et « Notifications »."
     - "Vous pouvez la rouvrir depuis le menu du compte ou les Paramètres : elle modifie les réglages existants et ne publie rien."
-    - "Les messages de validation sont désormais dans votre langue, et les erreurs de plage indiquent les bornes acceptées."
+    - "Les messages d'erreur des formulaires sont désormais dans votre langue, et les erreurs de plage indiquent les bornes acceptées."
     - "Si l'instance active le catalogue MyWhoosh, vos activités MyWhoosh sont reconnues sur ses 98 parcours, avec leurs classements."
   "0.10.7":
     - "Vous pouvez importer un GPX planifié comme itinéraire privé : prévisualisez chaque tracé avant de confirmer, et Allure l'associe à vos activités passées et futures."
@@ -300,7 +300,7 @@ en:
     - "‘Guided setup’ is offered once to every account to review its important settings in one pass."
     - "Its steps are Preferences, Sports and leaderboards, Enrichments, Privacy zones, What others see about you, and Notifications."
     - "You can reopen it from the account menu or Settings; it edits existing settings and publishes nothing."
-    - "Validation messages are now in your language, and range errors spell out the allowed bounds."
+    - "Form error messages are now in your language, and range errors spell out the allowed bounds."
     - "If your instance enables the MyWhoosh catalog, Allure recognizes your MyWhoosh workouts on its 98 courses, and you see your efforts in their leaderboards."
   "0.10.7":
     - "You can import a planned GPX as a private route: preview every track before confirming, and Allure matches it to your past and future workouts."

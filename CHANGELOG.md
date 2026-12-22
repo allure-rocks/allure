@@ -10,7 +10,7 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
-## [0.11.0] - 2026-12-21
+## [0.11.0] - 2026-12-22
 
 ### Added
 
