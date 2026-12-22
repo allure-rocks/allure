@@ -1568,18 +1568,27 @@ paths:
       summary: Import a planned GPX as a route
       description: |
         Creates a private route from exactly one valid GPX `<trk>` or `<rte>`.
-        Timestamps are not required. The file is limited to 5 MB and 20 000
-        points; a multi-part track is refused. `import_key` is a stable external
-        identity. Replaying the same key and geometry returns the existing
-        route with `200`; reusing the key for different geometry is refused.
-        Without a key, the geometry digest is used. The route has no source
-        workout and is matched against your recordings by the ordinary route
-        matcher.
+        `name` and `import_key` may be sent in the query string instead of the
+        form; the query value wins when both are sent. Timestamps are not
+        required. The file is limited to 5 MB and 20 000 points; a multi-part
+        track is refused. `import_key` is a stable external identity. Replaying
+        the same key and geometry returns the existing route with `200`; reusing
+        the key for different geometry is refused. Without a key, the geometry
+        digest is used. The route has no source workout and is matched against
+        your recordings by the ordinary route matcher.
       x-allure-scope: write
       security:
         - bearerAuth: [write]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
+        - name: name
+          in: query
+          description: Alternative to the multipart `name` field; the query value wins when both are sent. Overrides the GPX name.
+          schema: { type: string, maxLength: 120 }
+        - name: import_key
+          in: query
+          description: Alternative to the multipart `import_key` field; the query value wins when both are sent.
+          schema: { type: string, maxLength: 255 }
       requestBody:
         required: true
         content:
