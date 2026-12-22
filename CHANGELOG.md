@@ -46,6 +46,8 @@ The developer contracts are published under `docs/dev/`; see
 
 - Workout analysis tabs stay below the title header, and « Plus » shares their
   bottom rule, alignment and active-tab styling.
+- Narrow analysis tables keep the right gutter after the last visible column
+  when optional columns are hidden.
 - An import no longer leaves failed segment-matching or weather jobs on
   `/admin/jobs` when two of them schedule an activity's first assistant
   summary at the same moment: the second one now finds the row the first one

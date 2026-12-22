@@ -476,6 +476,12 @@
   .allure-col-extra {
     display: none;
   }
+
+  // Tabler pads the row's last cell, which may be hidden; keep the end gutter
+  // on the last visible cell instead.
+  .allure-analysis-table tr > :not(.allure-col-extra):not(:has(~ :not(.allure-col-extra))) {
+    padding-inline-end: var(--card-spacer-x);
+  }
 }
 
 // Compact stacked rows: title and time on the first line, every secondary
