@@ -29,6 +29,15 @@ RSpec.describe "Settings: API tokens (docs/dev/API.md, DESIGN.md §20.18)", type
     expect(response).to redirect_to(new_reauthentication_path)
   end
 
+  it "shows the complete read permission and its privacy warning on the token form" do
+    get new_settings_api_token_path
+
+    description = I18n.t("settings.api.scopes.read.description", locale: :fr)
+    expect(response.parsed_body.at_css("#api_token_scope_read_hint").text).to eq(description)
+    expect(description).to include("itinéraires enregistrés", "Par l'API",
+                                   "zones de confidentialité ne sont pas appliquées")
+  end
+
   it "creates a token, shows its secret once, and mails the account" do
     get new_settings_api_token_path
     expect(response.body).to include(ERB::Util.html_escape(I18n.t("settings.api_tokens.new.warning", locale: :fr)))

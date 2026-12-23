@@ -12,6 +12,16 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Added
 
+- The saved-route list carries each route's nullable `import_key`, so a planning
+  client can recognize the trails it already sent. `POST /api/rest/v1/routes`
+  also accepts the `import` scope alongside `write`: an app can create private
+  routes without permission to edit workouts ([API.md](docs/dev/API.md) §6.3.1).
+- Planned-course imports join consecutive parts whose ends are at most 10 metres
+  apart, keeping an identical junction point only once before measuring and
+  digesting the line. GPX tracks and GeoJSON `MultiLineString` behave the same
+  for member imports, REST route creation and operator catalogs; larger gaps are
+  still refused ([SEGMENTS.md](docs/dev/SEGMENTS.md) §4.4 and
+  [CATALOGS.md](docs/dev/CATALOGS.md) §6).
 - Planning clients can send `name` and `import_key` in the query string of
   `POST /api/rest/v1/routes` as alternatives to the multipart fields, with the
   query value winning when both are sent. This supports clients that can upload
@@ -20,6 +30,11 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- API token permissions now explain that `read` includes saved routes and that
+  tracks and routes are complete, without applying privacy zones. The `import`
+  description includes private planned-route creation, and the read description
+  carries the mandatory warning on the token form
+  ([DESIGN.md](docs/dev/DESIGN.md) §19.26).
 - A segment leaderboard standing now needs at least two eligible athletes on
   the viewer's `(segment, sport)` board. Being alone earns no laurel, workout,
   hub or index rank, REST `leaderboard` or webhook `rank`: the detail tile says

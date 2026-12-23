@@ -7,6 +7,19 @@ RSpec.describe Allure::Courses::FileReader do
     described_class.read(StringIO.new(data), filename:)
   end
 
+  def gpx_parts(parts)
+    segments = parts.map do |part|
+      points = part.map { |longitude, latitude| %(<trkpt lon="#{longitude}" lat="#{latitude}"/>) }.join
+      "<trkseg>#{points}</trkseg>"
+    end.join
+    <<~GPX
+      <?xml version="1.0" encoding="UTF-8"?>
+      <gpx version="1.1" creator="test" xmlns="http://www.topografix.com/GPX/1/1">
+        <trk><name>Joined</name>#{segments}</trk>
+      </gpx>
+    GPX
+  end
+
   let(:gpx) do
     <<~GPX
       <?xml version="1.0" encoding="UTF-8"?>
@@ -44,6 +57,75 @@ RSpec.describe Allure::Courses::FileReader do
     expect(result.rejections.map(&:reason)).to eq([ "multiple_parts" ])
   end
 
+  it "joins an exact junction without repeating its point" do
+    first = [ 6.0, 45.0 ]
+    junction = [ 6.001, 45.0 ]
+    last = [ 6.002, 45.0 ]
+
+    result = read(gpx_parts([ [ first, junction ], [ junction, last ] ]), "joined.gpx")
+
+    expect(result.rejections).to be_empty
+    expect(result.courses.sole.coordinates).to eq([ first, junction, last ])
+  end
+
+  it "joins a junction a few metres apart" do
+    first = [ 6.0, 45.0 ]
+    junction = [ 6.001, 45.0 ]
+    snapped = [ 6.00103, 45.0 ]
+    last = [ 6.002, 45.0 ]
+
+    result = read(gpx_parts([ [ first, junction ], [ snapped, last ] ]), "joined.gpx")
+
+    expect(result.rejections).to be_empty
+    expect(result.courses.sole.coordinates).to eq([ first, junction, snapped, last ])
+  end
+
+  it "still refuses a larger gap" do
+    result = read(gpx_parts([ [ [ 6.0, 45.0 ], [ 6.001, 45.0 ] ], [ [ 6.002, 45.0 ], [ 6.003, 45.0 ] ] ]), "gap.gpx")
+
+    expect(result.courses).to be_empty
+    expect(result.rejections.map(&:reason)).to eq([ "multiple_parts" ])
+  end
+
+  it "refuses three parts when only two touch" do
+    first = [ 6.0, 45.0 ]
+    junction = [ 6.001, 45.0 ]
+    last = [ 6.002, 45.0 ]
+    parts = [ [ first, junction ], [ junction, last ], [ [ 6.1, 45.0 ], [ 6.101, 45.0 ] ] ]
+
+    result = read(gpx_parts(parts), "gap.gpx")
+
+    expect(result.courses).to be_empty
+    expect(result.rejections.map(&:reason)).to eq([ "multiple_parts" ])
+  end
+
+  it "gives split and unsplit versions of one line the same digest" do
+    first = [ 6.0, 45.0 ]
+    junction = [ 6.001, 45.0 ]
+    last = [ 6.002, 45.0 ]
+
+    split = read(gpx_parts([ [ first, junction ], [ junction, last ] ]), "split.gpx")
+    unsplit = read(gpx_parts([ [ first, junction, last ] ]), "unsplit.gpx")
+
+    expect(split.courses.sole.digest).to eq(unsplit.courses.sole.digest)
+  end
+
+  it "applies the point limit after joining and removing a duplicate junction" do
+    stub_const("#{described_class}::MAX_POINTS", 3)
+    first = [ 6.0, 45.0 ]
+    junction = [ 6.001, 45.0 ]
+    snapped = [ 6.00103, 45.0 ]
+    last = [ 6.002, 45.0 ]
+
+    exact = read(gpx_parts([ [ first, junction ], [ junction, last ] ]), "exact.gpx")
+    spaced = read(gpx_parts([ [ first, junction ], [ snapped, last ] ]), "spaced.gpx")
+
+    expect(exact.rejections).to be_empty
+    expect(exact.courses.sole.coordinates.length).to eq(3)
+    expect(spaced.courses).to be_empty
+    expect(spaced.rejections.map(&:reason)).to eq([ "too_many_points" ])
+  end
+
   it "reads GeoJSON features with their properties" do
     document = {
       type: "FeatureCollection",
@@ -62,6 +144,18 @@ RSpec.describe Allure::Courses::FileReader do
     expect(result.courses.map(&:key)).to eq([ "sprint" ])
     expect(result.courses.first).to have_attributes(kind: "segment", sport_slug: "cycling")
     expect(result.rejections.map(&:reason)).to contain_exactly("invalid_kind", "duplicate_key")
+  end
+
+  it "joins a GeoJSON MultiLineString whose parts touch" do
+    first = [ 6.0, 45.0 ]
+    junction = [ 6.001, 45.0 ]
+    last = [ 6.002, 45.0 ]
+    document = { type: "MultiLineString", coordinates: [ [ first, junction ], [ junction, last ] ] }.to_json
+
+    result = read(document, "joined.geojson")
+
+    expect(result.rejections).to be_empty
+    expect(result.courses.sole.coordinates).to eq([ first, junction, last ])
   end
 
   it "refuses invalid coordinates, a single point and a zero-length line" do

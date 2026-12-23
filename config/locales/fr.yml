@@ -848,7 +848,7 @@ fr:
           one: Un parcours du fichier ne peut pas être importé
           other: "%{count} parcours du fichier ne peuvent pas être importés"
         reasons:
-          multiple_parts: la trace est coupée en plusieurs morceaux
+          multiple_parts: la trace comporte une interruption
           too_few_points: moins de deux points
           too_many_points: trop de points
           invalid_coordinates: coordonnées invalides
@@ -3499,7 +3499,7 @@ fr:
       other: "%{count} tracés ont été refusés"
     position: "Tracé %{position}"
     reasons:
-      multiple_parts: Les tracés en plusieurs parties ne sont pas acceptés ; exportez une ligne continue.
+      multiple_parts: Ce tracé comporte une ou plusieurs interruptions ; exportez une ligne continue.
       too_few_points: Le tracé doit contenir au moins deux points.
       too_many_points: Le tracé dépasse la limite de 20 000 points.
       invalid_coordinates: Le tracé contient des coordonnées invalides.
@@ -4289,13 +4289,13 @@ fr:
       scopes:
         read:
           label: Lire mes activités
-          description: Activités, tracés, fichiers d'origine, équipement, records et profils de publication.
+          description: "Activités, itinéraires enregistrés, tracés, fichiers d'origine, équipement, records et profils de publication. Par l'API, les tracés et les itinéraires sont complets : vos zones de confidentialité ne sont pas appliquées."
         write:
           label: Modifier et supprimer mes activités
           description: Titre, description, notes, sport, trajet et équipement ; supprimer une activité supprime ses publications.
         import:
           label: Importer des fichiers
-          description: Envoyer des fichiers GPX, FIT, TCX, KML ou ZIP à importer, et suivre les imports.
+          description: Envoyer des fichiers GPX, FIT, TCX, KML ou ZIP à importer, suivre les imports, et créer un itinéraire privé à partir d'un GPX.
         publish:
           label: Publier
           description: Publier, reprogrammer et supprimer des publications avec vos profils de publication.

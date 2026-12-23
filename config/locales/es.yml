@@ -847,7 +847,7 @@ es:
           one: Un recorrido del archivo no se puede importar
           other: "%{count} recorridos del archivo no se pueden importar"
         reasons:
-          multiple_parts: el trazado está dividido en varias partes
+          multiple_parts: el trazado tiene una interrupción
           too_few_points: menos de dos puntos
           too_many_points: demasiados puntos
           invalid_coordinates: coordenadas no válidas
@@ -3498,7 +3498,7 @@ es:
       other: "%{count} tracks fueron rechazados"
     position: "Track %{position}"
     reasons:
-      multiple_parts: No se aceptan tracks divididos en varias partes; exporta una línea continua.
+      multiple_parts: Este track tiene una o varias interrupciones; exporta una línea continua.
       too_few_points: El track necesita al menos dos puntos.
       too_many_points: El track supera el límite de 20 000 puntos.
       invalid_coordinates: El track contiene coordenadas no válidas.
@@ -4288,13 +4288,13 @@ es:
       scopes:
         read:
           label: Leer mis actividades
-          description: Actividades, recorridos, archivos originales, equipo, récords y perfiles de publicación.
+          description: "Actividades, rutas guardadas, recorridos, archivos originales, equipo, récords y perfiles de publicación. A través de la API, los recorridos y las rutas están completos: tus zonas de privacidad no se aplican."
         write:
           label: Editar y eliminar mis actividades
           description: Título, descripción, notas, deporte, trayecto diario y equipo; eliminar una actividad elimina sus publicaciones.
         import:
           label: Importar archivos
-          description: Enviar archivos GPX, FIT, TCX, KML o ZIP para importarlos y seguir las importaciones.
+          description: Enviar archivos GPX, FIT, TCX, KML o ZIP para importarlos, seguir las importaciones y crear una ruta privada a partir de un GPX.
         publish:
           label: Publicar
           description: Publicar, reprogramar y eliminar publicaciones con tus perfiles de publicación.

@@ -7,13 +7,16 @@ module Allure
   module Courses
     # Reads a planned-course file for a member or an operator's catalog
     # (docs/dev/CATALOGS.md §6): each GPX `<trk>` or `<rte>`, or each GeoJSON
-    # LineString, is one course. Never saves anything. A course the limits
-    # refuse is reported beside the accepted ones; a file the reader cannot
-    # read raises InvalidFileError.
+    # LineString or MultiLineString, is one course. Never saves anything. A course
+    # the limits refuse is reported beside the accepted ones; a file the reader
+    # cannot read raises InvalidFileError.
     module FileReader
       MAX_BYTES = 5 * 1024 * 1024
       MAX_COURSES = 200
       MAX_POINTS = 20_000
+      # Rounding and road snapping can put both ends of a junction a few metres
+      # apart.
+      JUNCTION_TOLERANCE_METERS = 10.0
 
       class InvalidFileError < StandardError; end
 
@@ -39,6 +42,7 @@ module Allure
         courses = []
         rejections = []
         candidates.each_with_index do |candidate, position|
+          candidate = candidate.with(parts: join_parts(candidate.parts))
           name = candidate.name.to_s.strip.first(120).presence
           reason = rejection_reason(candidate)
           if reason
@@ -70,6 +74,23 @@ module Allure
         return "invalid_kind" if candidate.kind.present? && !Course::KINDS.include?(candidate.kind)
 
         "zero_length" if points.each_cons(2).all? { |a, b| a.first(2) == b.first(2) }
+      end
+
+      def join_parts(parts)
+        parts.each_with_object([]) do |part, joined|
+          if joined.any? && touching?(joined.last.last, part.first)
+            duplicate = joined.last.last.first(2) == part.first.first(2)
+            joined.last.concat(duplicate ? part.drop(1) : part)
+          else
+            joined << part.dup
+          end
+        end
+      end
+
+      def touching?(first, second)
+        return false unless valid_point?(first) && valid_point?(second)
+
+        Allure::Gpx::Geo.horizontal_distance(first[1], first[0], second[1], second[0]) <= JUNCTION_TOLERANCE_METERS
       end
 
       def valid_point?(point)
@@ -153,9 +174,9 @@ module Allure
 
       def coordinate(value) = Float(value, exception: false)
 
-      # A LineString, a Feature carrying one, or a FeatureCollection of them.
-      # `properties.name`, `description`, `key`, `kind` and `sport` are read
-      # when present.
+      # A LineString or MultiLineString, a Feature carrying one, or a
+      # FeatureCollection of them. `properties.name`, `description`, `key`,
+      # `kind` and `sport` are read when present.
       def geojson(data)
         document = JSON.parse(data)
         features = case document["type"]

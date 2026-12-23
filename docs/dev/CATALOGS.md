@@ -144,14 +144,17 @@ Import formats:
 
 - **GPX** — each `<trk>` becomes one course, its `<name>` the course name;
   timestamps are not required;
-- **GeoJSON** — each `LineString` feature (or `Feature` of a
-  `FeatureCollection`) becomes one course; `properties.name`,
-  `properties.kind` (`segment`, `route`, `loop`), `properties.sport` (a sport
-  slug) and `properties.key` are read when present.
+- **GeoJSON** — each `LineString` or `MultiLineString` feature (or `Feature` of
+  a `FeatureCollection`) becomes one course; `properties.name`, `properties.kind`
+  (`segment`, `route`, `loop`), `properties.sport` (a sport slug) and
+  `properties.key` are read when present.
 
-Limits: 5 MB per file, 200 courses per file, 20 000 points per course, at least
-two points and a positive length. A multi-segment track is refused rather than
-joined. The key of a course without one is derived from its name.
+Limits: 5 MB per file, 200 courses per file, 20 000 points per course after
+joining, at least two points and a positive length. Consecutive parts whose
+ends are at most 10 metres apart are joined in order, never reordered or
+reversed, and an identical junction point is kept only once. A larger gap is
+still refused as `multiple_parts`. The key of a course without one is derived
+from its name.
 
 An import is two steps: the file is parsed and a preview lists every course —
 glyph, distance, ascent, name, kind, sport, whether it is new, updated or

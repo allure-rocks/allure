@@ -119,7 +119,7 @@ RSpec.describe "Member planned-route imports" do
     expect(user.segments.count).to eq(2)
   end
 
-  it "refuses an unreadable or multi-part file before storing an import" do
+  it "refuses an unreadable file or a track with a gap before storing an import" do
     multi_part = gpx.sub("</trkseg>", "</trkseg><trkseg><trkpt lat=\"45.02\" lon=\"6.02\"/><trkpt lat=\"45.03\" lon=\"6.03\"/></trkseg>")
 
     post route_imports_path, params: { file: upload(multi_part) }

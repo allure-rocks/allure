@@ -9,7 +9,7 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
 
   before { sport }
 
-  def gpx(second_longitude: 6.4092, name: "Planned col", extra_track: "")
+  def gpx(second_longitude: 6.4092, name: "Planned col", extra_point: "", extra_segment: "", extra_track: "")
     <<~GPX
       <?xml version="1.0" encoding="UTF-8"?>
       <gpx version="1.1" creator="spec" xmlns="http://www.topografix.com/GPX/1/1">
@@ -19,7 +19,9 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
           <trkseg>
             <trkpt lat="45.0710" lon="6.4074"><ele>100</ele></trkpt>
             <trkpt lat="45.0728" lon="#{second_longitude}"><ele>112</ele></trkpt>
+            #{extra_point}
           </trkseg>
+          #{extra_segment}
         </trk>
         #{extra_track}
       </gpx>
@@ -59,6 +61,24 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
     create_route(gpx(second_longitude: 6.4100), import_key: "wanderer-42")
     expect(response).to have_http_status(:unprocessable_content)
     expect(response.parsed_body["errors"]).to include(include("field" => "import_key", "code" => "geometry_changed"))
+    expect(user.segments.count).to eq(1)
+  end
+
+  it "joins touching segments and replays the same unsplit line under another key" do
+    third = '<trkpt lat="45.0740" lon="6.4100"><ele>120</ele></trkpt>'
+    split = gpx(extra_segment: "<trkseg><trkpt lat=\"45.0728\" lon=\"6.4092\"><ele>112</ele></trkpt>#{third}</trkseg>")
+
+    create_route(split, import_key: "wanderer-split")
+
+    expect(response).to have_http_status(:created)
+    expect_api_contract
+    first_id = response.parsed_body["id"]
+
+    create_route(gpx(extra_point: third), import_key: "wanderer-unsplit")
+
+    expect(response).to have_http_status(:ok)
+    expect_api_contract
+    expect(response.parsed_body["id"]).to eq(first_id)
     expect(user.segments.count).to eq(1)
   end
 
@@ -125,9 +145,10 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
     expect(user.segments.count).to eq(1)
   end
 
-  it "lists only the token owner's routes, with cursor pagination and updated_since" do
+  it "lists only the token owner's routes, with import keys, cursor pagination and updated_since" do
     older = create(:segment, :route, user:, sport:, name: "Older", updated_at: 2.days.ago)
-    newer = create(:segment, :route, user:, sport:, name: "Newer", updated_at: 1.hour.ago)
+    newer = create(:segment, :route, user:, sport:, name: "Newer", updated_at: 1.hour.ago,
+                   import_key: "wanderer-newer", import_digest: Digest::SHA256.hexdigest("newer"))
     create(:segment, user:, sport:, name: "Not a route")
     create(:segment, :route, sport:, name: "Someone else's")
 
@@ -135,11 +156,14 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
     expect(response).to have_http_status(:ok)
     expect_api_contract
     expect(response.parsed_body["data"].pluck("id")).to eq([ newer.to_param ])
+    expect(response.parsed_body["data"].first).to include("imported" => true, "import_key" => "wanderer-newer")
     cursor = response.parsed_body["next_cursor"]
     expect(cursor).to be_present
 
     get "/api/rest/v1/routes", params: { limit: 1, cursor: }, headers: headers
+    expect_api_contract
     expect(response.parsed_body["data"].pluck("id")).to eq([ older.to_param ])
+    expect(response.parsed_body["data"].first).to include("imported" => false, "import_key" => nil)
 
     get "/api/rest/v1/routes", params: { updated_since: 1.day.ago.iso8601 }, headers: headers
     expect(response.parsed_body["data"].pluck("id")).to eq([ newer.to_param ])
@@ -180,14 +204,39 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
     expect(response).to have_http_status(:not_modified)
   end
 
-  it "requires read for reads and write for creation" do
+  it "lets an import-only token create a route but not list routes" do
+    import_only = api_headers_for(user, scopes: %w[import])
+
+    post "/api/rest/v1/routes", params: { file: upload, import_key: "import-only" }, headers: import_only
+
+    expect(response).to have_http_status(:created)
+    expect_api_contract
+    expect(user.segments.sole.import_key).to eq("import-only")
+
+    get "/api/rest/v1/routes", headers: import_only
+
+    expect(response).to have_http_status(:forbidden)
+    expect_api_contract
+    expect(response.parsed_body["code"]).to eq("insufficient_scope")
+  end
+
+  it "keeps write for creation and read for reads" do
     route = create(:segment, :route, user:, sport:)
     read_only = api_headers_for(user, scopes: %w[read])
     write_only = api_headers_for(user, scopes: %w[write])
 
+    post "/api/rest/v1/routes", params: { file: upload, import_key: "write-only" }, headers: write_only
+    expect(response).to have_http_status(:created)
+    expect_api_contract
+
     post "/api/rest/v1/routes", params: { file: upload }, headers: read_only
+    expect(response).to have_http_status(:forbidden)
+    expect_api_contract
     expect(response.parsed_body["code"]).to eq("insufficient_scope")
+
     get "/api/rest/v1/routes/#{route.to_param}", headers: write_only
+    expect(response).to have_http_status(:forbidden)
+    expect_api_contract
     expect(response.parsed_body["code"]).to eq("insufficient_scope")
   end
 

@@ -847,7 +847,7 @@ de:
           one: Eine Strecke der Datei kann nicht importiert werden
           other: "%{count} Strecken der Datei können nicht importiert werden"
         reasons:
-          multiple_parts: der Track ist in mehrere Teile getrennt
+          multiple_parts: der Track enthält eine Lücke
           too_few_points: weniger als zwei Punkte
           too_many_points: zu viele Punkte
           invalid_coordinates: ungültige Koordinaten
@@ -3478,7 +3478,7 @@ de:
       hint: "Zeitstempel sind optional. Bis zu %{max_bytes} MB und %{max_points} Punkte pro Track."
       submit: Importvorschau
       cancel: Abbrechen
-    privacy: "Importierte Routen sind privat. Ihr GPX-Export über ein API-Token enthält den vollständigen Track, ohne deine Datenschutzzonen anzuwenden. Teile dieses Token nur mit einer Anwendung, der du vertraust."
+    privacy: "Importierte Routen sind privat. Ihr GPX-Export über ein API-Token enthält den vollständigen Track, ohne deine Privatsphäre-Zonen anzuwenden. Teile dieses Token nur mit einer Anwendung, der du vertraust."
     errors:
       missing: Wähle eine GPX-Datei aus.
       not_gpx: Wähle eine .gpx-Datei aus.
@@ -3498,7 +3498,7 @@ de:
       other: "%{count} Tracks wurden abgelehnt"
     position: "Track %{position}"
     reasons:
-      multiple_parts: Tracks aus mehreren Teilen werden nicht akzeptiert; exportiere eine durchgehende Linie.
+      multiple_parts: Dieser Track enthält eine oder mehrere Lücken; exportiere eine durchgehende Linie.
       too_few_points: Der Track braucht mindestens zwei Punkte.
       too_many_points: Der Track überschreitet das Limit von 20 000 Punkten.
       invalid_coordinates: Der Track enthält ungültige Koordinaten.
@@ -4288,13 +4288,13 @@ de:
       scopes:
         read:
           label: Meine Aktivitäten lesen
-          description: Aktivitäten, Tracks, Originaldateien, Ausrüstung, Rekorde und Veröffentlichungsprofile.
+          description: "Aktivitäten, gespeicherte Routen, Tracks, Originaldateien, Ausrüstung, Rekorde und Veröffentlichungsprofile. Über die API sind Tracks und Routen vollständig: Deine Privatsphäre-Zonen werden nicht angewendet."
         write:
           label: Meine Aktivitäten bearbeiten und löschen
           description: Titel, Beschreibung, Notizen, Sportart, Arbeitsweg und Ausrüstung; das Löschen einer Aktivität löscht ihre Veröffentlichungen.
         import:
           label: Dateien importieren
-          description: GPX-, FIT-, TCX-, KML- oder ZIP-Dateien zum Import senden und die Importe verfolgen.
+          description: GPX-, FIT-, TCX-, KML- oder ZIP-Dateien zum Import senden, die Importe verfolgen und aus einer GPX-Datei eine private Route erstellen.
         publish:
           label: Veröffentlichen
           description: Mit deinen Veröffentlichungsprofilen veröffentlichen, Veröffentlichungen neu planen und löschen.
