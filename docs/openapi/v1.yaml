@@ -1569,15 +1569,18 @@ paths:
       description: |
         Creates a private route from exactly one valid GPX `<trk>` or `<rte>`.
         `name` and `import_key` may be sent in the query string instead of the
-        form; the query value wins when both are sent. Timestamps are not
-        required. The file is limited to 5 MB and 20 000 points; a multi-part
-        track is refused. `import_key` is a stable external identity. Replaying
-        the same key and geometry returns the existing route with `200`; reusing
-        the key for different geometry is refused. Without a key, the geometry
-        digest is used. The route has no source workout and is matched against
-        your recordings by the ordinary route matcher.
-      x-allure-scope: write
+        form; the query value wins when both are sent. Timestamps are not required.
+        Consecutive parts whose ends are at most 10 metres apart are joined in
+        order, with an identical junction point kept only once; a larger gap is
+        refused. The file is limited to 5 MB and the joined line to 20 000 points.
+        `import_key` is a stable external identity. Replaying the same key and
+        geometry returns the existing route with `200`; reusing the key for
+        different geometry is refused. Without a key, the geometry digest is used.
+        The route has no source workout and is matched against your recordings by
+        the ordinary route matcher.
+      x-allure-scope: import or write
       security:
+        - bearerAuth: [import]
         - bearerAuth: [write]
       parameters:
         - $ref: "#/components/parameters/IdempotencyKey"
@@ -2372,7 +2375,7 @@ components:
 
     RouteSummary:
       type: object
-      required: [id, name, sport, distance, ascent, descent, min_elevation, max_elevation, average_grade, match_tolerance_meters, active, imported, created_at, updated_at, links]
+      required: [id, name, sport, distance, ascent, descent, min_elevation, max_elevation, average_grade, match_tolerance_meters, active, imported, import_key, created_at, updated_at, links]
       properties:
         id: { $ref: "#/components/schemas/Id" }
         name: { type: string }
@@ -2386,6 +2389,7 @@ components:
         match_tolerance_meters: { type: integer, minimum: 5, maximum: 100 }
         active: { type: boolean }
         imported: { type: boolean, description: Whether this route came from a planned-file import. }
+        import_key: { type: [string, "null"], description: "The identity given at import, or the geometry digest when none was given; `null` for a route that was not imported." }
         created_at: { $ref: "#/components/schemas/Instant" }
         updated_at: { $ref: "#/components/schemas/Instant" }
         links: { $ref: "#/components/schemas/RouteLinks" }
@@ -2395,10 +2399,9 @@ components:
       allOf:
         - $ref: "#/components/schemas/RouteSummary"
         - type: object
-          required: [description, import_key]
+          required: [description]
           properties:
             description: { type: [string, "null"] }
-            import_key: { type: [string, "null"], description: The stable identity supplied at import, or the geometry digest. }
 
     WorkoutLinks:
       type: object

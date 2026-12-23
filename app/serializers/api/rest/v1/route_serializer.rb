@@ -4,9 +4,9 @@ module Api
   module Rest
     module V1
       # A member's saved route (docs/dev/API.md). The list form carries the
-      # facts a planner needs for deduplication; the detail form adds the free
-      # text and the caller's import identity. Geometry is served separately as
-      # GPX, never embedded in this JSON representation.
+      # facts a planner needs for deduplication, including the caller's import
+      # identity; the detail form adds the free text. Geometry is served
+      # separately as GPX, never embedded in this JSON representation.
       class RouteSerializer
         def initialize(route, detail: false)
           @route = route
@@ -28,13 +28,14 @@ module Api
             match_tolerance_meters: route.match_tolerance_meters,
             active: route.active,
             imported: route.import_digest.present?,
+            import_key: route.import_key,
             created_at: Formats.time(route.created_at),
             updated_at: Formats.time(route.updated_at),
             links: links
           }
           return body unless @detail
 
-          body.merge(description: route.description, import_key: route.import_key)
+          body.merge(description: route.description)
         end
 
         private

@@ -811,7 +811,7 @@ en:
           one: One course of the file cannot be imported
           other: "%{count} courses of the file cannot be imported"
         reasons:
-          multiple_parts: the track is split into several parts
+          multiple_parts: the track has a gap
           too_few_points: fewer than two points
           too_many_points: too many points
           invalid_coordinates: invalid coordinates
@@ -3462,7 +3462,7 @@ en:
       other: "%{count} tracks were refused"
     position: "Track %{position}"
     reasons:
-      multiple_parts: Multi-part tracks are not accepted; export one continuous line.
+      multiple_parts: This track has one or more gaps; export one continuous line.
       too_few_points: The track needs at least two points.
       too_many_points: The track exceeds the 20 000-point limit.
       invalid_coordinates: The track contains invalid coordinates.
@@ -4252,13 +4252,13 @@ en:
       scopes:
         read:
           label: Read my workouts
-          description: Workouts, tracks, original files, equipment, records and publishing profiles.
+          description: "Workouts, saved routes, tracks, original files, equipment, records and publishing profiles. Through the API, tracks and routes are complete: your privacy zones are not applied."
         write:
           label: Edit and delete my workouts
           description: Title, description, notes, sport, commute and equipment; deleting a workout deletes its publications.
         import:
           label: Import files
-          description: Send GPX, FIT, TCX, KML or ZIP files to import, and follow the imports.
+          description: Send GPX, FIT, TCX, KML or ZIP files to import, follow the imports, and create a private route from a GPX.
         publish:
           label: Publish
           description: Publish, reschedule and delete publications with your publishing profiles.

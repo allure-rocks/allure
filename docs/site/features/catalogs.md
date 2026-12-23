@@ -23,14 +23,16 @@ Create a catalog, then import its courses from a file:
 
 - **GPX** — each track (`<trk>`) or route (`<rte>`) becomes one course, named
   after its `<name>`; timestamps are not needed;
-- **GeoJSON** — each `LineString` becomes one course; the `name`, `kind`
-  (`segment`, `route` or `loop`), `sport` (a sport slug) and `key` properties
-  are read when present.
+- **GeoJSON** — each `LineString` or `MultiLineString` becomes one course; the
+  `name`, `kind` (`segment`, `route` or `loop`), `sport` (a sport slug) and `key`
+  properties are read when present.
 
-A file holds at most 5 MB, 200 courses and 20,000 points per course. A track
-split into several parts is refused rather than joined. The import shows a
-preview first — each course new, updated, replaced or unchanged, with its name,
-kind and sport editable — and writes nothing until you confirm.
+A file holds at most 5 MB, 200 courses and 20,000 points per course after
+joining. Consecutive parts whose ends are at most 10 metres apart are joined in
+order, with an identical junction point kept only once; a larger gap is still
+refused. The import shows a preview first — each course new, updated, replaced
+or unchanged, with its name, kind and sport editable — and writes nothing until
+you confirm.
 
 Re-importing a file is safe: a course is identified by its key, so an unchanged
 course is left alone and a renamed one keeps its efforts. A course whose track

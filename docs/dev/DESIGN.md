@@ -4485,7 +4485,8 @@ publier », whose confirmation reads:
 Placement: the token creation form carries the first text as a persistent
 `alert-warning` above its submit; the page that shows a new token carries the
 second beside the secret; the webhook form carries the third as a persistent
-`alert-warning`. None is dismissible ([API.md](API.md)).
+`alert-warning`; the description of the `read` permission on the token form
+carries the fourth. None is dismissible ([API.md](API.md)).
 
 > **FR** — « Un jeton d'API agit en votre nom, sans double authentification,
 > avec les permissions que vous cochez — y compris sur vos activités non
@@ -4512,6 +4513,15 @@ second beside the secret; the webhook form carries the third as a persistent
 > **EN** — "For each chosen event, Allure sends this address a signed summary:
 > identifiers, metrics, the names of accounts that comment or react. Never a
 > track or a file. What has been sent cannot be recalled."
+
+> **FR** — « Activités, itinéraires enregistrés, tracés, fichiers d'origine,
+> équipement, records et profils de publication. Par l'API, les tracés et les
+> itinéraires sont complets : vos zones de confidentialité ne sont pas
+> appliquées. »
+>
+> **EN** — "Workouts, saved routes, tracks, original files, equipment, records
+> and publishing profiles. Through the API, tracks and routes are complete:
+> your privacy zones are not applied."
 
 ### 19.27 Location for AI assistants — on the token creation form
 
@@ -5654,9 +5664,10 @@ The secondary action on **Mes parcours** opens a two-step planned-GPX import.
 Form and preview keep their titles with a `‹ Mes parcours` parent (§7.4). The
 first form has one visible file label, the 5 MB / 20 000-point limits
 and the §19.41 privacy note. GPX timestamps are optional; each `<trk>` or
-`<rte>` is one candidate itinerary, and a multi-part track is refused rather
-than joined. The upload is parsed before a short-lived, owner-bound temporary
-file is stored.
+`<rte>` is one candidate itinerary. Consecutive parts whose ends are at most
+10 metres apart are joined in order, with an identical junction point kept only
+once; a larger gap is refused, and the point limit applies after joining. The
+upload is parsed before a short-lived, owner-bound temporary file is stored.
 
 The preview lists every accepted candidate with its shape, editable name and
 sport, distance, and whether it is new or already present. Each row has an

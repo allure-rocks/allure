@@ -135,9 +135,9 @@ hash is used, so lookup is a single indexed equality.
 
 | scope | grants |
 |---|---|
-| `read` | the account's own workouts, derived data, records, equipment, publishing profiles, import batches |
-| `write` | editing and deleting the account's workouts (implies nothing else) |
-| `import` | creating import batches and reading them |
+| `read` | the account's own workouts, derived data, records, equipment, publishing profiles, import batches and saved routes; tracks and routes are complete, without privacy zones |
+| `write` | editing and deleting the account's workouts, and creating a planned route (implies nothing else) |
+| `import` | creating import batches and reading them, and creating a planned route |
 | `publish` | previewing, creating, rescheduling, activating, withdrawing and cancelling publications |
 | `social:read` | the feed, readable publications and received notes, comments, reactions, followers and following |
 | `webhooks` | managing the account's webhook endpoints and reading their deliveries |
@@ -318,7 +318,7 @@ Import details:
 | `GET /routes` | read | the token owner's `kind: route` rows only, never catalog courses or another account's; encrypted keyset pagination and optional RFC 3339 `updated_since` |
 | `GET /routes/{id}` | read | the `Route` representation (§7.5), ETag and 304; a foreign id or another course kind answers 404 |
 | `GET /routes/{id}/gpx` | read | the complete owner reference line as `application/gpx+xml`, without timestamps or privacy-zone filtering (§2.7), ETag and 304 |
-| `POST /routes` | write | one multipart `.gpx` `file`, optional `name`, `description`, `sport` and stable `import_key`; **201** on creation, **200** when the identical import already exists, `Location` and `Idempotency-Key` |
+| `POST /routes` | import or write | one multipart `.gpx` `file`, optional `name`, `description`, `sport` and stable `import_key`; **201** on creation, **200** when the identical import already exists, `Location` and `Idempotency-Key` |
 
 `POST /routes` also accepts `name` and `import_key` as optional query
 parameters, as alternatives to the multipart fields of the same names; when a
@@ -327,11 +327,14 @@ access logs, so clients able to send plain multipart fields should prefer the
 form.
 
 The GPX reader is the shared planned-course reader (`SEGMENTS.md` §4.4):
-timestamps are optional, one `<trk>` or `<rte>` is required, multi-part tracks
-are refused, and the limits are 5 MB and 20 000 points. The new row is private,
-has no source workout and enters the ordinary route backfill. Import identity
-and replay rules are in `SEGMENTS.md` §4.4; changing geometry under an existing
-key is a `validation_failed` field error (`geometry_changed`), never an
+timestamps are optional and one `<trk>` or `<rte>` is required. Consecutive
+parts whose ends are at most 10 metres apart are joined in order, without
+reordering or reversing them, and an identical junction point is kept only
+once. A larger gap is refused as `multiple_parts`. The limits are 5 MB and
+20 000 points after joining. The new row is private, has no source workout and
+enters the ordinary route backfill. Import identity and replay rules are in
+`SEGMENTS.md` §4.4; changing geometry under an existing key is a
+`validation_failed` field error (`geometry_changed`), never an
 in-place replacement. These endpoints do not emit webhooks and do not
 synchronize workouts.
 
@@ -489,8 +492,10 @@ the English §19.1/§19.2 sentences for the client to show its user.
 
 `RouteSummary` carries `id`, `name`, nullable `sport`, SI distance/elevation
 figures, `average_grade`, tolerance, `active`, `imported`, timestamps and
-`links` (`self`, `gpx`, `web`). `Route` adds nullable `description` and
-`import_key`. Geometry is never embedded in these JSON objects; the owner
+`links` (`self`, `gpx`, `web`). Its required, nullable `import_key` is the
+identity given at import, or the geometry digest when none was given; it is
+`null` for a route that was not imported. `Route` adds only nullable
+`description`. Geometry is never embedded in these JSON objects; the owner
 fetches it through the GPX link.
 
 `Comment`, `ReactionSummary`, `Account`, `Equipment`, `Record`, `BestEffort`,

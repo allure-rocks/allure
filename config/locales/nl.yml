@@ -847,7 +847,7 @@ nl:
           one: Eén parcours uit het bestand kan niet worden geïmporteerd
           other: "%{count} parcoursen uit het bestand kunnen niet worden geïmporteerd"
         reasons:
-          multiple_parts: de track is in meerdere delen gesplitst
+          multiple_parts: de track bevat een onderbreking
           too_few_points: minder dan twee punten
           too_many_points: te veel punten
           invalid_coordinates: ongeldige coördinaten
@@ -3498,7 +3498,7 @@ nl:
       other: "%{count} tracks zijn geweigerd"
     position: "Track %{position}"
     reasons:
-      multiple_parts: Tracks uit meerdere delen worden niet geaccepteerd; exporteer één doorlopende lijn.
+      multiple_parts: Deze track bevat een of meer onderbrekingen; exporteer één doorlopende lijn.
       too_few_points: De track heeft minimaal twee punten nodig.
       too_many_points: De track overschrijdt de limiet van 20 000 punten.
       invalid_coordinates: De track bevat ongeldige coördinaten.
@@ -4288,13 +4288,13 @@ nl:
       scopes:
         read:
           label: Mijn activiteiten lezen
-          description: Activiteiten, tracks, originele bestanden, uitrusting, records en publicatieprofielen.
+          description: "Activiteiten, opgeslagen routes, tracks, originele bestanden, uitrusting, records en publicatieprofielen. Via de API zijn tracks en routes volledig: je privacyzones worden niet toegepast."
         write:
           label: Mijn activiteiten bewerken en verwijderen
           description: Titel, beschrijving, notities, sport, woon-werkrit en uitrusting; een activiteit verwijderen verwijdert ook haar publicaties.
         import:
           label: Bestanden importeren
-          description: GPX-, FIT-, TCX-, KML- of ZIP-bestanden versturen om te importeren, en de imports volgen.
+          description: GPX-, FIT-, TCX-, KML- of ZIP-bestanden versturen om te importeren, de imports volgen en een privéroute maken op basis van een GPX.
         publish:
           label: Publiceren
           description: Publiceren, publicaties opnieuw plannen en verwijderen met je publicatieprofielen.

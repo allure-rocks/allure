@@ -10,7 +10,7 @@ module Api
         ISO_OFFSET = /(Z|[+-]\d{2}:?\d{2})\z/
 
         require_scope "read", only: %i[index show gpx]
-        require_scope "write", only: :create
+        require_scope "import", "write", only: :create
         idempotent only: :create
 
         def index

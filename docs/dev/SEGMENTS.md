@@ -500,11 +500,13 @@ A planned-route import uses the same `Allure::Courses::FileReader` and
 `Courses::CourseAttributes` as a catalog import, but persists through
 `Segments::PlannedRouteImporter` for the member instead of a catalog. GPX
 timestamps are optional; each `<trk>` or `<rte>` is one candidate, with the
-same 5 MB and 20 000-point limits. A multi-part track is refused, never joined.
-The web import previews every candidate before writing; the REST API accepts
-exactly one valid candidate per request. The resulting route is private, has
-no `source_workout`, and uses the route tolerance and the ordinary backfill
-above.
+same 5 MB limit and a 20 000-point limit applied after joining. Consecutive
+parts whose ends are at most 10 metres apart are joined in order, never
+reordered or reversed, and an identical junction point is kept only once. A
+larger gap is still refused as `multiple_parts`. The web import previews every
+candidate before writing; the REST API accepts exactly one valid candidate per
+request. The resulting route is private, has no `source_workout`, and uses the
+route tolerance and the ordinary backfill above.
 
 `import_key` is the caller's stable identity and `import_digest` the SHA-256 of
 its reference coordinates. They are present together, only on a member route,
