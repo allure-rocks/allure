@@ -48,6 +48,10 @@ The developer contracts are published under `docs/dev/`; see
   bottom rule, alignment and active-tab styling.
 - Narrow analysis tables keep the right gutter after the last visible column
   when optional columns are hidden.
+- Eighteen OpenAPI descriptions that were cut at their first comma are now
+  complete, and a structural spec refuses valueless mapping keys with spaces.
+- A nameless GPX track refused by `POST /api/rest/v1/routes` is now identified
+  by its position rather than as `nil`.
 - An import no longer leaves failed segment-matching or weather jobs on
   `/admin/jobs` when two of them schedule an activity's first assistant
   summary at the same moment: the second one now finds the row the first one
@@ -82,13 +86,6 @@ The developer contracts are published under `docs/dev/`; see
   documentation or source reads. Allure also does not run `ri --server`, and
   its Linux containers are not affected by GHSA-r7hm-9qmr-qfh4's Windows path
   traversal.
-
-### Fixed
-
-- Eighteen OpenAPI descriptions that were cut at their first comma are now
-  complete, and a structural spec refuses valueless mapping keys with spaces.
-- A nameless GPX track refused by `POST /api/rest/v1/routes` is now identified
-  by its position rather than as `nil`.
 
 ## [0.11.0] - 2026-12-22
 
