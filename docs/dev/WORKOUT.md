@@ -571,6 +571,19 @@ speed_km_h = distance_metres / seconds * 3.6
 - Invalid values outside `(-9999.99, 9999.99)` are treated as missing.
 - Sports whose `records_elevation` is false discard elevation metrics and use
   2D distance even if a file supplies elevations.
+- Before the profile is built, `Allure::Gpx::ElevationOutliers` discards
+  recorded readings that jump around impossibly, which some old watches write
+  for a minute or more. A segment's readings are cut wherever two consecutive
+  ones differ by at least `50 m` at `30 m/s` or more, and wherever more than
+  `30 s` separate them. A piece of at least `10` readings over at least `30 s`
+  is reliable and never touched. A shorter piece next to an impossible jump
+  becomes missing, and so does a lone piece of at most `3` readings that sits
+  `400 m` or more from the reliable pieces around it. When no piece is
+  reliable, or when more than half of the readings would go, the segment keeps
+  them all. A lasting step (a barometer that re-zeroed) stays. Only the
+  altitude is dropped: the point, its position and its time stay, a terrain
+  (`dem`) profile is never filtered, and §6.10 still reports the raw jumps
+  (analyzer version 16).
 - The analyzer builds one canonical filtered profile per segment and uses it
   everywhere: ascent, descent, minimum, maximum, the 3D vertical term, GAP and
   the stored `ele` value. The profile is rounded to the stored 0.1 m precision

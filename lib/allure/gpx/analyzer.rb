@@ -12,11 +12,12 @@ module Allure
     # the moving/stopped threshold comparison, per docs/dev/WORKOUT.md
     #
     # The analyzer owns the canonical point stream: implausible GPS positions
-    # are removed, the elevation profile is filtered once (section 8.6), and
-    # every metric, the 3D vertical term, and the serialized points all read
-    # that same profile. Consumers downstream re-use the stored points as-is.
+    # are removed, altitudes that jump around impossibly become missing, the
+    # elevation profile is filtered once (section 8.6), and every metric, the 3D
+    # vertical term, and the serialized points all read that same profile.
+    # Consumers downstream re-use the stored points as-is.
     class Analyzer
-      VERSION = 15
+      VERSION = 16
       POINT_SPEED_WINDOW_SECONDS = 5.0
 
       Interval = Data.define(:distance, :duration, :speed)
@@ -64,8 +65,18 @@ module Allure
         cleaned_segments = track.segments.map do |segment|
           segment.positioned? ? Outliers.filter(segment.points) : segment.points
         end
-        elevation_filter = @records_elevation && track.positioned? ? workout_elevation_filter(cleaned_segments) : nil
-        segment_metrics = cleaned_segments.map { |points| analyze_segment(points, elevation_filter:) }
+        # Anomalies keeps the cleaned points with their raw altitudes. This
+        # parallel list only makes impossible recorded altitudes missing, so
+        # both lists retain the same points and indexes for every metric.
+        analysis_segments = cleaned_segments.map do |points|
+          if @records_elevation && @forced_elevation_filter != :dem && points.first&.positioned?
+            ElevationOutliers.filter(points)
+          else
+            points
+          end
+        end
+        elevation_filter = @records_elevation && track.positioned? ? workout_elevation_filter(analysis_segments) : nil
+        segment_metrics = analysis_segments.map { |points| analyze_segment(points, elevation_filter:) }
         attributes = workout_attributes(segment_metrics, source_max_speed: track.source_max_speed)
 
         WorkoutMetrics.new(
