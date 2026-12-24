@@ -560,8 +560,11 @@ RSpec.describe "Segment leaderboards" do
 
       get segment_path(segment)
 
-      expect(response.body).to include(I18n.t("segments.listing.unranked"))
-      expect(response.body).not_to include(I18n.t("segments.details.ranking_alone"), "allure-stamp--")
+      page = response.parsed_body
+      tile = page.css(".allure-metric-tile").find { |node| node.text.include?(I18n.t("segments.details.ranking")) }
+      expect(tile.text).to include(I18n.t("segments.listing.unranked"))
+      expect(tile.text).not_to include(I18n.t("segments.details.ranking_alone"))
+      expect(page.at_css("[class*='allure-stamp--']")).to be_nil
     end
   end
 end
