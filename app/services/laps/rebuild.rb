@@ -9,7 +9,7 @@ module Laps
   # source: route, then loop, then pause. Every other source lives in its own
   # tab and is only de-overlapped within itself.
   class Rebuild
-    VERSION = 5
+    VERSION = 6
     PRECEDENCE = %w[route loop pause].freeze
     INDEPENDENT_SOURCES = %w[climb descent stop speed_interval power_interval].freeze
 

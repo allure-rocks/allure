@@ -65,6 +65,22 @@ RSpec.describe Allure::Climbs::Segmenter do
     expect(climbs.map(&:end_distance)).to all(be < 17_000.0)
   end
 
+  it "ignores a short final bin when computing the maximum grade" do
+    points = (0..16).map do |index|
+      distance = index * 100.0
+      elevation = distance <= 600 ? 100.0 : 100.0 + ((distance - 600.0) * 0.13)
+      { distance:, elevation: }
+    end
+    final_distance = 1_600.21
+    points << { distance: final_distance, elevation: 100.0 + ((final_distance - 600.0) * 0.13) }
+
+    climbs = described_class.new(points:).call
+
+    expect(climbs.length).to eq(1)
+    expect(climbs.first.end_distance).to eq(final_distance)
+    expect(climbs.first.max_grade).to be_within(0.005).of(0.13)
+  end
+
   # A false summit: a 25 m dip, deeper than the extension budget, then a
   # 28 m rise, too small to be a climb on its own. Both summits reach back
   # to the same valley; only the stronger climb is kept.

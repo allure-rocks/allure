@@ -235,11 +235,14 @@ module Allure
         peak.fetch(:elevation) - post_peak.min_by { it.fetch(:elevation) }.fetch(:elevation)
       end
 
+      # The last bin is whatever distance is left, sometimes a few centimetres:
+      # dividing by it turns an ordinary slope into thousands of percent. A
+      # climb is at least 400 m long, so full bins always remain.
       def max_grade(profile, start_distance, end_distance)
         window = profile.select { |point| point.fetch(:distance).between?(start_distance, end_distance) }
         window.each_cons(2).filter_map do |first, second|
           delta = second.fetch(:distance) - first.fetch(:distance)
-          next unless delta.positive?
+          next if delta < @profile.bin_size_metres
 
           (second.fetch(:elevation) - first.fetch(:elevation)) / delta
         end.max || 0.0

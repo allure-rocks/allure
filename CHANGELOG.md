@@ -48,6 +48,15 @@ The developer contracts are published under `docs/dev/`; see
   `/admin/jobs` when two of them schedule an activity's first assistant
   summary at the same moment: the second one now finds the row the first one
   wrote.
+- The maximum grade of a climb or a descent is read on full 50 m slices only.
+  The slice left at the end of a recording, or before a break after which it
+  resumes elsewhere, can be a few centimetres long, and it turned an ordinary
+  slope into hundreds or thousands of percent. Above 999.99 % the value could
+  not be stored and the whole matching job failed, leaving the activity without
+  segments, climbs or intervals ([SMART-LAPS.md](docs/dev/SMART-LAPS.md)).
+  `Laps::Rebuild::VERSION` moves to 6. After deploying, retry the failed
+  `Segments::MatchWorkoutJob` from `/admin/jobs`, then run
+  `bin/rails laps:backfill` to correct the stored grades.
 
 ### Security
 
