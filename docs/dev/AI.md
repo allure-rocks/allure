@@ -566,7 +566,10 @@ and `facts_digest` ([DERIVATIONS.md](DERIVATIONS.md) §3).
     (`bypass_window`);
   - otherwise it marks the row `pending` and enqueues
     `Workouts::GenerateSummaryJob` on the `ai` queue with
-    `wait: 30.seconds`, so a burst of derivations produces one run.
+    `wait: 30.seconds`, so a burst of derivations produces one run;
+  - concurrent first calls converge on one row: the loser reloads the winner
+    and decides again, without enqueueing a second generation while that row
+    is pending.
   It is called:
   - at the end of `Segments::MatchWorkoutJob` (the analysis, its laps and its
     efforts are settled);
