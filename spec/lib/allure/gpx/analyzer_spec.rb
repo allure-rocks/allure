@@ -532,6 +532,58 @@ RSpec.describe Allure::Gpx::Analyzer do
     end
   end
 
+  describe "elevation outliers" do
+    def wild_elevation_track
+      started_at = Time.zone.parse("2026-06-01 08:00:00 UTC")
+      metres_per_latitude_degree = 111_319.49
+      points = (0...125).map do |index|
+        elevation = 100.0 + index
+        elevation = index.odd? ? 9_405.0 : 1_394.0 if index.between?(60, 64)
+        Allure::Gpx::Point.new(
+          time: started_at + index,
+          latitude: 45.0 + (index * 50.0 / metres_per_latitude_degree),
+          longitude: 6.0,
+          elevation:,
+          heart_rate: 120
+        )
+      end
+      Allure::Gpx::Track.new(segments: [ Allure::Gpx::Segment.new(points:) ])
+    end
+
+    def track_without_wild_elevations(track)
+      points = track.segments.first.points.each_with_index.map do |point, index|
+        index.between?(60, 64) ? point.with(elevation: nil) : point
+      end
+      Allure::Gpx::Track.new(segments: [ Allure::Gpx::Segment.new(points:) ])
+    end
+
+    it "ignores a wild stretch in distance and ascent but still reports its raw jumps" do
+      analyzer = described_class.new(stopped_speed_threshold_km_h: 1.0)
+      track = wild_elevation_track
+
+      metrics = analyzer.analyze(track)
+      without_wild_elevations = analyzer.analyze(track_without_wild_elevations(track))
+
+      expect(metrics.distance).to be_within(0.000001).of(without_wild_elevations.distance)
+      # Samples are 50 m apart, beyond every canonical filter window. The two
+      # surviving 60-point runs each gain 59 x 1 m; the five missing readings
+      # are never bridged. The complete real ramp would gain 124 m.
+      expect(metrics.ascent).to eq(118.0)
+      expect(metrics.anomalies.fetch("findings").map { |finding| finding["kind"] }).to include("elevation_step")
+    end
+
+    it "does not filter a profile forced to dem" do
+      metrics = described_class.new(stopped_speed_threshold_km_h: 1.0, elevation_filter: :dem)
+        .analyze(wild_elevation_track)
+
+      # DEM averaging can lower the peak, but the impossible readings still
+      # dominate both figures; filtering them would leave a 224 m maximum and
+      # 118 m ascent on this hand-built track.
+      expect(metrics.max_elevation).to be > 1_000.0
+      expect(metrics.ascent).to be > 1_000.0
+    end
+  end
+
   describe "forced elevation filter" do
     def synthetic_track(elevations)
       points = elevations.each_with_index.map do |elevation, index|

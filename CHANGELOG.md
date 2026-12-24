@@ -57,6 +57,16 @@ The developer contracts are published under `docs/dev/`; see
   `Laps::Rebuild::VERSION` moves to 6. After deploying, retry the failed
   `Segments::MatchWorkoutJob` from `/admin/jobs`, then run
   `bin/rails laps:backfill` to correct the stored grades.
+- Altitudes that jump around impossibly no longer count. Some old watches wrote
+  random altitudes for a minute or more (1,400 m, then 10,400 m one second
+  later). They inflated the distance (14.2 km for a 5.7 km run), the ascent and
+  the climbs, and a climb above 999.99 % made the whole matching job fail. The
+  analysis now treats such readings as missing. The « Qualité des données » tab
+  still reports the jumps, and terrain altitudes are never touched
+  ([WORKOUT.md](docs/dev/WORKOUT.md) §6.6). `Allure::Gpx::Analyzer::VERSION` is
+  16. After deploying, run the analysis rebuild from `/admin/jobs` or
+  `bin/rails workouts:rebuild`. It also rebuilds the detected laps, so
+  `bin/rails laps:backfill` is not needed on top.
 
 ### Security
 
