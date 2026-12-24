@@ -42,6 +42,13 @@ The developer contracts are published under `docs/dev/`; see
   spoken numeral. « Non classé » still means the viewer's effort is ineligible
   ([SEGMENTS.md](docs/dev/SEGMENTS.md) §4.6 and §5.2).
 
+### Fixed
+
+- An import no longer leaves failed segment-matching or weather jobs on
+  `/admin/jobs` when two of them schedule an activity's first assistant
+  summary at the same moment: the second one now finds the row the first one
+  wrote.
+
 ### Security
 
 - bootsnap 1.27.1 replaces 1.27.0 and rdoc 8.2.0 replaces 8.1.0. Bootsnap's

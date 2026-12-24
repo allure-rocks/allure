@@ -35,6 +35,72 @@ RSpec.describe Workouts::SummaryRefresh, :assistant do
     expect(Workouts::GenerateSummaryJob).to have_been_enqueued.with(record)
   end
 
+  it "converges when another job creates the first row while the facts are built" do
+    record = workout
+    clear_enqueued_jobs
+    rival = nil
+    winner_attributes = nil
+
+    allow(Workouts::SummaryFacts).to receive(:new).and_wrap_original do |method, *args, **kwargs|
+      method.call(*args, **kwargs).tap do
+        next if rival
+
+        rival = create(:workout_summary, :pending, workout: Workout.find(record.id))
+        winner_attributes = rival.attributes.deep_dup
+        Workouts::GenerateSummaryJob.perform_later(record)
+      end
+    end
+
+    expect { described_class.schedule(record) }.not_to raise_error
+
+    expect(WorkoutSummary.where(workout: record).count).to eq(1)
+    expect(record.reload.assistant_summary).to eq(rival)
+    expect(rival.reload.attributes).to eq(winner_attributes)
+    expect(Workouts::GenerateSummaryJob).to have_been_enqueued.with(record).exactly(:once)
+  end
+
+  it "uses a savepoint when the unique index arbitrates the race inside an open transaction" do
+    record = workout
+    clear_enqueued_jobs
+    rival = nil
+
+    allow(Workouts::SummaryFacts).to receive(:new).and_wrap_original do |method, *args, **kwargs|
+      method.call(*args, **kwargs).tap do
+        next if rival
+
+        rival = create(:workout_summary, :pending, workout: Workout.find(record.id))
+        Workouts::GenerateSummaryJob.perform_later(record)
+      end
+    end
+    allow_any_instance_of(WorkoutSummary).to receive(:save!).and_wrap_original do |method, *args, **kwargs|
+      if rival && method.receiver.new_record? && method.receiver.workout_id == record.id
+        method.call(*args, **kwargs.merge(validate: false))
+      else
+        method.call(*args, **kwargs)
+      end
+    end
+
+    expect {
+      WorkoutSummary.transaction { described_class.schedule(record) }
+    }.not_to raise_error
+
+    expect(WorkoutSummary.where(workout: record).count).to eq(1)
+    expect(record.reload.assistant_summary).to eq(rival)
+    expect(Workouts::GenerateSummaryJob).to have_been_enqueued.with(record).exactly(:once)
+  end
+
+  it "raises a validation error unrelated to the workout uniqueness" do
+    record = workout
+    clear_enqueued_jobs
+    allow_any_instance_of(Workouts::SummaryFacts).to receive(:call).and_wrap_original do |method, *args, **kwargs|
+      method.call(*args, **kwargs).with(locale: nil)
+    end
+
+    expect { described_class.schedule(record) }.to raise_error(ActiveRecord::RecordInvalid)
+    expect(WorkoutSummary.where(workout: record).count).to eq(0)
+    expect(Workouts::GenerateSummaryJob).not_to have_been_enqueued
+  end
+
   it "does nothing while the row is already pending" do
     record = workout
     described_class.schedule(record)

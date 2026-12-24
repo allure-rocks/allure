@@ -25,6 +25,7 @@ module Workouts
       @workout = workout
       @explicit = explicit
       @bypass_window = bypass_window
+      @race_retried = false
     end
 
     def call
@@ -52,12 +53,36 @@ module Workouts
         last_error: nil
       )
       row.requested_at = Time.current if explicit
-      row.save!
+      return call unless save(row)
+
       GenerateSummaryJob.set(wait: COALESCE).perform_later(workout)
     end
 
     private
 
     attr_reader :workout, :explicit, :bypass_window
+
+    # Returns false when another scheduler won the insert and the decision must
+    # be retried against the row it created.
+    def save(row)
+      # A savepoint keeps a unique violation from aborting the caller's transaction.
+      WorkoutSummary.transaction(requires_new: true) { row.save! }
+      true
+    rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid => error
+      raise if error.is_a?(ActiveRecord::RecordInvalid) && !unique_workout_violation?(error)
+      raise if @race_retried
+
+      workout.association(:assistant_summary).reload
+      raise unless workout.assistant_summary
+
+      @race_retried = true
+      false
+    end
+
+    def unique_workout_violation?(error)
+      details = error.record&.errors&.details
+      details.present? && details.keys == [ :workout_id ] &&
+        details[:workout_id].all? { |detail| detail[:error] == :taken }
+    end
   end
 end
