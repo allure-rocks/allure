@@ -240,6 +240,18 @@ RSpec.describe "REST API routes (docs/dev/API.md)", type: :request do
     expect(response.parsed_body["code"]).to eq("insufficient_scope")
   end
 
+  it "uses the position for a nameless track that has a gap" do
+    gap = '<trkseg><trkpt lat="45.02" lon="6.02"/><trkpt lat="45.03" lon="6.03"/></trkseg>'
+
+    create_route(gpx(name: "", extra_segment: gap))
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect_api_contract
+    expect(response.parsed_body["errors"]).to include(
+      include("field" => "file", "code" => "multiple_parts", "detail" => "Track 1 was refused (multiple_parts).")
+    )
+  end
+
   it "refuses a missing file, a non-GPX file, an unknown sport and a multi-track file" do
     post "/api/rest/v1/routes", params: {}, headers: headers
     expect(response).to have_http_status(:unprocessable_content)

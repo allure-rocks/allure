@@ -69,6 +69,13 @@ The developer contracts are published under `docs/dev/`; see
   its Linux containers are not affected by GHSA-r7hm-9qmr-qfh4's Windows path
   traversal.
 
+### Fixed
+
+- Eighteen OpenAPI descriptions that were cut at their first comma are now
+  complete, and a structural spec refuses valueless mapping keys with spaces.
+- A nameless GPX track refused by `POST /api/rest/v1/routes` is now identified
+  by its position rather than as `nil`.
+
 ## [0.11.0] - 2026-12-22
 
 ### Added
