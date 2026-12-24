@@ -126,10 +126,11 @@ never spans a teleport and its jump is never counted as ascent
 
 `ClimbDetector` projects each climb onto point indexes and computes slice
 metrics, average and maximum grade, and a climb score (`km × average grade %`).
-`DescentDetector` mirrors it on the inverted elevation profile: the segmenter's
-peak is the real bottom and its gain is the real loss. Stored grades stay
-positive; the source carries the direction. Sports without recorded elevation
-yield neither source.
+The maximum grade is the steepest full 50 m bin; the shorter bin left at the
+end of a run is ignored. `DescentDetector` mirrors it on the inverted elevation
+profile: the segmenter's peak is the real bottom and its gain is the real loss.
+Stored grades stay positive; the source carries the direction. Sports without
+recorded elevation yield neither source.
 
 ### 4.4 Stops
 
@@ -296,7 +297,7 @@ that boundary and are deleted with the workout.
   the `Segments::MatchWorkoutJob` transaction, after loop detection. The
   rebuild is deterministic and idempotent; row identities are not stable by
   design.
-- `detector_version` invalidates rows when the algorithm changes; it is now 5.
+- `detector_version` invalidates rows when the algorithm changes; it is now 6.
 - `Workouts::ReanalyzeJob` re-enqueues `Segments::MatchWorkoutJob` after
   reanalysis, so rewritten track segments rebuild efforts and detected laps.
 - `Laps::BackfillJob` rebuilds existing workouts in bounded, resumable

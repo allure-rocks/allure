@@ -96,6 +96,37 @@ RSpec.describe Laps::Rebuild do
     expect(climb.climb_score).to be_positive
   end
 
+  it "saves a climb before a teleport without grading its short final bin" do
+    workout = create(:workout)
+    points = (0..16).map do |index|
+      distance = index * 100.0
+      elevation = distance <= 600 ? 100.0 : 100.0 + ((distance - 600.0) * 0.13)
+      { "t" => index * 60, "d" => distance, "lat" => 45.0 + (index * 0.0001), "lon" => 6.4, "ele" => elevation }
+    end
+    final_distance = 1_600.21
+    points << {
+      "t" => 961, "d" => final_distance, "lat" => 45.0017, "lon" => 6.4,
+      "ele" => 100.0 + ((final_distance - 600.0) * 0.13)
+    }
+    create(:track_segment, workout:, position: 0,
+      points:, distance: final_distance, duration: 961, moving_time: 961, pause_time: 0,
+      ascent: 130.03, descent: 0.0, min_elevation: 100.0, max_elevation: 230.03,
+      average_speed: 1.67, max_speed: 2.0, average_pace: 599)
+    second_points = (0..3).map do |index|
+      { "t" => index * 60, "d" => index * 100.0, "lat" => 45.1 + (index * 0.0001), "lon" => 6.5, "ele" => 230.03 }
+    end
+    create(:track_segment, workout:, position: 1, started_at: workout.started_at + 1_020.seconds,
+      points: second_points, distance: 300.0, duration: 180, moving_time: 180, pause_time: 0,
+      ascent: 0.0, descent: 0.0, min_elevation: 230.03, max_elevation: 230.03,
+      average_speed: 1.67, max_speed: 2.0, average_pace: 599)
+
+    described_class.new(workout:).call
+
+    climb = workout.detected_laps.find_by(source: "climb")
+    expect(climb).to be_present
+    expect(climb.max_grade).to be_within(0.5).of(13.0)
+  end
+
   it "projects a repeated route into one lap per traversal" do
     user = create(:user)
     sport = create(:sport)
