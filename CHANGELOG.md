@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-24
+
 ### Added
 
 - The saved-route list carries each route's nullable `import_key`, so a planning
@@ -44,6 +46,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- A page's title and tabs keep the same place whether or not the page has
+  action buttons: on `/segments`, switching between « Découvrir » and « Mes
+  parcours » no longer moves them. On a phone, « Importer un itinéraire » moves
+  into the `⋯` menu ([DESIGN.md](docs/dev/DESIGN.md) §7.4).
 - Workout analysis tabs stay below the title header, and « Plus » shares their
   bottom rule, alignment and active-tab styling.
 - Narrow analysis tables keep the right gutter after the last visible column
@@ -62,9 +68,8 @@ The developer contracts are published under `docs/dev/`; see
   slope into hundreds or thousands of percent. Above 999.99 % the value could
   not be stored and the whole matching job failed, leaving the activity without
   segments, climbs or intervals ([SMART-LAPS.md](docs/dev/SMART-LAPS.md)).
-  `Laps::Rebuild::VERSION` moves to 6. After deploying, retry the failed
-  `Segments::MatchWorkoutJob` from `/admin/jobs`, then run
-  `bin/rails laps:backfill` to correct the stored grades.
+  `Laps::Rebuild::VERSION` moves to 6, and the workout rebuild below corrects
+  the stored grades.
 - Altitudes that jump around impossibly no longer count. Some old watches wrote
   random altitudes for a minute or more (1,400 m, then 10,400 m one second
   later). They inflated the distance (14.2 km for a 5.7 km run), the ascent and
@@ -72,9 +77,11 @@ The developer contracts are published under `docs/dev/`; see
   analysis now treats such readings as missing. The « Qualité des données » tab
   still reports the jumps, and terrain altitudes are never touched
   ([WORKOUT.md](docs/dev/WORKOUT.md) §6.6). `Allure::Gpx::Analyzer::VERSION` is
-  16. After deploying, run the analysis rebuild from `/admin/jobs` or
-  `bin/rails workouts:rebuild`. It also rebuilds the detected laps, so
-  `bin/rails laps:backfill` is not needed on top.
+  16. After deploying, run the workout rebuild from `/admin/jobs` or with
+  `bin/rails workouts:rebuild`. It analyses again every activity that has its
+  original file, corrects the stored maximum grades, and gives back its
+  segments, climbs and intervals to an activity whose matching job had failed.
+  That failed job can then be discarded.
 
 ### Security
 

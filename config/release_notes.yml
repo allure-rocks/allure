@@ -7,6 +7,13 @@
 # One locale root, one exact Allure::VERSION key per release, a list of short
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
+  "0.11.1":
+    - "Une place au classement demande désormais au moins deux athlètes classés : seul sur un segment, vous voyez « Seul classé » au lieu d'une première place."
+    - "La pente maximale d'une montée ou d'une descente n'est plus exagérée par un dernier tronçon très court."
+    - "Les altitudes impossibles, enregistrées par certaines montres anciennes, ne gonflent plus la distance, le dénivelé et les montées d'une activité."
+    - "Les activités importées avant cette version sont corrigées au prochain recalcul, lancé par l'instance ou depuis Paramètres › Données et recalculs."
+    - "Un GPX planifié dont les parties se suivent s'importe désormais comme un seul itinéraire."
+    - "Une application de planification peut désormais envoyer des itinéraires privés vers Allure avec un jeton d'API qui ne permet pas de modifier vos activités."
   "0.11.0":
     - "La « Configuration guidée » vous est proposée une fois pour revoir les réglages importants de votre compte en un seul passage."
     - "Elle réunit les étapes « Préférences », « Sports et classements », « Enrichissements », « Zones de confidentialité », « Ce que les autres voient de vous » et « Notifications »."
@@ -296,6 +303,13 @@ fr:
     - "Le badge de record de l'en-tête couvre désormais tous les records détenus par l'activité : types classiques, meilleurs efforts et plus grande ascension. Les tuiles de résumé portent le même trophée."
     - "Un nouveau réglage « records » des profils de publication, désactivé par défaut, partage ces marqueurs avec vos abonnés. Aucun chiffre n'est publié, et les marqueurs ne se mettent à jour qu'à la republication."
 en:
+  "0.11.1":
+    - "A leaderboard place now needs at least two ranked athletes: alone on a segment, you see ‘Only one ranked’ instead of a first place."
+    - "The maximum grade of a climb or a descent is no longer exaggerated by a very short last stretch."
+    - "Impossible altitudes, recorded by some older watches, no longer inflate a workout's distance, ascent and climbs."
+    - "Workouts imported before this release are corrected at the next rebuild, run by the instance or from Settings › Data and rebuilds."
+    - "A planned GPX whose parts follow on from one another now imports as a single route."
+    - "A route-planning app can now send private routes to Allure with an API token that cannot edit your workouts."
   "0.11.0":
     - "‘Guided setup’ is offered once to every account to review its important settings in one pass."
     - "Its steps are Preferences, Sports and leaderboards, Enrichments, Privacy zones, What others see about you, and Notifications."
@@ -587,6 +601,13 @@ en:
 # Release 0.9.4 adds native notes for the remaining supported locales; older
 # releases continue to use the English fallback when no translation exists.
 de:
+  "0.11.1":
+    - "Ein Rang in der Bestenliste braucht jetzt mindestens zwei gewertete Personen: Bist du auf einem Segment allein, siehst du „Allein in der Wertung“ statt eines ersten Platzes."
+    - "Ein sehr kurzes letztes Teilstück übertreibt die maximale Steigung eines Anstiegs oder Abstiegs nicht mehr."
+    - "Unmögliche Höhenwerte, die manche ältere Uhren aufzeichnen, verfälschen die Distanz, den Gesamtanstieg und die Anstiege einer Aktivität nicht mehr."
+    - "Aktivitäten, die vor dieser Version importiert wurden, werden bei der nächsten Neuberechnung korrigiert – gestartet von der Instanz oder von dir unter Einstellungen › Daten und Neuberechnungen."
+    - "Eine geplante GPX-Datei, deren Teile aneinander anschließen, wird jetzt als eine einzige Route importiert."
+    - "Eine Routenplanungs-App kann jetzt private Routen an Allure senden, mit einem API-Token, das deine Aktivitäten nicht bearbeiten kann."
   "0.11.0":
     - "Die „Geführte Einrichtung“ wird jedem Konto einmal angeboten, um die wichtigsten Einstellungen in einem Durchgang zu prüfen."
     - "Ihre Schritte sind „Einstellungen“, „Sportarten und Bestenlisten“, „Erweiterungen“, „Privatsphäre-Zonen“, „Was andere über dich sehen“ und „Benachrichtigungen“."
@@ -673,6 +694,13 @@ de:
     - "Eine vollständige Runde reicht jetzt aus, um einen bekannten Rundkurs wiederzuerkennen, auch nach einem Anlaufweg. Für einen neuen Rundkurs sind weiterhin zwei Runden nötig."
     - "Ältere Aktivitäten werden im Hintergrund neu berechnet: Doppelte Rundkurse werden zusammengeführt, ihr Name und ihr Verlauf bleiben erhalten. Deine Veröffentlichungen ändern sich nicht."
 es:
+  "0.11.1":
+    - "Un puesto en la clasificación necesita ahora al menos dos deportistas: si nadie más está clasificado en un segmento, ves «Solo en la clasificación» en lugar de un primer puesto."
+    - "Un último tramo muy corto ya no exagera la pendiente máxima de una subida o una bajada."
+    - "Las altitudes imposibles que registran algunos relojes antiguos ya no inflan la distancia, el desnivel positivo ni las subidas de una actividad."
+    - "Las actividades importadas antes de esta versión se corrigen en el próximo recálculo, iniciado por la instancia o desde Ajustes › Datos y recálculos."
+    - "Un GPX planificado cuyas partes se suceden se importa ahora como una sola ruta."
+    - "Una aplicación de planificación ya puede enviar rutas privadas a Allure con un token de API que no permite modificar tus actividades."
   "0.11.0":
     - "La «Configuración guiada» se ofrece una vez a cada cuenta para revisar los ajustes importantes en un solo paso."
     - "Sus pasos son «Preferencias», «Deportes y clasificaciones», «Enriquecimientos», «Zonas de privacidad», «Lo que otros ven de ti» y «Notificaciones»."
@@ -759,6 +787,13 @@ es:
     - "Una vuelta completa ya basta para reconocer un circuito conocido, incluso tras un tramo de aproximación. Para descubrir un circuito nuevo siguen haciendo falta dos vueltas."
     - "Las actividades antiguas se recalculan en segundo plano: los circuitos duplicados se agrupan conservando su nombre y su historial. Tus publicaciones no cambian."
 nl:
+  "0.11.1":
+    - "Voor een positie in het klassement zijn nu minstens twee atleten nodig: sta je alleen op een segment, dan zie je ‘Alleen in het klassement’ in plaats van een eerste plaats."
+    - "Een heel kort laatste stuk overdrijft de maximale helling van een klim of afdaling niet meer."
+    - "Onmogelijke hoogtes die sommige oudere horloges registreren, vertekenen de afstand, de stijging en de klimmen van een activiteit niet meer."
+    - "Activiteiten die vóór deze versie zijn geïmporteerd, worden gecorrigeerd bij de volgende herberekening, gestart door de instantie of via Instellingen › Gegevens en herberekeningen."
+    - "Een gepland GPX-bestand waarvan de delen op elkaar aansluiten, wordt nu als één route geïmporteerd."
+    - "Een app voor routeplanning kan nu privéroutes naar Allure sturen met een API-token dat je activiteiten niet kan bewerken."
   "0.11.0":
     - "De ‘Begeleide configuratie’ wordt één keer aan elk account aangeboden om de belangrijkste instellingen in één doorgang te bekijken."
     - "De stappen zijn ‘Voorkeuren’, ‘Sporten en klassementen’, ‘Verrijkingen’, ‘Privacyzones’, ‘Wat anderen van je zien’ en ‘Meldingen’."

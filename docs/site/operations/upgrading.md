@@ -93,6 +93,33 @@ the migration. A rebuild is idempotent, so retrying it is safe.
 
 ## Release notes for operators
 
+### After 0.11.1: rebuild the workouts
+
+0.11.1 corrects the maximum grade of climbs and descents. It also corrects the
+distance, ascent and climbs of recordings whose altitude jumps around
+impossibly, as some older watches wrote it. An activity imported before the
+release keeps its old figures until it is analysed again:
+**Administration → Jobs → Workout rebuild** shows the pending count and queues
+one sweep, a member rebuilds their own from **Settings → Data and rebuilds**,
+and the whole instance in one command:
+
+```sh
+allure run --rm rails bin/rails workouts:rebuild
+```
+
+The analysis version changed, so every activity that still has its original
+file counts as outdated; an activity without one keeps its figures. The sweep
+reads each file again, matches its segments and rebuilds its climbs, so there is
+no need for `laps:backfill` on top. It runs in the background in batches of 100,
+can be resumed with `AFTER_ID=`, and a fresh installation queues nothing.
+
+An activity whose segment matching had failed on an impossible grade gets its
+segments, climbs and intervals back. Its failed job stays listed on
+`/admin/jobs` and can then be discarded.
+
+Until the rebuild has run, the **Data quality** tab can flag the ordinary quirks
+of a device again. Publications keep the snapshot they were made with.
+
 ### After 0.11.0: the guided setup and the MyWhoosh catalog
 
 The migration adds `users.setup_prompted_at` without backfilling it, by design.
