@@ -42,6 +42,17 @@ The developer contracts are published under `docs/dev/`; see
   spoken numeral. « Non classé » still means the viewer's effort is ineligible
   ([SEGMENTS.md](docs/dev/SEGMENTS.md) §4.6 and §5.2).
 
+### Security
+
+- bootsnap 1.27.1 replaces 1.27.0 and rdoc 8.2.0 replaces 8.1.0. Bootsnap's
+  advisory (GHSA-g89x-j74c-fw84) is a local privilege escalation when an
+  untrusted local user can write its cache; Allure uses Bootsnap, but this is
+  not a remote attack. Allure does not run `rdoc --server`, so
+  GHSA-f2h7-gh53-jh39 does not expose a running Allure server to cross-site
+  documentation or source reads. Allure also does not run `ri --server`, and
+  its Linux containers are not affected by GHSA-r7hm-9qmr-qfh4's Windows path
+  traversal.
+
 ## [0.11.0] - 2026-12-22
 
 ### Added
