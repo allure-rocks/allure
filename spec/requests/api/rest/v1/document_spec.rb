@@ -82,6 +82,26 @@ RSpec.describe "The OpenAPI document matches the routes (docs/dev/API.md)" do
     expect(table.scan(/^\| `(\w+)` \|/).flatten).to match_array(Api::Rest::V1::Problems::CODES)
   end
 
+  it "has no valueless mapping key containing a space" do
+    failures = []
+    walk = lambda do |value, path|
+      case value
+      when Hash
+        value.each do |key, child|
+          child_path = path + [ key ]
+          failures << child_path.join(".") if key.is_a?(String) && key.include?(" ") && child.nil?
+          walk.call(child, child_path)
+        end
+      when Array
+        value.each_with_index { |child, index| walk.call(child, path + [ index ]) }
+      end
+    end
+
+    walk.call(document, [])
+
+    expect(failures).to be_empty, "Valueless mapping keys containing spaces:\n#{failures.join("\n")}"
+  end
+
   it "declares each scope it names" do
     scopes = document.fetch("paths").values
       .flat_map { |item| item.values.grep(Hash).map { it["x-allure-scope"] } }

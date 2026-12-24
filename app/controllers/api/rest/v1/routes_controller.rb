@@ -135,8 +135,8 @@ module Api
           return [ @file_error ] if parsed.nil?
 
           errors = parsed.rejections.map do |rejection|
-            { field: "file", code: rejection.reason,
-              detail: "The track #{rejection.name.inspect} was refused (#{rejection.reason})." }
+            label = rejection.name ? "The track #{rejection.name.inspect}" : "Track #{rejection.position + 1}"
+            { field: "file", code: rejection.reason, detail: "#{label} was refused (#{rejection.reason})." }
           end
           if parsed.courses.length != 1
             errors << { field: "file", code: "one_route",

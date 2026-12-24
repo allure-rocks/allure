@@ -2379,7 +2379,7 @@ components:
       properties:
         id: { $ref: "#/components/schemas/Id" }
         name: { type: string }
-        sport: { type: [string, "null"], description: A sport slug, or `null` for every sport. }
+        sport: { type: [string, "null"], description: "A sport slug, or `null` for every sport." }
         distance: { type: number, description: Metres. }
         ascent: { type: [number, "null"], description: Metres. }
         descent: { type: [number, "null"], description: Metres. }
@@ -2408,8 +2408,8 @@ components:
       required: [self, web]
       properties:
         self: { type: string, format: uri }
-        track: { type: string, format: uri, description: Absent on a credited workout or a manual entry, which have no track. }
-        original: { type: string, format: uri, description: Absent on a credited workout or a manual entry, which have no file. }
+        track: { type: string, format: uri, description: "Absent on a credited workout or a manual entry, which have no track." }
+        original: { type: string, format: uri, description: "Absent on a credited workout or a manual entry, which have no file." }
         web: { type: string, format: uri, description: The workout's page on the website. }
 
     WorkoutSummary:
@@ -2445,11 +2445,11 @@ components:
         max_speed: { type: [number, "null"], minimum: 0, description: Metres per second. }
         average_heart_rate: { type: [integer, "null"], description: Beats per minute. }
         max_heart_rate: { type: [integer, "null"], description: Beats per minute. }
-        average_cadence: { type: [integer, "null"], description: Revolutions or steps per minute, per the sport. }
+        average_cadence: { type: [integer, "null"], description: "Revolutions or steps per minute, per the sport." }
         max_cadence: { type: [integer, "null"] }
         average_power: { type: [integer, "null"], description: Watts. }
         max_power: { type: [integer, "null"], description: Watts. }
-        calories: { type: [integer, "null"], description: Kilocalories, as recorded by the device. }
+        calories: { type: [integer, "null"], description: "Kilocalories, as recorded by the device." }
         device: { type: [string, "null"], description: The device or software that recorded the file. }
         places:
           type: array
@@ -2676,12 +2676,12 @@ components:
           examples: [true]
         temperature_min: { type: [number, "null"], description: Degrees Celsius. }
         temperature_max: { type: [number, "null"], description: Degrees Celsius. }
-        temperature_mean: { type: [number, "null"], description: Mean temperature over the workout, degrees Celsius. }
-        apparent_temperature: { type: [number, "null"], description: Mean apparent temperature, degrees Celsius. }
+        temperature_mean: { type: [number, "null"], description: "Mean temperature over the workout, degrees Celsius." }
+        apparent_temperature: { type: [number, "null"], description: "Mean apparent temperature, degrees Celsius." }
         humidity: { type: [number, "null"], description: Mean relative humidity, percent. }
         precipitation: { type: [number, "null"], description: Total precipitation, millimetres. }
-        wind_speed: { type: [number, "null"], description: Mean 10 m wind speed, metres per second. }
-        wind_gusts: { type: [number, "null"], description: Maximum gust, metres per second. }
+        wind_speed: { type: [number, "null"], description: "Mean 10 m wind speed, metres per second." }
+        wind_gusts: { type: [number, "null"], description: "Maximum gust, metres per second." }
         wind_direction: { type: [number, "null"], description: Mean direction the wind blows from, degrees. }
         wind_exposure:
           type: [object, "null"]
@@ -2814,7 +2814,7 @@ components:
       properties:
         title: { type: [string, "null"], maxLength: 255 }
         description: { type: [string, "null"], maxLength: 10000 }
-        notes: { type: [string, "null"], maxLength: 500, description: Private notes, never published. }
+        notes: { type: [string, "null"], maxLength: 500, description: "Private notes, never published." }
         sport: { type: string, description: A sport slug from `GET /sports`., examples: [cycling_gravel] }
         commute: { type: boolean }
         records_excluded:
@@ -2855,7 +2855,7 @@ components:
         average_power: { $ref: "#/components/schemas/ManualPower" }
         title: { type: [string, "null"], maxLength: 255 }
         description: { type: [string, "null"], maxLength: 10000 }
-        notes: { type: [string, "null"], maxLength: 500, description: Private notes, never published. }
+        notes: { type: [string, "null"], maxLength: 500, description: "Private notes, never published." }
         commute: { type: boolean }
         equipment_ids:
           type: array
@@ -2932,7 +2932,7 @@ components:
         max_power: { type: [integer, "null"] }
         average_grade: { type: [number, "null"], description: Percent. }
         max_grade: { type: [number, "null"], description: Percent. }
-        trigger: { type: [string, "null"], description: What ended a recorded lap, as the device reports it. }
+        trigger: { type: [string, "null"], description: "What ended a recorded lap, as the device reports it." }
 
     Split:
       type: object
@@ -2945,8 +2945,8 @@ components:
         elapsed_time: { type: integer, minimum: 0 }
         ascent: { type: number }
         descent: { type: number }
-        average_power: { type: [integer, "null"], description: Watts, when the recording carries power. }
-        grade_adjusted_pace: { type: [integer, "null"], description: Seconds per kilometre, for sports that use it. }
+        average_power: { type: [integer, "null"], description: "Watts, when the recording carries power." }
+        grade_adjusted_pace: { type: [integer, "null"], description: "Seconds per kilometre, for sports that use it." }
 
     BestEffort:
       type: object
@@ -2993,7 +2993,7 @@ components:
             name: { type: string }
             kind: { type: string, description: "`segment`, `route` or `loop`. Open enumeration." }
         sport: { type: string }
-        occurrence: { type: integer, minimum: 0, description: Which pass, when the workout covered the segment more than once. }
+        occurrence: { type: integer, minimum: 0, description: "Which pass, when the workout covered the segment more than once." }
         started_at: { $ref: "#/components/schemas/Instant" }
         start_distance: { type: number }
         distance: { type: number }
@@ -3085,7 +3085,7 @@ components:
             skipped: { type: integer, minimum: 0 }
             failed: { type: integer, minimum: 0 }
             cancelled: { type: integer, minimum: 0 }
-        error: { type: [string, "null"], description: Why the whole import failed, in the account's language. }
+        error: { type: [string, "null"], description: "Why the whole import failed, in the account's language." }
         created_at: { $ref: "#/components/schemas/Instant" }
         started_at: { oneOf: [{ $ref: "#/components/schemas/Instant" }, { type: "null" }] }
         completed_at: { oneOf: [{ $ref: "#/components/schemas/Instant" }, { type: "null" }] }
@@ -3118,7 +3118,7 @@ components:
           description: "`queued`, `processing`, `imported`, `duplicate`, `skipped`, `failed` or `cancelled`. Open enumeration."
         skip_reason: { type: [string, "null"], examples: [no_geometry] }
         sport_source: { type: string, description: "`detected` from the file, `declared` by the source's own activity type, or `fallback`. Open enumeration." }
-        error: { type: [string, "null"], description: Why the entry failed, in the account's language. }
+        error: { type: [string, "null"], description: "Why the entry failed, in the account's language." }
         workout_id:
           description: The workout created, or the existing one for a duplicate.
           oneOf: [{ $ref: "#/components/schemas/Id" }, { type: "null" }]
@@ -3225,7 +3225,7 @@ components:
           type: object
           description: "Readers per reaction type: `beer`, `energy`, `coffee`, `like`. Open enumeration."
           additionalProperties: { type: integer, minimum: 0 }
-        mine: { type: [string, "null"], description: Your own reaction, if any. }
+        mine: { type: [string, "null"], description: "Your own reaction, if any." }
 
     SharedWorkout:
       type: object
