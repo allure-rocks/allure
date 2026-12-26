@@ -5731,10 +5731,13 @@ en:
       record: Record
       second_best: 2nd best time
       third_best: 3rd best time
+    analysis_tabs:
+      placeholder: Sample content.
     sections:
       page_headers: Page headers
       cards: Cards
       tiles: Metric tiles
+      analysis_tabs: Analysis tabs
       buttons: Buttons
       badges: Badges
       avatars: Avatars

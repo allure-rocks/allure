@@ -5767,10 +5767,13 @@ es:
       record: Récord
       second_best: Segundo mejor tiempo
       third_best: Tercer mejor tiempo
+    analysis_tabs:
+      placeholder: Contenido de ejemplo.
     sections:
       page_headers: Cabeceras de página
       cards: Tarjetas
       tiles: Mosaicos de métricas
+      analysis_tabs: Pestañas de análisis
       buttons: Botones
       badges: Distintivos
       avatars: Avatares

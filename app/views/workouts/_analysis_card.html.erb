@@ -1,0 +1,69 @@
+<%# The analysis card (DESIGN.md §20.3): one tab per entry of `tabs` (the shape
+    of `workout_lap_tabs`), opening on the first one. Elevation tabs expose
+    pictogram markers, the others dashed boundaries, both consumed by the
+    elevation chart. Also rendered by the styleguide. %>
+<div class="card mb-3 allure-analysis-card" data-controller="workout-tabs"
+     data-action="mouseover->workout-tabs#rowOver mouseout->workout-tabs#rowOut focusin->workout-tabs#rowOver focusout->workout-tabs#rowOut click->workout-tabs#rowClick keydown.esc->workout-tabs#escape allure:analysis-step-preview@window->workout-tabs#previewStep">
+  <div class="card-header border-bottom-0 pb-2">
+    <h2 class="card-title"><%= t("workouts.show.laps.title") %></h2>
+  </div>
+  <div class="card-header pt-0">
+    <%# The tabs that do not fit fold behind « Plus » (DESIGN.md §20.3): the
+        controller measures the line and moves the tail of the list into the
+        menu. Without JavaScript the « Plus » entry stays hidden and the line
+        scrolls sideways as before. The menu stays outside the tablist; the
+        frame carries `nav-tabs` so the tabs and « Plus » share one style. %>
+    <div class="card-header-tabs nav nav-tabs flex-nowrap d-flex allure-analysis-tabs-frame" data-workout-tabs-target="frame">
+      <ul class="nav allure-analysis-tabs" role="tablist"
+          data-workout-tabs-target="tablist">
+        <% tabs.each_with_index do |tab, index| %>
+          <% label = t("workouts.show.laps.tabs.#{tab[:key]}") %>
+          <li class="nav-item" role="presentation" data-workout-tabs-target="item">
+            <button class="nav-link<%= " active" if index.zero? %>" id="workout-laps-tab-<%= tab[:key] %>" type="button" role="tab"
+                    aria-controls="<%= tab[:pane] %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
+                    data-workout-tabs-target="tab" data-pane="<%= tab[:pane] %>"
+                    data-action="click->workout-tabs#select keydown->workout-tabs#keydown">
+              <i class="ti ti-<%= tab[:icon] %> me-1" aria-hidden="true"></i><%= label %>
+              <% unless tab[:count].nil? %><span class="badge bg-secondary-lt ms-1"><%= tab[:count] %></span><% end %>
+            </button>
+          </li>
+        <% end %>
+      </ul>
+      <div class="nav-item dropdown allure-analysis-tabs__more d-none" data-workout-tabs-target="more">
+        <%# The controller closes the line with this toggle: « Plus » and the
+              folded count; a folded active tab shows through the active state
+              only (DESIGN.md §20.3). %>
+        <button class="nav-link dropdown-toggle" type="button" id="workout-laps-more" tabindex="-1"
+                data-bs-toggle="dropdown" aria-expanded="false" aria-controls="workout-laps-more-menu"
+                data-workout-tabs-target="moreButton" data-action="keydown->workout-tabs#keydown">
+          <span><%= t("workouts.show.laps.more") %></span>
+          <span class="badge bg-secondary-lt ms-1 d-none" data-workout-tabs-target="moreBadge"></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" id="workout-laps-more-menu">
+          <% tabs.each do |tab| %>
+            <% label = t("workouts.show.laps.tabs.#{tab[:key]}") %>
+            <li>
+              <button type="button" class="dropdown-item" data-pane="<%= tab[:pane] %>"
+                      data-workout-tabs-target="menuItem" data-action="workout-tabs#selectFromMenu">
+                <i class="ti ti-<%= tab[:icon] %> me-2" aria-hidden="true"></i><%= label %>
+                <% unless tab[:count].nil? %><span class="badge bg-secondary-lt ms-1"><%= tab[:count] %></span><% end %>
+              </button>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content">
+    <% tabs.each_with_index do |tab, index| %>
+      <div class="tab-pane fade<%= " show active" if index.zero? %>" id="<%= tab[:pane] %>" role="tabpanel"
+           aria-labelledby="workout-laps-tab-<%= tab[:key] %>" <%= "hidden" unless index.zero? %>
+           data-workout-tabs-target="pane"
+           <% if tab[:boundaries] %>data-boundaries="<%= json_escape(tab[:boundaries].to_json) %>"<% end %>
+           <% if tab[:markers] %>data-markers="<%= json_escape(tab[:markers].to_json) %>"<% end %>
+           <% if tab[:steps] %>data-analysis-steps="<%= json_escape(tab[:steps].to_json) %>"<% end %>>
+        <%= render partial: tab[:partial], locals: tab[:locals] %>
+      </div>
+    <% end %>
+  </div>
+</div>

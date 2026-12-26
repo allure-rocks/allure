@@ -3,7 +3,9 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
 import exceptions from "./exceptions.js";
+import { assertClean } from "./support/assert.js";
 import { launchBrowser, openStyleguide, setTheme } from "./support/browser.js";
+import { RULES as KEYBOARD_RULES } from "./support/keyboard.js";
 import {
   accessibility, applyExceptions, eventRules, layoutRules, pageRules, unusedExceptions,
 } from "./support/rules.js";
@@ -23,15 +25,6 @@ before(async () => {
 after(async () => {
   await browser?.close();
 });
-
-function assertClean(violations) {
-  const lines = violations.map((violation) =>
-    `${violation.rule} | ${violation.selector} | ${violation.language} ${violation.width}px ${violation.theme}` +
-    ` | measured: ${violation.measured} | expected: ${violation.expected}`);
-  const shown = lines.slice(0, 40).join("\n");
-
-  assert.ok(lines.length === 0, `${lines.length} violation(s):\n${shown}`);
-}
 
 describe("styleguide", () => {
   const found = [];
@@ -90,7 +83,12 @@ describe("styleguide", () => {
     test(name, () => assertClean(found.filter((violation) => violation.rule === name)));
   }
 
-  test("No stale exception", () => assertClean(unusedExceptions(exceptions, used)));
+  // The keyboard's entries belong to keyboard_test.js.
+  test("No stale exception", () => {
+    const own = exceptions.filter((entry) => !Object.values(KEYBOARD_RULES).includes(entry.rule));
+
+    assertClean(unusedExceptions(own, used));
+  });
 });
 
 // Each rule must be able to fail: break the loaded page and expect that very

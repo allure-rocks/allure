@@ -5768,10 +5768,13 @@ fr:
       record: Record
       second_best: 2e meilleur temps
       third_best: 3e meilleur temps
+    analysis_tabs:
+      placeholder: Contenu d'exemple.
     sections:
       page_headers: En-têtes de page
       cards: Cartes
       tiles: Tuiles de mesures
+      analysis_tabs: Onglets d'analyse
       buttons: Boutons
       badges: Badges
       avatars: Avatars
