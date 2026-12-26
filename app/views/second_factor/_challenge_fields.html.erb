@@ -45,8 +45,8 @@
 
 <p class="text-center small mt-3 mb-0">
   <% if recovery %>
-    <%= link_to t("second_factor.recovery.back"), switch_path %>
+    <%= link_to t("second_factor.recovery.back"), switch_path, class: "allure-touch-area" %>
   <% else %>
-    <%= link_to t("second_factor.recovery.use"), switch_path %>
+    <%= link_to t("second_factor.recovery.use"), switch_path, class: "allure-touch-area" %>
   <% end %>
 </p>

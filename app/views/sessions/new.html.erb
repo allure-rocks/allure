@@ -40,10 +40,10 @@
 
 <div class="text-center text-secondary mt-3">
   <%= render "sessions/demo_credentials" %>
-  <%= link_to t("sessions.new.forgot_password"), new_password_path %>
+  <%= link_to t("sessions.new.forgot_password"), new_password_path, class: "allure-touch-area" %>
   <% if Allure::Registration.open? %>
     <span aria-hidden="true"> · </span>
-    <%= link_to t("sessions.new.sign_up"), new_registration_path %>
+    <%= link_to t("sessions.new.sign_up"), new_registration_path, class: "allure-touch-area" %>
   <% else %>
     <div class="mt-2"><%= t("sessions.new.registration_closed") %></div>
   <% end %>

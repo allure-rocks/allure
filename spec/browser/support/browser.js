@@ -27,11 +27,14 @@ export async function launchBrowser() {
   });
 }
 
-// Loads the styleguide in one language at one width. `problems` keeps filling
-// for as long as the page lives.
-export async function openStyleguide(browser, { language, width }) {
+// Loads the styleguide in one language at one width, with a mouse or with a
+// finger (`touch`: a coarse pointer). `problems` keeps filling for as long as
+// the page lives.
+export async function openStyleguide(browser, { language, width, touch = false }) {
   const origin = new URL(baseURL()).origin;
-  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+  const context = await browser.newContext({
+    viewport: { width, height: 900 }, reducedMotion: "reduce", hasTouch: touch, isMobile: touch,
+  });
   const blocked = new Set();
 
   await context.route("**/*", (route) => {

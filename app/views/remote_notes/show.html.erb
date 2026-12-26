@@ -3,7 +3,7 @@
   <% if @note.actor.tombstoned? %>
     <%= actor_name(@note.actor) %> · <%= t("remote_notes.author_unavailable") %>
   <% else %>
-    <%= link_to actor_name(@note.actor), actor_profile_path(@note.actor), class: "text-reset" %>
+    <%= link_to actor_name(@note.actor), actor_profile_path(@note.actor), class: "allure-touch-area text-reset" %>
     · <%= actor_handle(@note.actor) %>
   <% end %>
   <% if @view.started_at %>

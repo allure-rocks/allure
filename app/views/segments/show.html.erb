@@ -9,7 +9,7 @@
   <% elsif !@owner_view %>
     <div class="allure-segment-creator">
       <%= t("segments.created_by") %>
-      <%= link_to @segment.user.display_name, profile_path(@segment.user.username), class: "text-reset fw-medium" %>
+      <%= link_to @segment.user.display_name, profile_path(@segment.user.username), class: "allure-touch-area text-reset fw-medium" %>
       <span>@<%= @segment.user.username %></span>
     </div>
   <% end %>

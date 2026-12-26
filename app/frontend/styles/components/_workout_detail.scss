@@ -571,7 +571,9 @@
   }
 }
 
-@media (max-width: 991.98px), (pointer: coarse) {
+// The narrow layout, with a mouse too; on touch the shared rule (_touch.scss)
+// gives the same size at every width.
+@media (max-width: 991.98px) {
   .allure-publication-row__actions,
   .allure-publication-row__menu {
     .btn,

@@ -3,7 +3,7 @@
 <div class="list-group-item d-flex align-items-center gap-2">
   <%= actor_avatar_tag(actor, size: "sm") %>
   <div class="flex-fill min-w-0">
-    <%= link_to actor_name(actor), actor_profile_path(actor), class: "fw-bold text-reset" %>
+    <%= link_to actor_name(actor), actor_profile_path(actor), class: "allure-touch-area fw-bold text-reset" %>
     <div class="text-secondary small text-truncate"><%= actor_handle(actor) %></div>
   </div>
   <% if local_assigns.fetch(:removable, false) && following %>

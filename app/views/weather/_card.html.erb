@@ -105,7 +105,7 @@
     <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-2 text-secondary small">
       <span><%= t("weather.card.attribution_html", provider: link_to("Open-Meteo.com", "https://open-meteo.com/", class: "text-decoration-underline", rel: "noopener", target: "_blank")) %></span>
       <% if hourly_href %>
-        <%= link_to hourly_href, class: "text-reset d-inline-flex align-items-center gap-1" do %>
+        <%= link_to hourly_href, class: "allure-touch-area text-reset d-inline-flex align-items-center gap-1" do %>
           <i class="ti ti-clock-hour-4" aria-hidden="true"></i><%= t("weather.card.hourly") %>
         <% end %>
       <% end %>

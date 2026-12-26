@@ -6,7 +6,9 @@
 //   3. surfaces       (redefines the custom properties Tabler declares on
 //                      `:root`, so it has to come after them)
 //   4. vendor CSS     (MapLibre, icon font)
-//   5. our own layers
+//   5. touch targets  (the shared rule and its mixin, before the layers that
+//                      may use or override them)
+//   6. our own layers
 
 @import "brand";
 
@@ -18,6 +20,8 @@
 @import "@tabler/icons-webfont/dist/tabler-icons.scss";
 
 @import "maplibre-gl/dist/maplibre-gl.css";
+
+@import "touch";
 
 @import "components/brand_wordmark";
 @import "components/avatar";
@@ -64,7 +68,7 @@
 @import "components/weather";
 @import "components/photos";
 
-// 6. guards
+// 7. guards
 //
 // The page never slides sideways on touch. A long unbroken token — a pasted
 // address in a title, a device name without spaces — wraps instead of

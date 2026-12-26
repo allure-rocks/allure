@@ -12,6 +12,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- On a touch screen, buttons, menus, tabs, form fields and checkboxes are
+  easier to hit: each answers over at least 44 × 44 pixels. Most keep their
+  look; regular buttons, fields, menu entries and checkbox rows are a little
+  taller. Nothing changes with a mouse.
 - Cards, fields and switches are easier to tell from their background,
   including on a low-quality screen: the page is a little grayer in the light
   theme and darker in the dark one, the edges of cards and fields are stronger,

@@ -1,0 +1,252 @@
+// Touch targets (DESIGN.md §18.4): 44 × 44 CSS px on a coarse pointer, nothing
+// at all with a mouse. `dip browser_checks` measures them.
+//
+// Loaded after Tabler and before the component layers: the mixin is there for
+// component files, and a component rule of the same weight or heavier can
+// still override what is shared here.
+//
+// Two ways to reach the size. By default a control keeps its look and takes an
+// invisible area (`touch-area`). Where that area would cover a neighbour, or
+// where no pseudo-element exists (fields, selects), the control grows.
+
+$touch-target: 2.75rem;
+
+// An invisible 44px area centred on the control. `$axis: height` keeps the
+// control's own width: in a row of controls with no room between them, a wider
+// area would take the finger from a neighbour. The element must be positioned:
+// see the zero-weight rule below.
+@mixin touch-area($axis: both, $pseudo: before) {
+  &::#{$pseudo} {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: if($axis == height, 100%, max(100%, #{$touch-target}));
+    height: max(100%, #{$touch-target});
+    transform: translate(-50%, -50%);
+  }
+}
+
+// Invisible areas. A row action in a table is left out: its rows are laid out
+// on their own.
+// Component classes only. A link that stands on its own takes the
+// `allure-touch-area` class where it is rendered (§18.4), so that a change of
+// markup around it cannot lose its area.
+$touch-both: (
+  ".allure-touch-area",
+  ".btn-sm:not(table *, input, .btn-group > *)",
+  ".btn-close",
+  ".navbar .navbar-toggler",
+  ".allure-brand",
+  ".allure-workout-assistant__info",
+  ".allure-sort-link"
+);
+
+// The same, on the height only.
+$touch-height: (
+  ".btn-group > .btn-sm:not(table *)",
+  ".nav-segmented .nav-link",
+  ".nav-tabs .nav-link"
+);
+
+@media (pointer: coarse) {
+  // Zero weight: a control that is positioned by its component keeps it.
+  @each $selector in join($touch-both, $touch-height, comma) {
+    :where(#{$selector}) {
+      position: relative;
+    }
+  }
+
+  @each $selector in $touch-both {
+    #{$selector} {
+      @include touch-area;
+    }
+  }
+
+  @each $selector in $touch-height {
+    #{$selector} {
+      @include touch-area(height);
+    }
+  }
+
+  // A segment narrower than a finger widens: its neighbours leave no room for
+  // an invisible area.
+  .nav-segmented .nav-link {
+    min-width: $touch-target;
+  }
+
+  // In the topbar the theme toggle touches the account menu: its area grows to
+  // the left.
+  .navbar .nav-link:is(.hide-theme-dark, .hide-theme-light)::before {
+    left: auto;
+    right: 0;
+    transform: translateY(-50%);
+  }
+
+  // Where the area is cut on one side, it takes what it needs from the other.
+  // Card tabs: the card body paints over anything below them.
+  .card-header-tabs .nav-link::before {
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+
+  // A sort header: its table clips anything above the header cell.
+  .allure-sort-link::before {
+    top: -0.5rem;
+    transform: translateX(-50%);
+  }
+
+  // A card title's help button sits close above a wrapped select: it grows
+  // upwards.
+  .card-header .card-title ~ .btn-sm.btn-icon::before {
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+
+  // Wrapped card actions with a segmented control: the two rows stand 44px
+  // apart, centre to centre.
+  .card-actions:has(> .nav-segmented) {
+    row-gap: 0.875rem !important;
+  }
+
+  // A filter chip is a badge, which clips: its cross needs to reach past it.
+  // It grows down and to the left, clear of the controls above and beside, and
+  // wrapped chips stand far enough apart for both crosses.
+  .allure-filter-bar .badge:has(> .allure-touch-area) {
+    overflow: visible;
+  }
+
+  .allure-filter-bar .badge > .allure-touch-area::before {
+    top: -0.25rem;
+    left: auto;
+    right: -0.5rem;
+    transform: none;
+  }
+
+  .allure-filter-bar :has(> .badge > .allure-touch-area) {
+    row-gap: calc(#{$touch-target} - 1.3125rem) !important;
+  }
+
+  // The brand leaves the menu button the room of both areas.
+  .navbar-toggler ~ .navbar-brand .allure-brand {
+    @media (max-width: 991.98px) {
+      margin-inline-start: 0.5rem;
+    }
+  }
+
+  // The weather badge sits just above the reaction row: its area grows upwards.
+  a.allure-weather-badge {
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: $touch-target;
+    }
+  }
+
+  // Visibly larger. Buttons and fields, 40px or less with a mouse.
+  .btn:not(.btn-sm, .btn-close, .btn-link.p-0, .btn-group-sm > .btn, table *),
+  .form-control:not(table *),
+  .form-select:not(table *),
+  .form-selectgroup-label,
+  .dropdown-item,
+  .page-link,
+  .nav-pills .nav-link,
+  .allure-about-links a {
+    min-height: $touch-target;
+  }
+
+  .btn.btn-icon:not(.btn-sm, table *),
+  .page-link,
+  .allure-about-links a {
+    min-width: $touch-target;
+  }
+
+  // Flex, not `align-content`: Safari has it on a block from 17.4 only.
+  .form-selectgroup-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+  }
+
+  // The links wrap onto two lines: too close for an invisible area.
+  .allure-about-links a {
+    display: inline-block;
+    text-align: center;
+    line-height: $touch-target;
+  }
+
+  .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // A file field's own button reaches into its padding: both grow together.
+  .form-control[type="file"]:not(table *) {
+    padding-block: calc(#{$input-padding-y} + 0.125rem);
+
+    &::file-selector-button {
+      margin-block: calc(-1 * #{$input-padding-y} - 0.125rem);
+      padding-block: calc(#{$input-padding-y} + 0.125rem);
+    }
+  }
+
+  // A checkbox, radio or switch is as tall as its row, label included. The
+  // rows are the spacing then: a margin utility between them would add to it.
+  .form-check:not(table *) {
+    margin-bottom: 0 !important;
+    padding-block: calc((#{$touch-target} - 1lh) / 2);
+  }
+
+  // What follows a run of rows and is neither a row nor its hint takes back
+  // the space the rows no longer leave: without it a heading reads as part of
+  // the list. A button beside its checkbox keeps its place.
+  .form-check:not(table *) + :where(:not(.form-check, .form-text, .form-hint, .invalid-feedback, .form-footer, .btn, button)) {
+    margin-top: 1rem;
+  }
+
+  // A label beside its control, not around it, is a target of its own.
+  // It reaches back to its control, so no gap between them is dead.
+  div.form-check:not(table *) > .form-check-label {
+    display: inline-block;
+    margin-block: calc((1lh - #{$touch-target}) / 2);
+    padding-block: calc((#{$touch-target} - 1lh) / 2);
+    margin-inline-start: -0.5rem;
+    padding-inline-start: 0.5rem;
+  }
+
+  // An analysis row is a control: it shades its stretch on the map.
+  .table tbody tr[data-analysis-range] > * {
+    height: $touch-target;
+  }
+
+  // Small buttons that grow rather than overlap: the hub's panel and paging,
+  // a comment's gestures, the filter toolbars, a publication's actions and the
+  // reaction pills.
+  .btn.hub-touch-target,
+  .hub-pulse-nav .btn,
+  .allure-comment__actions .btn,
+  .allure-comment-composer .btn,
+  .allure-comments .card-actions .btn,
+  .allure-filter-bar .btn-sm,
+  .hub-toolbar .btn-sm,
+  .allure-publication-row__actions .btn,
+  .allure-publication-row__menu .btn,
+  .allure-reactions__pill.allure-reactions__pill {
+    min-height: $touch-target;
+  }
+
+  .btn.hub-touch-target,
+  .hub-pulse-nav .btn,
+  .allure-publication-row__actions .btn-icon,
+  .allure-publication-row__menu .btn-icon,
+  .allure-reactions__pill.allure-reactions__pill {
+    min-width: $touch-target;
+  }
+}

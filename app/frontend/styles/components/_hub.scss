@@ -404,16 +404,6 @@
   border-radius: 3px;
 }
 
-// Touch screens get the 44px target (§18.4) on the panel actions and the
-// chart paging buttons; a mouse keeps the compact toolbar size.
-@media (pointer: coarse) {
-  .hub-touch-target,
-  .hub-pulse-nav .btn {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-  }
-}
-
 // Pulse and sport-mix tooltips: a bold title line and a muted detail line
 // inside the chart's tooltip wrapper.
 .hub-chart-tooltip {

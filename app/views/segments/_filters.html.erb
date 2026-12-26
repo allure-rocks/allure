@@ -71,7 +71,7 @@
         <% segment_filter_chips.each do |chip| %>
           <span class="badge bg-primary-lt">
             <%= chip[:label] %>
-            <%= link_to chip[:url], class: "ms-1 text-reset",
+            <%= link_to chip[:url], class: "allure-touch-area ms-1 text-reset",
                   aria: { label: t("segments.index.filters.remove_filter", filter: chip[:label]) } do %>
               <i class="ti ti-x" aria-hidden="true"></i>
             <% end %>
