@@ -75,6 +75,16 @@ interaction:
       DATABASE_URL: postgis://allure:allure@db:5432/allure_test
     command: bin/rails db:prepare
 
+  # Chromium exists only in the route-image worker's image.
+  browser_checks:
+    description: Check /styleguide in a real browser with measured rules
+    service: route-image-worker
+    environment:
+      RAILS_ENV: test
+      # Pinned for the same reason as `rspec`.
+      DATABASE_URL: postgis://allure:allure@db:5432/allure_test
+    command: script/browser-checks
+
   rubocop:
     description: Run RuboCop
     service: rails

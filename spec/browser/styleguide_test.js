@@ -1,0 +1,191 @@
+// The styleguide in a real browser (DESIGN.md §22). Run it through
+// script/browser-checks, which serves the application.
+import assert from "node:assert/strict";
+import { after, before, describe, test } from "node:test";
+import exceptions from "./exceptions.js";
+import { launchBrowser, openStyleguide, setTheme } from "./support/browser.js";
+import {
+  accessibility, applyExceptions, eventRules, layoutRules, pageRules, unusedExceptions,
+} from "./support/rules.js";
+
+const LANGUAGES = ["fr", "en", "de", "es", "nl"];
+const WIDTHS = [375, 768, 1440];
+const THEMES = ["light", "dark"];
+const AXE_LANGUAGES = ["fr", "de"];
+const AXE_WIDTHS = [375, 1440];
+
+let browser;
+
+before(async () => {
+  browser = await launchBrowser();
+});
+
+after(async () => {
+  await browser?.close();
+});
+
+function assertClean(violations) {
+  const lines = violations.map((violation) =>
+    `${violation.rule} | ${violation.selector} | ${violation.language} ${violation.width}px ${violation.theme}` +
+    ` | measured: ${violation.measured} | expected: ${violation.expected}`);
+  const shown = lines.slice(0, 40).join("\n");
+
+  assert.ok(lines.length === 0, `${lines.length} violation(s):\n${shown}`);
+}
+
+describe("styleguide", () => {
+  const found = [];
+  const unrendered = [];
+  const used = new Set();
+  const loaded = [];
+
+  before(async () => {
+    for (const language of LANGUAGES) {
+      for (const width of WIDTHS) {
+        const view = await openStyleguide(browser, { language, width });
+        const { page } = view;
+        let theme;
+        const record = async (violations) => {
+          const result = await applyExceptions(page, violations, exceptions, view);
+          result.used.forEach((entry) => used.add(entry));
+          found.push(...result.kept.map((violation) => ({ language, width, theme, ...violation })));
+        };
+
+        // A rule that measures nothing passes, so prove there is something.
+        const rendered = await page.evaluate(() => ({
+          language: document.documentElement.lang,
+          tiles: document.querySelectorAll("#sg-tiles .allure-metric-tile").length,
+          sports: Boolean(document.querySelector("#sg-icons")),
+        }));
+        if (rendered.language !== language || rendered.tiles < 8 || !rendered.sports) {
+          unrendered.push({ language, width, ...rendered });
+        }
+
+        for (theme of THEMES) {
+          await setTheme(page, theme);
+          for (const rule of [...layoutRules, ...pageRules]) await record(await rule.check(page));
+        }
+
+        theme = "light";
+        if (AXE_LANGUAGES.includes(language) && AXE_WIDTHS.includes(width)) {
+          await setTheme(page, theme);
+          await record(await accessibility(page));
+        }
+
+        theme = "both themes";
+        found.push(...view.problems.map((violation) => ({ language, width, theme, ...violation })));
+        loaded.push(`${language} ${width}`);
+        await view.close();
+      }
+    }
+  });
+
+  test("renders what the rules measure, in every configuration", () => {
+    assert.equal(loaded.length, LANGUAGES.length * WIDTHS.length);
+    assert.deepEqual(unrendered, [], "expected the metric tiles and the sport catalog (seed the test database)");
+  });
+
+  const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name), ...eventRules, "Accessibility"];
+  for (const name of names) {
+    test(name, () => assertClean(found.filter((violation) => violation.rule === name)));
+  }
+
+  test("No stale exception", () => assertClean(unusedExceptions(exceptions, used)));
+});
+
+// Each rule must be able to fail: break the loaded page and expect that very
+// rule to report it.
+describe("a broken page is reported", () => {
+  let view;
+  const load = async () => {
+    await view?.close();
+    view = await openStyleguide(browser, { language: "fr", width: 375 });
+  };
+  const rule = (name) => [...layoutRules, ...pageRules].find((candidate) => candidate.name === name);
+  const tile = (name) => `#sg-tiles [data-styleguide-tile-case="${name}"] .allure-metric-tile`;
+
+  after(async () => {
+    await view?.close();
+  });
+
+  const styles = {
+    "Nothing is cut": `${tile("long_text")} dd.allure-metric-value { white-space: nowrap; font-size: 2rem; }`,
+    "Values aligned": `${tile("alignment")}:first-child dd.allure-metric-value { padding-bottom: 8px; }`,
+    "Equal heights": `${tile("alignment")}:first-child { display: block; align-self: start; }`,
+    "Unit attached": `${tile("normal")} dd.allure-metric-value > small { display: block; }`,
+    "No cut inside a word": `${tile("text_value")} dd.allure-metric-value { width: 2.5em; word-break: break-all; }`,
+  };
+
+  for (const [name, content] of Object.entries(styles)) {
+    test(name, async (context) => {
+      await load();
+      assert.deepEqual(await rule(name).check(view.page), []);
+
+      await view.page.addStyleTag({ content });
+      const violations = await rule(name).check(view.page);
+
+      assert.ok(violations.length > 0, `${name} reported nothing`);
+      assert.equal(violations[0].rule, name);
+      context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+    });
+  }
+
+  test("No duplicate id", async (context) => {
+    await load();
+    await view.page.evaluate(() => document.body.append(Object.assign(document.createElement("div"), { id: "sg-tiles" })));
+
+    const violations = await rule("No duplicate id").check(view.page);
+
+    assert.deepEqual(violations.map((violation) => violation.selector), ['[id="sg-tiles"]']);
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+
+  const events = {
+    "No console error": (page) => page.evaluate(() => console.error("broken on purpose")),
+    "No page error": (page) => page.evaluate(() => {
+      setTimeout(() => {
+        throw new Error("broken on purpose");
+      });
+    }),
+    "No failed response": (page) => page.evaluate(() => {
+      document.body.append(Object.assign(document.createElement("img"), { src: "/browser-checks-missing.png", alt: "" }));
+    }),
+  };
+
+  for (const [name, breakPage] of Object.entries(events)) {
+    test(name, async (context) => {
+      await load();
+      assert.deepEqual(view.problems, []);
+
+      await breakPage(view.page);
+      // The browser reports these as events: wait for one, however slow the server.
+      const reported = () => view.problems.filter((violation) => violation.rule === name);
+      for (let waited = 0; waited < 10_000 && reported().length === 0; waited += 100) await view.page.waitForTimeout(100);
+      const violations = reported();
+
+      assert.ok(violations.length > 0, `${name} reported nothing`);
+      context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+    });
+  }
+
+  test("Accessibility", async (context) => {
+    await load();
+    await view.page.evaluate(() => document.querySelector("#sg-tiles").append(document.createElement("button")));
+
+    const violations = await accessibility(view.page);
+
+    assert.ok(violations.some((violation) => violation.id === "button-name"), "axe reported nothing");
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+
+  test("No stale exception", async (context) => {
+    await load();
+    const stale = { rule: "button-name", selector: "#sg-tiles button", reason: "nothing matches it" };
+
+    const { used } = await applyExceptions(view.page, await accessibility(view.page), [stale], view);
+    const violations = unusedExceptions([stale], new Set(used));
+
+    assert.deepEqual(violations.map((violation) => violation.selector), [stale.selector]);
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+});

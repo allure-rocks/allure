@@ -134,10 +134,15 @@ dip sh -c bin/bundler-audit
 dip vite build
 dip npm run test:route-renderer
 dip npm run test:map-accessibility
+dip npm run test:confirm-focus
 dip npm run test:igpsport
 dip npm run test:shared-files
 dip npm run test:import-source
 dip npm run test:icon-font
+dip npm run test:analysis-tabs
+dip npm run test:photo-consent
+dip npm run test:css-variables
+dip browser_checks
 dip docs_build
 ```
 
@@ -163,9 +168,11 @@ stable public HTTPS hostnames — is a manual gate, not part of CI.
 
 ## Frontend
 
-There is no JavaScript test suite. The browser is the end-to-end check for
-anything under `app/frontend/`: verify the behaviour in the browser and read
-the console. Stimulus controllers own their resources and release them in
+There is no general JavaScript test suite: focused Node tests, and
+`dip browser_checks`, which loads `/styleguide` in Chromium and measures it
+(`docs/dev/DESIGN.md` §22). The browser is the end-to-end check for anything
+else under `app/frontend/`: verify the behaviour in the browser and read the
+console. Stimulus controllers own their resources and release them in
 `disconnect`; Turbo Drive is mandatory, so do not bind behaviour in
 `DOMContentLoaded`.
 
