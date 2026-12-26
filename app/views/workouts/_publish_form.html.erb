@@ -68,7 +68,8 @@
   <% if photo_choices.any? %>
     <%# docs/dev/PHOTOS.md, DESIGN.md §19.35: the photos this publication
         freezes, only when the chosen profile shares photos; a photo taken
-        inside a privacy zone starts unchecked and needs the acknowledgement.
+        inside a privacy zone starts unchecked and needs the acknowledgement; a
+        profile change unchecks both again.
         The form says so instead of offering ticks that would share nothing. %>
     <% photos_shared = selected_status["photos"] == true %>
     <%= hidden_field_tag :photo_selection, "1", id: nil %>
@@ -81,7 +82,8 @@
           <% field_id = "publish_photo_#{photo.to_param}" %>
           <% checked = photo_choice[:photo_ids] ? photo_choice[:photo_ids].include?(photo.to_param) : !choice[:sensitive] %>
           <label class="allure-publish-photo" for="<%= field_id %>">
-            <%= check_box_tag "photo_ids[]", photo.to_param, checked, id: field_id, class: "form-check-input" %>
+            <%= check_box_tag "photo_ids[]", photo.to_param, checked, id: field_id, class: "form-check-input",
+                              data: { publication_preview_target: ("sensitivePhoto" if choice[:sensitive]) } %>
             <%= image_tag workout_photo_path(workout, photo, variant: :thumbnail), alt: choice[:label], loading: "lazy" %>
             <% if choice[:sensitive] %>
               <span class="badge bg-warning-lt"><i class="ti ti-shield-lock me-1" aria-hidden="true"></i><%= t("workouts.publication.photos.sensitive") %></span>
@@ -92,7 +94,8 @@
       <% if photo_choices.any? { it[:sensitive] } %>
         <p class="small text-warning mt-2 mb-1"><%= t("workouts.publication.photos.sensitive_notice") %></p>
         <label class="form-check small">
-          <%= check_box_tag :photos_acknowledged, "1", photo_choice[:photos_acknowledged], class: "form-check-input" %>
+          <%= check_box_tag :photos_acknowledged, "1", photo_choice[:photos_acknowledged], class: "form-check-input",
+                            data: { publication_preview_target: "photoAcknowledgement" } %>
           <span class="form-check-label"><%= t("workouts.publication.photos.acknowledge") %></span>
         </label>
       <% end %>

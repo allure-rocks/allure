@@ -78,6 +78,7 @@ jobs:
           npm run test:import-source
           npm run test:icon-font
           npm run test:analysis-tabs
+          npm run test:photo-consent
 
       - name: Run RSpec
         run: bundle exec rspec

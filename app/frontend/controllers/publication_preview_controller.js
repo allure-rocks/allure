@@ -1,13 +1,15 @@
 import { Controller } from "@hotwired/stimulus";
+import { withdrawPhotoConsent } from "../lib/photo_consent.js";
 
 // What the selected profile shares (DESIGN.md §19.1).
 //
 // The publish form embeds per-profile readiness computed on page load: the
 // shared and withheld field lists, the readiness warnings, the submit state,
 // and the profile's default delay. A profile change only swaps that embedded
-// data — no request, no projection of the workout.
+// data — no request, no projection of the workout. It also withdraws the consent
+// given for the sensitive photos (§19.35).
 export default class extends Controller {
-  static targets = ["profile", "delay", "audience", "audienceRow", "lists", "shared", "withheld", "withheldGroup", "warnings", "submit", "photoChoice", "photoOff"];
+  static targets = ["profile", "delay", "audience", "audienceRow", "lists", "shared", "withheld", "withheldGroup", "warnings", "submit", "photoChoice", "photoOff", "sensitivePhoto", "photoAcknowledgement"];
 
   static values = {
     readiness: Object,
@@ -20,6 +22,10 @@ export default class extends Controller {
   }
 
   update() {
+    withdrawPhotoConsent({
+      sensitivePhotos: this.sensitivePhotoTargets,
+      acknowledgement: this.hasPhotoAcknowledgementTarget ? this.photoAcknowledgementTarget : null,
+    });
     const delay = this.status.delay;
     if (typeof delay === "number") this.delayTarget.value = String(delay);
     this.render();

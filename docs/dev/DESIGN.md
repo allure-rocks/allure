@@ -4707,8 +4707,11 @@ carries the « Dans une zone de confidentialité » badge, starts unticked, and
 the notice « Une photo prise dans une zone de confidentialité peut montrer où
 vous habitez ou séjournez. Elle est écartée sauf si vous la cochez, et elle
 est alors partagée sans aucune position. » precedes the acknowledgement
-checkbox the publish requires. The list always ends with « Une photo peut
-montrer où elle a été prise, même sans sa position GPS. »
+checkbox the publish requires. A sensitive photo starts unticked and is
+unticked again, with the acknowledgement, whenever the selected profile changes,
+because a consent given for one audience does not hold for another. The list
+always ends with « Une photo peut montrer où elle a été prise, même sans sa
+position GPS. »
 
 ### 19.36 Strava archive — on the « Archive Strava » import panel
 

@@ -229,7 +229,10 @@ setting is on:
   §19.35 badge and notice. Without an explicit choice (`photo_ids: nil`:
   automatic publishing, the REST API) it is left out. An explicit choice that
   includes it needs `photos_acknowledged`, else the publish is refused with
-  `photos_unacknowledged`; it is then shared **without any position**.
+  `photos_unacknowledged`; it is then shared **without any position**. On
+  the forms it starts unticked and is unticked again, with the
+  acknowledgement, whenever the selected profile changes, because a consent
+  given for one audience does not hold for another.
 - **unplaced** — shared without position; the form says the image itself can
   reveal where it was taken.
 - **placed** — shared with a position only when `photo_positions` is on.

@@ -18,6 +18,9 @@ The developer contracts are published under `docs/dev/`; see
 - The funding page says that hiding the badge does not cancel a subscription,
   and keeps the renewal and cancellation terms beside « Manage my subscription »
   until a cancellation is scheduled.
+- Changing the profile on the publish and replace forms unticks the sensitive
+  photos and withdraws the acknowledgement, so a consent given for one audience
+  no longer carries over to another.
 
 ## [0.11.1] - 2026-12-24
 
