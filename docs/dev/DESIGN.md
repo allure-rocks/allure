@@ -506,7 +506,7 @@ is no ink token.
 | success | `--success` | Import succeeded, published, record set, active zone. |
 | warning | `--warning` | Publication readiness warnings, drifted equipment totals, partial split. |
 | danger | `--danger` | Destructive actions, failed import, validation errors. |
-| info | `--info` | Explanatory panels, "how this works" callouts. |
+| info | `--info` | Explanatory panels, "how this works" callouts, work in progress (an import, a bulk operation, a connection being set up). Work in progress is a state, and a state never takes the primary (§5.2): its badge and its progress bar are both `info`. |
 | muted | `--allure-text-muted` | Not published, inactive, duplicate, cancelled. |
 
 **"Not published" is muted, never danger.** An unpublished workout is the normal
@@ -1724,7 +1724,7 @@ rules elsewhere.
 | Commute | `bg-secondary-lt` with `ti-briefcase` and the translated label; shown wherever the workout (or a publication that shares the flag) is presented |
 | Records exclusion | `bg-secondary-lt` with `ti-trophy-off` and the translated label (« Hors records »), owner-only and tooltipped; shown on the owner's header and cards when the owner excluded the activity from records, personal bests and boards ([BEST-EFFORTS.md](BEST-EFFORTS.md)). The record badge it removes is never rendered beside it, and a publication never carries the flag |
 | Manual entry | « Saisie manuelle » / "Manual entry": `bg-secondary-lt` with `ti-pencil` and the label, on the owner's page header of a workout typed in by hand ([MANUAL-ENTRY.md](MANUAL-ENTRY.md)); its card top states it in place of a route image. Owner-only: a manual entry is never published |
-| Import entry status | `bg-*-lt` with icon: imported / failed / duplicate / cancelled / queued |
+| Import entry status | `WorkoutImportsHelper#import_entry_status_badge`: imported `bg-success-lt` + `ti-check`, failed `bg-danger-lt` + `ti-x`, processing `bg-info-lt` + `ti-loader`, queued grey (`bg-secondary-lt`) + `ti-clock`, duplicate, cancelled and skipped grey without an icon |
 | Equipment state | active / inactive |
 | Segment kind | segment `ti-route` (the one segment icon everywhere: navigation, tabs, pages, empty states), route `ti-route-2`, loop `ti-repeat` |
 

@@ -3,7 +3,7 @@
 module WorkoutImportsHelper
   BATCH_STATUS_STYLES = {
     "queued" => [ "bg-secondary-lt", "clock" ],
-    "processing" => [ "bg-primary-lt", "loader" ],
+    "processing" => [ "bg-info-lt", "loader" ],
     "completed" => [ "bg-success-lt", "check" ],
     "failed" => [ "bg-danger-lt", "x" ],
     "cancelled" => [ "bg-secondary-lt", nil ]
@@ -11,7 +11,7 @@ module WorkoutImportsHelper
 
   ENTRY_STATUS_STYLES = {
     "queued" => [ "bg-secondary-lt", "clock" ],
-    "processing" => [ "bg-primary-lt", "loader" ],
+    "processing" => [ "bg-info-lt", "loader" ],
     "imported" => [ "bg-success-lt", "check" ],
     "failed" => [ "bg-danger-lt", "x" ],
     "duplicate" => [ "bg-secondary-lt", nil ],

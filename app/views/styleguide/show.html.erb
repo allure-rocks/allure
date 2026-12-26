@@ -244,10 +244,9 @@
       <% end %>
     </div>
     <div class="btn-list mb-2">
-      <span class="badge bg-success-lt"><i class="ti ti-check me-1"></i><%= t("workouts.batch_import.entries.labels.imported") %></span>
-      <span class="badge bg-danger-lt"><i class="ti ti-x me-1"></i><%= t("workouts.batch_import.entries.labels.failed") %></span>
-      <span class="badge bg-secondary-lt"><%= t("workouts.batch_import.entries.labels.duplicate") %></span>
-      <span class="badge bg-secondary-lt"><%= t("workouts.batch_import.entries.labels.cancelled") %></span>
+      <% WorkoutImportsHelper::ENTRY_STATUS_STYLES.each_key do |status| %>
+        <%= import_entry_status_badge(status) %>
+      <% end %>
     </div>
     <div class="btn-list">
       <span class="badge bg-success-lt"><%= t("equipments.details.active") %></span>

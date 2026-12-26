@@ -62,7 +62,7 @@
             <td>
               <%= import_connection_badge(connection, enabled: connection.enabled?) %>
               <% if @active_batches[connection.id].to_i.positive? %>
-                <span class="badge bg-primary-lt"><%= t("admin.imports.connections.table.batch_running") %></span>
+                <span class="badge bg-info-lt"><%= t("admin.imports.connections.table.batch_running") %></span>
               <% end %>
             </td>
             <td class="text-secondary"><%= connection.linked_at ? l(connection.linked_at, format: :long) : "—" %></td>

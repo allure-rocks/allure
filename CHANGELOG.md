@@ -10,6 +10,13 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Changed
+
+- The badges for work in progress (an import, a bulk operation, a connection
+  being set up) and the progress bars of an import, a bulk operation and a
+  download from an iGPSPORT device are blue instead of the brand rose, which
+  stays for actions and the product's identity.
+
 ### Fixed
 
 - A failed import no longer shows a raw technical error on the import page, in

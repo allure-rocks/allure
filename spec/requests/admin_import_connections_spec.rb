@@ -52,6 +52,18 @@ RSpec.describe "Admin import connections" do
       expect(response.body).not_to include("@rower")
     end
 
+    it "marks a running batch with a blue badge" do
+      create(:workout_import_batch, user: member, sport: nil, source: "garmin_connect",
+                                    import_connection: connection, status: "processing")
+
+      get admin_import_connections_path
+
+      badge = response.parsed_body.css(".badge").find do |node|
+        node.text.strip == I18n.t("admin.imports.connections.table.batch_running")
+      end
+      expect(badge["class"].split).to include("bg-info-lt")
+    end
+
     it "revokes, cancels running batches, notifies the owner and audits" do
       batch = create(:workout_import_batch, user: member, sport: nil, source: "garmin_connect",
                                             import_connection: connection, status: "processing")

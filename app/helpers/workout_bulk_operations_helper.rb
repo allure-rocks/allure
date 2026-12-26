@@ -4,7 +4,7 @@ module WorkoutBulkOperationsHelper
   OPERATION_STATUS_STYLES = {
     "draft" => [ "bg-secondary-lt", "edit" ],
     "queued" => [ "bg-secondary-lt", "clock" ],
-    "processing" => [ "bg-primary-lt", "loader" ],
+    "processing" => [ "bg-info-lt", "loader" ],
     "completed" => [ "bg-success-lt", "check" ],
     "failed" => [ "bg-danger-lt", "x" ],
     "cancelled" => [ "bg-secondary-lt", nil ]

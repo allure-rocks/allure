@@ -6,8 +6,8 @@ module ImportConnectionsHelper
     "linked" => "bg-success-lt",
     "expired" => "bg-warning-lt",
     "revoked" => "bg-warning-lt",
-    "pending" => "bg-primary-lt",
-    "mfa_pending" => "bg-primary-lt",
+    "pending" => "bg-info-lt",
+    "mfa_pending" => "bg-info-lt",
     "unlinking" => "bg-secondary-lt",
     "disabled" => "bg-secondary-lt"
   }.freeze
