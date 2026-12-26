@@ -2,9 +2,11 @@
     other tabs' tables (DESIGN.md §20.6) without the record and personal-best
     columns — a nearby course is one the viewer never traversed, so both read
     « — » — and without sortable headers, since proximity is the order.
+    The list sits in the discover tab's lazy Turbo Frame, so a course link
+    leaves it (`_top`): the course page holds no such frame.
     Locals: `segments` (rows carrying `row_sport_id` and `thumbnail_geojson`). %>
 <div class="d-none d-md-block">
-  <table class="table table-sm table-vcenter card-table allure-table-nums allure-segment-table">
+  <table class="table table-sm table-vcenter card-table allure-table-nums allure-segment-table allure-linked-rows">
     <caption class="visually-hidden"><%= t("segments.index.nearby.title") %></caption>
     <thead>
       <tr>
@@ -24,6 +26,7 @@
           <td class="allure-table-title">
             <%= link_to segment.name, segment_path(segment),
                   class: "text-reset fw-medium stretched-link",
+                  data: { turbo_frame: "_top" },
                   aria: { label: "#{t('segments.index.view')} : #{segment.name}" } %>
             <% if segment.place_name.present? %>
               <div class="text-secondary small">
@@ -52,6 +55,7 @@
           <div class="flex-fill min-w-0">
             <%= link_to segment.name, segment_path(segment),
                   class: "fw-bold text-reset stretched-link text-truncate d-block",
+                  data: { turbo_frame: "_top" },
                   aria: { label: "#{t('segments.index.view')} : #{segment.name}" } %>
             <% if segment.place_name.present? %>
               <div class="text-secondary small text-truncate">

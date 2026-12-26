@@ -59,6 +59,20 @@ RSpec.describe "Segment index list" do
     expect(response.body).not_to include("allure-segment-card", "card-img-top")
   end
 
+  it "bounds every row of the table to its own course link" do
+    courses = [ "Côte A", "Côte B" ].map { |name| create(:segment, user: viewer, sport:, name:) }
+    courses.each { |course| course.segment_favorites.create!(user: viewer) }
+    sign_in_as(viewer)
+
+    %w[mine favorites].each do |tab|
+      get segments_path(tab:)
+
+      table = response.parsed_body.at_css("table.allure-linked-rows.allure-segment-table")
+      expect(table.css("tbody tr").map { it.at_css("a.stretched-link")["href"] })
+        .to match_array(courses.map { segment_path(it) })
+    end
+  end
+
   it "leads a descending course with its descent and a negative grade, and sorts grades by steepness" do
     create(:segment, user: viewer, sport:, name: "Descente du Galibier", distance: 1_000.0,
                      ascent: 0.0, descent: 90.0, average_grade: -9.0)

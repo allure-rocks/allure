@@ -1780,6 +1780,13 @@ Every badge carries an icon or text beyond its colour (§18.6).
 - Sortable headers are buttons with `aria-sort`, and sorting is URL state
   (§13).
 - Row actions live in a trailing column, icon-ghost buttons with labels.
+- A table whose rows are links takes `allure-linked-rows`: each row holds one
+  `stretched-link`, and the class keeps that link's area inside the row. A bare
+  `position: relative` on a `<tr>` does not: Safari ignored it until 2026
+  (WebKit bug 240961), and the last row then answered for the whole table.
+  `transform` and `clip-path` do it there; they cut whatever leaves a row, so
+  its focus rings stay inside its cells. A row's other controls are lifted
+  above the link, and a link inside a Turbo Frame leaves it.
 - Every table declares its **column priorities** (§12) and its empty state.
 - A table never has a horizontal scrollbar on desktop; if it needs one, it has
   too many columns.
@@ -2018,7 +2025,12 @@ full, paginated list is `/notifications`.
   such as « 99+ » may cover more of the bell. The action row keeps its glyphs centred below `lg`, where
   Tabler otherwise left-aligns collapsed-menu links. On phones the card
   becomes a near-full-width sheet under the topbar instead of a
-  trigger-anchored menu that would overflow the viewport.
+  trigger-anchored menu that would overflow the viewport, its arrow still under
+  the bell. The trigger turns Popper off, whose inline styles would override
+  that placement.
+- The menu never runs past the screen: its card stops above the phone's bottom
+  bar, or inside the window on a computer, and the list scrolls between the
+  title and the footer, which stay in view.
 - Item and "view all" links open the full page (`data-turbo-frame="_top"`), and
   item links opt out of Turbo prefetch (`data-turbo-prefetch="false"`), because
   opening a notification reads it — a hover must never do that.
@@ -3708,7 +3720,8 @@ No keyboard trap. `Escape` closes every overlay.
   link takes `allure-row-link`, its table `allure-touch-rows` or its list item
   `allure-touch-row`, and the row is at least 44 px high. The row's other
   controls stay above. A table row cannot be positioned in every supported
-  Safari, so never put a `stretched-link` on a `<tr>` for this. A row that is a
+  Safari, so never put a `stretched-link` on a bare `<tr>` (a table of linked
+  rows, §10.5, bounds it). A row that is a
   control of its own (an analysis row) keeps its tap, and only the link's area
   grows.
 - An invisible area never takes a finger from a neighbour's visible box. Where
@@ -5179,7 +5192,8 @@ lists it as a metric.
               toponymy places numbered on the curve, the active analysis
               tab's layers and steps ([SMART-LAPS.md](SMART-LAPS.md))
 [Analyse]     one owner card, only non-empty tabs on one line, first one
-              active; a tab that does not fit the card's width folds behind
+              active; the first tab that does not fit the card's width folds with
+              every tab after it, even a narrower one, behind
               a « Plus » dropdown closing the line — the menu lists exactly
               the folded tabs, the toggle stays « Plus » with their count as
               its badge (a tab name would outgrow a phone's line), and a
@@ -5188,7 +5202,9 @@ lists it as a metric.
               stop on the selected visible tab, or on the first visible tab
               when the selected one is folded; « Plus » remains a separate
               `Tab` stop, and arrow keys, `Home` and `End` cycle through the
-              visible tabs only (§18.3). The line stops scrolling sideways once
+              visible tabs only (§18.3). Below `md` the tabs of the line drop
+              their icon, which the menu keeps, and tighten their sides, so
+              that two fit a phone beside « Plus ». The line stops scrolling sideways once
               the controller has measured it; a `#workout-laps-<key>` fragment
               opens that tab, focuses it and brings the card into view, so
               any tab can be linked:
@@ -5624,7 +5640,7 @@ figures, so a route image per course spends the screen on little (§12):
 ```
 
 From `md` up it is a `table` in a card (§12.2), every row the course link
-(the name's stretched link covers the row); below `md` it becomes the §12.3
+(linked rows, §10.5); below `md` it becomes the §12.3
 list of stacked rows: glyph, name, place, then `sport · distance · D+ · pente`,
 then `Record … · Mon RP …`, the mini profile on the right from `sm`. Each row
 carries:

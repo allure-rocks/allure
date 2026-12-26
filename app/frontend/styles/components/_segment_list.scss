@@ -13,14 +13,10 @@
 }
 
 // Segment index list (DESIGN.md §20.6): a dense table from md up, stacked
-// rows below. The whole row is the course link: the name's stretched link
-// covers it, so the row is the containing block, and the badges lift above.
-// The star lifts above the stretched link too: it is its own action, and the
-// rest of the row keeps navigating.
-.allure-segment-row {
-  position: relative;
-}
-
+// rows below. The whole row is the course link (`allure-linked-rows`, or the
+// positioned list item), and the badges lift above its stretched link. The
+// star lifts above it too: it is its own action, and the rest of the row keeps
+// navigating.
 .allure-favorite-cell {
   position: relative;
   z-index: 2;

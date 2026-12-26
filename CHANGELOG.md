@@ -19,6 +19,8 @@ The developer contracts are published under `docs/dev/`; see
   legend are a little larger. In a list or a table, tapping a row follows its
   main link, and a map frames its route clear of its buttons. Nothing changes
   with a mouse.
+- On a phone, the analysis tabs of a workout drop their icons, so that two of
+  them stay on the line.
 - Cards, fields and switches are easier to tell from their background,
   including on a low-quality screen: the page is a little grayer in the light
   theme and darker in the dark one, the edges of cards and fields are stronger,
@@ -37,6 +39,18 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- In the lists of courses, clicking a row opens that course. On « Autour de vos
+  lieux », and on older Macs and iPads in « Mes parcours » and « Favoris », it
+  opened the last course of the list.
+- Opening a course from « Autour de vos lieux » shows its page instead of
+  « Content missing ».
+- On a workout, the last analysis tab is no longer drawn under « Plus ».
+- The two buttons under the notifications no longer overlap when their labels
+  are long.
+- On a phone, the notification menu spans the screen instead of being cut off
+  on the left.
+- A long list of notifications no longer runs off the screen: it scrolls, and
+  « View all » stays in reach.
 - A failed import no longer shows a raw technical error on the import page, in
   the Strava archive e-mail or in the API: the reason is a translated sentence,
   and the technical cause goes to the application log.

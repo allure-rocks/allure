@@ -14,20 +14,4 @@ export default [
       "wider than the 129px value box of a two-column tile and is cut. A narrower system font may fit it: " +
       "the risk is for wide fonts and enlarged text, not a cut every member sees.",
   },
-  {
-    rule: "Touch target",
-    selector: "#workout-laps-tab-stops",
-    language: "de",
-    width: 360,
-    reason: "Analysis tabs (DESIGN.md §20.3): in the wide font these checks pin, the last tab kept on the line " +
-      "is drawn under « Plus ». The overlap is there with a mouse too: it is a layout defect, not the touch area.",
-  },
-  {
-    rule: "Touch target",
-    selector: "#sg-notifications .card-footer > button:first-child",
-    language: "de",
-    width: 360,
-    reason: "Notification menu footer (DESIGN.md §10.16): the two German labels do not fit side by side and the " +
-      "first is drawn under the second, with a mouse too: the footer needs its own layout.",
-  },
 ];
