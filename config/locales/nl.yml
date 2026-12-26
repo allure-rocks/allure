@@ -5792,6 +5792,10 @@ nl:
       tables: Gegevenstabellen
       filters: Filterbalk
       fields: Formuliervelden
+      sport_filter: Sportfilter
+      sort_header: Sorteerbare kop
+      bottom_bar: Telefoonbalk
+      heart_rate_zones: Hartslagzones
       alerts: Waarschuwingen
       toasts: Toasts
       notifications: Postvak met meldingen

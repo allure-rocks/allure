@@ -2,7 +2,7 @@
 // leads the temperature range, the wind arrow is an SVG rotated by attribute,
 // and the head / cross / tail exposure is one SVG bar with its legend.
 // The condition icon is a monochrome Meteocons SVG drawn in `currentColor`,
-// the brand primary, on the primary-tint tile (docs/dev/WEATHER.md).
+// the primary's text shade, on the primary-tint tile (docs/dev/WEATHER.md).
 .allure-weather-card__icon {
   display: inline-flex;
   align-items: center;
@@ -19,7 +19,7 @@
   flex-shrink: 0;
   width: 2.5rem;
   height: 2.5rem;
-  color: var(--primary);
+  color: var(--primary-text);
   vertical-align: -0.35em;
 
   svg {
@@ -84,7 +84,6 @@
 .allure-wind-exposure__cross {
   fill: var(--allure-text-muted);
   background: var(--allure-text-muted);
-  opacity: 0.55;
 }
 
 .allure-wind-exposure__tail {

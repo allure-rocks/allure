@@ -5756,6 +5756,10 @@ en:
       tables: Data tables
       filters: Filter bar
       fields: Form fields
+      sport_filter: Sport filter
+      sort_header: Sortable header
+      bottom_bar: Phone bar
+      heart_rate_zones: Heart-rate zones
       alerts: Alerts
       toasts: Toasts
       notifications: Notifications inbox

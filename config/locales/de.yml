@@ -5792,6 +5792,10 @@ de:
       tables: Datentabellen
       filters: Filterleiste
       fields: Formularfelder
+      sport_filter: Sportfilter
+      sort_header: Sortierbare Kopfzeile
+      bottom_bar: Telefonleiste
+      heart_rate_zones: Herzfrequenzzonen
       alerts: Hinweise
       toasts: Toasts
       notifications: Benachrichtigungseingang

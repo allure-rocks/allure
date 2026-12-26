@@ -16,6 +16,13 @@ The developer contracts are published under `docs/dev/`; see
   including on a low-quality screen: the page is a little grayer in the light
   theme and darker in the dark one, the edges of cards and fields are stronger,
   and muted text is darker in the light theme.
+- Pale texts and small marks are easier to read: the counts on the sport
+  filters, the active tab of the phone bar, the sorted column, your own
+  reaction, links, progress bars and their empty track, the elevation chart's
+  hover line, the lowest days of the activity calendar, the heart-rate zones
+  and their labels, the section titles of the phone menu, the unavailable
+  services, the current item of a menu or of a set of tabs, and the steps of
+  the guided setup, which now show the keyboard focus on phones.
 - The badges for work in progress (an import, a bulk operation, a connection
   being set up) and the progress bars of an import, a bulk operation and a
   download from an iGPSPORT device are blue instead of the brand rose, which

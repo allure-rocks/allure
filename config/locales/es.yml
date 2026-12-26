@@ -5792,6 +5792,10 @@ es:
       tables: Tablas de datos
       filters: Barra de filtros
       fields: Campos de formulario
+      sport_filter: Filtro por deporte
+      sort_header: Encabezado ordenable
+      bottom_bar: Barra del teléfono
+      heart_rate_zones: Zonas cardíacas
       alerts: Alertas
       toasts: Avisos emergentes
       notifications: Bandeja de notificaciones

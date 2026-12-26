@@ -501,6 +501,7 @@ export default class extends Controller {
     const muted = cssColor("--allure-text-muted", "#9ca3af")
     this.colors = {
       primary: cssColor("--primary"),
+      primaryText: cssColor("--primary-text"),
       surface: cssColor("--allure-surface-raised", "#ffffff"),
       muted,
       baseline: cssColor("--allure-border", muted)
@@ -584,7 +585,7 @@ export default class extends Controller {
             position: "bottom",
             distance: 2,
             align: this.#edgeAlign(cursorLocal, points.length),
-            color: colors.primary,
+            color: colors.primaryText,
             fontSize: 11,
             fontWeight: 600
           }

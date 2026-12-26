@@ -5793,6 +5793,10 @@ fr:
       tables: Tables de données
       filters: Barre de filtres
       fields: Champs de formulaire
+      sport_filter: Filtre par sport
+      sort_header: En-tête triable
+      bottom_bar: Barre du téléphone
+      heart_rate_zones: Zones cardiaques
       alerts: Alertes
       toasts: Notifications
       notifications: Boîte de réception

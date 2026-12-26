@@ -7,7 +7,7 @@ import { assertClean } from "./support/assert.js";
 import { launchBrowser, openStyleguide, setTheme } from "./support/browser.js";
 import { RULES as KEYBOARD_RULES } from "./support/keyboard.js";
 import {
-  accessibility, applyExceptions, eventRules, layoutRules, pageRules, unusedExceptions,
+  accessibility, applyExceptions, colourContrast, eventRules, layoutRules, pageRules, unusedExceptions,
 } from "./support/rules.js";
 
 const LANGUAGES = ["fr", "en", "de", "es", "nl"];
@@ -15,6 +15,8 @@ const WIDTHS = [375, 768, 1440];
 const THEMES = ["light", "dark"];
 const AXE_LANGUAGES = ["fr", "de"];
 const AXE_WIDTHS = [375, 1440];
+// Contrast does not depend on the language.
+const CONTRAST_LANGUAGE = "fr";
 
 let browser;
 
@@ -49,15 +51,20 @@ describe("styleguide", () => {
           language: document.documentElement.lang,
           tiles: document.querySelectorAll("#sg-tiles .allure-metric-tile").length,
           sports: Boolean(document.querySelector("#sg-icons")),
+          samples: [
+            "#sg-sport-filter .allure-sport-filter__count", "#sg-sort-header .allure-sort-link--active",
+            "#sg-bottom-bar .bottom-bar-item.active", "#sg-heart-rate-zones .allure-zone-bar .progress-bar:nth-child(5)",
+          ].filter((selector) => document.querySelector(selector)).length,
           fields: document.querySelectorAll("#sg-fields :is(.form-control, .form-select, .form-check-input)").length,
         }));
-        if (rendered.language !== language || rendered.tiles < 8 || !rendered.sports || rendered.fields < 10) {
+        if (rendered.language !== language || rendered.tiles < 8 || !rendered.sports || rendered.fields < 10 || rendered.samples < 4) {
           unrendered.push({ language, width, ...rendered });
         }
 
         for (theme of THEMES) {
           await setTheme(page, theme);
           for (const rule of [...layoutRules, ...pageRules]) await record(await rule.check(page));
+          if (language === CONTRAST_LANGUAGE && AXE_WIDTHS.includes(width)) await record(await colourContrast(page));
         }
 
         theme = "light";
@@ -76,10 +83,10 @@ describe("styleguide", () => {
 
   test("renders what the rules measure, in every configuration", () => {
     assert.equal(loaded.length, LANGUAGES.length * WIDTHS.length);
-    assert.deepEqual(unrendered, [], "expected the metric tiles, the fields and the sport catalog (seed the test database)");
+    assert.deepEqual(unrendered, [], "expected the metric tiles, the fields, the samples and the sport catalog (seed the test database)");
   });
 
-  const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name), ...eventRules, "Accessibility"];
+  const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name), ...eventRules, "Accessibility", "Colour contrast"];
   for (const name of names) {
     test(name, () => assertClean(found.filter((violation) => violation.rule === name)));
   }
@@ -96,9 +103,9 @@ describe("styleguide", () => {
 // rule to report it.
 describe("a broken page is reported", () => {
   let view;
-  const load = async () => {
+  const load = async (width = 375) => {
     await view?.close();
-    view = await openStyleguide(browser, { language: "fr", width: 375 });
+    view = await openStyleguide(browser, { language: "fr", width });
   };
   const rule = (name) => [...layoutRules, ...pageRules].find((candidate) => candidate.name === name);
   const tile = (name) => `#sg-tiles [data-styleguide-tile-case="${name}"] .allure-metric-tile`;
@@ -187,6 +194,33 @@ describe("a broken page is reported", () => {
     const violations = await accessibility(view.page);
 
     assert.ok(violations.some((violation) => violation.id === "button-name"), "axe reported nothing");
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+
+  test("Colour contrast", async (context) => {
+    await load();
+    assert.deepEqual(await colourContrast(view.page), []);
+
+    await view.page.addStyleTag({ content: "#sg-cards .card-footer { color: #bbb !important; }" });
+    const violations = await colourContrast(view.page);
+
+    assert.ok(violations.length > 0, "Colour contrast reported nothing");
+    assert.equal(violations[0].rule, "Colour contrast");
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+
+  // axe leaves a single character aside unless told otherwise.
+  test("Colour contrast, a single character", async (context) => {
+    // The sport chips show from `md` up.
+    await load(1440);
+    assert.deepEqual(await colourContrast(view.page), []);
+
+    const count = "#sg-sport-filter label:last-of-type .allure-sport-filter__count";
+    assert.equal((await view.page.textContent(count)).trim().length, 1);
+    await view.page.addStyleTag({ content: `${count} { color: #bbb !important; }` });
+    const violations = await colourContrast(view.page);
+
+    assert.ok(violations.length > 0, "Colour contrast reported nothing");
     context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
   });
 

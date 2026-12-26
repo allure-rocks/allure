@@ -1,14 +1,15 @@
-// Heart-rate zones (docs/dev/HEART-RATE.md, DESIGN.md §10.21): the five
-// steps of the calendar's primary ramp, Z1 the palest. Solid mixes against the
-// sunken surface so the ramp reads the same in both themes; the zone number is
-// always printed or named, never carried by colour alone. The variables are
-// what the zone-distribution chart resolves (`cssColor`).
+// Heart-rate zones (docs/dev/HEART-RATE.md, DESIGN.md §10.21): five steps of
+// the primary ramp, 40 to 100 %, Z1 the palest. Solid mixes against the sunken
+// surface in both themes; the zone number is always printed or named, never
+// carried by colour alone. The variables are what the zone-distribution chart
+// resolves (`cssColor`). Z1 to Z4 print their label in dark ink on the light
+// theme's paler mixes and in white in dark; Z5, the rose itself, in white.
 :root,
 [data-bs-theme] {
-  --allure-zone-1: color-mix(in srgb, var(--primary) 20%, var(--allure-surface-sunken));
-  --allure-zone-2: color-mix(in srgb, var(--primary) 40%, var(--allure-surface-sunken));
-  --allure-zone-3: color-mix(in srgb, var(--primary) 60%, var(--allure-surface-sunken));
-  --allure-zone-4: color-mix(in srgb, var(--primary) 80%, var(--allure-surface-sunken));
+  --allure-zone-1: color-mix(in srgb, var(--primary) 40%, var(--allure-surface-sunken));
+  --allure-zone-2: color-mix(in srgb, var(--primary) 55%, var(--allure-surface-sunken));
+  --allure-zone-3: color-mix(in srgb, var(--primary) 70%, var(--allure-surface-sunken));
+  --allure-zone-4: color-mix(in srgb, var(--primary) 85%, var(--allure-surface-sunken));
   --allure-zone-5: var(--primary);
 }
 
@@ -16,8 +17,8 @@
   .allure-zone-#{$zone} {
     background-color: var(--allure-zone-#{$zone});
 
-    @if $zone <= 2 {
-      color: var(--body-color);
+    @if $zone <= 4 {
+      color: light-dark(var(--gray-900), #fff);
     } @else {
       color: #fff;
     }
