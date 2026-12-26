@@ -1,7 +1,7 @@
 <p class="text-secondary setup-enrichments__intro"><%= t("setup.enrichments.intro_note") %></p>
 
 <% elevation_configured = Allure::Elevation::Config.configured? %>
-<section class="card card-sm setup-consent mb-3<%= " opacity-50 text-secondary" unless elevation_configured %>" data-enrichment="elevation">
+<section class="card card-sm setup-consent mb-3<%= " text-secondary" unless elevation_configured %>" data-enrichment="elevation">
   <div class="card-body">
     <h3 class="card-title h4 d-flex align-items-center gap-2"><i class="ti ti-mountain" aria-hidden="true"></i><%= t("settings.elevation.enrichment_title") %></h3>
     <% if elevation_configured %>
@@ -17,7 +17,7 @@
 </section>
 
 <% weather_enabled = Allure::Weather::Config.enabled? %>
-<section class="card card-sm setup-consent mb-3<%= " opacity-50 text-secondary" unless weather_enabled %>" data-enrichment="weather">
+<section class="card card-sm setup-consent mb-3<%= " text-secondary" unless weather_enabled %>" data-enrichment="weather">
   <div class="card-body">
     <h3 class="card-title h4 d-flex align-items-center gap-2"><i class="ti ti-cloud" aria-hidden="true"></i><%= t("settings.weather.enrichment_title") %></h3>
     <% if weather_enabled %>
@@ -33,7 +33,7 @@
 </section>
 
 <% assistant_enabled = Allure::Assistant::Config.enabled? %>
-<section class="card card-sm setup-consent mb-3<%= " opacity-50 text-secondary" unless assistant_enabled %>" data-enrichment="assistant">
+<section class="card card-sm setup-consent mb-3<%= " text-secondary" unless assistant_enabled %>" data-enrichment="assistant">
   <div class="card-body">
     <h3 class="card-title h4 d-flex align-items-center gap-2"><i class="ti ti-sparkles" aria-hidden="true"></i><%= t("settings.assistant.summary_title") %></h3>
     <% if assistant_enabled %>

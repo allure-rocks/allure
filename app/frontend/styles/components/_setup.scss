@@ -133,6 +133,21 @@
   min-height: 2.75rem;
 }
 
+// Below `md` the label is visually hidden and the link would be a 0×0 box that
+// shows no focus: it covers its step instead, numbered circle included.
+.setup-progress__item > a {
+  @include media-breakpoint-down(md) {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--border-radius);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--allure-focus);
+    outline-offset: -2px;
+  }
+}
+
 .setup-progress__label {
   white-space: normal;
   overflow-wrap: anywhere;

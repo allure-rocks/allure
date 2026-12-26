@@ -91,7 +91,8 @@ Rules:
 - Chart → map hover reads the pointer through `getZr()` mouse events,
   `containPixel("grid")` and `convertFromPixel`; the cursor (dotted rule and
   ball) is two fixed `graphic` elements updated in place once per frame,
-  whichever side moves it.
+  whichever side moves it. The rule takes the muted text colour, read when it
+  is drawn, so it follows a theme change.
 - Places, analysis pictograms, stop panel, lap boundaries and the focus band
   are `markPoint`, `markLine` and `markArea` on the anchor series, rebuilt only
   when the tab, the focus or the places change; they follow a zoom by

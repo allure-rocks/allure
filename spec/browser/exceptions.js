@@ -14,11 +14,4 @@ export default [
       "wider than the 129px value box of a two-column tile and is cut. A narrower system font may fit it: " +
       "the risk is for wide fonts and enlarged text, not a cut every member sees.",
   },
-  {
-    rule: "Tab stop is visible",
-    selector: "#sg-setup-progress a.stretched-link",
-    width: 375,
-    reason: "Setup progress (DESIGN.md §10.27): below md the step's label is visually hidden, so its link is " +
-      "a 0×0 box whose stretched ::after carries the click only. A keyboard user sees no focus on the step.",
-  },
 ];

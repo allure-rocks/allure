@@ -45,13 +45,13 @@
   }
 
   &.active {
-    color: var(--primary);
+    color: var(--primary-text);
 
     &:hover,
     &:focus,
     &:focus-visible,
     &:active {
-      color: var(--primary);
+      color: var(--primary-text);
     }
   }
 }

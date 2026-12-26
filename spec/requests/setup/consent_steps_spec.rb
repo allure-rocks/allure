@@ -34,7 +34,7 @@ RSpec.describe "Guided setup consent steps" do
         expect(assistant["disabled"]).to eq("disabled")
         expect(description["disabled"]).to eq("disabled")
 
-        unavailable = page.css("section.setup-consent.opacity-50")
+        unavailable = page.css("section.setup-consent:has([data-enrichment-unavailable])")
         expect(unavailable.map { |section| section["data-enrichment"] }).to eq(%w[weather assistant])
         expect(page.css("[data-enrichment-unavailable]").length).to eq(2)
         expect(page.text.scan(I18n.t("setup.enrichments.unavailable")).length).to eq(2)
@@ -70,7 +70,7 @@ RSpec.describe "Guided setup consent steps" do
         expect(checkbox_for(page, :ai_summary_with_description)["disabled"]).to be_nil
         expect(page.css("section.setup-consent").map { |section| section["data-enrichment"] })
           .to eq(%w[elevation weather assistant])
-        expect(page.css("section.setup-consent.opacity-50, [data-enrichment-unavailable]")).to be_empty
+        expect(page.css("[data-enrichment-unavailable]")).to be_empty
         expect(page.css("h3.h4").map(&:text)).to include(
           I18n.t("settings.elevation.enrichment_title"),
           I18n.t("settings.weather.enrichment_title"),
@@ -110,7 +110,7 @@ RSpec.describe "Guided setup consent steps" do
         expect(checkbox_for(page, :weather_enrichment_enabled)["disabled"]).to eq("disabled")
         expect(page.at_css("#assistant-layout-hint")).to be_present
         expect(page.css("section.setup-consent").length).to eq(3)
-        expect(page.css("section.setup-consent.opacity-50").map { |section| section["data-enrichment"] })
+        expect(page.css("section.setup-consent:has([data-enrichment-unavailable])").map { |section| section["data-enrichment"] })
           .to eq(%w[elevation weather])
         expect(page.text).to include(I18n.t("assistant.notice"), I18n.t("settings.assistant.layout.hint"))
         expect(page.text).not_to include(

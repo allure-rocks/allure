@@ -76,7 +76,13 @@ export async function openStyleguide(browser, { language, width }) {
 }
 
 export async function setTheme(page, theme) {
-  await page.evaluate((value) => document.documentElement.setAttribute("data-bs-theme", value), theme);
+  await page.evaluate((value) => {
+    document.documentElement.setAttribute("data-bs-theme", value);
+    // A colour that is still changing would be measured half way.
+    for (const animation of document.getAnimations()) {
+      if (animation instanceof CSSTransition) animation.finish();
+    }
+  }, theme);
   await fontsReady(page);
 }
 

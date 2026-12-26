@@ -460,6 +460,65 @@
   </div>
 </div>
 
+<% if @sports.any? %>
+  <div class="card mb-3" id="sg-sport-filter">
+    <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.sport_filter") %></h2></div>
+    <div class="card-body">
+      <% sample_sports = @sports.first(3).zip([ 7, 4, 1 ]).map.with_index do |(sport, count), index|
+           { sport:, count:, key: sport.slug, active: index.zero? }
+         end %>
+      <%= render "shared/sport_period_toolbar", path: styleguide_path, period: MeController::PERIODS.first,
+            periods: MeController::PERIODS, sports: sample_sports, selector_sports: sample_sports,
+            sport_param: :sg_sport, selected_sport: sample_sports.first[:key] %>
+    </div>
+  </div>
+<% end %>
+
+<div class="card mb-3" id="sg-sort-header">
+  <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.sort_header") %></h2></div>
+  <div class="table-responsive">
+    <table class="table table-sm table-vcenter card-table allure-table-nums">
+      <caption class="visually-hidden"><%= t("styleguide.sections.sort_header") %></caption>
+      <thead>
+        <tr>
+          <%= settings_sort_header t("styleguide.tiles.distance"), "distance", route: :styleguide_path, current_sort: "distance_desc" %>
+          <%= settings_sort_header t("styleguide.tiles.ascent"), "ascent", route: :styleguide_path, current_sort: "distance_desc" %>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>42,2 km</td><td>1 180 m</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card mb-3" id="sg-bottom-bar">
+  <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.bottom_bar") %></h2></div>
+  <%# The markup of `layouts/bottom_bar`, which renders for a signed-in member
+      only, is fixed to the viewport and hidden from `lg`: here it stays in the
+      card, at every width, with the second tab active. %>
+  <nav class="bottom-bar position-static" aria-label="<%= t("navigation.bottom_bar") %>">
+    <% bottom_bar_items.each do |item| %>
+      <% active = item[:key] == :me %>
+      <%= link_to item[:path], class: class_names("bottom-bar-item", active:), aria: { current: ("page" if active) } do %>
+        <i class="ti ti-<%= item[:icon] %> fs-2" aria-hidden="true"></i>
+        <span class="bottom-bar-label"><%= t("navigation.#{item[:key]}") %></span>
+      <% end %>
+    <% end %>
+  </nav>
+</div>
+
+<div class="card mb-3" id="sg-heart-rate-zones">
+  <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.heart_rate_zones") %></h2></div>
+  <%# The workout page's own partial over a made-up profile and recording,
+      every zone long enough to print its label. The stretches make each row a
+      tab stop, as on a workout page, so the narrow table scrolls by keyboard. %>
+  <% sample_zones = Allure::HeartRate::Zones.new(max: 190, rest: nil, basis: "max", bounds: Allure::HeartRate::Zones::DEFAULT_BOUNDS) %>
+  <%= render "workouts/heart_rate_zones", zones: sample_zones, state: :usable,
+        rows: heart_rate_zone_rows(sample_zones, [ 600, 1500, 1200, 900, 600 ]).map { |row| row.merge(ranges: [ [ 0, 100 ] ]) },
+        coverage: 1.0, frozen_seconds: 0, anomalies: false, below_floor: 0, load: 240 %>
+</div>
+
 <div class="card mb-3" id="sg-alerts">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.alerts") %></h2></div>
   <div class="card-body d-flex flex-column gap-2">

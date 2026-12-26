@@ -285,27 +285,48 @@ async function noDuplicateId(page) {
   });
 }
 
-// Accessibility: WCAG 2.0 and 2.1, levels A and AA. Colour contrast and target
-// size are not checked yet.
+// Accessibility: WCAG 2.0 and 2.1, levels A and AA. Colour contrast has its own
+// rule below, run in both themes; target size is not checked yet.
 export async function accessibility(page) {
-  if (!(await page.evaluate(() => Boolean(window.axe)))) await page.evaluate(axe.source);
-
-  const violations = await page.evaluate(async () => {
-    const results = await window.axe.run(document, {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-      rules: { "color-contrast": { enabled: false }, "target-size": { enabled: false } },
-      resultTypes: ["violations"],
-    });
-
-    return results.violations.flatMap((result) => result.nodes.map((node) => ({
-      id: result.id,
-      selector: node.target.join(" "),
-      measured: `axe ${result.id}: ${result.help}`,
-      expected: "no WCAG A or AA violation",
-    })));
-  });
+  const violations = await axeViolations(page, {
+    runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    rules: { "color-contrast": { enabled: false }, "target-size": { enabled: false } },
+  }, (result) => `axe ${result.id}: ${result.help}`, () => "no WCAG A or AA violation");
 
   return violations.map((violation) => ({ rule: "Accessibility", ...violation }));
+}
+
+// Text against its background. A single character is judged like any other
+// text (`ignoreLength`); what axe cannot judge (text over an image or a
+// gradient) it returns as incomplete, which does not fail.
+export async function colourContrast(page) {
+  const violations = await axeViolations(page, {
+    runOnly: { type: "rule", values: ["color-contrast"] },
+    checks: { "color-contrast": { options: { ignoreLength: true } } },
+  },
+    (result, data) => `${data.contrastRatio}:1, ${data.fgColor} on ${data.bgColor}`,
+    (data) => `at least ${data.expectedContrastRatio}`);
+
+  return violations.map((violation) => ({ rule: "Colour contrast", ...violation }));
+}
+
+async function axeViolations(page, options, measured, expected) {
+  if (!(await page.evaluate(() => Boolean(window.axe)))) await page.evaluate(axe.source);
+
+  const results = await page.evaluate(async (runOptions) => {
+    const { violations } = await window.axe.run(document, { ...runOptions, resultTypes: ["violations"] });
+
+    return violations.flatMap((result) => result.nodes.map((node) => ({
+      id: result.id,
+      help: result.help,
+      selector: node.target.join(" "),
+      data: node.any[0]?.data ?? {},
+    })));
+  }, options);
+
+  return results.map(({ id, help, selector, data }) => ({
+    id, selector, measured: measured({ id, help }, data), expected: expected(data),
+  }));
 }
 
 // Splits violations between the recorded exceptions (spec/browser/exceptions.js)

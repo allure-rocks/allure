@@ -218,12 +218,16 @@ export async function walkThePage(page) {
     let previous = null;
     let shown = null;
 
+    // A select group's input is transparent: its label is what the reader sees,
+    // and what takes the focus ring.
+    const face = (element) => (element.matches(".form-selectgroup-input") ? element.nextElementSibling : element);
+
     // Looks at where one Tab landed; returns null once the focus left the page.
     window.allureStep = () => {
       const element = document.activeElement === document.body ? null : document.activeElement;
       const found = [];
       // The previous stop has lost the focus: compare both of its looks.
-      if (previous && previous !== element && look(previous) === shown) {
+      if (previous && previous !== element && look(face(previous)) === shown) {
         found.push({ kind: "indicator", selector: window.allureDescribe(previous) });
       }
       // Past the end, the focus leaves the page or starts again at the top.
@@ -241,8 +245,8 @@ export async function walkThePage(page) {
       if (previous && !(previous.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING)) {
         found.push({ kind: "order", selector, measured: `reached after ${window.allureDescribe(previous)}` });
       }
-      const box = element.getBoundingClientRect();
-      const visible = element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+      const box = face(element).getBoundingClientRect();
+      const visible = face(element).checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
         box.width > 1 && box.height > 1 &&
         box.bottom > 0 && box.right > 0 && box.top < innerHeight && box.left < innerWidth;
       if (!visible) {
@@ -252,7 +256,7 @@ export async function walkThePage(page) {
       first ||= element;
       seen.add(element);
       previous = element;
-      shown = look(element);
+      shown = look(face(element));
       return { done: false, found, count: seen.size };
     };
   });

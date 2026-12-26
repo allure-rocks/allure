@@ -6,7 +6,7 @@
 <div class="card-body">
   <p class="text-secondary small mb-2">
     <%= heart_rate_basis_sentence(zones) %>
-    <%= link_to t("heart_rate.zones.edit"), settings_heart_rate_path %>
+    <%= link_to t("heart_rate.zones.edit"), settings_heart_rate_path, class: "text-decoration-underline" %>
   </p>
 
   <% if state == :usable %>

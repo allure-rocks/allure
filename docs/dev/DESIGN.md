@@ -466,6 +466,15 @@ own identity* — nothing else. It is not a decorative wash. Specifically:
 
 If a page looks uniformly primary, the design is wrong.
 
+**The primary as text takes its `-text` shade**, as a status colour does
+(§5.4). Text and small icons read `--primary-text` (darker than the brand rose
+in light mode, lighter in dark): links, the active bottom-bar tab, the active
+sort header, the viewer's own reaction, a label drawn in a chart. Fills, borders
+and the brand mark and wordmark keep `--primary`, as do the sport tiles and
+large decorative icons, which only need 3:1. In the light theme
+`--link-color` is that shade (`_surfaces.scss`): the rose itself is under 4.5:1
+on the page. The dark link keeps Tabler's tint.
+
 ### 5.3 Semantic surface tokens
 
 Declared once in `_brand.scss` as CSS custom properties resolving to Tabler
@@ -2350,7 +2359,7 @@ analysis card only.
 - **Shape.** Tabler's stacked `progress progress-separated`, 1.5 rem high,
   one `progress-bar` per non-empty zone, width = its share of the sampled
   time, the zone number printed inside from an 8 % share.
-- **Colour.** The five steps of the calendar's primary ramp (§15.3), Z1 the
+- **Colour.** Five steps of the primary ramp, 40, 55, 70, 85 and 100 %, Z1 the
   palest and Z5 the full primary (`.allure-zone-1` … `.allure-zone-5`), solid
   mixes against the sunken surface so both themes read alike. Never a new hue,
   never a traffic-light scale. The same swatch leads each table row and the
@@ -2604,6 +2613,8 @@ assistive technology only.
 - **Phones.** Below `md` the step labels are visually hidden and only the
   numbered circles are shown; the indicator never scrolls horizontally — the
   circles wrap or shrink instead, so no sideways scrolling is ever needed.
+- **Focus shows on every step.** Below `md` each link covers its step, numbered
+  circle included, so it has a box to carry the focus outline.
 - **Never a form control.** The indicator navigates; it never submits.
 
 ### 10.28 Step emblem
@@ -3400,10 +3411,12 @@ A CSS grid of day cells on `/me`, built client-side from the M3
 - Intensity encodes the selected metric for the day, in five steps of the
   primary colour ramp: **duration** (default), **distance**, or **activity
   count**. **The step is also encoded in the cell's accessible name**, so
-  intensity is never colour-only. Distance and duration steps are quartiles of
-  the viewer's own non-zero days, so the ramp stays informative at any volume;
-  the count steps are the fixed one-to-four ramp. A Less→More legend names the
-  scale.
+  intensity is never colour-only. The four levels are 40, 60, 80 and 100 % of
+  the primary mixed into the sunken surface, in both themes: a fainter first
+  level is lost against an empty day in dark. Distance and duration steps are
+  quartiles of the viewer's own non-zero days, so the ramp stays informative at
+  any volume; the count steps are the fixed one-to-four ramp. A Less→More legend
+  names the scale.
 - Each non-empty cell carries the link to that day's workouts
   (`/workouts?period=custom&from=…&to=…`), with an accessible name of the form
   "12 mars, 2 activités, 24,3 km". When the page-level sport filter is active,
@@ -3610,6 +3623,10 @@ canvas cannot comply, an equivalent that does is mandatory (§18.7).
   badge borders: **3:1**. A field, checkbox or radio edge holds it against the
   field and against what surrounds it; a switch that is off holds it between
   its track and what surrounds it, and between the knob and the track.
+- The current or selected item (menu entry, tab, pill, pinned row) is filled
+  with `--active-bg`, 12 % of the primary in light and 14 % in dark
+  (`_surfaces.scss`): the step of a card against the page, with its rose text
+  still at 4.5:1.
 - A pill or a button with a visible label is found by its text, so its edge
   follows the card edge, select-group pills included. The 3:1 minimum is for
   controls that only their edge reveals.
@@ -3618,6 +3635,15 @@ canvas cannot comply, an equivalent that does is mandatory (§18.7).
   stands out from the page at **1.12:1** or more, and its edge at **1.55:1**
   against the card and **1.4:1** against the page. These three, and the field
   edge, are measured on the styleguide (§22).
+- A small mark that carries information (an icon, a line, a bar against its
+  track) holds **3:1** too: a progress bar's track is the sunken surface. The
+  track carries an inset line in the card edge (1.55:1 against the card), so an
+  empty one still shows; the stacked zone bar does not.
+- No text is faded with `opacity`; a quieter text takes `--allure-text-muted`.
+  A disabled control is exempt.
+- A link inside a line of text is not told apart by colour alone: it is
+  underlined.
+- Text contrast is checked by axe on the styleguide in both themes (§22).
 - Validated in **both themes**. The generated-avatar palette and chart ramp are
   fixed sets precisely so this can be checked once rather than computed per
   render.
@@ -6772,6 +6798,17 @@ The form fields render in their own section (`sg-fields`): a text field, a
 select, a text area, a checkbox, a radio and a switch, off and on, and an
 invalid field.
 
+The keyboard walk reads a select group's focus on its label, the input being
+transparent. A theme change finishes the colour transitions before anything is
+measured.
+
+The sport filter with its counts and one sport selected
+(`shared/_sport_period_toolbar`), a sorted column header
+(`settings_sort_header`), the phone bar with its active tab (the markup of
+`layouts/_bottom_bar`, kept in its card) and the heart-rate zone bar with its
+five labels (`workouts/_heart_rate_zones`) render over made-up data, so that
+their contrast is measured.
+
 The analysis card (§20.3) renders through its own partial over ten synthetic
 tabs, outside any other card so that it folds as it does on a workout page.
 
@@ -6801,7 +6838,8 @@ selector, the language, the width, the theme, the measure and what was expected.
 | Nothing is cut · Values aligned · Equal heights · Unit attached · No cut inside a word | the metric tiles (§10.2), five locales × 375, 768 and 1440 px × both themes | content more than 1px larger than its box; values of one row ending, or tiles differing, by more than 1px; a split or orphaned unit; a line break between two letters of a value without unit |
 | Card stands out from the page · Card edge is visible · Field edge is visible | cards that are not inside another card, and every field, checkbox, radio and switch that is neither checked nor disabled, on the same loads | the minimums of §18.1, translucent colours composited before the ratio is computed |
 | No duplicate id · No console error · No page error · No failed response | the whole guide, on the same loads | the obvious, and any response of 400 or more from the application |
-| Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA; colour contrast and target size are not checked yet |
+| Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA, colour contrast and target size apart; target size is not checked yet |
+| Colour contrast | the whole guide, `fr` × 375 and 1440 px × both themes (contrast does not depend on the language) | axe-core `color-contrast`, single characters included (`ignoreLength`). What axe cannot judge (text over an image or a gradient) it returns as incomplete, which does not fail |
 | Dialog takes · keeps · returns the focus · One tab stop · Arrows move through the tabs · Folded tab keeps the tabs reachable · Tab follows the document · Tab stop is visible · Focus is shown | real key presses, `fr`, 375 and 1440 px, light: the confirmation and unsaved-changes dialogs, the analysis tabs (§20.3), then `Tab` through the whole guide | a dialog that does not take, hold or give back the focus; a tablist without exactly one visible `Tab` stop, or that the arrows, `Home`, `End` and « Plus » do not leave operable; a stop out of document order, invisible, or looking the same focused and unfocused |
 
 The checks measure with DejaVu Sans, pinned over the system font stack so that

@@ -16,6 +16,10 @@ $primary: #c5426c;
 $input-border-color: var(--allure-border-control);
 $form-switch-bg: var(--allure-border-control);
 
+// A progress bar's track is a sunken well: on the default fill the bar is under
+// 3:1 in the dark theme.
+$progress-bg: var(--bg-surface-secondary);
+
 :root {
   // Semantic surface tokens (DESIGN.md §5.3). Every Allure token resolves to
   // a Tabler variable so data-bs-theme swaps them for free.

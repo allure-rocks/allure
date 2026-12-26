@@ -44,7 +44,6 @@ const TRACK_HOVER = "allure:track-hover";
 
 // The hover cursor: a 1px dotted rule and a 12px ball, drawn as one graphic
 // layer whichever side (the chart pointer or the map) moves it.
-const HOVER_LINE_COLOR = "#b6b6b6";
 const HOVER_LINE_DASH = 3;
 const HOVER_BALL_RADIUS = 5;
 // A place or pictogram names itself in the reading tooltip while the pointer
@@ -369,7 +368,7 @@ export default class extends Controller {
           z: 100,
           invisible: !shown,
           shape: { x1: x, y1: geometry?.top ?? 0, x2: x, y2: (geometry?.top ?? 0) + (geometry?.height ?? 0) },
-          style: { stroke: HOVER_LINE_COLOR, lineWidth: 1, lineDash: [HOVER_LINE_DASH, HOVER_LINE_DASH] },
+          style: { stroke: this.#mutedColor(), lineWidth: 1, lineDash: [HOVER_LINE_DASH, HOVER_LINE_DASH] },
         },
         {
           id: "cursor-ball",

@@ -23,6 +23,21 @@ RSpec.describe "Styleguide" do
     expect(response.body).not_to include("ti-run")
   end
 
+  it "renders the sport filter, sort header, phone bar and zone bar samples" do
+    catalog_sport("running")
+
+    get styleguide_path(locale: "en")
+
+    page = response.parsed_body
+    expect(page.css("#sg-sport-filter .allure-sport-filter__count")).not_to be_empty
+    expect(page.css("#sg-sport-filter input.form-selectgroup-input[checked]").size).to eq(1)
+    expect(page.css("#sg-sort-header .allure-sort-link--active").size).to eq(1)
+    expect(page.css("#sg-bottom-bar nav.bottom-bar.position-static .bottom-bar-item").size).to eq(5)
+    expect(page.css("#sg-bottom-bar .bottom-bar-item.active[aria-current='page']").size).to eq(1)
+    expect(page.css("#sg-heart-rate-zones .allure-zone-bar .progress-bar").map { |bar| bar.text.strip })
+      .to eq(%w[Z1 Z2 Z3 Z4 Z5])
+  end
+
   it "renders multi-step and single-step progress indicators" do
     get styleguide_path
 
