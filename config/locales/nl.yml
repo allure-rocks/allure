@@ -2952,6 +2952,7 @@ nl:
       sport_change:
         missing_original_file: Het originele bestand van deze activiteit is niet meer beschikbaar; de sport kan niet worden gewijzigd.
         failed: "De sport kon niet worden gewijzigd: %{message}"
+        unexpected: "er is een onverwachte fout opgetreden. Probeer het later opnieuw."
     destroy:
       success: Activiteit verwijderd
     defaults:
@@ -3086,7 +3087,7 @@ nl:
         endpoint_mask: "Het eindpunt %{endpoint} is ingesteld om verborgen te worden, maar geen actieve privacyzone dekt het."
         route_unavailable: De gefilterde route kan niet worden gepubliceerd.
         no_geometry: Deze activiteit heeft geen gps-positie en kan nog niet worden gepubliceerd.
-        privacy: "Het privacyfilter is mislukt: %{message}"
+        privacy: "Het privacyfilter is mislukt; de publicatie is niet gemaakt. Probeer het later opnieuw."
         photos_unacknowledged: Je hebt een foto gekozen die in een privacyzone is genomen. Bevestig dat hij gedeeld mag worden, of vink hem uit.
         photos_unavailable: Een gekozen foto kon niet worden voorbereid voor publicatie. Probeer het opnieuw, of vink hem uit.
       warnings:

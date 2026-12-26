@@ -1687,6 +1687,24 @@ RSpec.describe "Workouts" do
       expect(w.reload.sport).to eq(sport)
     end
 
+    it "shows a translated reason, not the exception, when the sport change fails" do
+      user.update!(locale: "en")
+      cycling = catalog_sport("cycling")
+      w = imported_workout(sport: cycling)
+      allow_any_instance_of(Workouts::Reanalyzer).to receive(:call!)
+        .and_raise(NoMethodError, "undefined method 'distance' for nil")
+      sign_in_user
+
+      patch workout_path(w), params: { workout: { sport_id: catalog_sport("running").id } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      reason = I18n.t("workouts.update.sport_change.unexpected", locale: :en)
+      message = I18n.t("workouts.update.sport_change.failed", message: reason, locale: :en)
+      expect(response.body).to include(ERB::Util.html_escape(message))
+      expect(response.body).not_to include("undefined method")
+      expect(w.reload.sport).to eq(cycling)
+    end
+
     it "rejects non-owner" do
       other = create(:user)
       w = create(:workout, user: user, sport: sport)

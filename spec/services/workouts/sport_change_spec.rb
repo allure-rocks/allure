@@ -133,15 +133,64 @@ RSpec.describe Workouts::SportChange do
     expect(Segments::MatchWorkoutJob).not_to have_been_enqueued
   end
 
+  def failed_change(workout)
+    described_class.new(workout:, sport: running).call!
+    raise "the sport change was expected to fail"
+  rescue described_class::ReanalysisFailed => error
+    error
+  end
+
+  def reanalysis_raises(error)
+    allow_any_instance_of(Workouts::Reanalyzer).to receive(:call!).and_raise(error)
+  end
+
   it "rolls the change back when the re-analysis fails" do
     workout = imported_workout
     ActiveJob::Base.queue_adapter.enqueued_jobs.clear
-    allow_any_instance_of(Workouts::Reanalyzer).to receive(:call!).and_raise(ArgumentError, "boom")
+    reanalysis_raises(ArgumentError.new("boom\nforged line"))
+    allow(Rails.logger).to receive(:warn)
+    allow(Rails.error).to receive(:report)
 
-    expect { described_class.new(workout:, sport: running).call! }
-      .to raise_error(described_class::ReanalysisFailed, /boom/)
+    failure = failed_change(workout)
+
+    expect(failure.message).to eq(I18n.t("workouts.update.sport_change.unexpected"))
+    expect(failure.cause).to have_attributes(class: ArgumentError, message: "boom\nforged line")
+    expect(Rails.logger).to have_received(:warn)
+      .with("sport change failed: workout #{workout.id}: ArgumentError: boom forged line")
+    expect(Rails.error).to have_received(:report).with(
+      failure.cause, handled: true, context: { component: described_class.name, workout_id: workout.id }
+    )
     expect(workout.reload.sport).to eq(cycling)
     expect(Segments::MatchWorkoutJob).not_to have_been_enqueued
+  end
+
+  it "still fails the same way when the log cannot be written" do
+    workout = imported_workout
+    reanalysis_raises(ArgumentError.new("boom"))
+    allow(Rails.logger).to receive(:warn).and_raise(IOError, "closed stream")
+
+    expect(failed_change(workout).message).to eq(I18n.t("workouts.update.sport_change.unexpected"))
+  end
+
+  it "gives the workout's own translated validation messages" do
+    workout = imported_workout
+    workout.errors.add(:title, :blank)
+    reanalysis_raises(ActiveRecord::RecordInvalid.new(workout))
+
+    expect(failed_change(workout).message).to eq(workout.errors.full_messages.to_sentence)
+    expect(workout.reload.sport).to eq(cycling)
+  end
+
+  it "treats an invalid record other than the workout as unexpected" do
+    workout = imported_workout
+    segment = TrackSegment.new
+    segment.validate
+    reanalysis_raises(ActiveRecord::RecordInvalid.new(segment))
+
+    failure = failed_change(workout)
+
+    expect(failure.message).to eq(I18n.t("workouts.update.sport_change.unexpected"))
+    expect(failure.cause.record).to eq(segment)
   end
 
   it "clears the game-distance mark when the sport leaves the virtual boundary" do

@@ -2952,6 +2952,7 @@ de:
       sport_change:
         missing_original_file: Die Originaldatei dieser Aktivität ist nicht mehr verfügbar; ihre Sportart kann nicht geändert werden.
         failed: "Die Sportart konnte nicht geändert werden: %{message}"
+        unexpected: "ein unerwarteter Fehler ist aufgetreten. Versuche es später noch einmal."
     destroy:
       success: Aktivität gelöscht
     defaults:
@@ -3086,7 +3087,7 @@ de:
         endpoint_mask: "Der Endpunkt %{endpoint} soll ausgeblendet werden, aber keine aktive Privatsphäre-Zone deckt ihn ab."
         route_unavailable: Die gefilterte Route kann nicht veröffentlicht werden.
         no_geometry: Diese Aktivität hat keine GPS-Position und kann noch nicht veröffentlicht werden.
-        privacy: "Die Filterung der Privatsphäre ist fehlgeschlagen: %{message}"
+        privacy: "Die Filterung der Privatsphäre ist fehlgeschlagen; die Veröffentlichung wurde nicht erstellt. Versuche es später noch einmal."
         photos_unacknowledged: Du hast ein Foto gewählt, das in einer Privatsphäre-Zone aufgenommen wurde. Bestätige, dass es geteilt werden darf, oder entferne das Häkchen.
         photos_unavailable: Ein gewähltes Foto konnte nicht für die Veröffentlichung vorbereitet werden. Versuche es erneut oder entferne das Häkchen.
       warnings:

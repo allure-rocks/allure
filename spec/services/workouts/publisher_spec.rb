@@ -256,6 +256,26 @@ RSpec.describe Workouts::Publisher do
     expect(publication.profile_snapshot.fetch("name")).to eq(followers.name)
   end
 
+  it "refuses without raw text when privacy filtering fails, and logs no coordinate" do
+    create(:privacy_zone, user:, latitude: 45.0710, longitude: 6.4074, radius_meters: 100)
+    allow_any_instance_of(Allure::Federation::Privacy::ZoneFilter).to receive(:filter_segment)
+      .and_raise(RuntimeError, "no distance for [6.4074, 45.0710]")
+    logged = []
+    allow(Rails.logger).to receive(:warn) { logged << it }
+
+    expect { publish }.to raise_error(Workouts::Publisher::PublicationError) { |error|
+      expect(error.message).to eq(I18n.t("workouts.publish.errors.privacy"))
+      expect(error.code).to eq("privacy")
+    }
+
+    expect(WorkoutPublication.count).to eq(0)
+    expect(logged).to include(
+      "publication privacy filtering failed: workout #{workout.id}: " \
+      "Allure::Federation::Privacy::ZoneFilter::FilteringError: privacy filtering failed (cause: RuntimeError)"
+    )
+    expect(logged.join).not_to include("6.4074", "45.07")
+  end
+
   it "rejects a route fully hidden by privacy zones" do
     create(:privacy_zone, user:, latitude: 45.071, longitude: 6.4074, radius_meters: 10_000)
 
