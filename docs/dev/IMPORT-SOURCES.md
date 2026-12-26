@@ -252,6 +252,24 @@ the main bundle.
 The controller releases the BLE connection on Turbo `disconnect` and guards
 against unexpected disconnections, which reset the panel to its initial state.
 
+A failure never puts a raw error in the status line (`DESIGN.md` §11.2). The
+line shows, in this order of preference
+(`app/frontend/lib/igpsport/failure.js`):
+
+1. `connect_cancelled` when the chooser was closed, which is not a failure: the
+   companion's `cancelled` reply, or Chromium's `NotFoundError` whose message
+   says the user cancelled (the same name reports a missing Bluetooth adapter,
+   an ordinary failure);
+2. `unexpected_disconnect` when the computer dropped the link during a listing
+   or a download, whatever the error says: the app's `disconnected` and `failed`
+   replies come in no fixed order;
+3. a sentence already written for the member, alone: the companion's `error`
+   (§5.4) or `handoff_failed`;
+4. the step's own `connect_failed`, `list_failed` or `download_failed`.
+
+The raw message goes to the connection log. A refused name keeps
+`unsupported_model`.
+
 ### 5.4 iOS companion transport
 
 WebKit has no Web Bluetooth, so the Hotwire Native companion (`../allure-ios`)
@@ -274,6 +292,10 @@ Bridge contract, every reply carrying a `status`:
 | `disconnect` | — | none: the panel resets itself at once, as it does when the GATT server confirms a browser disconnection |
 | `list` | — | `listed` (`activities: [{timestamp, fileSize}]`) or `failed` |
 | `download` | `timestamp`, `fileSize` | `progress` (`received`, `expected`, at most once per percent), `chunk` (`index`, `count`, base64 `data`, 128 KiB each), then `complete` (`fileSize`, `fileId`, `fileName`, `fileCrc32`) or `failed` |
+
+The panel shows a `failed` reply's `error` as it is, so it must be a localized
+sentence for the member; a technical detail belongs in a `log` reply. Without an
+`error`, the panel shows its own text for the step (§5.3).
 
 The app owns the device chooser (a native sheet listing the nearby computers
 whose names belong to the family of §5), the Bluetooth permission and its
@@ -317,7 +339,8 @@ file and stores nothing in the batch pipeline: its panel posts to
   implementation's golden vectors. `igpsport_native_link_test.js`, in the same
   script, pins the §5.4 reply contract: status routing, chunk reassembly in index
   order, progress, the single disconnection callback, and the model resolved from
-  the app's name.
+  the app's name. `igpsport_failure_test.js`, in the same script, pins the §5.3
+  status line rules.
 - `igpsport_link_test.js`, in the same script, drives `Bsc500Link` over a
   scripted Web Bluetooth computer: the accepted and refused name vectors (shared
   with the companion), the chooser filters, the required channels, 20-byte pieces

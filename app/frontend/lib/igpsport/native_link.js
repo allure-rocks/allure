@@ -1,4 +1,5 @@
 import { concat, decodeBase64 } from "../bytes.js";
+import { ChooserCancelledError, MemberMessageError } from "./failure.js";
 import { resolveModel } from "./models.js";
 
 // The companion's Bluetooth behind the same surface as `Bsc500Link`: the
@@ -36,8 +37,10 @@ export class NativeLink {
             this.handleDisconnected();
             break;
           case "cancelled":
+            reject(new ChooserCancelledError("Connection cancelled"));
+            break;
           case "failed":
-            reject(new Error(reply.error || "Connection cancelled"));
+            reject(replyError(reply, "Connection failed"));
             break;
           default:
             break;
@@ -58,7 +61,7 @@ export class NativeLink {
         if (reply.status === "listed") {
           resolve({ activities: reply.activities ?? [] });
         } else {
-          reject(new Error(reply.error || "Listing failed"));
+          reject(replyError(reply, "Listing failed"));
         }
       });
     });
@@ -94,7 +97,7 @@ export class NativeLink {
               break;
             }
             case "failed":
-              reject(new Error(reply.error || "Download failed"));
+              reject(replyError(reply, "Download failed"));
               break;
             default:
               break;
@@ -119,6 +122,12 @@ export class NativeLink {
     this.report = null;
     this.onDisconnect?.();
   }
+}
+
+// The app writes its `error` for the member; without one, the fallback is for
+// the connection log only.
+function replyError(reply, fallback) {
+  return reply.error ? new MemberMessageError(reply.error) : new Error(fallback);
 }
 
 // The app's chooser already filtered the family; a name this side does not

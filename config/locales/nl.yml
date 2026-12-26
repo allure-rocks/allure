@@ -3214,16 +3214,17 @@ nl:
           log: Verbindingslogboek
           messages:
             connecting: "Verbinden met het apparaat…"
+            connect_cancelled: Geen apparaat gekozen.
             connected: Apparaat verbonden.
             disconnected: Verbinding met apparaat verbroken.
             unexpected_disconnect: Bluetooth-verbinding verloren.
             listing: "Activiteiten lezen…"
             downloading: "%{current} van %{total} downloaden (%{percent} %)"
             handoff: "Doorgeven aan de import…"
-            connect_failed: "Verbinden mislukt: %{error}"
+            connect_failed: "Verbinden mislukt: controleer of het apparaat aanstaat en in de buurt is. De details staan in het verbindingslogboek."
             unsupported_model: "Dit apparaat wordt niet ondersteund: %{name}."
-            list_failed: "Kon de activiteiten niet lezen: %{error}"
-            download_failed: "Download mislukt: %{error}"
+            list_failed: "Kon de activiteiten niet lezen. Probeer het opnieuw; de details staan in het verbindingslogboek."
+            download_failed: "Download mislukt. Probeer het opnieuw; de details staan in het verbindingslogboek."
             no_selection: Selecteer minstens één activiteit.
             handoff_failed: Deze browser kan de import niet voorbereiden.
             unknown_size: Onbekende grootte

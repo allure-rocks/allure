@@ -71,8 +71,9 @@ RSpec.describe "Workout batch imports" do
 
     expect(messages).to include(
       "connecting", "downloading", "handoff_failed", "unsupported_model",
-      "empty", "summary", "select_all", "clear_all"
+      "empty", "summary", "select_all", "clear_all", "connect_cancelled"
     )
+    expect(messages.values).to all(satisfy { |message| !message.include?("%{error}") })
     expect(messages["downloading"]).to include("%{current}", "%{total}", "%{percent}")
     expect(messages["unsupported_model"]).to include("%{name}")
     expect(node["data-igpsport-device-native-value"]).to eq("false")

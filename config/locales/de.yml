@@ -3214,16 +3214,17 @@ de:
           log: Verbindungsprotokoll
           messages:
             connecting: "Verbindung zum Gerät wird hergestellt…"
+            connect_cancelled: Kein Gerät ausgewählt.
             connected: Gerät verbunden.
             disconnected: Gerät getrennt.
             unexpected_disconnect: Bluetooth-Verbindung verloren.
             listing: "Aktivitäten werden gelesen…"
             downloading: "Download %{current} von %{total} (%{percent} %)"
             handoff: "Übergabe an den Import…"
-            connect_failed: "Verbindung fehlgeschlagen: %{error}"
+            connect_failed: "Verbindung fehlgeschlagen: Prüfe, ob das Gerät eingeschaltet und in der Nähe ist. Einzelheiten stehen im Verbindungsprotokoll."
             unsupported_model: "Dieses Gerät wird nicht unterstützt: %{name}."
-            list_failed: "Aktivitäten konnten nicht gelesen werden: %{error}"
-            download_failed: "Download fehlgeschlagen: %{error}"
+            list_failed: "Aktivitäten konnten nicht gelesen werden. Versuche es erneut; Einzelheiten stehen im Verbindungsprotokoll."
+            download_failed: "Download fehlgeschlagen. Versuche es erneut; Einzelheiten stehen im Verbindungsprotokoll."
             no_selection: Wähle mindestens eine Aktivität aus.
             handoff_failed: Dieser Browser kann den Import nicht vorbereiten.
             unknown_size: Unbekannte Größe

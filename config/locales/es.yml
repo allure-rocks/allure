@@ -3214,16 +3214,17 @@ es:
           log: Registro de conexión
           messages:
             connecting: "Conectando con el dispositivo…"
+            connect_cancelled: No se ha elegido ningún dispositivo.
             connected: Dispositivo conectado.
             disconnected: Dispositivo desconectado.
             unexpected_disconnect: Se ha perdido la conexión Bluetooth.
             listing: "Leyendo las actividades…"
             downloading: "Descargando %{current} de %{total} (%{percent} %)"
             handoff: "Pasando a la importación…"
-            connect_failed: "La conexión ha fallado: %{error}"
+            connect_failed: "La conexión ha fallado: comprueba que el dispositivo está encendido y cerca. El registro de conexión contiene los detalles."
             unsupported_model: "Este dispositivo no es compatible: %{name}."
-            list_failed: "No se han podido leer las actividades: %{error}"
-            download_failed: "La descarga ha fallado: %{error}"
+            list_failed: "No se han podido leer las actividades. Inténtalo de nuevo; el registro de conexión contiene los detalles."
+            download_failed: "La descarga ha fallado. Inténtalo de nuevo; el registro de conexión contiene los detalles."
             no_selection: Selecciona al menos una actividad.
             handoff_failed: Este navegador no puede preparar la importación.
             unknown_size: Tamaño desconocido

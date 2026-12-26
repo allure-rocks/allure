@@ -3215,16 +3215,17 @@ fr:
           log: Journal de connexion
           messages:
             connecting: "Connexion au compteur…"
+            connect_cancelled: Aucun compteur choisi.
             connected: Compteur connecté.
             disconnected: Compteur déconnecté.
             unexpected_disconnect: Connexion Bluetooth interrompue.
             listing: "Lecture des activités…"
             downloading: "Téléchargement %{current} sur %{total} (%{percent} %)"
             handoff: "Envoi vers l'import…"
-            connect_failed: "Connexion impossible : %{error}"
+            connect_failed: "Connexion impossible : vérifiez que le compteur est allumé et à proximité. Le détail est dans le journal de connexion."
             unsupported_model: "Ce compteur n'est pas pris en charge : %{name}."
-            list_failed: "Lecture impossible : %{error}"
-            download_failed: "Téléchargement impossible : %{error}"
+            list_failed: "Lecture impossible. Réessayez ; le détail est dans le journal de connexion."
+            download_failed: "Téléchargement impossible. Réessayez ; le détail est dans le journal de connexion."
             no_selection: Sélectionnez au moins une activité.
             handoff_failed: Ce navigateur ne permet pas de préparer l'import.
             unknown_size: Taille inconnue
