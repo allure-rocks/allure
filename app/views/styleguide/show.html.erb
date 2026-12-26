@@ -175,7 +175,7 @@
       <span class="btn btn-outline-secondary"><%= t("styleguide.buttons.secondary") %></span>
       <span class="btn btn-ghost-secondary"><%= t("styleguide.buttons.ghost") %></span>
       <span class="btn btn-outline-danger"><%= t("styleguide.buttons.danger") %></span>
-      <%= tag.span class: "btn btn-ghost-secondary btn-icon", aria: { label: t("styleguide.buttons.icon_label") },
+      <%= tag.button type: "button", class: "btn btn-ghost-secondary btn-icon", aria: { label: t("styleguide.buttons.icon_label") },
             data: tooltip_data(t("styleguide.buttons.icon_label")) do %>
         <i class="ti ti-pencil"></i>
       <% end %>
@@ -629,7 +629,7 @@
           </div>
         <% end %>
       </div>
-      <div class="table-responsive">
+      <div class="table-responsive" tabindex="0" role="region" aria-label="<%= t("styleguide.icons.table_caption") %>">
         <table class="table table-sm table-vcenter">
           <caption class="visually-hidden"><%= t("styleguide.icons.table_caption") %></caption>
           <thead>

@@ -17,6 +17,7 @@
 /spec/
 /script/fetch-fit-corpus
 /script/federation_ring_test.rb
+/script/browser-checks
 
 # Development-only tools (AGENTS.md): never part of the production image, and a
 # COPY of the directory fails loudly if one is ever added.

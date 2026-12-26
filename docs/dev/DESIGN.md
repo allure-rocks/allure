@@ -6746,6 +6746,33 @@ defects were visible only there, two of them silently. A single page that
 renders everything gives Playwright one deterministic target and makes this
 document falsifiable.
 
+**Automated browser checks.** `dip browser_checks` (`script/browser-checks`,
+also run by CI) serves the guide from the test environment and loads it in
+Chromium, signed out, with other origins blocked, reduced motion and the theme
+set through `data-bs-theme`. It **measures** the rendering and fails on a named
+rule; no image is taken, stored or compared. Every violation names the rule, the
+selector, the language, the width, the theme, the measure and what was expected.
+
+| Rules | Where | What they refuse |
+|---|---|---|
+| Nothing is cut · Values aligned · Equal heights · Unit attached · No cut inside a word | the metric tiles (§10.2), five locales × 375, 768 and 1440 px × both themes | content more than 1px larger than its box; values of one row ending, or tiles differing, by more than 1px; a split or orphaned unit; a line break between two letters of a value without unit |
+| No duplicate id · No console error · No page error · No failed response | the whole guide, on the same loads | the obvious, and any response of 400 or more from the application |
+| Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA; colour contrast and target size are not checked yet |
+
+The checks measure with DejaVu Sans, pinned over the system font stack so that
+a run here and on CI measures the same glyphs; a narrower system font can hide a
+defect that this one shows. They cover what the guide renders, not the screens
+around it, and no keyboard behaviour.
+
+A defect of a product component that waits for its own fix is recorded in
+`spec/browser/exceptions.js` with its rule, selector and reason; an entry that
+matches nothing fails the run. The guide's own markup is fixed instead.
+
+To add a rule, write in `spec/browser/support/rules.js` a function that returns
+its violations, list it in `layoutRules` or `pageRules`, and add in
+`spec/browser/styleguide_test.js` a test that breaks the loaded page and expects
+that rule to report it: a rule that cannot fail is worth nothing.
+
 It is never routed in production.
 
 The styleguide header uses §7.4 with « Guide des composants » as title and the

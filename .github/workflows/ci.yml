@@ -43,7 +43,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install --no-install-recommends -y \
-            build-essential ca-certificates curl git libgeos-dev libproj-dev \
+            build-essential ca-certificates curl fonts-dejavu-core git libgeos-dev libproj-dev \
             libpq-dev librsvg2-2 libvips-dev libyaml-dev pkg-config \
             postgresql-client xz-utils
 
@@ -67,6 +67,11 @@ jobs:
 
       - name: Build the frontend
         run: bin/vite build
+
+      - name: Check the styleguide in a browser
+        env:
+          CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: script/browser-checks
 
       - name: Run the Node tests
         run: |

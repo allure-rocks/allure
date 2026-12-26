@@ -392,6 +392,7 @@ dip npm install                     # npm in the image
 dip rspec                           # complete RSpec suite in RAILS_ENV=test
 dip rspec spec/path_spec.rb         # focused spec file
 dip rspec spec/path_spec.rb:42      # focused example
+dip browser_checks                  # measure /styleguide in Chromium
 dip prepare_test_db                 # create/load test databases
 dip rubocop                         # Ruby style
 dip brakeman                        # static security scan
@@ -416,8 +417,11 @@ simplification, interactive-map accessibility, the confirmation focus, the
 iGPSPORT protocol, shared files, the import-source contract, the analysis-tabs
 keyboard stops, the photo consent withdrawal, the served icon font and the
 defined CSS custom properties, but no general frontend test, lint, formatter,
-typecheck, or build script. Do not claim broader frontend checks ran unless the
-application was verified through Vite/browser loading.
+typecheck, or build script. `test:browser` (`spec/browser/`) needs a served
+application: run it through `dip browser_checks`, which measures the styleguide
+in Chromium (`docs/dev/DESIGN.md` §22) and compares no image. Do not claim
+broader frontend checks ran unless the application was verified through
+Vite/browser loading.
 
 ### Playwright
 
@@ -430,9 +434,11 @@ There is no general JavaScript test suite; the focused Node tests cover the
 static route renderer, interactive-map accessibility, the confirmation focus,
 the iGPSPORT protocol, shared files, the import-source contract, the
 analysis-tabs keyboard stops, the photo consent withdrawal, the served icon
-font and the defined CSS custom properties. The browser remains the only
-end-to-end check for anything in `app/frontend/`. Verify frontend work in the
-browser and read the console; do not infer from a green RSpec run.
+font and the defined CSS custom properties. `dip browser_checks` covers only
+what `/styleguide` renders: metric-tile layout, a clean page and accessibility
+rules. The browser remains the only end-to-end check for anything else in
+`app/frontend/`. Verify frontend work in the browser and read the console; do
+not infer from a green RSpec run.
 
 Known environment noise to separate from real failures:
 
@@ -1130,13 +1136,13 @@ Brakeman. `.github/workflows/ci.yml` runs those checks against PostgreSQL
 18/PostGIS 3.6 on every pull request and on `main`, and also performs an
 explicit Vite build and the focused static-route renderer, iGPSPORT protocol,
 confirmation-focus, shared-files, import-source, analysis-tabs keyboard,
-icon-font, photo-consent and CSS-variables tests with Node 24. Its `docs` job
-builds the operator documentation on every pull request and on `main`, and the
-`docs` job of `.github/workflows/release.yml` publishes it to GitHub Pages on
-release tags.
-GitHub is the source host; `.github/workflows/release.yml` publishes the
-application and route-image worker images to Docker Hub and creates the GitHub
-release from `CHANGELOG.md`.
+icon-font, photo-consent and CSS-variables tests with Node 24, and the
+styleguide browser checks (`script/browser-checks`) in the runner's Chrome. Its
+`docs` job builds the operator documentation on every pull request and on
+`main`, and the `docs` job of `.github/workflows/release.yml` publishes it to
+GitHub Pages on release tags. GitHub is the source host;
+`.github/workflows/release.yml` publishes the application and route-image
+worker images to Docker Hub and creates the GitHub release from `CHANGELOG.md`.
 
 Configured checks are:
 
@@ -1156,6 +1162,7 @@ dip npm run test:icon-font
 dip npm run test:analysis-tabs
 dip npm run test:photo-consent
 dip npm run test:css-variables
+dip browser_checks
 dip docs_build
 ```
 

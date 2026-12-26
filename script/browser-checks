@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Checks /styleguide in a real browser with measured rules (DESIGN.md §22):
+# starts Rails in the test environment on its own port, runs spec/browser and
+# always stops the server. Run it with `dip browser_checks`.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+fail() {
+  echo "browser-checks: $*" >&2
+  exit 1
+}
+
+[[ "${RAILS_ENV:-}" == "test" ]] || fail "refusing to start: RAILS_ENV must be test, not '${RAILS_ENV:-unset}'."
+[[ -x "${CHROMIUM_EXECUTABLE_PATH:-}" ]] ||
+  fail "CHROMIUM_EXECUTABLE_PATH must name a Chromium or Chrome executable."
+
+export NODE_ENV=production
+export npm_config_update_notifier=false
+
+PORT="${BROWSER_CHECKS_PORT:-3100}"
+export BROWSER_BASE_URL="http://127.0.0.1:$PORT"
+
+# Before anything can write: every configured database is a test one.
+bin/rails runner '
+  names = ActiveRecord::Base.configurations.configs_for(env_name: Rails.env).map(&:database)
+  abort "browser-checks: refusing to start on #{names.join(", ")}" unless
+    Rails.env.test? && names.all? { it.match?(/\Aallure_test(_|\z)/) }
+'
+bin/rails db:prepare
+bin/rails runner '
+  name = ActiveRecord::Base.connection.current_database
+  abort "browser-checks: refusing to start, connected to #{name}" unless name == "allure_test"
+'
+bin/vite build
+
+if curl -s --max-time 2 -o /dev/null "$BROWSER_BASE_URL"; then
+  fail "something already answers on $BROWSER_BASE_URL; set BROWSER_CHECKS_PORT."
+fi
+
+WORK_DIR="$(mktemp -d)"
+SERVER_LOG="$WORK_DIR/server.log"
+SERVER_PID=""
+
+cleanup() {
+  local status=$?
+  if [[ -n "$SERVER_PID" ]]; then
+    kill -TERM "$SERVER_PID" 2>/dev/null || true
+    wait "$SERVER_PID" 2>/dev/null || true
+  fi
+  if [[ "$status" -ne 0 ]]; then
+    echo "--- server output (last 50 lines) ---" >&2
+    tail -n 50 "$SERVER_LOG" >&2 || true
+    echo "--- log/test.log (last 50 lines) ---" >&2
+    tail -n 50 log/test.log >&2 || true
+  fi
+  rm -rf "$WORK_DIR"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+# Its own pidfile: tmp/pids/server.pid belongs to the development server, which
+# shares this directory.
+PIDFILE="$WORK_DIR/server.pid" bin/rails server -b 127.0.0.1 -p "$PORT" >"$SERVER_LOG" 2>&1 &
+SERVER_PID=$!
+
+ready=0
+for _ in {1..240}; do
+  if curl -fsS --max-time 30 -o /dev/null "$BROWSER_BASE_URL/styleguide?locale=fr" 2>/dev/null; then
+    ready=1
+    break
+  fi
+  kill -0 "$SERVER_PID" 2>/dev/null || fail "Rails exited before answering."
+  sleep 0.25
+done
+[[ "$ready" -eq 1 ]] || fail "Rails did not answer /styleguide at $BROWSER_BASE_URL."
+
+npm run test:browser
