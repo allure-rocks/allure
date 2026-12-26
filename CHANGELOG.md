@@ -15,6 +15,10 @@ The developer contracts are published under `docs/dev/`; see
 - A failed import no longer shows a raw technical error on the import page, in
   the Strava archive e-mail or in the API: the reason is a translated sentence,
   and the technical cause goes to the application log.
+- A failed sport change or privacy filtering no longer shows a raw technical
+  error on the edit and publish forms, in the API refusal or in the automatic
+  publication's detail: the reason is a translated sentence, and the technical
+  cause goes to the application log.
 - The funding page says that hiding the badge does not cancel a subscription,
   and keeps the renewal and cancellation terms beside « Manage my subscription »
   until a cancellation is scheduled.

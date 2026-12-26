@@ -2952,6 +2952,7 @@ es:
       sport_change:
         missing_original_file: El archivo original de esta actividad ya no está disponible; no se puede cambiar su deporte.
         failed: "No se ha podido cambiar el deporte: %{message}"
+        unexpected: "se ha producido un error inesperado. Inténtalo de nuevo más tarde."
     destroy:
       success: Actividad eliminada
     defaults:
@@ -3086,7 +3087,7 @@ es:
         endpoint_mask: "El extremo %{endpoint} está configurado para ocultarse, pero ninguna zona de privacidad activa lo cubre."
         route_unavailable: "La ruta filtrada no se puede publicar."
         no_geometry: "Esta actividad no tiene posición GPS y todavía no se puede publicar."
-        privacy: "El filtrado de privacidad ha fallado: %{message}"
+        privacy: "El filtrado de privacidad ha fallado: la publicación no se ha creado. Inténtalo de nuevo más tarde."
         photos_unacknowledged: "Has elegido una foto tomada dentro de una zona de privacidad. Confirma que se puede compartir o desmárcala."
         photos_unavailable: "Una foto elegida no se ha podido preparar para la publicación. Vuelve a intentarlo o desmárcala."
       warnings:

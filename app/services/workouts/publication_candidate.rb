@@ -89,7 +89,8 @@ module Workouts
     rescue Allure::Federation::Privacy::ZoneFilter::InvalidInput,
            Allure::Federation::Privacy::ZoneFilter::FilteringError => error
       purge!
-      raise PreparationError.new(I18n.t("workouts.publish.errors.privacy", message: error.message), code: "privacy")
+      log_privacy_failure(error)
+      raise PreparationError.new(I18n.t("workouts.publish.errors.privacy"), code: "privacy")
     rescue Allure::Federation::Privacy::EndpointMaskPolicy::UnsatisfiedEndpoint => error
       purge!
       raise PreparationError.new(
@@ -132,6 +133,16 @@ module Workouts
     end
 
     private
+
+    # The filter's own messages are fixed texts. A wrapped cause is logged by
+    # class only: its message could carry coordinates close to a privacy zone.
+    def log_privacy_failure(error)
+      cause = " (cause: #{error.cause.class.name})" if error.cause
+      Rails.logger.warn("publication privacy filtering failed: workout #{@workout.id}: " \
+                        "#{error.class.name}: #{error.message}#{cause}")
+    rescue StandardError
+      nil
+    end
 
     def validate_owner!
       return if @workout.user_id == @user.id

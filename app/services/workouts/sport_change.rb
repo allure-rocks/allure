@@ -5,7 +5,9 @@ module Workouts
   # Stored metrics were computed with the old sport's thresholds
   # (`stopped_speed_threshold`, `records_elevation`, `grade_adjusted_pace?`),
   # so the original file is required and the analysis is forced to re-run; an
-  # analysis failure rolls the whole change back. Segment matching and detected
+  # analysis failure rolls the whole change back. The message of a
+  # `ReanalysisFailed` is shown to the member, so it is always one written for
+  # them (docs/dev/DESIGN.md §11.2). Segment matching and detected
   # laps follow asynchronously, and the model's `after_commit` recomputes the
   # records of both the old and the new sport once the best efforts are fresh.
   #
@@ -49,7 +51,7 @@ module Workouts
       rescue Reanalyzer::MissingOriginalFileError => error
         raise MissingOriginalFile, error.message
       rescue StandardError => error
-        raise ReanalysisFailed, error.message
+        raise ReanalysisFailed, failure_message(error)
       end
 
       # The forced re-analysis saves the workout again, which clears the tracked
@@ -76,6 +78,27 @@ module Workouts
       message = @workout.errors.full_messages.to_sentence
       @workout.restore_attributes(%i[sport_id])
       raise ReanalysisFailed, message
+    end
+
+    # The workout's own validation messages are translated for the member; any
+    # other error is internal, so its text only goes to the log.
+    def failure_message(error)
+      if error.is_a?(ActiveRecord::RecordInvalid) && error.record == @workout
+        return error.record.errors.full_messages.to_sentence
+      end
+
+      log_failure(error)
+      Rails.error.report(error, handled: true, context: { component: self.class.name, workout_id: @workout.id })
+      I18n.t("workouts.update.sport_change.unexpected")
+    end
+
+    # An exception message can carry text from an uploaded file, so it may not
+    # start a forged log line, and logging never turns a failure into a crash.
+    def log_failure(error)
+      Rails.logger.warn("sport change failed: workout #{@workout.id}: " \
+                        "#{error.class.name}: #{Importer.log_text(error.message, 500)}")
+    rescue StandardError
+      nil
     end
 
     def recompute_records(previous_sport)

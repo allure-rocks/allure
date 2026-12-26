@@ -2953,6 +2953,7 @@ fr:
       sport_change:
         missing_original_file: Le fichier d'origine de cette activité n'est plus disponible ; son sport ne peut pas être modifié.
         failed: "Le sport n'a pas pu être modifié : %{message}"
+        unexpected: "une erreur inattendue s'est produite. Réessayez plus tard."
     destroy:
       success: Activité supprimée
     defaults:
@@ -3087,7 +3088,7 @@ fr:
         endpoint_mask: "Le point %{endpoint} est configuré pour être masqué, mais aucune zone de confidentialité active ne le couvre."
         route_unavailable: Le parcours filtré n'est pas publiable.
         no_geometry: Cette activité n'a pas de position GPS et ne peut pas encore être publiée.
-        privacy: "Le filtrage de confidentialité a échoué : %{message}"
+        privacy: "Le filtrage de confidentialité a échoué : la publication n'a pas été créée. Réessayez plus tard."
         photos_unacknowledged: Vous avez choisi une photo prise dans une zone de confidentialité. Confirmez qu’elle peut être partagée, ou décochez-la.
         photos_unavailable: Une photo choisie n’a pas pu être préparée pour la publication. Réessayez, ou décochez-la.
       warnings:

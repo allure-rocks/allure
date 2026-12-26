@@ -156,8 +156,10 @@ RSpec.describe Workouts::ManualEntry do
     it "refuses a sport that measures no elevation for an entry with an ascent" do
       entry = create_entry.workout
 
+      reason = "#{Workout.human_attribute_name(:ascent)} #{I18n.t("activerecord.errors.models.workout.not_for_sport")}"
+
       expect { Workouts::SportChange.new(workout: entry, sport: catalog_sport("fitness")).call! }
-        .to raise_error(Workouts::SportChange::ReanalysisFailed)
+        .to raise_error(Workouts::SportChange::ReanalysisFailed, reason)
       expect(entry.reload.sport).to eq(running)
     end
   end

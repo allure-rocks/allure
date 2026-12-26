@@ -2916,6 +2916,7 @@ en:
       sport_change:
         missing_original_file: This workout's original file is no longer available; its sport cannot be changed.
         failed: "The sport could not be changed: %{message}"
+        unexpected: "an unexpected error occurred. Try again later."
     destroy:
       success: Workout deleted
     defaults:
@@ -3050,7 +3051,7 @@ en:
         endpoint_mask: "The %{endpoint} endpoint is configured for masking, but no active privacy zone covers it."
         route_unavailable: The filtered route cannot be published.
         no_geometry: This workout has no GPS position and cannot be published yet.
-        privacy: "Privacy filtering failed: %{message}"
+        privacy: "Privacy filtering failed, so the publication was not created. Try again later."
         photos_unacknowledged: You chose a photo taken inside a privacy zone. Confirm that it may be shared, or untick it.
         photos_unavailable: A chosen photo could not be prepared for publication. Try again, or untick it.
       warnings:
