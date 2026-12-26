@@ -29,6 +29,8 @@ The developer contracts are published under `docs/dev/`; see
   the status line says what failed in a translated sentence, and the detail
   stays in the connection log. Closing the device chooser is no longer reported
   as a failure.
+- The avatar crop window has its rounded corners back, and the values under the
+  map legend are muted as intended.
 
 ## [0.11.1] - 2026-12-24
 

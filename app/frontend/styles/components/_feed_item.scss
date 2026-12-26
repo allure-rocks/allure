@@ -69,8 +69,9 @@
   overflow: hidden;
 }
 
-// Compact tiles: the same atom as the workout summary (§10.2), smaller
-// padding and value so four fit a 720px card, two per row on phones.
+// Compact tiles: the same atom as the workout summary (§10.2), with smaller
+// padding and record stamp, two per row on phones. Labels and values keep the
+// summary's type (_workout_detail.scss).
 .allure-feed-metrics {
   gap: 0.5rem;
 
@@ -80,15 +81,6 @@
     .card-stamp {
       --stamp-size: 2.5rem;
     }
-  }
-
-  dt {
-    margin-bottom: 0.125rem;
-    font-size: 0.65rem;
-  }
-
-  dd {
-    font-size: 1.1rem;
   }
 }
 
