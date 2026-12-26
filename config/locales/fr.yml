@@ -3312,9 +3312,10 @@ fr:
         missing_files: doit contenir au moins un fichier
         source_too_large: "est trop volumineux (maximum total : %{max})"
         unsupported_source: utilise un format source non pris en charge
-        malformed_archive: ne peut pas être lu comme une archive (%{error})
+        unexpected: "une erreur inattendue s'est produite. Réessayez plus tard."
+        malformed_archive: ne peut pas être lu comme une archive
         not_strava_archive: "n’est pas une archive Strava : activities.csv est introuvable"
-        malformed_strava_activities: "contient un fichier activities.csv illisible (%{error})"
+        malformed_strava_activities: "contient un fichier activities.csv illisible"
         missing_strava_archive: doit contenir l’archive Strava
         strava_archive_not_zip: doit être le fichier .zip envoyé par Strava
         unreadable_strava_date: "Date Strava illisible : %{date}"

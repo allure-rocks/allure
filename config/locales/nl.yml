@@ -3311,9 +3311,10 @@ nl:
         missing_files: moet minstens één bestand bevatten
         source_too_large: is te groot (max. %{max} in totaal)
         unsupported_source: heeft een niet-ondersteund formaat
-        malformed_archive: kon niet als archief worden gelezen (%{error})
+        unexpected: er is een onverwachte fout opgetreden. Probeer het later opnieuw.
+        malformed_archive: kon niet als archief worden gelezen
         not_strava_archive: "is geen Strava-archief: activities.csv ontbreekt"
-        malformed_strava_activities: "bevat een onleesbare activities.csv (%{error})"
+        malformed_strava_activities: "bevat een onleesbare activities.csv"
         missing_strava_archive: moet het Strava-archief bevatten
         strava_archive_not_zip: moet het .zip-bestand zijn dat Strava stuurt
         unreadable_strava_date: "Strava-datum niet begrepen: %{date}"

@@ -119,7 +119,7 @@ module Workouts
       found = reader.extract(metadata["filename"]) { |member| import_member(batch, reader, gear, entry, member) }
       skip_entry(entry, "no_file") unless found
     rescue StandardError => error
-      fail_entry(entry, error.message)
+      fail_entry(entry, failure_reason(batch, error, entry:))
     ensure
       batch.refresh_progress! unless batch.terminal?
     end
@@ -324,14 +324,20 @@ module Workouts
     def fail_batch(batch, error)
       return batch.release_sources! if batch.reload.terminal?
 
+      # An archive error ends here; any other is raised again by `perform`.
+      reason = failure_reason(batch, error, reraised: true)
       batch.entries.where(status: %w[queued processing]).update_all(
-        status: "failed", error_message: error.message, completed_at: Time.current, updated_at: Time.current
+        status: "failed", error_message: reason, completed_at: Time.current, updated_at: Time.current
       )
       batch.refresh_progress!
-      batch.update_columns(status: "failed", error_message: error.message, completed_at: Time.current,
+      batch.update_columns(status: "failed", error_message: reason, completed_at: Time.current,
                            updated_at: Time.current)
       batch.release_sources!
       announce(batch)
+    end
+
+    def failure_reason(batch, error, **options)
+      ImportFailure.reason(error, batch:, component: self.class.name, **options)
     end
   end
 end

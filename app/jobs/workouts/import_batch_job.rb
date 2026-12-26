@@ -72,6 +72,7 @@ module Workouts
     # dropped and replaced by a single failed entry, so the frozen total stays
     # exact and later sources still import.
     def fail_discovered_source(batch, attachment, error)
+      reason = failure_reason(batch, error)
       discard_queued_source_entries(batch, attachment.id)
       return if source_entries(batch, attachment.id).exists? || batch.entries.exists?(source_key: "source:#{attachment.id}")
 
@@ -80,7 +81,7 @@ module Workouts
         source_key: "source:#{attachment.id}",
         source_name: attachment.blob.filename.to_s,
         source_path: nil,
-        error: error.message
+        error: reason
       )
     end
 
@@ -172,15 +173,16 @@ module Workouts
         finish_entry(entry, status: "failed", error_message: result.errors.join(", "))
       end
     rescue StandardError => error
+      reason = failure_reason(batch, error, entry:)
       if entry
-        fail_entry_record(entry, error.message)
+        fail_entry_record(entry, reason)
       else
         fail_entry(
           batch,
           source_key:,
           source_name: archive_entry.name,
           source_path:,
-          error: error.message
+          error: reason
         )
       end
     ensure
@@ -247,8 +249,9 @@ module Workouts
     # were never reached are failed with the archive error instead of quietly
     # disappearing from the count.
     def fail_source_entries(batch, attachment, error)
+      reason = failure_reason(batch, error)
       scope = source_entries(batch, attachment.id)
-      fail_entries(scope.where.not(status: WorkoutImportEntry::TERMINAL_STATUSES), error.message)
+      fail_entries(scope.where.not(status: WorkoutImportEntry::TERMINAL_STATUSES), reason)
       return if scope.exists?
 
       fail_entry(
@@ -256,7 +259,7 @@ module Workouts
         source_key: "source:#{attachment.id}",
         source_name: attachment.blob.filename.to_s,
         source_path: nil,
-        error: error.message
+        error: reason
       )
     end
 
@@ -326,15 +329,20 @@ module Workouts
 
     def fail_batch(batch, error)
       unless batch.terminal?
-        fail_entries(batch.entries.where(status: %w[queued processing]), error.message)
+        reason = failure_reason(batch, error, reraised: true)
+        fail_entries(batch.entries.where(status: %w[queued processing]), reason)
         batch.update_columns(
           status: "failed",
-          error_message: error.message,
+          error_message: reason,
           completed_at: Time.current,
           updated_at: Time.current
         )
       end
       batch.release_sources!
+    end
+
+    def failure_reason(batch, error, **options)
+      ImportFailure.reason(error, batch:, component: self.class.name, **options)
     end
   end
 end

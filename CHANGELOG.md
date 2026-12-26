@@ -10,6 +10,12 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Fixed
+
+- A failed import no longer shows a raw technical error on the import page, in
+  the Strava archive e-mail or in the API: the reason is a translated sentence,
+  and the technical cause goes to the application log.
+
 ## [0.11.1] - 2026-12-24
 
 ### Added

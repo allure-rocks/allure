@@ -188,7 +188,94 @@ RSpec.describe Workouts::ImportBatchJob do
     expect { job.perform(batch) }.not_to change(Workout, :count)
 
     expect(batch.reload).to have_attributes(status: "completed", total_entries: 1, failed_entries: 1)
-    expect(batch.entries.first).to have_attributes(status: "failed", error_message: "entry setup failed")
+    expect(batch.entries.first).to have_attributes(status: "failed", error_message: unexpected_reason)
+  end
+
+  def unexpected_reason(locale: user.locale)
+    I18n.t("workouts.batch_import.errors.unexpected", locale:)
+  end
+
+  describe "the stored reason of a failure (docs/dev/DESIGN.md §11.2)" do
+    before do
+      allow(Rails.logger).to receive(:warn)
+      allow(Rails.error).to receive(:report)
+    end
+
+    it "keeps an unexpected error of an entry out of the reason and logs it" do
+      batch = create(:workout_import_batch, user:, sport:)
+      attach_source(batch, "ride.gpx", gpx)
+      allow(Workouts::Importer).to receive(:new).and_raise(RuntimeError, "PG::Error: SELECT secret")
+
+      described_class.perform_now(batch)
+
+      entry = batch.entries.sole
+      expect(entry).to have_attributes(status: "failed", error_message: unexpected_reason)
+      expect(Rails.logger).to have_received(:warn)
+        .with("workout import failed: batch #{batch.id}, entry #{entry.id}: RuntimeError: PG::Error: SELECT secret")
+      expect(Rails.error).to have_received(:report).with(
+        an_instance_of(RuntimeError), handled: true,
+        context: { component: described_class.name, batch_id: batch.id, entry_id: entry.id }
+      )
+    end
+
+    it "keeps it out of a source that cannot be listed" do
+      batch = create(:workout_import_batch, user:, sport:)
+      attach_source(batch, "ride.gpx", gpx)
+      allow_any_instance_of(Workouts::ArchiveReader).to receive(:each_manifest_entry) # rubocop:disable RSpec/AnyInstance
+        .and_raise(RuntimeError, "listing blew up")
+
+      described_class.perform_now(batch)
+
+      expect(batch.entries.sole.error_message).to eq(unexpected_reason)
+      expect(Rails.logger).to have_received(:warn).with(/batch #{batch.id}: RuntimeError: listing blew up/)
+    end
+
+    it "fails a whole batch with the generic reason, in the account's language, and still raises" do
+      user.update!(locale: "de")
+      batch = create(:workout_import_batch, user:, sport:)
+      attach_source(batch, "ride.gpx", gpx)
+      entry = create(:workout_import_entry, batch:, status: "queued", position: 0, source_key: "1:0")
+      allow(Workouts::ArchiveReader).to receive(:new).and_raise(RuntimeError, "boom")
+
+      expect { described_class.perform_now(batch) }.to raise_error(RuntimeError, "boom")
+
+      expect(batch.reload).to have_attributes(status: "failed", error_message: unexpected_reason(locale: "de"))
+      expect(entry.reload).to have_attributes(status: "failed", error_message: unexpected_reason(locale: "de"))
+      expect(Rails.logger).to have_received(:warn).with("workout import failed: batch #{batch.id}: RuntimeError: boom")
+    end
+
+    it "shows a damaged archive without its technical detail, which is logged" do
+      batch = create(:workout_import_batch, user:, sport:)
+      attach_source(batch, "ride.gpx.gz", "not gzip at all")
+
+      described_class.perform_now(batch)
+
+      expect(batch.entries.sole.error_message)
+        .to eq(I18n.t("workouts.batch_import.errors.malformed_archive", locale: user.locale))
+      expect(Rails.logger).to have_received(:warn)
+        .with("workout import failed: batch #{batch.id}: Zlib::GzipFile::Error: not in gzip format")
+      expect(Rails.error).not_to have_received(:report)
+    end
+
+    it "never lets an error message forge a log line" do
+      batch = create(:workout_import_batch, user:, sport:)
+      attach_source(batch, "ride.gpx", gpx)
+      allow(Workouts::Importer).to receive(:new).and_raise(RuntimeError, "first\r\nforged\u2028line")
+
+      described_class.perform_now(batch)
+
+      expect(Rails.logger).to have_received(:warn).with(/RuntimeError: first  forged line\z/)
+    end
+
+    it "logs a binary message that is not valid text" do
+      batch = create(:workout_import_batch, user:, sport:)
+      attach_source(batch, "ride.gpx", gpx)
+      allow(Workouts::Importer).to receive(:new).and_raise(RuntimeError, "bad \xFF byte".b)
+
+      described_class.perform_now(batch)
+
+      expect(Rails.logger).to have_received(:warn).with(/RuntimeError: bad \uFFFD byte\z/)
+    end
   end
 
   it "continues after an invalid GPX and records the entry error" do

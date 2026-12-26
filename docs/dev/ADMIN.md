@@ -203,7 +203,8 @@ inbox bodies, or remote HTML.
 - Batch list: owner, status, imported/failed/duplicate/cancelled counters,
   created time; Pagy pagination.
 - Batch detail: per-entry status, detected type, fallback sport, and the stored
-  parser `error_message`.
+  `error_message`, the same translated reason the member reads. The technical
+  cause is in the application log, under the batch and entry ids.
 - Remote sources (`REMOTE-IMPORTS.md`): the list gains the source filter and
   the trigger column, the detail the requested range and the skip reasons, and
   a « Connexions » tab (`/admin/imports/connections`) lists every connection

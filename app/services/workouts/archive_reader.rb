@@ -45,8 +45,8 @@ module Workouts
       else
         raise Error, I18n.t("workouts.batch_import.errors.unsupported_source")
       end
-    rescue Zlib::Error, Zip::Error, IOError => error
-      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+    rescue Zlib::Error, Zip::Error, IOError
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive")
     end
 
     # Enumerates what `each_entry` will yield without extracting anything: a
@@ -70,8 +70,8 @@ module Workouts
       else
         raise Error, I18n.t("workouts.batch_import.errors.unsupported_source")
       end
-    rescue Zlib::Error, Zip::Error, IOError => error
-      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+    rescue Zlib::Error, Zip::Error, IOError
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive")
     end
 
     private
