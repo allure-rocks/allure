@@ -403,6 +403,63 @@
   </div>
 </div>
 
+<div class="card mb-3" id="sg-fields">
+  <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.fields") %></h2></div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="sg-field-text"><%= t("styleguide.fields.text") %></label>
+        <input class="form-control" id="sg-field-text" type="text">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="sg-field-select"><%= t("styleguide.fields.select") %></label>
+        <select class="form-select" id="sg-field-select">
+          <option><%= t("styleguide.filters.all_sports") %></option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="sg-field-textarea"><%= t("styleguide.fields.textarea") %></label>
+        <textarea class="form-control" id="sg-field-textarea" rows="3"></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="sg-field-invalid"><%= t("styleguide.fields.invalid") %></label>
+        <input class="form-control is-invalid" id="sg-field-invalid" type="text" aria-invalid="true" aria-describedby="sg-field-invalid-message">
+        <div class="invalid-feedback" id="sg-field-invalid-message"><%= t("styleguide.fields.invalid_message") %></div>
+      </div>
+      <div class="col-md-4">
+        <label class="form-check">
+          <input class="form-check-input" type="checkbox">
+          <span class="form-check-label"><%= t("styleguide.fields.checkbox_off") %></span>
+        </label>
+        <label class="form-check">
+          <input class="form-check-input" type="checkbox" checked>
+          <span class="form-check-label"><%= t("styleguide.fields.checkbox_on") %></span>
+        </label>
+      </div>
+      <div class="col-md-4">
+        <label class="form-check">
+          <input class="form-check-input" type="radio" name="sg-field-radio">
+          <span class="form-check-label"><%= t("styleguide.fields.radio_off") %></span>
+        </label>
+        <label class="form-check">
+          <input class="form-check-input" type="radio" name="sg-field-radio" checked>
+          <span class="form-check-label"><%= t("styleguide.fields.radio_on") %></span>
+        </label>
+      </div>
+      <div class="col-md-4">
+        <label class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch">
+          <span class="form-check-label"><%= t("styleguide.fields.switch_off") %></span>
+        </label>
+        <label class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" checked>
+          <span class="form-check-label"><%= t("styleguide.fields.switch_on") %></span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="card mb-3" id="sg-alerts">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.alerts") %></h2></div>
   <div class="card-body d-flex flex-column gap-2">

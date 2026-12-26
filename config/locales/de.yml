@@ -5769,6 +5769,18 @@ de:
       third_best: Drittbeste Zeit
     analysis_tabs:
       placeholder: Beispielinhalt.
+    fields:
+      text: Textfeld
+      select: Auswahlliste
+      textarea: Textbereich
+      checkbox_off: Kontrollkästchen ohne Haken
+      checkbox_on: Kontrollkästchen mit Haken
+      radio_off: Nicht gewählte Option
+      radio_on: Gewählte Option
+      switch_off: Schalter aus
+      switch_on: Schalter an
+      invalid: Fehlerhaftes Feld
+      invalid_message: Dieses Feld ist erforderlich.
     sections:
       page_headers: Seitenköpfe
       cards: Karten
@@ -5779,6 +5791,7 @@ de:
       avatars: Avatare
       tables: Datentabellen
       filters: Filterleiste
+      fields: Formularfelder
       alerts: Hinweise
       toasts: Toasts
       notifications: Benachrichtigungseingang

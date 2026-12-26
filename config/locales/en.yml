@@ -5733,6 +5733,18 @@ en:
       third_best: 3rd best time
     analysis_tabs:
       placeholder: Sample content.
+    fields:
+      text: Text field
+      select: Select
+      textarea: Text area
+      checkbox_off: Unticked checkbox
+      checkbox_on: Ticked checkbox
+      radio_off: Unselected option
+      radio_on: Selected option
+      switch_off: Switch off
+      switch_on: Switch on
+      invalid: Invalid field
+      invalid_message: This field is required.
     sections:
       page_headers: Page headers
       cards: Cards
@@ -5743,6 +5755,7 @@ en:
       avatars: Avatars
       tables: Data tables
       filters: Filter bar
+      fields: Form fields
       alerts: Alerts
       toasts: Toasts
       notifications: Notifications inbox

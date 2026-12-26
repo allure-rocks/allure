@@ -152,6 +152,123 @@ async function noCutInsideAWord(page) {
   });
 }
 
+// Surfaces and edges on a poor screen (DESIGN.md §18.1).
+
+const CARD_ON_PAGE = 1.12;
+const EDGE_ON_CARD = 1.55;
+const EDGE_ON_PAGE = 1.4;
+const FIELD_EDGE = 3;
+
+// Runs in the page: `allurePaint` composites colours, bottom layer first, on a
+// one-pixel canvas, which reads every CSS colour space and every alpha.
+async function definePaint(page) {
+  await page.evaluate(() => {
+    if (window.allurePaint) return;
+
+    const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    window.allurePaint = (layers) => {
+      context.clearRect(0, 0, 1, 1);
+      for (const colour of ["#fff", ...layers]) {
+        context.fillStyle = colour;
+        context.fillRect(0, 0, 1, 1);
+      }
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    // The backgrounds behind and including an element, bottom first.
+    window.allureBackgrounds = (element) => {
+      const layers = [];
+      for (let node = element; node; node = node.parentElement) {
+        layers.unshift(getComputedStyle(node).backgroundColor);
+      }
+      return layers;
+    };
+    window.allureContrast = (first, second) => {
+      const luminance = (colour) => colour
+        .map((channel) => channel / 255)
+        .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
+        .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+      const [low, high] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+      return (high + 0.05) / (low + 0.05);
+    };
+    // The weakest of the four sides; no border is no contrast at all.
+    window.allureEdges = (element) => {
+      const style = getComputedStyle(element);
+      const behind = window.allureBackgrounds(element);
+      return ["Top", "Right", "Bottom", "Left"].map((side) => window.allurePaint(
+        parseFloat(style[`border${side}Width`]) > 0 && style[`border${side}Style`] !== "none"
+          ? [...behind, style[`border${side}Color`]]
+          : behind,
+      ));
+    };
+    window.allureShortfalls = (element, comparisons) => comparisons
+      .filter(([, ratio, minimum]) => ratio < minimum)
+      .map(([what, ratio, minimum]) => ({
+        selector: window.allureDescribe(element),
+        measured: `${ratio.toFixed(2)}:1 ${what}`,
+        expected: `at least ${minimum}:1`,
+      }));
+  });
+}
+
+// A card inside a card sits on its parent, not on the page.
+async function cardStandsOut(page) {
+  await definePaint(page);
+  return page.evaluate((minimum) => [...document.querySelectorAll(".card")]
+    .filter((card) => card.checkVisibility() && !card.parentElement.closest(".card"))
+    .flatMap((card) => {
+      const surface = window.allurePaint(window.allureBackgrounds(card));
+      const around = window.allurePaint(window.allureBackgrounds(card.parentElement));
+      return window.allureShortfalls(card, [["card against page", window.allureContrast(surface, around), minimum]]);
+    }), CARD_ON_PAGE);
+}
+
+async function cardEdgeIsVisible(page) {
+  await definePaint(page);
+  return page.evaluate(([onCard, onPage]) => [...document.querySelectorAll(".card")]
+    .filter((card) => card.checkVisibility() && !card.parentElement.closest(".card"))
+    .flatMap((card) => {
+      const surface = window.allurePaint(window.allureBackgrounds(card));
+      const around = window.allurePaint(window.allureBackgrounds(card.parentElement));
+      const edges = window.allureEdges(card);
+      const weakest = (other) => Math.min(...edges.map((edge) => window.allureContrast(edge, other)));
+      return window.allureShortfalls(card, [
+        ["edge against card", weakest(surface), onCard],
+        ["edge against page", weakest(around), onPage],
+      ]);
+    }), [EDGE_ON_CARD, EDGE_ON_PAGE]);
+}
+
+// A ticked control is told by its fill and a disabled one is exempt. A switch
+// that is off has no border: its track is the edge, and the knob sits in it.
+async function fieldEdgeIsVisible(page) {
+  await definePaint(page);
+  return page.evaluate((minimum) => [...document.querySelectorAll(
+    ".form-control, .form-select, .form-check-input, .input-group-text",
+  )]
+    .filter((field) => field.checkVisibility() && !field.matches(":checked, :disabled"))
+    .flatMap((field) => {
+      const surface = window.allurePaint(window.allureBackgrounds(field));
+      const around = window.allurePaint(window.allureBackgrounds(field.parentElement));
+      if (field.matches(".form-switch > .form-check-input:not(.is-invalid, .is-valid)")) {
+        const knob = window.allurePaint([
+          ...window.allureBackgrounds(field),
+          getComputedStyle(field, "::before").backgroundColor,
+        ]);
+        return window.allureShortfalls(field, [
+          ["knob against track", window.allureContrast(knob, surface), minimum],
+          ["track against what surrounds it", window.allureContrast(surface, around), minimum],
+        ]);
+      }
+
+      const edges = window.allureEdges(field);
+      const weakest = (other) => Math.min(...edges.map((edge) => window.allureContrast(edge, other)));
+      return window.allureShortfalls(field, [
+        ["edge against field", weakest(surface), minimum],
+        ["edge against what surrounds it", weakest(around), minimum],
+      ]);
+    }), FIELD_EDGE);
+}
+
 // Clean page. Console errors, page errors and failed responses are events, so
 // openStyleguide collects them (support/browser.js).
 
@@ -241,7 +358,12 @@ export const layoutRules = [
   named("No cut inside a word", noCutInsideAWord),
 ];
 
-export const pageRules = [named("No duplicate id", noDuplicateId)];
+export const pageRules = [
+  named("No duplicate id", noDuplicateId),
+  named("Card stands out from the page", cardStandsOut),
+  named("Card edge is visible", cardEdgeIsVisible),
+  named("Field edge is visible", fieldEdgeIsVisible),
+];
 
 // The clean-page rules that openStyleguide collects from the browser's events.
 export const eventRules = ["No console error", "No page error", "No failed response"];

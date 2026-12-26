@@ -347,8 +347,8 @@ export default class extends Controller {
     this.#redrawCursor();
   }
 
-  // The same ball as the map cursor, on the anchor curve: ink fill and a page
-  // ring, 12px across like the map marker, over the dotted rule.
+  // The same ball as the map cursor, on the anchor curve: ink fill and a
+  // card ring, 12px across like the map marker, over the dotted rule.
   #redrawCursor() {
     const chart = this.chart;
     if (!chart || chart.isDisposed()) return;
@@ -378,7 +378,7 @@ export default class extends Controller {
           z: 101,
           invisible: !shown || y === null,
           shape: { cx: x, cy, r: HOVER_BALL_RADIUS },
-          style: { fill: this.#foregroundColor(), stroke: this.#pageColor(), lineWidth: 2 },
+          style: { fill: this.#foregroundColor(), stroke: this.#surfaceColor(), lineWidth: 2 },
         },
       ],
     });
@@ -763,12 +763,6 @@ export default class extends Controller {
 
   #surfaceColor() {
     return cssColor("--allure-surface-raised", "#ffffff");
-  }
-
-  // The map hover ball's ring is the page background; the chart cursor uses the
-  // same token so both read as the same object.
-  #pageColor() {
-    return cssColor("--body-bg", "#ffffff");
   }
 
   // Every colour comes from the page's tokens, resolved when the chart is

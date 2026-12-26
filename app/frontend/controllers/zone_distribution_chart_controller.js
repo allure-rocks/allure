@@ -57,7 +57,7 @@ export default class extends Controller {
     const zones = this.payloadValue.zones || []
     const muted = cssColor("--allure-text-muted")
     const border = cssColor("--allure-border")
-    const surface = cssColor("--allure-surface")
+    const surface = cssColor("--allure-surface-raised")
     const share = this.payloadValue.scale === "share"
 
     return {

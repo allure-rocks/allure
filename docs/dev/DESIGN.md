@@ -471,12 +471,36 @@ If a page looks uniformly primary, the design is wrong.
 Declared once in `_brand.scss` as CSS custom properties resolving to Tabler
 variables, so `data-bs-theme` swaps them for free.
 
+The values of surfaces, edges and muted text are Allure's, set in
+`styles/_surfaces.scss` with `light-dark()`. That file loads **after** Tabler:
+Tabler declares these properties on `:root`, partly with fixed grays, so SCSS
+variables in `_brand.scss`, which loads before it, cannot reach them all. It is
+the one central place; no component overrides them.
+
+| Value | Properties | Light | Dark |
+|---|---|---|---|
+| Page | `--body-bg` | `#f1f1f1` | `#101010` |
+| Sunken wells | `--bg-surface-secondary` | `#f1f1f1` (1.13:1 against the card) | `#1b1b1b` (1.14:1 against the card) |
+| Edges | `--border-color`, and `--border-color-translucent` as rendered on a card | `#cccccc` | `#505050` |
+| Hover edge of a default button | `--border-active-color` | `#b0b0b0` | `#6a6a6a` |
+| Edges of fields, checkboxes, radios; track of a switch that is off | `--allure-border-control` | `#8a8a8a` | `#808080` |
+| Muted text | `--secondary`, `--muted`, `--tertiary` | `#5f5f5f` | `#a3a3a3` (Tabler's) |
+
+Cards stay white and `#262626` (Tabler's). `--border-color-translucent` stays
+translucent, so that it adapts to what is behind it. `_brand.scss` hands the
+control edge to Tabler through `$input-border-color` and `$form-switch-bg`;
+focus, valid and invalid states keep their own colours. A choice pill or
+button of a select group (`.form-selectgroup-label`) that is neither selected
+nor focused takes `--border-color` instead (§18.1). The API reference
+carries no Tabler and restates these values (`styles/api_reference.css`).
+
 | Token | Resolves to | Use |
 |---|---|---|
 | `--allure-surface` | `--body-bg` | Page background. |
 | `--allure-surface-raised` | `--bg-surface` | Cards, dropdowns, modals, toasts. |
 | `--allure-surface-sunken` | `--bg-surface-secondary` | Table headers, well/inset areas, code blocks. |
 | `--allure-border` | `--border-color` | Dividers and inner frames. A card keeps Tabler's own translucent edge (§5.5). |
+| `--allure-border-control` | its own value (above) | Edges of fields, checkboxes and radios, track of a switch that is off. |
 | `--allure-text` | `--body-color` | Body text and metric values. |
 | `--allure-text-muted` | `--secondary` | Labels, captions, units, timestamps. |
 | `--allure-text-inverted-muted` | 78 % of `--text-inverted` | Muted lines **on the inverted surface**: tooltips and the hub's selection callouts (§15.1). The theme's own secondary grey is too weak there. |
@@ -489,8 +513,9 @@ nothing defines.
 
 Tabler's neutral gray scale (its default since 1.7) is the base:
 `data-bs-theme-base` stays unset, and the 1.5 blue-tinted `gray` base is not
-restored. Contrast (§18.1) is validated against this scale and against the
-theme's 1.8 status colours (§5.4).
+restored; the surfaces, edges and muted text above are the exceptions.
+Contrast (§18.1) is validated against these and against the theme's 1.8 status
+colours (§5.4).
 
 The place colours (`--allure-medal-gold`, `--allure-medal-silver`,
 `--allure-medal-bronze`) are the one component-local literal family: they mark
@@ -528,16 +553,17 @@ Borders carry structure; shadows carry stacking.
 
 | Layer | Treatment |
 |---|---|
-| Card, table, panel | Tabler's own card, no override: 1px translucent edge (`--border-color-translucent`), radius 8px (`--border-radius-lg`), hairline shadow (`--shadow-card`) |
+| Card, table, panel | Tabler's own card, no override: 1px translucent edge (`--border-color-translucent`, `#cccccc` on white and `#505050` on `#262626`), radius 8px (`--border-radius-lg`), hairline shadow (`--shadow-card`) |
 | Inner tile or well (a metric tile, §10.2) | 1px `--allure-border`, radius 6px (`--border-radius`), **no shadow** |
 | Dropdown, popover, tooltip | Tabler's default shadow |
 | Modal, off-canvas, toast | Tabler's elevated shadow + backdrop where applicable |
 | Map, chart canvas | inside a card; the canvas itself carries no border |
+| Field, checkbox, radio, switch | `--allure-border-control`, darker than a card edge: it is how the control is found (§18.1) |
 
 A resting card never gets a stronger shadow than Tabler's. The one exception is
 the guided setup's dialog card (§10.29), which deliberately borrows the modal
 layer's shadow: the page is drawn as a dialog, so its single card reads as
-elevated above the sunken backdrop.
+elevated above the page backdrop.
 
 ### 5.6 Spacing and density
 
@@ -2602,8 +2628,8 @@ well**: preferences, sports and sharing use plain fields (§10.29).
 its own URLs, its one-time redirect and its atomic stamp ([SETUP.md](SETUP.md)
 §2–§3), and adds a standalone `setup` layout in browsers.
 
-- **Layout.** No topbar, no bottom bar, no footer. A sunken backdrop
-  (`--allure-surface-sunken`) carries ONE centred elevated card. The card
+- **Layout.** No topbar, no bottom bar, no footer. A page backdrop
+  (`--allure-surface`) carries ONE centred elevated card. The card
   borrows the modal layer's shadow — the explicit §5.5 exception — takes
   roughly Bootstrap `modal-lg` as its max width, and keeps its **natural
   height**: the page scrolls, there is no inner scroller and no
@@ -3581,7 +3607,17 @@ canvas cannot comply, an equivalent that does is mandatory (§18.7).
 - Body text and metric values: **4.5:1** minimum against their surface.
 - Large text (≥ 24px, or ≥ 19px bold): **3:1**.
 - UI component boundaries, focus indicators, chart series, map track lines,
-  badge borders: **3:1**.
+  badge borders: **3:1**. A field, checkbox or radio edge holds it against the
+  field and against what surrounds it; a switch that is off holds it between
+  its track and what surrounds it, and between the knob and the track.
+- A pill or a button with a visible label is found by its text, so its edge
+  follows the card edge, select-group pills included. The 3:1 minimum is for
+  controls that only their edge reveals.
+- A card edge is decorative for WCAG, but it must survive a poor screen, where
+  pale grays merge and the reader no longer sees where a card ends. The card
+  stands out from the page at **1.12:1** or more, and its edge at **1.55:1**
+  against the card and **1.4:1** against the page. These three, and the field
+  edge, are measured on the styleguide (§22).
 - Validated in **both themes**. The generated-avatar palette and chart ramp are
   fixed sets precisely so this can be checked once rather than computed per
   render.
@@ -6560,12 +6596,12 @@ redundant « Retour à » wording.
 The guided setup wizard ([SETUP.md](SETUP.md)). One controller, one step per
 page; the contract for the trigger, the URLs and the saving rules is
 SETUP.md. In browsers it is a page drawn as a dialog (§10.29): a standalone
-`setup` layout, a sunken backdrop and one centred elevated card.
+`setup` layout, a page backdrop and one centred elevated card.
 
 Desktop, a step:
 
 ```
-┌ sunken backdrop ──────────────────────────────────────────────────┐
+┌ page backdrop ────────────────────────────────────────────────────┐
 │                                                                   │
 │    ┌ dialog card (modal-layer shadow, §5.5 exception) ─────────┐   │
 │    │ ‹ Précédent          Configuration guidée             ×    │   │
@@ -6589,7 +6625,7 @@ scrolls sideways. The footer keeps the same right-aligned secondary → primary
 order as desktop:
 
 ```
-┌ sunken backdrop ────────────┐
+┌ page backdrop ──────────────┐
 │ ┌ dialog card ────────────┐ │
 │ │ ‹ Précédent    h1     × │ │
 │ │ ① ② ③ ④ ⑤ ⑥              │ │
@@ -6732,6 +6768,10 @@ every component in this document:
 - the generated-avatar palette and the chart ramp against both backgrounds, with
   their contrast ratios printed.
 
+The form fields render in their own section (`sg-fields`): a text field, a
+select, a text area, a checkbox, a radio and a switch, off and on, and an
+invalid field.
+
 The analysis card (§20.3) renders through its own partial over ten synthetic
 tabs, outside any other card so that it folds as it does on a workout page.
 
@@ -6740,7 +6780,7 @@ pair through the shared partial. The step indicator (§10.27) renders a
 multi-step case with the current step marked and a single-step case, each in
 its desktop and phone (labels hidden) form. The guided setup's graphics
 render too: the six step emblems (§10.28) and the wizard dialog card on its
-sunken backdrop (§10.29). There is no preview-well example: the wizard has no
+page backdrop (§10.29). There is no preview-well example: the wizard has no
 previews.
 
 It exists because there is **no general JavaScript test suite**: the browser is
@@ -6759,6 +6799,7 @@ selector, the language, the width, the theme, the measure and what was expected.
 | Rules | Where | What they refuse |
 |---|---|---|
 | Nothing is cut · Values aligned · Equal heights · Unit attached · No cut inside a word | the metric tiles (§10.2), five locales × 375, 768 and 1440 px × both themes | content more than 1px larger than its box; values of one row ending, or tiles differing, by more than 1px; a split or orphaned unit; a line break between two letters of a value without unit |
+| Card stands out from the page · Card edge is visible · Field edge is visible | cards that are not inside another card, and every field, checkbox, radio and switch that is neither checked nor disabled, on the same loads | the minimums of §18.1, translucent colours composited before the ratio is computed |
 | No duplicate id · No console error · No page error · No failed response | the whole guide, on the same loads | the obvious, and any response of 400 or more from the application |
 | Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA; colour contrast and target size are not checked yet |
 | Dialog takes · keeps · returns the focus · One tab stop · Arrows move through the tabs · Folded tab keeps the tabs reachable · Tab follows the document · Tab stop is visible · Focus is shown | real key presses, `fr`, 375 and 1440 px, light: the confirmation and unsaved-changes dialogs, the analysis tabs (§20.3), then `Tab` through the whole guide | a dialog that does not take, hold or give back the focus; a tablist without exactly one visible `Tab` stop, or that the arrows, `Home`, `End` and « Plus » do not leave operable; a stop out of document order, invisible, or looking the same focused and unfocused |

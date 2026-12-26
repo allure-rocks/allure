@@ -238,7 +238,7 @@ another form's save.
 
 **Presentation (browsers).** `/setup` is a page drawn as a dialog, not a
 modal use (DESIGN.md §10.9, §10.29). It renders in its own standalone `setup`
-layout: no topbar, no bottom bar, no footer; a sunken backdrop and ONE
+layout: no topbar, no bottom bar, no footer; a page backdrop and ONE
 centred elevated card. The card borrows the modal-layer shadow — the explicit
 exception to DESIGN.md §5.5, where a resting card has no stronger shadow than
 Tabler's — takes roughly Bootstrap `modal-lg` as its max width, and keeps its

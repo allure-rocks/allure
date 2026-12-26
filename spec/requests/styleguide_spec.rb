@@ -13,7 +13,7 @@ RSpec.describe "Styleguide" do
     get styleguide_path
 
     expect(response).to have_http_status(:ok)
-    %w[page-headers cards tiles analysis-tabs buttons badges avatars tables filters alerts toasts modal states remote sports icons contrast].each do |section|
+    %w[page-headers cards tiles analysis-tabs buttons badges avatars tables filters fields alerts toasts modal states remote sports icons contrast].each do |section|
       expect(response.body).to include(%(id="sg-#{section}"))
     end
     expect(response.body.scan(/<h1[\s>]/).size).to eq(1)

@@ -1,8 +1,8 @@
 /*
  * The API reference document (docs/dev/API.md) carries no Tabler, so the
  * brand primary, the surfaces and the font stack are restated here from the
- * values Tabler 1.6 and _brand.scss resolve to (DESIGN.md §5), through
- * Scalar's own variables.
+ * values Tabler, _brand.scss and _surfaces.scss resolve to (DESIGN.md §5),
+ * through Scalar's own variables.
  */
 html,
 body {
@@ -18,13 +18,13 @@ body {
 .light-mode {
   --scalar-color-accent: #c5426c;
   --scalar-background-1: #fff;
-  --scalar-background-2: oklch(98.51% 0 0deg);
-  --scalar-border-color: oklch(92.19% 0 0deg);
+  --scalar-background-2: #f1f1f1;
+  --scalar-border-color: #ccc;
 }
 
 .dark-mode {
   --scalar-color-accent: #c5426c;
   --scalar-background-1: oklch(26.86% 0 0deg);
-  --scalar-background-2: oklch(20.46% 0 0deg);
-  --scalar-border-color: oklch(37.15% 0 0deg);
+  --scalar-background-2: #1b1b1b;
+  --scalar-border-color: #505050;
 }

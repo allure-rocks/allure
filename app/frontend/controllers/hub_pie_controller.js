@@ -282,7 +282,7 @@ export default class extends Controller {
         labelLine: { show: false },
         cursor: "pointer",
         emphasis: { scaleSize: 3 },
-        itemStyle: { borderColor: cssColor("--allure-surface"), borderWidth: 1 },
+        itemStyle: { borderColor: cssColor("--allure-surface-raised"), borderWidth: 1 },
         data: this.entries.map((entry) => ({ name: entry.name, value: entry.value, itemStyle: { color: entry.color } }))
       } ]
     }

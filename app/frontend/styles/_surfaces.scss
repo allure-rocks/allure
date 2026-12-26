@@ -1,0 +1,45 @@
+// Surfaces, edges and muted text (DESIGN.md §5.3).
+//
+// Loaded AFTER Tabler: Tabler declares these custom properties on `:root`
+// (its layout/_root.scss), partly with fixed grays that no SCSS variable
+// reaches. A card edge is decorative for WCAG, but it has to survive a poor
+// screen: §18.1 gives the minimums and `dip browser_checks` measures them.
+//
+// Same selectors as Tabler's, so that a light subtree inside a dark page gets
+// these values back; `light-dark()` follows the element's color-scheme.
+
+:root,
+:host,
+[data-bs-theme="light"],
+[data-theme="light"] {
+  // Sunken wells, then the page. The same gray in light; in dark a well sits on
+  // a card and would read as a hole at the page's colour.
+  --bg-surface-secondary: light-dark(#f1f1f1, #1b1b1b);
+  --body-bg: light-dark(var(--bg-surface-secondary), #101010);
+
+  // Edges. The translucent one adapts to what is behind it, and renders as the
+  // opaque one on a card: #ccc on white, #505050 on #262626.
+  --border-color: light-dark(#ccc, #505050);
+  --border-color-translucent: light-dark(
+    color-mix(in srgb, var(--gray-800) 23.5%, transparent),
+    color-mix(in srgb, var(--white) 19.5%, transparent)
+  );
+
+  // The hover edge of a default button, one step stronger than the resting one.
+  --border-active-color: light-dark(#b0b0b0, #6a6a6a);
+
+  // Edges of fields, checkboxes, radios and switches (`$input-border-color`
+  // and `$form-switch-bg` in _brand.scss): 3:1 on both sides.
+  --allure-border-control: light-dark(#8a8a8a, #808080);
+
+  // Muted text: Tabler's light gray falls under 4.5:1 on this page.
+  --secondary: light-dark(#5f5f5f, var(--gray-400));
+  --muted: light-dark(#5f5f5f, var(--gray-400));
+  --tertiary: light-dark(#5f5f5f, var(--gray-400));
+}
+
+// A choice pill is found by its text, so it keeps the card edge and not the
+// field edge Tabler gives it (§18.1). Selected and focused keep their colour.
+.form-selectgroup-input:not(:checked, :focus-visible) + .form-selectgroup-label {
+  border-color: var(--border-color);
+}

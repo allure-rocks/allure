@@ -5769,6 +5769,18 @@ es:
       third_best: Tercer mejor tiempo
     analysis_tabs:
       placeholder: Contenido de ejemplo.
+    fields:
+      text: Campo de texto
+      select: Lista desplegable
+      textarea: Área de texto
+      checkbox_off: Casilla sin marcar
+      checkbox_on: Casilla marcada
+      radio_off: Opción sin elegir
+      radio_on: Opción elegida
+      switch_off: Interruptor desactivado
+      switch_on: Interruptor activado
+      invalid: Campo con error
+      invalid_message: Este campo es obligatorio.
     sections:
       page_headers: Cabeceras de página
       cards: Tarjetas
@@ -5779,6 +5791,7 @@ es:
       avatars: Avatares
       tables: Tablas de datos
       filters: Barra de filtros
+      fields: Campos de formulario
       alerts: Alertas
       toasts: Avisos emergentes
       notifications: Bandeja de notificaciones

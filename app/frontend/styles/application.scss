@@ -3,13 +3,17 @@
 // Load order matters:
 //   1. brand tokens   (override Tabler's !default variables)
 //   2. Tabler         (which pulls in Bootstrap 5.3)
-//   3. vendor CSS     (MapLibre, icon font)
-//   4. our own layers
+//   3. surfaces       (redefines the custom properties Tabler declares on
+//                      `:root`, so it has to come after them)
+//   4. vendor CSS     (MapLibre, icon font)
+//   5. our own layers
 
 @import "brand";
 
 @import "@tabler/core/scss/tabler";
 @import "@tabler/core/scss/tabler-themes";
+
+@import "surfaces";
 
 @import "@tabler/icons-webfont/dist/tabler-icons.scss";
 
@@ -60,7 +64,7 @@
 @import "components/weather";
 @import "components/photos";
 
-// 5. guards
+// 6. guards
 //
 // The page never slides sideways on touch. A long unbroken token — a pasted
 // address in a title, a device name without spaces — wraps instead of
