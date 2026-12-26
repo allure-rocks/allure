@@ -501,7 +501,7 @@ export default class extends Controller {
     const muted = cssColor("--allure-text-muted", "#9ca3af")
     this.colors = {
       primary: cssColor("--primary"),
-      surface: cssColor("--allure-surface", "#ffffff"),
+      surface: cssColor("--allure-surface-raised", "#ffffff"),
       muted,
       baseline: cssColor("--allure-border", muted)
     }

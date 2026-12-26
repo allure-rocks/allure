@@ -49,8 +49,9 @@ describe("styleguide", () => {
           language: document.documentElement.lang,
           tiles: document.querySelectorAll("#sg-tiles .allure-metric-tile").length,
           sports: Boolean(document.querySelector("#sg-icons")),
+          fields: document.querySelectorAll("#sg-fields :is(.form-control, .form-select, .form-check-input)").length,
         }));
-        if (rendered.language !== language || rendered.tiles < 8 || !rendered.sports) {
+        if (rendered.language !== language || rendered.tiles < 8 || !rendered.sports || rendered.fields < 10) {
           unrendered.push({ language, width, ...rendered });
         }
 
@@ -75,7 +76,7 @@ describe("styleguide", () => {
 
   test("renders what the rules measure, in every configuration", () => {
     assert.equal(loaded.length, LANGUAGES.length * WIDTHS.length);
-    assert.deepEqual(unrendered, [], "expected the metric tiles and the sport catalog (seed the test database)");
+    assert.deepEqual(unrendered, [], "expected the metric tiles, the fields and the sport catalog (seed the test database)");
   });
 
   const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name), ...eventRules, "Accessibility"];
@@ -112,6 +113,9 @@ describe("a broken page is reported", () => {
     "Equal heights": `${tile("alignment")}:first-child { display: block; align-self: start; }`,
     "Unit attached": `${tile("normal")} dd.allure-metric-value > small { display: block; }`,
     "No cut inside a word": `${tile("text_value")} dd.allure-metric-value { width: 2.5em; word-break: break-all; }`,
+    "Card stands out from the page": "body, .page, .page-wrapper { background: #fbfbfb !important; }",
+    "Card edge is visible": ".card { border-color: rgb(0 0 0 / 8%) !important; }",
+    "Field edge is visible": "#sg-field-text { border-color: #ccc !important; }",
   };
 
   for (const [name, content] of Object.entries(styles)) {
@@ -127,6 +131,16 @@ describe("a broken page is reported", () => {
       context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
     });
   }
+
+  test("Field edge is visible, switch off included", async (context) => {
+    await load();
+    await view.page.addStyleTag({ content: "#sg-fields .form-switch > input:not(:checked) { background-color: #ccc !important; }" });
+
+    const violations = await rule("Field edge is visible").check(view.page);
+
+    assert.ok(violations.some((violation) => violation.measured.endsWith("track against what surrounds it")), "the switch was not reported");
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
 
   test("No duplicate id", async (context) => {
     await load();

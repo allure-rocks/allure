@@ -5769,6 +5769,18 @@ nl:
       third_best: Op twee na beste tijd
     analysis_tabs:
       placeholder: Voorbeeldinhoud.
+    fields:
+      text: Tekstveld
+      select: Keuzelijst
+      textarea: Tekstvak
+      checkbox_off: Uitgevinkt selectievakje
+      checkbox_on: Aangevinkt selectievakje
+      radio_off: Niet-gekozen optie
+      radio_on: Gekozen optie
+      switch_off: Schakelaar uit
+      switch_on: Schakelaar aan
+      invalid: Veld met fout
+      invalid_message: Dit veld is verplicht.
     sections:
       page_headers: Paginakoppen
       cards: Kaarten
@@ -5779,6 +5791,7 @@ nl:
       avatars: Avatars
       tables: Gegevenstabellen
       filters: Filterbalk
+      fields: Formuliervelden
       alerts: Waarschuwingen
       toasts: Toasts
       notifications: Postvak met meldingen

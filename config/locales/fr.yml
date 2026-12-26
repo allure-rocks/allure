@@ -5770,6 +5770,18 @@ fr:
       third_best: 3e meilleur temps
     analysis_tabs:
       placeholder: Contenu d'exemple.
+    fields:
+      text: Champ texte
+      select: Liste déroulante
+      textarea: Zone de texte
+      checkbox_off: Case décochée
+      checkbox_on: Case cochée
+      radio_off: Option non choisie
+      radio_on: Option choisie
+      switch_off: Interrupteur désactivé
+      switch_on: Interrupteur activé
+      invalid: Champ en erreur
+      invalid_message: Ce champ est obligatoire.
     sections:
       page_headers: En-têtes de page
       cards: Cartes
@@ -5780,6 +5792,7 @@ fr:
       avatars: Avatars
       tables: Tables de données
       filters: Barre de filtres
+      fields: Champs de formulaire
       alerts: Alertes
       toasts: Notifications
       notifications: Boîte de réception

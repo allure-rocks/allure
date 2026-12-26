@@ -2,7 +2,7 @@
 // dialog in browsers. The companion uses the application layout, so only the
 // unframed dialog header/body rules apply there.
 .setup-layout {
-  background: var(--allure-surface-sunken);
+  background: var(--allure-surface);
 }
 
 .setup-backdrop {
@@ -11,7 +11,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   padding: 2rem 1rem;
-  background: var(--allure-surface-sunken);
+  background: var(--allure-surface);
 }
 
 .setup-dialog-container {

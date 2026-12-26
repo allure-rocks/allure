@@ -125,7 +125,7 @@ export default class extends Controller {
     const uncertain = this.payloadValue.trend_uncertain || []
     const primary = cssColor("--primary")
     const muted = cssColor("--allure-text-muted")
-    const surface = cssColor("--allure-surface")
+    const surface = cssColor("--allure-surface-raised")
     const border = cssColor("--allure-border")
 
     const times = points.map((point) => point.y)
@@ -215,7 +215,7 @@ export default class extends Controller {
       placement = this.#place(chart, points)
     }
 
-    const surface = cssColor("--allure-surface")
+    const surface = cssColor("--allure-surface-raised")
     const images = {}
     const elements = placement.spots.map(({ point, at, dx, distance }) => {
       const key = `${point.place}:${dx}:${distance}`

@@ -11,6 +11,11 @@
 // the same value, guarded by a parity spec).
 $primary: #c5426c;
 
+// The edge of fields, checkboxes, radios and selects, and the track of a switch
+// that is off. The token's value is in _surfaces.scss.
+$input-border-color: var(--allure-border-control);
+$form-switch-bg: var(--allure-border-control);
+
 :root {
   // Semantic surface tokens (DESIGN.md §5.3). Every Allure token resolves to
   // a Tabler variable so data-bs-theme swaps them for free.
