@@ -329,6 +329,138 @@ async function axeViolations(page, options, measured, expected) {
   }));
 }
 
+// Touch targets (DESIGN.md §18.4), on a page loaded with a coarse pointer.
+// What answers a finger is measured, not the box: from the middle of a control,
+// walk outwards with `elementFromPoint` while it still hits the control, what
+// it contains or its label. Pseudo-elements and overlaps count. Then every
+// point of a neighbour's visible box must still belong to that neighbour.
+
+// 44px less the half pixel the walk can lose at an edge.
+const TOUCH_MINIMUM = 43.5;
+
+// The walk is slow: a control whose points half a finger away from its middle
+// all answer passes without it, and only the others are walked for a measure.
+// `within` judges the controls of one section only, neighbours included.
+export async function touchTargets(page, { within = "body" } = {}) {
+  const violations = await page.evaluate(([minimum, within]) => {
+    const CONTROLS = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], ' +
+      '[role=tab], [role=switch], [role=checkbox], [role=radio], [role=menuitem], [role=option], [role=slider], ' +
+      '[tabindex]:not([tabindex="-1"])';
+    const CONTAINERS = "[role=region], [role=img], [role=tabpanel], [role=dialog], [role=tablist], [role=group]";
+    const STEP = 0.5;
+    const visible = (element) => element.checkVisibility({ opacityProperty: true, visibilityProperty: true }) &&
+      element.getBoundingClientRect().width > 1 && element.getBoundingClientRect().height > 1;
+
+    // A control and its labels answer as one; a transparent input is only seen
+    // through its label.
+    const controls = [];
+    for (const element of document.querySelectorAll(CONTROLS)) {
+      if (element.matches(CONTAINERS) || element.matches(":disabled, .disabled, [aria-disabled=true]") ||
+        element.closest("[inert]")) continue;
+      // A scrolling box takes the focus for the keyboard, not for a finger.
+      if (element.matches("div[tabindex]:not([role]):not([data-action])")) continue;
+
+      const labels = [...(element.labels || [])];
+      if (element.matches(".form-selectgroup-input, .nav-link-input, .btn-check") && element.nextElementSibling) {
+        labels.push(element.nextElementSibling);
+      }
+      const faces = [element, ...labels].filter(visible);
+      if (faces.length) controls.push({ element, faces, parts: [element, ...labels] });
+    }
+
+    const owns = (control, hit) => control.parts.some((part) => part === hit || part.contains(hit));
+    const answers = (control, x, y) => {
+      const hit = document.elementFromPoint(x, y);
+      return Boolean(hit) && owns(control, hit);
+    };
+    const reach = (control, face) => {
+      const box = face.getClientRects()[0];
+      let start = null;
+      for (const across of [0.5, 0.25, 0.75, 0.1, 0.9]) {
+        for (const down of [0.5, 0.25, 0.75]) {
+          const x = box.left + box.width * across;
+          const y = box.top + box.height * down;
+          if (!start && answers(control, x, y)) start = [x, y];
+        }
+      }
+      if (!start) return { width: 0, height: 0 };
+
+      const walk = (dx, dy) => {
+        let steps = 0;
+        while (steps < 100 && answers(control, start[0] + dx * (steps + 1) * STEP, start[1] + dy * (steps + 1) * STEP)) steps += 1;
+        return steps * STEP;
+      };
+      return { width: walk(-1, 0) + walk(1, 0), height: walk(0, -1) + walk(0, 1) };
+    };
+
+    // Accepted exceptions (§18.4): a link inside a sentence, the days of the
+    // activity calendar, and a badge or medal that only carries a tooltip.
+    const exempt = ({ element }) =>
+      (element.localName === "a" && getComputedStyle(element).display === "inline" &&
+        [...element.parentElement.childNodes].some((node) => node.nodeType === 3 && /\p{L}{2,}/u.test(node.data))) ||
+      element.matches(".stats-calendar-day") ||
+      element.matches('span:not([role]):not([data-action]):is(.badge, [data-bs-toggle="tooltip"], [data-controller~="tooltip"])');
+
+    const reaches = (control, face) => {
+      const box = face.getClientRects()[0];
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const half = minimum / 2;
+
+      return [[0, 0], [-half, 0], [half, 0], [0, -half], [0, half]]
+        .every(([dx, dy]) => answers(control, x + dx, y + dy));
+    };
+
+    const found = [];
+    const section = document.querySelector(within);
+    for (const control of controls.filter((each) => section.contains(each.element))) {
+      const face = control.faces[0];
+      face.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+
+      if (!exempt(control) && !control.faces.some((each) => reaches(control, each))) {
+        const best = control.faces.map((each) => reach(control, each))
+          .reduce((a, b) => (Math.min(a.width, 44) * Math.min(a.height, 44) >= Math.min(b.width, 44) * Math.min(b.height, 44) ? a : b));
+        if (best.width < minimum || best.height < minimum) {
+          found.push({
+            selector: window.allureDescribe(control.element),
+            measured: `${best.width}×${best.height}px answers`,
+            expected: "at least 44×44px",
+          });
+        }
+      }
+
+      // Its visible box: the middle, and just inside each edge and corner. A
+      // link wrapped over two lines has one box per line.
+      for (const box of control.faces.flatMap((each) => [...each.getClientRects()])) {
+        // The corners stay inside a rounded box: a pill's own corner is empty.
+        const radius = Math.min(parseFloat(getComputedStyle(control.faces[0]).borderTopLeftRadius) || 0, box.height / 2);
+        const inset = Math.max(3, radius * 0.3 + 1);
+        const points = [[box.left + box.width / 2, box.top + 3], [box.left + box.width / 2, box.bottom - 3],
+          [box.left + 3, box.top + box.height / 2], [box.right - 3, box.top + box.height / 2],
+          [box.left + box.width / 2, box.top + box.height / 2],
+          ...[box.left + inset, box.right - inset].flatMap((x) => [box.top + inset, box.bottom - inset].map((y) => [x, y]))];
+        const thief = points.map(([x, y]) => document.elementFromPoint(x, y))
+          .map((hit) => hit && controls.find((other) => other !== control && owns(other, hit) &&
+            !other.element.contains(control.element) && !control.element.contains(other.element)))
+          .find(Boolean);
+        if (!thief) continue;
+
+        found.push({
+          selector: window.allureDescribe(control.element),
+          measured: `its visible box answers to ${window.allureDescribe(thief.element)}`,
+          expected: "no area over a neighbour",
+        });
+        break;
+      }
+    }
+    window.scrollTo(0, 0);
+
+    return found;
+  }, [TOUCH_MINIMUM, within]);
+
+  return violations.map((violation) => ({ rule: "Touch target", ...violation }));
+}
+
 // Splits violations between the recorded exceptions (spec/browser/exceptions.js)
 // and the rest, and says which exceptions were needed.
 export async function applyExceptions(page, violations, exceptions, { language, width }) {

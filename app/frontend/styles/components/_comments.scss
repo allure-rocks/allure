@@ -140,15 +140,6 @@ turbo-frame[aria-busy="true"] > .allure-comments {
   }
 }
 
-// Every gesture keeps the 44px touch target on coarse pointers (§18.4).
-@media (pointer: coarse) {
-  .allure-comment__actions .btn,
-  .allure-comment-composer .btn,
-  .allure-comments .card-actions .btn {
-    min-height: 2.75rem;
-  }
-}
-
 @media (max-width: 575.98px) {
   .allure-comments__replies {
     margin-left: 0.25rem;

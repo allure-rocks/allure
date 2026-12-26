@@ -129,10 +129,9 @@
   margin-bottom: 0;
 }
 
+// The 44px size is shared (_touch.scss); the wider padding is the pill's own.
 @media (pointer: coarse) {
   .allure-reactions__pill {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
   }
 }

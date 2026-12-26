@@ -1,19 +1,3 @@
-// Workout filter bar (DESIGN.md §10.6): the controls use the compact size so
-// the retractable bar stays light. On coarse pointers the hit area returns to
-// the 44px touch target required by §18.4, the same principle as the hub tile
-// hint in `_hub.scss`.
-@media (pointer: coarse) {
-  .allure-filter-bar,
-  .hub-toolbar {
-    .form-select-sm,
-    .form-control-sm,
-    .btn-sm,
-    .form-selectgroup-label {
-      min-height: 44px;
-    }
-  }
-}
-
 // Sport filter (DESIGN.md §13.2): the account's own sports above the toolbar
 // row, as a Tabler form-selectgroup. The selector, checked state, focus ring
 // and dark mode come from Tabler; this layer aligns the glyph with the label
@@ -63,17 +47,6 @@
 
     .form-selectgroup-item {
       flex-shrink: 0;
-    }
-  }
-}
-
-// The profile form's sport exclusion list (docs/dev/AUTO-PUBLISHING.md): the
-// filter bar's pills, wrapping in the card, at the 44px touch target on coarse
-// pointers (§18.4).
-.allure-sport-filter--form {
-  @media (pointer: coarse) {
-    .form-selectgroup-label {
-      min-height: 44px;
     }
   }
 }

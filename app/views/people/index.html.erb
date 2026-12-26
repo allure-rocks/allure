@@ -34,7 +34,7 @@
                 <%= actor_avatar_tag(following.follower_actor, size: "sm") %>
                 <div class="flex-fill min-w-0">
                   <%= link_to actor_name(following.follower_actor), actor_profile_path(following.follower_actor),
-                        class: "fw-bold text-reset" %>
+                        class: "allure-touch-area fw-bold text-reset" %>
                   <div class="text-secondary small text-truncate"><%= actor_handle(following.follower_actor) %></div>
                 </div>
                 <div class="allure-actions">
@@ -59,7 +59,7 @@
                 <%= actor_avatar_tag(following.followed_actor, size: "sm") %>
                 <div class="flex-fill min-w-0">
                   <%= link_to actor_name(following.followed_actor), actor_profile_path(following.followed_actor),
-                        class: "fw-bold text-reset" %>
+                        class: "allure-touch-area fw-bold text-reset" %>
                   <div class="text-secondary small text-truncate"><%= actor_handle(following.followed_actor) %></div>
                 </div>
                 <div class="allure-actions">

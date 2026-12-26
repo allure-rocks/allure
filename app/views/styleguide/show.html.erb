@@ -51,8 +51,8 @@
             <div class="setup-dialog__body">
               <p><%= t("setup.show.intro") %></p>
               <div class="form-footer setup-actions mb-0">
-                <span class="btn btn-primary"><%= t("setup.actions.save_and_continue") %></span>
-                <span class="btn btn-outline-secondary"><%= t("setup.actions.skip_step") %></span>
+                <button type="button" class="btn btn-primary"><%= t("setup.actions.save_and_continue") %></button>
+                <button type="button" class="btn btn-outline-secondary"><%= t("setup.actions.skip_step") %></button>
               </div>
             </div>
           </section>
@@ -70,7 +70,7 @@
         <div class="card">
           <div class="card-header">
             <h3 class="card-title"><%= t("styleguide.sections.cards") %></h3>
-            <div class="card-actions"><span class="btn btn-sm btn-ghost-secondary"><%= t("styleguide.buttons.ghost") %></span></div>
+            <div class="card-actions"><button type="button" class="btn btn-sm btn-ghost-secondary"><%= t("styleguide.buttons.ghost") %></button></div>
           </div>
           <div class="card-body"><%= t("styleguide.alerts.info") %></div>
           <div class="card-footer"><%= t("styleguide.states.loading") %></div>
@@ -82,7 +82,7 @@
             <div class="empty">
               <div class="empty-icon"><i class="ti ti-route fs-1 text-primary"></i></div>
               <p class="empty-title"><%= t("styleguide.states.empty_new") %></p>
-              <div class="empty-action"><span class="btn btn-primary"><%= t("styleguide.states.empty_new_action") %></span></div>
+              <div class="empty-action"><button type="button" class="btn btn-primary"><%= t("styleguide.states.empty_new_action") %></button></div>
             </div>
           </div>
         </div>
@@ -187,10 +187,10 @@
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.buttons") %></h2></div>
   <div class="card-body">
     <div class="btn-list">
-      <span class="btn btn-primary"><%= t("styleguide.buttons.primary") %></span>
-      <span class="btn btn-outline-secondary"><%= t("styleguide.buttons.secondary") %></span>
-      <span class="btn btn-ghost-secondary"><%= t("styleguide.buttons.ghost") %></span>
-      <span class="btn btn-outline-danger"><%= t("styleguide.buttons.danger") %></span>
+      <button type="button" class="btn btn-primary"><%= t("styleguide.buttons.primary") %></button>
+      <button type="button" class="btn btn-outline-secondary"><%= t("styleguide.buttons.secondary") %></button>
+      <button type="button" class="btn btn-ghost-secondary"><%= t("styleguide.buttons.ghost") %></button>
+      <button type="button" class="btn btn-outline-danger"><%= t("styleguide.buttons.danger") %></button>
       <%= tag.button type: "button", class: "btn btn-ghost-secondary btn-icon", aria: { label: t("styleguide.buttons.icon_label") },
             data: tooltip_data(t("styleguide.buttons.icon_label")) do %>
         <i class="ti ti-pencil"></i>
@@ -198,8 +198,8 @@
     </div>
     <div class="text-secondary small mt-3 mb-1"><%= t("styleguide.buttons.form_actions") %></div>
     <div class="allure-actions">
-      <span class="btn btn-primary"><%= t("styleguide.buttons.primary") %></span>
-      <span class="btn btn-link"><%= t("styleguide.buttons.cancel") %></span>
+      <button type="button" class="btn btn-primary"><%= t("styleguide.buttons.primary") %></button>
+      <button type="button" class="btn btn-link"><%= t("styleguide.buttons.cancel") %></button>
     </div>
   </div>
 </div>
@@ -346,9 +346,11 @@
         </div>
         <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
           <span class="badge bg-primary-lt"><%= t("styleguide.filters.chip") %>
-            <span class="ms-1" role="button" tabindex="0" aria-label="<%= t("styleguide.filters.remove_chip") %>"><i class="ti ti-x"></i></span>
+            <%= link_to styleguide_path, class: "allure-touch-area ms-1 text-reset", aria: { label: t("styleguide.filters.remove_chip") } do %>
+              <i class="ti ti-x" aria-hidden="true"></i>
+            <% end %>
           </span>
-          <span class="btn btn-sm btn-ghost-secondary"><%= t("styleguide.filters.clear") %></span>
+          <button type="button" class="btn btn-sm btn-ghost-secondary"><%= t("styleguide.filters.clear") %></button>
           <span class="ms-auto text-secondary small" aria-live="polite"><%= t("styleguide.filters.count") %></span>
         </div>
       </div>
@@ -364,8 +366,8 @@
           <%= t("styleguide.filters.toggle") %>
           <span class="badge bg-primary-lt ms-1">1</span>
         </button>
-        <span class="btn btn-sm btn-outline-secondary"><%= t("workouts.index.view.card") %></span>
-        <span class="btn btn-sm btn-primary"><%= t("workouts.index.view.table") %></span>
+        <button type="button" class="btn btn-sm btn-outline-secondary"><%= t("workouts.index.view.card") %></button>
+        <button type="button" class="btn btn-sm btn-primary"><%= t("workouts.index.view.table") %></button>
       </div>
       <div class="allure-filter-bar">
         <div class="collapse" id="sg-filters-body">
@@ -388,7 +390,9 @@
         </div>
         <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
           <span class="badge bg-primary-lt"><%= t("styleguide.filters.chip") %>
-            <span class="ms-1" role="button" tabindex="0" aria-label="<%= t("styleguide.filters.remove_chip") %>"><i class="ti ti-x"></i></span>
+            <%= link_to styleguide_path, class: "allure-touch-area ms-1 text-reset", aria: { label: t("styleguide.filters.remove_chip") } do %>
+              <i class="ti ti-x" aria-hidden="true"></i>
+            <% end %>
           </span>
           <span class="ms-auto text-secondary small" aria-live="polite"><%= t("styleguide.filters.count") %></span>
         </div>
@@ -575,8 +579,8 @@
           </a>
         </div>
         <div class="card-footer d-flex align-items-center gap-2">
-          <span class="btn btn-sm btn-ghost-secondary"><%= t("styleguide.notifications.mark_all_read") %></span>
-          <span class="btn btn-sm btn-primary ms-auto"><%= t("styleguide.notifications.view_all") %></span>
+          <button type="button" class="btn btn-sm btn-ghost-secondary"><%= t("styleguide.notifications.mark_all_read") %></button>
+          <button type="button" class="btn btn-sm btn-primary ms-auto"><%= t("styleguide.notifications.view_all") %></button>
         </div>
       </div>
     </div>
@@ -681,13 +685,13 @@
       <div class="empty-icon"><i class="ti ti-chart-bar fs-1 text-primary"></i></div>
       <p class="empty-title"><%= t("styleguide.states.error_title") %></p>
       <p class="empty-subtitle text-secondary"><%= t("styleguide.states.error_body") %></p>
-      <div class="empty-action"><span class="btn btn-outline-primary"><%= t("styleguide.states.retry") %></span></div>
+      <div class="empty-action"><button type="button" class="btn btn-outline-primary"><%= t("styleguide.states.retry") %></button></div>
     </div>
     <div class="alert alert-warning mb-0" role="alert"><%= t("styleguide.states.partial") %></div>
     <div class="empty">
       <div class="empty-icon"><i class="ti ti-mountain fs-1 text-primary"></i></div>
       <p class="empty-title"><%= t("styleguide.states.empty_filtered") %></p>
-      <div class="empty-action"><span class="btn btn-outline-primary"><%= t("styleguide.states.empty_filtered_action") %></span></div>
+      <div class="empty-action"><button type="button" class="btn btn-outline-primary"><%= t("styleguide.states.empty_filtered_action") %></button></div>
     </div>
   </div>
 </div>
@@ -711,7 +715,7 @@
         <h3 class="h4 mb-2"><%= t("styleguide.remote.title") %></h3>
         <div class="d-flex flex-wrap align-items-center gap-2">
           <div class="text-secondary small"><%= t("workouts.show.metrics.moving_time") %>: 1:42:48 · <%= t("workouts.show.metrics.ascent") %>: 114 m</div>
-          <div class="ms-auto"><span class="btn btn-sm btn-outline-primary"><%= t("remote_notes.open") %></span></div>
+          <div class="ms-auto"><button type="button" class="btn btn-sm btn-outline-primary"><%= t("remote_notes.open") %></button></div>
         </div>
       </div>
     </article>

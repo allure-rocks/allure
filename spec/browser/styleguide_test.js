@@ -7,7 +7,7 @@ import { assertClean } from "./support/assert.js";
 import { launchBrowser, openStyleguide, setTheme } from "./support/browser.js";
 import { RULES as KEYBOARD_RULES } from "./support/keyboard.js";
 import {
-  accessibility, applyExceptions, colourContrast, eventRules, layoutRules, pageRules, unusedExceptions,
+  accessibility, applyExceptions, colourContrast, eventRules, layoutRules, pageRules, unusedExceptions, touchTargets,
 } from "./support/rules.js";
 
 const LANGUAGES = ["fr", "en", "de", "es", "nl"];
@@ -17,6 +17,9 @@ const AXE_LANGUAGES = ["fr", "de"];
 const AXE_WIDTHS = [375, 1440];
 // Contrast does not depend on the language.
 const CONTRAST_LANGUAGE = "fr";
+// Fingers: the narrowest phone, the reference language and the longest one.
+const TOUCH_LANGUAGES = ["fr", "de"];
+const TOUCH_WIDTH = 360;
 
 let browser;
 
@@ -79,6 +82,17 @@ describe("styleguide", () => {
         await view.close();
       }
     }
+
+    for (const language of TOUCH_LANGUAGES) {
+      const view = await openStyleguide(browser, { language, width: TOUCH_WIDTH, touch: true });
+      const where = { language, width: TOUCH_WIDTH, theme: "light" };
+      await setTheme(view.page, where.theme);
+      const result = await applyExceptions(view.page, await touchTargets(view.page), exceptions, view);
+      result.used.forEach((entry) => used.add(entry));
+      found.push(...result.kept.map((violation) => ({ ...where, ...violation })));
+      found.push(...view.problems.map((violation) => ({ ...where, ...violation })));
+      await view.close();
+    }
   });
 
   test("renders what the rules measure, in every configuration", () => {
@@ -86,7 +100,7 @@ describe("styleguide", () => {
     assert.deepEqual(unrendered, [], "expected the metric tiles, the fields, the samples and the sport catalog (seed the test database)");
   });
 
-  const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name), ...eventRules, "Accessibility", "Colour contrast"];
+  const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name), ...eventRules, "Accessibility", "Colour contrast", "Touch target"];
   for (const name of names) {
     test(name, () => assertClean(found.filter((violation) => violation.rule === name)));
   }
@@ -221,6 +235,37 @@ describe("a broken page is reported", () => {
     const violations = await colourContrast(view.page);
 
     assert.ok(violations.length > 0, "Colour contrast reported nothing");
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+
+  const touch = async () => {
+    await view?.close();
+    view = await openStyleguide(browser, { language: "fr", width: TOUCH_WIDTH, touch: true });
+  };
+  const button = "#sg-buttons .btn-list > .btn-outline-secondary";
+  const about = (selector) => touchTargets(view.page, { within: selector });
+
+  test("Touch target, a control that is too small", async (context) => {
+    await touch();
+    assert.deepEqual(await about("#sg-buttons"), []);
+
+    await view.page.addStyleTag({ content: `${button} { min-height: 0 !important; height: 30px; }` });
+    const violations = await about("#sg-buttons");
+
+    assert.ok(violations.some((violation) => violation.measured.endsWith("answers")), "Touch target reported nothing");
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+
+  test("Touch target, an area that covers its neighbour", async (context) => {
+    await touch();
+    assert.deepEqual(await about("#sg-buttons"), []);
+
+    await view.page.addStyleTag({
+      content: `${button} { position: relative; } ${button}::before { content: ""; position: absolute; inset: -60px; }`,
+    });
+    const violations = await about("#sg-buttons");
+
+    assert.ok(violations.some((violation) => violation.measured.startsWith("its visible box")), "Touch target reported nothing");
     context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
   });
 

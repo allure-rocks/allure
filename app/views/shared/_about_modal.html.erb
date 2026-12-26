@@ -32,7 +32,7 @@
             <dt class="col-5"><%= t("about.instance.host") %></dt>
             <dd class="col-7">
               <% if Allure::Instance.host_url %>
-                <%= link_to Allure::Instance.host_name, Allure::Instance.host_url, rel: "noopener", target: "_blank" %>
+                <%= link_to Allure::Instance.host_name, Allure::Instance.host_url, class: "allure-touch-area", rel: "noopener", target: "_blank" %>
               <% else %>
                 <%= Allure::Instance.host_name %>
               <% end %>
@@ -40,7 +40,7 @@
           <% end %>
           <% if (operator = about_operator) %>
             <dt class="col-5"><%= t("about.instance.operator") %></dt>
-            <dd class="col-7"><%= link_to "@#{operator.username}", profile_path(operator.username) %></dd>
+            <dd class="col-7"><%= link_to "@#{operator.username}", profile_path(operator.username), class: "allure-touch-area" %></dd>
           <% end %>
         </dl>
 
@@ -62,7 +62,7 @@
 
         <h3 class="h4"><%= t("about.software.title") %></h3>
         <p class="mb-2"><%= t("about.software.licence") %></p>
-        <ul class="list-inline list-inline-dots mb-4">
+        <ul class="list-inline list-inline-dots allure-about-links mb-4">
           <li class="list-inline-item">
             <%= link_to t("about.software.source"), Allure::Instance.source_url, rel: "noopener", target: "_blank" %>
           </li>

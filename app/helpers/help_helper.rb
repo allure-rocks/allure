@@ -5,6 +5,7 @@ module HelpHelper
   def help_link(slug, **options)
     raise ArgumentError, "unknown help topic #{slug}" unless HelpController::TOPICS.key?(slug)
 
-    link_to t("help.learn_more"), help_topic_path(slug), **options
+    link_to t("help.learn_more"), help_topic_path(slug),
+            **options, class: [ "allure-touch-area", options[:class] ].compact.join(" ")
   end
 end

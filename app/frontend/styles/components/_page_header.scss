@@ -241,6 +241,9 @@
   }
 }
 
+// Touch (§18.4): the buttons and menu items take their size from the shared
+// rule (_touch.scss). The display switch stays visibly 44px, and the title row
+// and parent link are this header's own layout.
 @media (pointer: coarse) {
   .allure-page-header__actions--display .nav-segmented,
   .allure-styleguide-language-nav {
@@ -259,25 +262,6 @@
       &:not(:has(> .avatar)) .page-title {
         padding-block: calc((2.75rem - 1lh) / 2);
       }
-    }
-
-    &__actions {
-      .btn {
-        min-height: 2.75rem;
-      }
-
-      .btn-icon {
-        width: 2.75rem;
-        min-width: 2.75rem;
-        height: 2.75rem;
-      }
-    }
-
-    &__overflow .dropdown-item {
-      display: flex;
-      align-items: center;
-      min-width: 2.75rem;
-      min-height: 2.75rem;
     }
   }
 }

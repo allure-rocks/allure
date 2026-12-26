@@ -63,7 +63,7 @@
 <% metadata = capture do %>
   <% unless owner || reader_preview %>
     <div class="allure-workout-author">
-      <%= t("workouts.show.by_author_html", author: link_to(@display_workout.user.display_name, profile_path(@display_workout.user.username))) %>
+      <%= t("workouts.show.by_author_html", author: link_to(@display_workout.user.display_name, profile_path(@display_workout.user.username), class: "allure-touch-area")) %>
     </div>
   <% end %>
   <div class="allure-workout-when">

@@ -3677,7 +3677,30 @@ No keyboard trap. `Escape` closes every overlay.
 ### 18.4 Targets and pointers
 
 - Touch targets: **44×44 CSS px** minimum, including table row action buttons
-  and bottom-bar items.
+  and bottom-bar items, on a **coarse pointer** only. Nothing changes with a
+  mouse.
+- **One shared rule**, `app/frontend/styles/_touch.scss`, holds the size
+  (`$touch-target`), the mixin for an invisible area (`touch-area`) and the
+  list of what takes which. A component adds itself there, or calls the mixin;
+  it does not write its own `pointer: coarse` minimum.
+- **Invisible by default:** the control keeps its look and a pseudo-element
+  carries the area (small buttons, close buttons, segmented controls, tabs,
+  sort headers, footer and standalone links, the top bar).
+- A link that stands on its own takes the class `allure-touch-area` where it is
+  rendered; the next one does too. `_touch.scss` names component classes only,
+  never the markup around a link.
+- **Visibly larger** where an invisible area is impossible or would cover a
+  neighbour: regular buttons and fields, small selects and fields, menu items,
+  pagination, the import source tabs, and the rows of checkboxes, radios and
+  switches, label included.
+- An invisible area never takes a finger from a neighbour's visible box. Where
+  it would, it grows on one side only, or the control or the gap grows.
+- **Accepted exceptions:** the days of the activity calendar (13 px on a 16 px
+  pitch: a tap selects the day and opens its panel), a badge or medal that
+  carries a tooltip and no action, and a link inside a sentence.
+- **After a run of checkbox or radio rows**, what is neither a row nor its hint
+  (a group heading, the next label) stands 16 px further off, so that it does
+  not read as part of the list.
 - No hover-only affordance: anything revealed on hover is also revealed on focus
   and is present for touch users.
 - Drag interactions (privacy zone marker, chart brush) always have a
@@ -6838,7 +6861,8 @@ selector, the language, the width, the theme, the measure and what was expected.
 | Nothing is cut · Values aligned · Equal heights · Unit attached · No cut inside a word | the metric tiles (§10.2), five locales × 375, 768 and 1440 px × both themes | content more than 1px larger than its box; values of one row ending, or tiles differing, by more than 1px; a split or orphaned unit; a line break between two letters of a value without unit |
 | Card stands out from the page · Card edge is visible · Field edge is visible | cards that are not inside another card, and every field, checkbox, radio and switch that is neither checked nor disabled, on the same loads | the minimums of §18.1, translucent colours composited before the ratio is computed |
 | No duplicate id · No console error · No page error · No failed response | the whole guide, on the same loads | the obvious, and any response of 400 or more from the application |
-| Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA, colour contrast and target size apart; target size is not checked yet |
+| Touch target | every control of the guide in a touch context (coarse pointer), `fr` and `de` × 360 px | what answers a finger, under 44×44 px (43.5 measured): the points half that away from the middle of the control are tried first, and only a control that fails one is walked with `elementFromPoint` for its measure; and any point of a control's visible box that answers to another control. The exceptions of §18.4 are exempt by rule, as disabled controls are |
+| Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA, colour contrast and target size apart: the latter is the Touch target rule, at 44 px |
 | Colour contrast | the whole guide, `fr` × 375 and 1440 px × both themes (contrast does not depend on the language) | axe-core `color-contrast`, single characters included (`ignoreLength`). What axe cannot judge (text over an image or a gradient) it returns as incomplete, which does not fail |
 | Dialog takes · keeps · returns the focus · One tab stop · Arrows move through the tabs · Folded tab keeps the tabs reachable · Tab follows the document · Tab stop is visible · Focus is shown | real key presses, `fr`, 375 and 1440 px, light: the confirmation and unsaved-changes dialogs, the analysis tabs (§20.3), then `Tab` through the whole guide | a dialog that does not take, hold or give back the focus; a tablist without exactly one visible `Tab` stop, or that the arrows, `Home`, `End` and « Plus » do not leave operable; a stop out of document order, invisible, or looking the same focused and unfocused |
 

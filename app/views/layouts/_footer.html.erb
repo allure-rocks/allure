@@ -10,7 +10,7 @@
             <li class="list-inline-item">
               <% if Allure::Instance.host_url %>
                 <%= link_to t("footer.hosted_by", name: Allure::Instance.host_name),
-                      Allure::Instance.host_url, class: "link-secondary" %>
+                      Allure::Instance.host_url, class: "link-secondary allure-touch-area" %>
               <% else %>
                 <span class="text-secondary"><%= t("footer.hosted_by", name: Allure::Instance.host_name) %></span>
               <% end %>
@@ -18,10 +18,10 @@
           <% end %>
           <% if signed_in? %>
             <li class="list-inline-item">
-              <%= link_to t("footer.api"), developers_api_path, class: "link-secondary" %>
+              <%= link_to t("footer.api"), developers_api_path, class: "link-secondary allure-touch-area" %>
             </li>
             <li class="list-inline-item">
-              <button type="button" class="btn btn-link link-secondary p-0 align-baseline"
+              <button type="button" class="btn btn-link link-secondary p-0 align-baseline allure-touch-area"
                       data-bs-toggle="modal" data-bs-target="#about-modal" aria-haspopup="dialog">
                 <%= t("navigation.about") %>
               </button>
@@ -29,7 +29,7 @@
           <% end %>
           <li class="list-inline-item">
             <% if signed_in? && current_release_notes.present? %>
-              <button type="button" class="btn btn-link link-secondary p-0 align-baseline"
+              <button type="button" class="btn btn-link link-secondary p-0 align-baseline allure-touch-area"
                       data-bs-toggle="modal" data-bs-target="#release-notes-modal"
                       aria-haspopup="dialog"
                       aria-label="<%= t("release_notes.footer_trigger", version: Allure::VERSION) %>">
