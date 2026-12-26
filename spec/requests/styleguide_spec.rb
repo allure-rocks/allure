@@ -13,7 +13,7 @@ RSpec.describe "Styleguide" do
     get styleguide_path
 
     expect(response).to have_http_status(:ok)
-    %w[page-headers cards tiles buttons badges avatars tables filters alerts toasts modal states remote sports icons contrast].each do |section|
+    %w[page-headers cards tiles analysis-tabs buttons badges avatars tables filters alerts toasts modal states remote sports icons contrast].each do |section|
       expect(response.body).to include(%(id="sg-#{section}"))
     end
     expect(response.body.scan(/<h1[\s>]/).size).to eq(1)
@@ -113,6 +113,18 @@ RSpec.describe "Styleguide" do
       expect(tiles[1].at_css("dd.allure-metric-caption")).to be_present
       expect(tiles[0].parent).to equal(tiles[1].parent)
     end
+  end
+
+  it "renders the real analysis card over ten synthetic tabs" do
+    get styleguide_path(locale: "de")
+
+    card = response.parsed_body.at_css("#sg-analysis-tabs .allure-analysis-card[data-controller='workout-tabs']")
+    tabs = card.css("[role=tablist] [role=tab]")
+    expect(tabs.size).to eq(10)
+    expect(tabs.first.text).to include(I18n.t("workouts.show.laps.tabs.segments", locale: "de"))
+    expect(tabs.first.at_css(".badge").text).to eq("3")
+    expect(card.css("[role=tabpanel]").map { |pane| pane["id"] }).to eq(tabs.map { |tab| tab["aria-controls"] })
+    expect(card.css("[role=tabpanel]:not([hidden])").size).to eq(1)
   end
 
   it "renders the loading skeleton at a real content shape" do

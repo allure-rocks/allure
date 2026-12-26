@@ -435,8 +435,9 @@ static route renderer, interactive-map accessibility, the confirmation focus,
 the iGPSPORT protocol, shared files, the import-source contract, the
 analysis-tabs keyboard stops, the photo consent withdrawal, the served icon
 font and the defined CSS custom properties. `dip browser_checks` covers only
-what `/styleguide` renders: metric-tile layout, a clean page and accessibility
-rules. The browser remains the only end-to-end check for anything else in
+what `/styleguide` renders: metric-tile layout, a clean page, accessibility
+rules, and the keyboard in its dialogs, its analysis tabs and its `Tab` order.
+The browser remains the only end-to-end check for anything else in
 `app/frontend/`. Verify frontend work in the browser and read the console; do
 not infer from a green RSpec run.
 

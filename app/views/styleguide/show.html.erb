@@ -167,6 +167,22 @@
   </div>
 </div>
 
+<section id="sg-analysis-tabs">
+  <h2 class="h3"><%= t("styleguide.sections.analysis_tabs") %></h2>
+  <%# The real analysis card (DESIGN.md §20.3) over synthetic tabs: the keys
+      and icons of `workout_lap_tabs`, so the labels are the product's. Not
+      wrapped in a card, so it gets the width it has on a workout page. %>
+  <% sample_tabs = [
+       [ "segments", "route", 3 ], [ "detected", "repeat", 4 ], [ "climbs", "mountain", 2 ],
+       [ "descents", "trending-down", nil ], [ "stops", "player-pause", nil ], [ "intervals", "bolt", nil ],
+       [ "recorded", "list-numbers", 5 ], [ "splits", "ruler-measure", 12 ],
+       [ "heart_rate", "heart-rate-monitor", nil ], [ "weather", "temperature-sun", nil ]
+     ].map do |key, icon, count|
+       { key:, icon:, count:, pane: "workout-laps-#{key}", partial: "styleguide/analysis_placeholder", locals: {} }
+     end %>
+  <%= render "workouts/analysis_card", tabs: sample_tabs %>
+</section>
+
 <div class="card mb-3" id="sg-buttons">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.buttons") %></h2></div>
   <div class="card-body">

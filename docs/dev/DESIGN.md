@@ -6732,6 +6732,9 @@ every component in this document:
 - the generated-avatar palette and the chart ramp against both backgrounds, with
   their contrast ratios printed.
 
+The analysis card (§20.3) renders through its own partial over ten synthetic
+tabs, outside any other card so that it folds as it does on a workout page.
+
 The metric-tile pilot renders seven cases plus a standard/caption alignment
 pair through the shared partial. The step indicator (§10.27) renders a
 multi-step case with the current step marked and a single-step case, each in
@@ -6758,11 +6761,12 @@ selector, the language, the width, the theme, the measure and what was expected.
 | Nothing is cut · Values aligned · Equal heights · Unit attached · No cut inside a word | the metric tiles (§10.2), five locales × 375, 768 and 1440 px × both themes | content more than 1px larger than its box; values of one row ending, or tiles differing, by more than 1px; a split or orphaned unit; a line break between two letters of a value without unit |
 | No duplicate id · No console error · No page error · No failed response | the whole guide, on the same loads | the obvious, and any response of 400 or more from the application |
 | Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA; colour contrast and target size are not checked yet |
+| Dialog takes · keeps · returns the focus · One tab stop · Arrows move through the tabs · Folded tab keeps the tabs reachable · Tab follows the document · Tab stop is visible · Focus is shown | real key presses, `fr`, 375 and 1440 px, light: the confirmation and unsaved-changes dialogs, the analysis tabs (§20.3), then `Tab` through the whole guide | a dialog that does not take, hold or give back the focus; a tablist without exactly one visible `Tab` stop, or that the arrows, `Home`, `End` and « Plus » do not leave operable; a stop out of document order, invisible, or looking the same focused and unfocused |
 
 The checks measure with DejaVu Sans, pinned over the system font stack so that
 a run here and on CI measures the same glyphs; a narrower system font can hide a
 defect that this one shows. They cover what the guide renders, not the screens
-around it, and no keyboard behaviour.
+around it.
 
 A defect of a product component that waits for its own fix is recorded in
 `spec/browser/exceptions.js` with its rule, selector and reason; an entry that
@@ -6771,7 +6775,8 @@ matches nothing fails the run. The guide's own markup is fixed instead.
 To add a rule, write in `spec/browser/support/rules.js` a function that returns
 its violations, list it in `layoutRules` or `pageRules`, and add in
 `spec/browser/styleguide_test.js` a test that breaks the loaded page and expects
-that rule to report it: a rule that cannot fail is worth nothing.
+that rule to report it: a rule that cannot fail is worth nothing. A keyboard
+scenario does the same in `support/keyboard.js` and `keyboard_test.js`.
 
 It is never routed in production.
 

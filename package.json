@@ -14,7 +14,7 @@
     "test:analysis-tabs": "node --test spec/frontend/analysis_tab_stops_test.js",
     "test:photo-consent": "node --test spec/frontend/photo_consent_test.js",
     "test:css-variables": "node --test spec/frontend/css_variables_test.js",
-    "test:browser": "node --test spec/browser/styleguide_test.js"
+    "test:browser": "node --test --test-concurrency=1 spec/browser/styleguide_test.js spec/browser/keyboard_test.js"
   },
   "dependencies": {
     "@hotwired/hotwire-native-bridge": "^1.2.2",

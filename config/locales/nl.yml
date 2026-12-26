@@ -5767,10 +5767,13 @@ nl:
       record: Record
       second_best: Op één na beste tijd
       third_best: Op twee na beste tijd
+    analysis_tabs:
+      placeholder: Voorbeeldinhoud.
     sections:
       page_headers: Paginakoppen
       cards: Kaarten
       tiles: Meetwaardetegels
+      analysis_tabs: Analysetabbladen
       buttons: Knoppen
       badges: Badges
       avatars: Avatars

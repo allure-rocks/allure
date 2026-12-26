@@ -42,6 +42,13 @@ export async function openStyleguide(browser, { language, width }) {
     return route.abort();
   });
   await context.addInitScript(defineDescribe);
+  // Before the application's controllers connect, so that what they measure on
+  // connect (the analysis tabs' line) is measured with the pinned font.
+  await context.addInitScript((font) => {
+    document.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.style.setProperty("--font-sans-serif", `"${font}"`);
+    }, { once: true });
+  }, FONT);
 
   const page = await context.newPage();
   const problems = [];
@@ -63,7 +70,7 @@ export async function openStyleguide(browser, { language, width }) {
 
   const response = await page.goto(`${baseURL()}/styleguide?locale=${language}`, { waitUntil: "networkidle" });
   if (response.status() !== 200) throw new Error(`/styleguide answered ${response.status()} in ${language}`);
-  await pinFont(page);
+  await checkFont(page);
 
   return { page, problems, language, width, close: () => context.close() };
 }
@@ -73,8 +80,7 @@ export async function setTheme(page, theme) {
   await fontsReady(page);
 }
 
-async function pinFont(page) {
-  await page.evaluate((font) => document.documentElement.style.setProperty("--font-sans-serif", `"${font}"`), FONT);
+async function checkFont(page) {
   await fontsReady(page);
 
   const session = await page.context().newCDPSession(page);
