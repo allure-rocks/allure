@@ -304,6 +304,7 @@ RSpec.describe "Workout batch imports" do
 
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('aria-valuenow="25"')
+    expect(response.parsed_body.at_css(".progress-bar")["class"].split).to include("bg-info")
     expect(response.body).to include("1 fichier(s) traité(s) sur 4")
     expect(response.body).to include("3 fichiers en attente")
     expect(response.body).to include("Import en cours : ride.gpx")

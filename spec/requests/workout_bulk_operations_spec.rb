@@ -355,6 +355,7 @@ RSpec.describe "Workout bulk operations" do
       parent = header.at_css(".allure-page-header__parent")
       expect(parent["href"]).to eq(workouts_path)
       expect(parent.at_css("span").text).to eq(I18n.t("workouts.index.title"))
+      expect(page.at_css(".progress-bar")["class"].split).to include("bg-info")
       expect(response.body).to include(I18n.t("workouts.bulk.progress.summary",
                                               modified_label: I18n.t("workouts.bulk.counters.delete.modified"),
                                               modified: 1, skipped: 0, failed: 0, cancelled: 0))

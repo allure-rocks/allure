@@ -11,7 +11,7 @@
 
       <% if batch.total_entries.positive? %>
         <div class="progress mb-2" role="progressbar" aria-valuenow="<%= batch.progress_percentage %>" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-bar" style="width: <%= batch.progress_percentage %>%"></div>
+          <div class="progress-bar bg-info" style="width: <%= batch.progress_percentage %>%"></div>
         </div>
         <div class="text-secondary small">
           <%= t("workouts.batch_import.status.progress", processed: batch.processed_entries, total: batch.total_entries) %>

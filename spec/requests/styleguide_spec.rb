@@ -139,6 +139,18 @@ RSpec.describe "Styleguide" do
     expect(page.at_css('[data-audience-state="scheduled"][data-audience="public"].bg-success-lt')).to be_present
   end
 
+  it "shows every import entry status in the badge section, work in progress in blue" do
+    get styleguide_path(locale: "en")
+
+    badges = response.parsed_body.at_css("#sg-badges")
+    texts = badges.css(".badge").map { |badge| badge.text.strip }
+    WorkoutImportsHelper::ENTRY_STATUS_STYLES.each_key do |status|
+      expect(texts).to include(I18n.t("workouts.batch_import.entries.labels.#{status}", locale: "en"))
+    end
+    processing = I18n.t("workouts.batch_import.entries.labels.processing", locale: "en")
+    expect(badges.css(".badge.bg-info-lt").map { |badge| badge.text.strip }).to include(processing)
+  end
+
   it "renders the sport wall and the demo hooks" do
     get styleguide_path(locale: "en")
 
