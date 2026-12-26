@@ -58,6 +58,42 @@ RSpec.describe "Instance funding", :funding do
   end
 
   describe "automated subscriptions", :stripe_funding do
+    # Spelled out: a lookup through I18n would follow a truncated translation.
+    let(:renewal_terms) do
+      "Votre abonnement se renouvelle automatiquement chaque année. La résiliation se fait dans le portail " \
+        "du prestataire ; le badge reste valable jusqu'à la fin de la période déjà payée. " \
+        "Masquer le badge ne résilie pas l'abonnement."
+    end
+
+    it "states the complete renewal terms on the offer page" do
+      sign_in_as(user)
+      get funding_path
+      expect(response.parsed_body.css("[role='note']").map { it.text.strip }).to include(renewal_terms)
+    end
+
+    it "keeps the renewal terms beside the portal button of a live subscription" do
+      sign_in_as(user)
+      create(:funding_subscription, user:)
+      get funding_path
+      page = response.parsed_body
+      expect(page.text.scan(renewal_terms).size).to eq(1)
+      card = page.at_css("form[action*='/funding/portal/']").ancestors(".card").first
+      expect(card.text).to include(renewal_terms)
+    end
+
+    it "does not announce a renewal once the cancellation is scheduled" do
+      sign_in_as(user)
+      renewing = create(:funding_subscription, user:)
+      canceling = create(:funding_subscription, user:, cancel_at_period_end: true)
+      get funding_path
+      cards = [ renewing, canceling ].map do |subscription|
+        response.parsed_body.at_css("form[action='#{funding_portal_path(subscription)}']").ancestors(".card").first.text
+      end
+      expect(cards.first).to include(renewal_terms)
+      expect(cards.last).to include(I18n.t("funding.manage.cancellation_scheduled"))
+      expect(cards.last).not_to include(renewal_terms)
+    end
+
     it "offers the hosted annual checkout with a signed reference" do
       sign_in_as(user)
       get funding_path

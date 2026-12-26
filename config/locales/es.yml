@@ -5,7 +5,7 @@ es:
     title: Apoyar esta instancia
     explanation: Tu contribución ayuda a pagar el alojamiento de esta instancia. Es voluntaria y no desbloquea ninguna función. El pago se realiza en el sitio web del proveedor. Puedes ocultar la insignia y elegir su color.
     manual_confirmation: El administrador confirma los pagos manualmente. Tu insignia aparece tras esta confirmación, no inmediatamente después del pago. Es válida durante un año desde esa confirmación y no se renueva automáticamente.
-    automatic_renewal: Tu suscripción se renueva automáticamente cada año. La cancelación se realiza en el portal del proveedor; la insignia sigue siendo válida hasta el final del periodo ya pagado.
+    automatic_renewal: Tu suscripción se renueva automáticamente cada año. La cancelación se realiza en el portal del proveedor; la insignia sigue siendo válida hasta el final del periodo ya pagado. Ocultar la insignia no cancela la suscripción.
     contribute: Contribuir
     subscribe: Convertirse en apoyo anual
     tier_automatic: Suscripción anual con renovación automática.

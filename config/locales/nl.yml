@@ -5,7 +5,7 @@ nl:
     title: Deze instantie steunen
     explanation: Je bijdrage helpt de hosting van deze instantie te betalen. Ze is vrijwillig en ontgrendelt geen functies. Je betaalt op de website van de betaalprovider. Je kunt de badge verbergen en de kleur kiezen.
     manual_confirmation: De beheerder bevestigt betalingen handmatig. Je badge verschijnt na deze bevestiging, niet onmiddellijk na de betaling. Ze is één jaar geldig vanaf die bevestiging en verlengt niet automatisch.
-    automatic_renewal: Je abonnement verlengt automatisch elk jaar. Opzeggen gebeurt in het portaal van de provider; de badge blijft geldig tot het einde van de al betaalde periode.
+    automatic_renewal: Je abonnement verlengt automatisch elk jaar. Opzeggen gebeurt in het portaal van de provider; de badge blijft geldig tot het einde van de al betaalde periode. De badge verbergen zegt het abonnement niet op.
     contribute: Bijdragen
     subscribe: Jaarlijks supporter worden
     tier_automatic: Jaarlijks abonnement met automatische verlenging.

@@ -4739,20 +4739,28 @@ duplicate.
 
 ### 19.37 Instance funding — on `/funding` and profile settings
 
-The manual-flow wording is the reference:
+The manual-flow wording is the reference: the explanation, followed by the
+manual confirmation. The explanation appears on `/funding` and in the profile
+settings; the manual confirmation appears on `/funding` for a manually
+confirmed tier.
 
 > **FR** — « Votre soutien aide à payer l'hébergement de cette instance. Il est
 > facultatif et ne débloque aucune fonctionnalité. Le paiement se fait sur le
-> site du prestataire. Le badge est valable un an à partir du paiement ; vous
-> pouvez le masquer et choisir sa couleur. »
+> site du prestataire. Vous pouvez masquer le badge et choisir sa couleur.
+> L'hébergeur confirme les paiements manuellement. Votre badge apparaît après
+> cette confirmation, pas immédiatement après le paiement. Il est valable un an
+> à partir de cette confirmation et ne se renouvelle pas automatiquement. »
 >
 > **EN** — "Your contribution helps pay for hosting this instance. It is
 > optional and unlocks no features. Payment takes place on the provider's
-> website. The badge lasts one year from payment; you can hide it and choose
-> its colour."
+> website. You can hide the badge and choose its colour. The operator confirms
+> payments manually. Your badge appears after this confirmation, not
+> immediately after payment. It is valid for one year from that confirmation
+> and does not renew automatically."
 
-Automated-subscription wording (shown for a provider-backed tier, with the
-cancellation sentence beside « Gérer mon abonnement »):
+Automated-subscription wording (shown on `/funding` for a provider-backed
+tier, and beside « Gérer mon abonnement » except once the cancellation is
+scheduled):
 
 > **FR** — « Votre abonnement se renouvelle automatiquement chaque année. La
 > résiliation se fait dans le portail du prestataire ; le badge reste valable
@@ -4776,9 +4784,6 @@ cancellation sentence beside « Gérer mon abonnement »):
 > **NL** — « Je abonnement verlengt automatisch elk jaar. Opzeggen gebeurt in
 > het portaal van de provider; de badge blijft geldig tot het einde van de al
 > betaalde periode. De badge verbergen zegt het abonnement niet op. »
-
-Badge accessible label: « Soutient cette instance » / "Supports this instance".
-No distinction, nag or negative signal identifies a non-contributing account.
 
 Badge accessible label: « Soutient cette instance » / "Supports this instance".
 No distinction, nag or negative signal identifies a non-contributing account.
