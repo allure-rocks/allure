@@ -25,8 +25,8 @@
   min-width: 0;
 }
 
-// The one resting-card shadow exception (DESIGN.md §5.5): this page is drawn
-// as a dialog and deliberately borrows Tabler's modal-layer shadow.
+// The one resting card with a stronger shadow than Tabler's (DESIGN.md §5.5):
+// this page is drawn as a dialog and borrows Tabler's modal-layer shadow.
 .setup-backdrop .setup-dialog {
   background: var(--allure-surface-raised);
   border: 1px solid var(--allure-border);

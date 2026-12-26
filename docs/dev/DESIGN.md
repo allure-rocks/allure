@@ -431,9 +431,9 @@ Allure styles **Tabler**, it does not replace it. Three rules:
 | Token | Value | Meaning |
 |---|---|---|
 | `$primary` | `#c5426c` | The Allure rose. Route tracks and metric shades derive from it. |
-| `$border-radius` | `6px` | Tabler's default; no override. |
+| `$border-radius`, `$border-radius-lg` | `6px`, `8px` | Tabler's defaults, no override: `--border-radius`, and `--border-radius-lg` for cards. |
 | Typography | system stack | `$font-google: false`, `$font-local: false`. No third-party font request from a self-hosted instance, ever. |
-| Icon font | `@tabler/icons-webfont` 3.53.0, a single woff2 file (`$ti-font-split: false`), served from `/fonts/tabler` | |
+| Icon font | `@tabler/icons-webfont` at the version `package.json` pins, a single woff2 file (`$ti-font-split: false`), served from `/fonts/tabler` | |
 | Brand mark | inline SVG partial `shared/_brand_mark`, mirrored in `public/icon.svg` | The Allure monogram: an A holding a shield and two orbital nodes (§23). |
 | Wordmark | shared partial `shared/_brand_wordmark` | `allure` in lowercase with a rose full stop: `allure.` The name remains **Allure** in prose, accessible names, page titles and installable identity. |
 
@@ -473,14 +473,19 @@ variables, so `data-bs-theme` swaps them for free.
 
 | Token | Resolves to | Use |
 |---|---|---|
-| `--allure-surface` | `--tblr-body-bg` | Page background. |
-| `--allure-surface-raised` | `--tblr-bg-surface` | Cards, dropdowns, modals, toasts. |
-| `--allure-surface-sunken` | `--tblr-bg-surface-secondary` | Table headers, well/inset areas, code blocks. |
-| `--allure-border` | `--tblr-border-color` | Every divider and card edge. |
-| `--allure-text` | `--tblr-body-color` | Body text and metric values. |
-| `--allure-text-muted` | `--tblr-secondary` | Labels, captions, units, timestamps. |
-| `--allure-text-inverted-muted` | 78 % of `--tblr-text-inverted` | Muted lines **on the inverted surface**: tooltips and the hub's selection callouts (§15.1). The theme's own secondary grey is too weak there. |
-| `--allure-focus` | `--tblr-primary` | Focus ring; never removed, never restyled to invisibility. |
+| `--allure-surface` | `--body-bg` | Page background. |
+| `--allure-surface-raised` | `--bg-surface` | Cards, dropdowns, modals, toasts. |
+| `--allure-surface-sunken` | `--bg-surface-secondary` | Table headers, well/inset areas, code blocks. |
+| `--allure-border` | `--border-color` | Dividers and inner frames. A card keeps Tabler's own translucent edge (§5.5). |
+| `--allure-text` | `--body-color` | Body text and metric values. |
+| `--allure-text-muted` | `--secondary` | Labels, captions, units, timestamps. |
+| `--allure-text-inverted-muted` | 78 % of `--text-inverted` | Muted lines **on the inverted surface**: tooltips and the hub's selection callouts (§15.1). The theme's own secondary grey is too weak there. |
+| `--allure-focus` | `--primary` | Focus ring; never removed, never restyled to invisibility. |
+
+This build compiles Tabler's SCSS without its prefix, so a `--tblr-*` reference
+resolves to nothing and silently loses its colour or radius.
+`spec/frontend/css_variables_test.js` (`test:css-variables`) refuses a property
+nothing defines.
 
 Tabler's neutral gray scale (its default since 1.7) is the base:
 `data-bs-theme-base` stays unset, and the 1.5 blue-tinted `gray` base is not
@@ -498,10 +503,10 @@ is no ink token.
 
 | Meaning | Token | Used for |
 |---|---|---|
-| success | `--tblr-success` | Import succeeded, published, record set, active zone. |
-| warning | `--tblr-warning` | Publication readiness warnings, drifted equipment totals, partial split. |
-| danger | `--tblr-danger` | Destructive actions, failed import, validation errors. |
-| info | `--tblr-info` | Explanatory panels, "how this works" callouts. |
+| success | `--success` | Import succeeded, published, record set, active zone. |
+| warning | `--warning` | Publication readiness warnings, drifted equipment totals, partial split. |
+| danger | `--danger` | Destructive actions, failed import, validation errors. |
+| info | `--info` | Explanatory panels, "how this works" callouts. |
 | muted | `--allure-text-muted` | Not published, inactive, duplicate, cancelled. |
 
 **"Not published" is muted, never danger.** An unpublished workout is the normal
@@ -513,7 +518,7 @@ them — and are never restated here. Since that version `warning` is an amber o
 its own, no longer the theme's yellow: the yellow is not a status, it is the
 colour of the privacy-zone circle (§14.4) and of a starred course (§20.6). A
 status colour on a foreground element — text or an icon — takes the theme's
-`-text` shade of it (`--tblr-success-text` and the like), darker than the
+`-text` shade of it (`--success-text` and the like), darker than the
 colour in light mode and lighter in dark mode. The colour itself is for fills,
 borders and markers.
 
@@ -523,15 +528,16 @@ Borders carry structure; shadows carry stacking.
 
 | Layer | Treatment |
 |---|---|
-| Card, table, panel | 1px `--allure-border`, radius 5px, **no shadow** |
+| Card, table, panel | Tabler's own card, no override: 1px translucent edge (`--border-color-translucent`), radius 8px (`--border-radius-lg`), hairline shadow (`--shadow-card`) |
+| Inner tile or well (a metric tile, §10.2) | 1px `--allure-border`, radius 6px (`--border-radius`), **no shadow** |
 | Dropdown, popover, tooltip | Tabler's default shadow |
 | Modal, off-canvas, toast | Tabler's elevated shadow + backdrop where applicable |
 | Map, chart canvas | inside a card; the canvas itself carries no border |
 
-A shadow on a resting card is a defect. The one exception is the guided
-setup's dialog card (§10.29), which deliberately borrows the modal layer's
-shadow: the page is drawn as a dialog, so its single card reads as elevated
-above the sunken backdrop.
+A resting card never gets a stronger shadow than Tabler's. The one exception is
+the guided setup's dialog card (§10.29), which deliberately borrows the modal
+layer's shadow: the page is drawn as a dialog, so its single card reads as
+elevated above the sunken backdrop.
 
 ### 5.6 Spacing and density
 
@@ -1571,7 +1577,8 @@ added here first.
 ### 10.1 Card
 
 The default container. `card` / `card-header` (title + optional actions) /
-`card-body` / `card-footer` (optional). Flat, bordered, radius 5px.
+`card-body` / `card-footer` (optional). Its edge, radius and shadow are those of
+§5.5.
 
 - A card has a title unless it contains a single self-describing visual.
 - Card actions are secondary or ghost buttons. Two documented exceptions on
@@ -2980,7 +2987,7 @@ Rules:
 - the radius is a slider **and** a number input, in metres, bounded 1–10 000 to
   match the model;
 - the circle, at low opacity, and the centre marker are drawn in the theme's
-  yellow (`--tblr-yellow`), so the zone reads as "protected area", not as a
+  yellow (`--yellow`), so the zone reads as "protected area", not as a
   route. The yellow is a map colour here, not a status: Tabler's `warning` has
   been an amber since its 1.8 (§5.4);
 - **no geolocation control.** Asking a user to click "find me" to place a

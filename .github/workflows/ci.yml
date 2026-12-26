@@ -79,6 +79,7 @@ jobs:
           npm run test:icon-font
           npm run test:analysis-tabs
           npm run test:photo-consent
+          npm run test:css-variables
 
       - name: Run RSpec
         run: bundle exec rspec

@@ -240,12 +240,12 @@ another form's save.
 modal use (DESIGN.md §10.9, §10.29). It renders in its own standalone `setup`
 layout: no topbar, no bottom bar, no footer; a sunken backdrop and ONE
 centred elevated card. The card borrows the modal-layer shadow — the explicit
-exception to DESIGN.md §5.5's no-shadow-on-resting-card — takes roughly
-Bootstrap `modal-lg` as its max width, and keeps its natural height: the page
-scrolls, with no inner scroller and no viewport-pinned footer (§14.3). The
-skip link, the flash, the demo strip, the dev-tools bar hook and the
-unsaved-changes dialog still render in this layout. On phones the card is
-full-width with minimal margins and nothing scrolls sideways. URLs (§3), the
+exception to DESIGN.md §5.5, where a resting card has no stronger shadow than
+Tabler's — takes roughly Bootstrap `modal-lg` as its max width, and keeps its
+natural height: the page scrolls, with no inner scroller and no viewport-pinned
+footer (§14.3). The skip link, the flash, the demo strip, the dev-tools bar hook
+and the unsaved-changes dialog still render in this layout. On phones the card
+is full-width with minimal margins and nothing scrolls sideways. URLs (§3), the
 one-time redirect and the atomic stamp (§2) and the no-JS behaviour are
 unchanged.
 

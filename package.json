@@ -12,7 +12,8 @@
     "test:import-source": "node --test spec/frontend/import_single_file_test.js",
     "test:icon-font": "node --test spec/frontend/icon_font_assets_test.js",
     "test:analysis-tabs": "node --test spec/frontend/analysis_tab_stops_test.js",
-    "test:photo-consent": "node --test spec/frontend/photo_consent_test.js"
+    "test:photo-consent": "node --test spec/frontend/photo_consent_test.js",
+    "test:css-variables": "node --test spec/frontend/css_variables_test.js"
   },
   "dependencies": {
     "@hotwired/hotwire-native-bridge": "^1.2.2",
