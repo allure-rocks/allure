@@ -145,6 +145,24 @@ RSpec.describe "Publication photos" do
     expect(workout.reload.live_audiences).to be_empty
   end
 
+  it "marks only the sensitive photo and the acknowledgement for withdrawal on a profile change" do
+    factory = RGeo::Geographic.spherical_factory(srid: 4326)
+    photo.update!(exif_location: factory.point(6.4, 45.079))
+    create(:privacy_zone, user: owner, center: photo.exif_location, radius_meters: 150)
+    ordinary = Workouts::PhotoUpload.new(user: owner, workout:).call(StringIO.new(photo_bytes(width: 80)))
+    Workouts::PhotoProcessJob.perform_now(ordinary)
+    profile
+    sign_in_as(owner)
+
+    get new_publication_workout_path(workout)
+
+    page = response.parsed_body
+    marked = page.css("[data-publication-preview-target='sensitivePhoto'], [data-publication-preview-target='photoAcknowledgement']")
+    expect(marked.map { [ it["name"], it["value"] ] }).to eq([ [ "photo_ids[]", photo.to_param ], [ "photos_acknowledged", "1" ] ])
+    expect(page.at_css("input[name='photo_ids[]'][value='#{ordinary.to_param}']")["data-publication-preview-target"]).to be_nil
+    expect(page.at_css("select[name='publishing_profile_id']")["data-action"]).to eq("change->publication-preview#update")
+  end
+
   it "publishes the owner's choice from the form" do
     sign_in_as(owner)
 
