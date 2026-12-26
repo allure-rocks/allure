@@ -1537,6 +1537,12 @@ export default class extends Controller {
       });
       marks.push(mark);
     }
+    // The distance to the nearest pill bounds its touch area (_touch.scss).
+    const places = marks.map((mark) => parseFloat(mark.style.left));
+    marks.forEach((mark, index) => {
+      const gap = Math.min(...places.filter((_, other) => other !== index).map((place) => Math.abs(place - places[index])));
+      if (Number.isFinite(gap)) mark.style.setProperty("--allure-photo-gap", `${gap}px`);
+    });
     target.replaceChildren(...marks);
   }
 

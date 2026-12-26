@@ -9,6 +9,7 @@ import {
   geographicChevronFeatures,
 } from "../lib/direction_chevrons";
 import { overlayAnchorLayerId } from "../lib/map_overlay_anchor";
+import { fitPadding } from "../lib/map_fit_padding.js";
 import { WORLD_BACKGROUND_LAYER_ID, WORLD_LAYER_ID, worldBackground, worldPaint, worldStyle } from "../lib/virtual_world";
 import { collapseAttribution } from "../lib/map_attribution";
 import { exposeMapRegion } from "../lib/map_accessibility";
@@ -644,7 +645,7 @@ export default class extends Controller {
 
     this.#addMarkers(segments);
     this.#watchHover();
-    this.map.fitBounds(this.#boundsOf(segments), { padding: FIT_PADDING, animate: false });
+    this.map.fitBounds(this.#boundsOf(segments), { padding: this.#fitPadding(), animate: false });
     this.#refreshDirections();
     this.#showState("ready");
 
@@ -814,7 +815,12 @@ export default class extends Controller {
 
     const bounds = new this.maplibre.LngLatBounds();
     photos.forEach((photo) => bounds.extend([photo.lon, photo.lat]));
-    this.map.fitBounds(bounds, { padding: FIT_PADDING, maxZoom: this.map.getMaxZoom() });
+    this.map.fitBounds(bounds, { padding: this.#fitPadding(), maxZoom: this.map.getMaxZoom() });
+  }
+
+  // A map without its buttons keeps the same room on every side.
+  #fitPadding() {
+    return this.controlsValue ? fitPadding(FIT_PADDING) : FIT_PADDING;
   }
 
   // Keeps our track and selection layers above every basemap geometry layer

@@ -6,8 +6,8 @@
     <% @equipments.each do |equipment| %>
       <div class="col-md-6 col-lg-4">
         <div class="card h-100">
-          <div class="card-body">
-            <h3 class="card-title mb-1 text-truncate"><%= link_to equipment.label, equipment_path(equipment), class: "text-reset" %></h3>
+          <div class="card-body allure-touch-row">
+            <h3 class="card-title mb-1 text-truncate"><%= link_to equipment.label, equipment_path(equipment), class: "allure-row-link text-reset" %></h3>
             <div class="text-secondary small">
               <%= equipment_type_name(equipment.equipment_type) %>
               <% unless equipment.is_active? %>

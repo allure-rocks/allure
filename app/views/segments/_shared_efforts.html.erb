@@ -3,7 +3,7 @@
 <% laurel = rows.size >= Segments::Standings::MIN_PARTICIPANTS %>
 <% if rows.any? %>
   <div class="table-responsive d-none d-md-block">
-    <table class="table table-sm table-vcenter card-table allure-table-nums">
+    <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows">
       <caption class="visually-hidden"><%= t("segments.leaderboard.title", name: segment.name) %></caption>
       <thead>
         <tr>
@@ -20,7 +20,7 @@
             <td><%= rank_medal(index + 1, laurel:) %></td>
             <td>
               <% if row[:linked] %>
-                <%= link_to row[:athlete], profile_path(row[:effort].user.username) %>
+                <%= link_to row[:athlete], profile_path(row[:effort].user.username), class: "allure-row-link" %>
               <% else %>
                 <%= row[:athlete] %>
               <% end %>
@@ -35,12 +35,12 @@
   </div>
   <ul class="list-group list-group-flush d-md-none allure-card-list">
     <% rows.each_with_index do |row, index| %>
-      <li class="list-group-item">
+      <li class="list-group-item allure-touch-row">
         <div class="d-flex justify-content-between align-items-baseline">
           <span class="allure-card-title">
             <%= rank_medal(index + 1, laurel:) %> ·
             <% if row[:linked] %>
-              <%= link_to row[:athlete], profile_path(row[:effort].user.username), class: "text-reset" %>
+              <%= link_to row[:athlete], profile_path(row[:effort].user.username), class: "allure-row-link text-reset" %>
             <% else %>
               <%= row[:athlete] %>
             <% end %>

@@ -16,7 +16,7 @@
   <% if @privacy_zones.any? %>
     <div class="card">
       <div class="table-responsive">
-        <table class="table table-sm table-vcenter card-table">
+        <table class="table table-sm table-vcenter card-table allure-touch-rows">
           <caption class="visually-hidden"><%= t("privacy_zones.index.title") %></caption>
           <thead>
             <tr>
@@ -36,7 +36,7 @@
                       <i class="ti ti-shield-lock"></i>
                     </span>
                     <div class="min-width-0">
-                      <%= link_to name, edit_privacy_zone_path(zone), class: "text-reset text-break d-block fw-medium" %>
+                      <%= link_to name, edit_privacy_zone_path(zone), class: "allure-row-link text-reset text-break d-block fw-medium" %>
                       <% unless zone.active? %>
                         <span class="badge bg-secondary-lt mt-1"><%= t("privacy_zones.status.inactive") %></span>
                       <% end %>

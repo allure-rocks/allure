@@ -11,7 +11,7 @@
   <% places = local_assigns.fetch(:places) { efforts.to_h { |effort| [ effort.id, seen[effort.sport_id] += 1 ] } } %>
   <% pace_header = sports.one? ? leaderboard_pace_speed_header(sports.first) : t("segments.leaderboard.pace_speed") %>
   <div class="table-responsive d-none d-md-block">
-    <table class="table table-sm table-vcenter card-table allure-table-nums">
+    <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows">
       <caption class="visually-hidden"><%= local_assigns.fetch(:caption, t("segments.efforts.title")) %></caption>
       <thead>
         <tr>
@@ -27,7 +27,7 @@
         <% efforts.each do |effort| %>
           <tr>
             <td>
-              <%= link_to workout_display_title(effort.workout), workout_path(effort.workout) %>
+              <%= link_to workout_display_title(effort.workout), workout_path(effort.workout), class: "allure-row-link" %>
               <%= personal_place_icon(places[effort.id], segment.name, extra_classes: "ms-1") %>
             </td>
             <td><%= format_started_at(effort.started_at) %></td>
@@ -42,10 +42,10 @@
   </div>
   <ul class="list-group list-group-flush d-md-none allure-card-list">
     <% efforts.each do |effort| %>
-      <li class="list-group-item">
+      <li class="list-group-item allure-touch-row">
         <div class="d-flex justify-content-between align-items-baseline">
           <span class="allure-card-title">
-            <%= link_to workout_display_title(effort.workout), workout_path(effort.workout), class: "text-reset" %>
+            <%= link_to workout_display_title(effort.workout), workout_path(effort.workout), class: "allure-row-link text-reset" %>
             <%= personal_place_icon(places[effort.id], segment.name, extra_classes: "ms-1") %>
           </span>
           <strong class="allure-table-nums"><%= format_duration(effort.elapsed_time) %></strong>

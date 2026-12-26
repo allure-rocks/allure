@@ -41,7 +41,7 @@
             <% if records.any? %>
               <section class="records-panel__table" aria-labelledby="records-classic-<%= sport.slug %>">
                 <h3 class="h5 px-3 mb-1 text-secondary" id="records-classic-<%= sport.slug %>"><%= t("records.index.classic_title") %></h3>
-                <table class="table table-sm table-vcenter card-table allure-table-nums mb-0">
+                <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows mb-0">
                   <caption class="visually-hidden"><%= sport_display_name(sport) %> — <%= t("records.index.classic_title") %></caption>
                   <thead>
                     <tr>
@@ -58,7 +58,7 @@
                         <td class="text-end text-nowrap"><strong><%= format_record_value(record) %></strong></td>
                         <td class="text-end text-nowrap">
                           <% if record.workout %>
-                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout) %>
+                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout), class: "allure-row-link" %>
                           <% else %>
                             <%= l(record.workout_started_at.to_date) %>
                           <% end %>
@@ -72,7 +72,7 @@
             <% if efforts.any? %>
               <section class="records-panel__table" aria-labelledby="records-efforts-<%= sport.slug %>">
                 <h3 class="h5 px-3 mb-1 text-secondary" id="records-efforts-<%= sport.slug %>"><%= t("records.efforts.title") %></h3>
-                <table class="table table-sm table-vcenter card-table allure-table-nums mb-0">
+                <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows mb-0">
                   <caption class="visually-hidden"><%= sport_display_name(sport) %> — <%= t("records.efforts.title") %></caption>
                   <thead>
                     <tr>
@@ -89,7 +89,7 @@
                         <td class="text-end text-nowrap"><strong><%= format_duration(record.duration_seconds) %></strong></td>
                         <td class="text-end text-nowrap">
                           <% if record.workout %>
-                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout) %>
+                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout), class: "allure-row-link" %>
                           <% else %>
                             <%= l(record.workout_started_at.to_date) %>
                           <% end %>
@@ -103,7 +103,7 @@
             <% if powers.any? %>
               <section class="records-panel__table" aria-labelledby="records-power-<%= sport.slug %>">
                 <h3 class="h5 px-3 mb-1 text-secondary" id="records-power-<%= sport.slug %>"><%= t("records.power.title") %></h3>
-                <table class="table table-sm table-vcenter card-table allure-table-nums mb-0">
+                <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows mb-0">
                   <caption class="visually-hidden"><%= sport_display_name(sport) %> — <%= t("records.power.title") %></caption>
                   <thead>
                     <tr>
@@ -120,7 +120,7 @@
                         <td class="text-end text-nowrap"><strong><%= format_power(record.average_power) %></strong></td>
                         <td class="text-end text-nowrap">
                           <% if record.workout %>
-                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout) %>
+                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout), class: "allure-row-link" %>
                           <% else %>
                             <%= l(record.workout_started_at.to_date) %>
                           <% end %>

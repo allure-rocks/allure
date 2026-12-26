@@ -141,7 +141,9 @@ loaded only by pages that show a map.
 
 `NavigationControl` with zoom and compass, `ScaleControl` with `unit:` derived
 from `current_user.unit_system` through `data-map-unit-system-value`,
-`FullscreenControl`, and `AttributionControl` per §5.
+`FullscreenControl`, and `AttributionControl` per §5. On a coarse pointer the
+control buttons are 44 px (`DESIGN.md` §18.4), and a fit keeps more room on
+their side so that nothing of the route starts underneath.
 
 `GeolocateControl` is excluded from the track, segment and privacy-zone maps on
 purpose: prompting for the viewer's location on a page about someone's location
