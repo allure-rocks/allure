@@ -3178,16 +3178,17 @@ en:
           log: Connection log
           messages:
             connecting: "Connecting to the device…"
+            connect_cancelled: No device selected.
             connected: Device connected.
             disconnected: Device disconnected.
             unexpected_disconnect: Bluetooth connection lost.
             listing: "Reading activities…"
             downloading: "Downloading %{current} of %{total} (%{percent} %)"
             handoff: "Handing over to the import…"
-            connect_failed: "Connection failed: %{error}"
+            connect_failed: "Connection failed: check that the device is on and nearby. The connection log has the details."
             unsupported_model: "This device is not supported: %{name}."
-            list_failed: "Could not read activities: %{error}"
-            download_failed: "Download failed: %{error}"
+            list_failed: "Could not read activities. Try again; the connection log has the details."
+            download_failed: "Download failed. Try again; the connection log has the details."
             no_selection: Select at least one activity.
             handoff_failed: This browser cannot prepare the import.
             unknown_size: Unknown size

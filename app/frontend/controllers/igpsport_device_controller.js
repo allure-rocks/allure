@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { MemberMessageError, chooserClosed, failureStatus } from "../lib/igpsport/failure.js";
 
 const MAX_LOG_LINES = 200;
 
@@ -101,14 +102,15 @@ export default class extends Controller {
 
     this.setBusy(true);
     this.setStatus(this.message("listing"));
+    const link = this.link;
     try {
-      const { activities } = await this.link.listActivities();
+      const { activities } = await link.listActivities();
       this.activities = activities;
       this.selection.clear();
       this.renderActivities();
       this.setStatus("");
     } catch (error) {
-      this.fail("list_failed", error);
+      this.fail("list_failed", error, { dropped: this.link !== link });
     } finally {
       this.setBusy(false);
     }
@@ -133,11 +135,12 @@ export default class extends Controller {
     }
 
     this.setBusy(true);
+    const link = this.link;
     const files = [];
     try {
       for (const [index, activity] of chosen.entries()) {
         this.setProgress(index, chosen.length, 0);
-        const { metadata, content } = await this.link.downloadActivity(activity, (received, expected) => {
+        const { metadata, content } = await link.downloadActivity(activity, (received, expected) => {
           this.setProgress(index, chosen.length, expected ? received / expected : 0);
         });
         const validation = this.fit.validateFit(content, metadata);
@@ -150,7 +153,7 @@ export default class extends Controller {
       this.setStatus(this.message("handoff"));
       this.handOff(files);
     } catch (error) {
-      this.fail("download_failed", error);
+      this.fail("download_failed", error, { dropped: this.link !== link });
     } finally {
       this.setBusy(false);
     }
@@ -160,7 +163,7 @@ export default class extends Controller {
     const form = this.element.closest("form");
     const input = form?.querySelector('input[type="file"]');
     if (!form || !input || typeof DataTransfer === "undefined") {
-      throw new Error(this.message("handoff_failed"));
+      throw new MemberMessageError(this.message("handoff_failed"));
     }
 
     const transfer = new DataTransfer();
@@ -279,10 +282,10 @@ export default class extends Controller {
     this.statusTarget.textContent = text;
   }
 
-  fail(key, error) {
-    const message = error?.message ?? String(error);
-    this.setStatus(this.format(this.message(key), { error: message }));
-    this.appendLog(message, "bad");
+  fail(step, error, { dropped = false } = {}) {
+    const { key, text } = failureStatus(error, { step, dropped });
+    this.setStatus(text ?? this.message(key));
+    this.appendLog(error?.message ?? String(error), chooserClosed(error) ? "" : "bad");
   }
 
   formatSize(bytes) {

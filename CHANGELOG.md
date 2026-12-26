@@ -25,6 +25,10 @@ The developer contracts are published under `docs/dev/`; see
 - Changing the profile on the publish and replace forms unticks the sensitive
   photos and withdraws the acknowledgement, so a consent given for one audience
   no longer carries over to another.
+- A failure in the iGPSPORT import panel no longer shows a raw technical error:
+  the status line says what failed in a translated sentence, and the detail
+  stays in the connection log. Closing the device chooser is no longer reported
+  as a failure.
 
 ## [0.11.1] - 2026-12-24
 

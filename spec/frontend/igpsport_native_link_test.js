@@ -72,11 +72,11 @@ test("connect rejects when the app fails or the chooser is cancelled", async () 
 
   const connecting = link.connect();
   bridge.reply(0, { status: "cancelled" });
-  await assert.rejects(connecting, /Connection cancelled/);
+  await assert.rejects(connecting, { name: "ChooserCancelledError" });
 
   const retrying = link.connect();
   bridge.reply(1, { status: "failed", error: "Turn on Bluetooth" });
-  await assert.rejects(retrying, /Turn on Bluetooth/);
+  await assert.rejects(retrying, { name: "MemberMessageError", message: "Turn on Bluetooth" });
   await assert.rejects(link.initialize(), /not connected/);
 });
 
