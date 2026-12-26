@@ -28,6 +28,19 @@ RSpec.describe "Nearby list" do
     expect(response.body).not_to include(I18n.t("segments.index.table.record"))
   end
 
+  it "links each row to its course, out of the frame and inside its own row" do
+    create(:workout, user: viewer, sport:, start_point: home)
+    courses = [ "Côte proche", "Côte voisine" ].map { |name| create(:segment, user: viewer, sport:, name:) }
+
+    get segments_nearby_path
+
+    page = response.parsed_body
+    expect(page.css("table.allure-linked-rows tbody tr").size).to eq(courses.size)
+    links = page.css("table.allure-linked-rows tbody tr a.stretched-link")
+    expect(links.map { it["href"] }).to match_array(courses.map { segment_path(it) })
+    expect(page.css("a.stretched-link").map { it["data-turbo-frame"] }.uniq).to eq([ "_top" ])
+  end
+
   it "renders the empty state of the anchors" do
     create(:workout, user: viewer, sport:, start_point: home)
 

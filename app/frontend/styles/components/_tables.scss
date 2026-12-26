@@ -49,6 +49,17 @@
   }
 }
 
+// A table whose rows are links (DESIGN.md §10.5): each row holds one
+// `stretched-link` and has to contain it. Safari ignored `position: relative`
+// on a table row until 2026 (WebKit bug 240961), and the link then covered the
+// whole table, so the last row answered for every other. There `transform` and
+// `clip-path` keep the link's area inside its row; what leaves a row is cut.
+.allure-linked-rows > tbody > tr {
+  position: relative;
+  transform: translate(0);
+  clip-path: inset(0);
+}
+
 // Sortable table headers (DESIGN.md §10.5): the header text is the link that
 // writes the next sort value, the direction glyph shows the active column, and
 // an inactive column keeps a muted sort mark so it reads as sortable. The

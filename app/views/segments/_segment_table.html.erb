@@ -10,7 +10,7 @@
 <% show_kind = local_assigns.fetch(:show_kind, false) %>
 <div class="card d-none d-md-block allure-table-card">
   <div class="table-responsive">
-    <table class="table table-sm table-vcenter card-table allure-table-nums allure-segment-table">
+    <table class="table table-sm table-vcenter card-table allure-table-nums allure-segment-table allure-linked-rows">
       <caption class="visually-hidden"><%= t("segments.index.table.caption") %></caption>
       <thead>
         <tr>
@@ -32,7 +32,7 @@
         <% segments.each do |segment| %>
           <% podium = podiums.fetch([ segment.id, Segments::Podiums.sport_id(segment) ]) %>
           <% owner_view = segment.user_id == current_user.id %>
-          <tr class="allure-segment-row">
+          <tr>
             <td><%= segment_thumbnail_tag(segment) %></td>
             <td class="allure-table-title">
               <div class="d-flex align-items-center gap-2 flex-wrap">

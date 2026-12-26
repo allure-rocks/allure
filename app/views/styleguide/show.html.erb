@@ -320,6 +320,33 @@
       </div>
     </li>
   </ul>
+  <%# Linked rows (DESIGN.md §10.5), shown at every width so that the browser
+      checks see on a phone that each row answers for its own link. %>
+  <table class="table table-sm table-vcenter card-table allure-linked-rows">
+    <caption class="visually-hidden"><%= t("segments.index.table.caption") %></caption>
+    <thead>
+      <tr>
+        <th scope="col"><%= t("segments.index.table.name") %></th>
+        <th scope="col" class="w-1"><span class="visually-hidden"><%= t("segments.favorite.add") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% [ "Côte de la Citadelle", "Tour du lac", "Col de la Croix" ].each_with_index do |name, index| %>
+        <tr>
+          <td>
+            <a href="#sg-linked-row-<%= index %>" class="text-reset fw-medium stretched-link"><%= name %></a>
+            <div class="text-secondary small">Rochelune</div>
+          </td>
+          <td class="allure-favorite-cell">
+            <button type="button" class="btn btn-sm btn-icon btn-ghost-secondary"
+                    aria-label="<%= t("segments.favorite.add_label", name:) %>">
+              <i class="ti ti-star" aria-hidden="true"></i>
+            </button>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
 </div>
 
 <div class="card mb-3" id="sg-filters">
@@ -578,7 +605,7 @@
             </span>
           </a>
         </div>
-        <div class="card-footer d-flex align-items-center gap-2">
+        <div class="card-footer d-flex flex-wrap align-items-center column-gap-2 row-gap-3">
           <button type="button" class="btn btn-sm btn-ghost-secondary"><%= t("styleguide.notifications.mark_all_read") %></button>
           <button type="button" class="btn btn-sm btn-primary ms-auto"><%= t("styleguide.notifications.view_all") %></button>
         </div>

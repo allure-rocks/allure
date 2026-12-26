@@ -9,7 +9,7 @@
     <div class="card-body text-secondary"><%= t("notifications.empty.dropdown") %></div>
   <% end %>
 
-  <div class="card-footer d-flex align-items-center gap-2">
+  <div class="card-footer d-flex flex-wrap align-items-center column-gap-2 row-gap-3">
     <% if unread_count.positive? %>
       <%= button_to t("notifications.mark_all_read.action"), mark_all_read_notifications_path,
                     method: :post, class: "btn btn-sm btn-ghost-secondary",

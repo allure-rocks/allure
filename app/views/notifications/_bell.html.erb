@@ -1,9 +1,9 @@
 <%# In-app notifications (docs/dev/NOTIFICATIONS.md, DESIGN.md §10.16). The trigger
     is static so Bootstrap's dropdown binding survives; only the badge polls,
     and the dropdown body is a Turbo Frame loaded when it opens. %>
-<div class="nav-item dropdown d-flex" data-controller="notification-menu">
+<div class="nav-item dropdown d-flex notification-menu" data-controller="notification-menu">
   <a href="#" class="nav-link px-0 me-1 d-flex align-items-center allure-touch-area"
-     data-bs-toggle="dropdown" aria-expanded="false"
+     data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"
      data-action="show.bs.dropdown->notification-menu#refresh"
      aria-label="<%= notification_bell_label(unread_notifications_count) %>">
     <i class="ti ti-bell fs-2" aria-hidden="true"></i>

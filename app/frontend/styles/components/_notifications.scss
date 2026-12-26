@@ -1,13 +1,63 @@
 // In-app notification bell (DESIGN.md §10.16). On larger screens the card is
 // anchored to the trigger; on phones it would be wider than the space left of
-// the trigger, so it becomes a near-full-width sheet pinned under the 3.5rem
-// topbar.
+// the trigger, so it becomes a near-full-width sheet under the topbar. The
+// trigger turns Popper off (`data-bs-display="static"`): Popper's inline styles
+// override these rules.
 @media (max-width: 575.98px) {
-  .dropdown-menu.notification-menu-card {
-    position: fixed;
-    top: calc(3.5rem + 0.25rem);
+  // The sheet hangs from the topbar itself, below whatever stands above it.
+  .navbar .nav-item.notification-menu {
+    position: static;
+  }
+
+  .dropdown-menu.notification-menu-card[data-bs-popper] {
+    top: 100%;
     inset-inline: 0.5rem;
     min-width: 0;
     max-width: none;
+  }
+
+  // The arrow keeps pointing at the bell, whose distance to the edge is that
+  // of the controls after it: the theme toggle, where there is one, and the
+  // account menu.
+  .navbar .dropdown-menu.notification-menu-card::before {
+    inset-inline-end: 5.5625rem;
+  }
+
+  .navbar:has(.hide-theme-dark) .dropdown-menu.notification-menu-card::before {
+    inset-inline-end: 7.5625rem;
+  }
+}
+
+// The menu stays on screen (DESIGN.md §10.16): the list scrolls between the
+// title and the footer. The room is bounded on the card, not on the menu, which
+// keeps its arrow outside its box.
+.notification-menu-card {
+  // The top bar above the menu, a margin below it.
+  > .card {
+    max-height: calc(100dvh - 4.5rem);
+  }
+
+  // Below the desktop breakpoint the bottom bar takes its height too.
+  @include media-breakpoint-down(lg) {
+    > .card {
+      max-height: calc(100dvh - 7.5rem - env(safe-area-inset-bottom));
+    }
+  }
+
+  .card-header,
+  .card-footer {
+    flex-shrink: 0;
+  }
+
+  #notification-menu {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .list-group {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }

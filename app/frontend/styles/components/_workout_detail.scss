@@ -418,6 +418,19 @@
 
 }
 
+// On a narrow screen every pixel of the line counts: the labels speak without
+// their icons, which « Plus » keeps in its menu, and the sides are tighter,
+// so that two tabs fit a phone beside it.
+@include media-breakpoint-down(md) {
+  .allure-analysis-tabs-frame .nav-link {
+    padding-inline: 0.25rem;
+  }
+
+  .allure-analysis-tabs .nav-link > .ti {
+    display: none;
+  }
+}
+
 // Nothing scrolls once the controller has measured the line, and the menu must
 // escape it instead of being clipped by it.
 .allure-analysis-tabs--managed {

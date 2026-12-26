@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { visibleTabCount } from "../lib/analysis_tab_fold.js";
 import { analysisTabStops } from "../lib/analysis_tab_stops.js";
 
 // Client-side tabs for the merged laps card. All panes are server-rendered;
@@ -18,7 +19,6 @@ import { analysisTabStops } from "../lib/analysis_tab_stops.js";
 // pointer leaving; a hover or focus previews over it while active.
 const TAB_CHANGED = "allure:analysis-tab-changed";
 const ANALYSIS_HIGHLIGHT = "allure:analysis-highlight";
-const FIT_TOLERANCE = 1;
 
 export default class extends Controller {
   static targets = ["tab", "pane", "tablist", "frame", "item", "more", "moreButton", "moreBadge", "menuItem"];
@@ -80,7 +80,9 @@ export default class extends Controller {
       const offset = event.key === "ArrowRight" ? 1 : -1;
       next = stops[(index + offset + stops.length) % stops.length];
     }
-    if (!next || next === event.currentTarget) return;
+    // A tab alone on the line is its own neighbour: the arrows still select it
+    // when the open panel is a folded one.
+    if (!next || (next === event.currentTarget && next.getAttribute("aria-selected") === "true")) return;
 
     this.#activate(next);
     next.focus();
@@ -158,8 +160,8 @@ export default class extends Controller {
     });
   }
 
-  // Show every tab, then fold the ones that do not fit, in reading order, into
-  // the « Plus » menu.
+  // Show every tab, then fold the tail that does not fit, in reading order,
+  // into the « Plus » menu.
   #layoutTabs() {
     if (!this.hasTablistTarget || !this.hasFrameTarget || !this.hasItemTarget) return;
     const list = this.tablistTarget;
@@ -169,27 +171,36 @@ export default class extends Controller {
     if (this.hasMoreTarget) this.moreTarget.classList.add("d-none");
     this.moreVisible = false;
 
-    if (list.scrollWidth <= frame.clientWidth + FIT_TOLERANCE) {
+    const lineWidth = list.scrollWidth;
+    const tabWidths = this.itemTargets.map((item) => item.getBoundingClientRect().width);
+    // The frame's padding is not room for tabs.
+    const { paddingLeft, paddingRight } = getComputedStyle(frame);
+    const available = frame.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+    const measure = (toggleWidth) => visibleTabCount({ tabWidths, lineWidth, available, toggleWidth });
+
+    if (measure(0) === tabWidths.length || !this.hasMoreTarget) {
       this.#syncMore();
       return;
     }
-    if (!this.hasMoreTarget) return;
 
+    // The toggle is measured with its badge, which widens it: the highest
+    // count it can show, all tabs but one, stands in until the folded one is
+    // known.
     this.moreTarget.classList.remove("d-none");
     this.moreVisible = true;
+    this.#showBadge(tabWidths.length - 1);
     // The frame keeps a stable width while the list flexes beside the menu.
-    // Observing it avoids a resize loop; subtract the menu exactly once.
-    const budget = frame.clientWidth - this.moreTarget.offsetWidth;
-
-    let used = 0;
-    for (const item of this.itemTargets) {
-      if (used + item.offsetWidth <= budget) {
-        used += item.offsetWidth;
-        continue;
-      }
-      item.classList.add("d-none");
-    }
+    // Observing it avoids a resize loop; the menu is subtracted exactly once.
+    const visible = measure(this.moreTarget.getBoundingClientRect().width);
+    this.itemTargets.forEach((item, index) => item.classList.toggle("d-none", index >= visible));
     this.#syncMore();
+  }
+
+  #showBadge(count) {
+    if (!this.hasMoreBadgeTarget) return;
+
+    this.moreBadgeTarget.classList.remove("d-none");
+    this.moreBadgeTarget.textContent = count;
   }
 
   // The menu lists exactly the hidden tabs, and its entry for the active one
@@ -223,12 +234,7 @@ export default class extends Controller {
   // never through its label — a tab name would outgrow a phone's line
   // (DESIGN.md §20.3).
   #renderToggle() {
-    if (!this.moreVisible) return;
-
-    if (this.hasMoreBadgeTarget) {
-      this.moreBadgeTarget.classList.remove("d-none");
-      this.moreBadgeTarget.textContent = this.hiddenPanes.size;
-    }
+    if (this.moreVisible) this.#showBadge(this.hiddenPanes.size);
   }
 
   // One roving stop inside the tablist: the selected tab when it is visible,
