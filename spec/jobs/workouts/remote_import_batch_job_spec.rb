@@ -276,6 +276,58 @@ RSpec.describe Workouts::RemoteImportBatchJob do
     end
   end
 
+  describe "the stored reason of a failure (docs/dev/DESIGN.md §11.2)" do
+    let(:user) { create(:user, locale: "nl") }
+    let(:activities) { [ remote_activity(1, started_at: galibier_start) ] }
+    let(:files) { { "1" => gpx } }
+    let(:reason) { I18n.t("workouts.batch_import.errors.unexpected", locale: "nl") }
+    let(:batch) { remote_batch(range_from: Date.new(2026, 6, 1), range_to: Date.new(2026, 6, 30)) }
+
+    before { allow(Rails.logger).to receive(:warn) }
+
+    it "keeps an unexpected error of an entry out of the reason and logs it" do
+      errors["1"] = RuntimeError.new("undefined method for nil")
+
+      described_class.perform_now(batch)
+
+      entry = batch.entries.sole
+      expect(entry).to have_attributes(status: "failed", error_message: reason)
+      expect(Rails.logger).to have_received(:warn).with(
+        "workout import failed: batch #{batch.id}, entry #{entry.id}: RuntimeError: undefined method for nil"
+      )
+    end
+
+    it "fails the whole batch on a provider's refusal without its text, and still raises" do
+      errors["1"] = Allure::RemoteImports::Error::Refused.new("portal: HTTP 403 (bot challenge)")
+
+      expect { described_class.perform_now(batch) }.to raise_error(Allure::RemoteImports::Error::Refused)
+
+      expect(batch.reload).to have_attributes(status: "failed", error_message: reason)
+      expect(batch.entries.sole).to have_attributes(status: "failed", error_message: reason)
+      expect(Rails.logger).to have_received(:warn).with(/batch #{batch.id}: .*Refused: portal: HTTP 403/)
+    end
+
+    it "speaks the account's language when giving up fails too" do
+      allow(Rails.error).to receive(:report)
+      entry = create(:workout_import_entry, batch:, status: "queued", position: 0)
+      job = described_class.new
+      allow(job).to receive(:finish_batch).and_raise(RuntimeError, "finishing blew up")
+      # Leaves the entry open for the last resort to fail.
+      provider_reason = I18n.t("workouts.batch_import.errors.provider_unavailable", locale: "nl")
+      allow(job).to receive(:fail_open_entries).and_wrap_original do |original, target, message|
+        original.call(target, message) unless message == provider_reason
+      end
+
+      I18n.with_locale(:fr) { job.give_up(batch, Allure::RemoteImports::Error::Unavailable.new("503 from client")) }
+
+      expect(batch.reload).to have_attributes(status: "failed", error_message: reason)
+      expect(entry.reload).to have_attributes(status: "failed", error_message: reason)
+      expect(Rails.logger).to have_received(:warn).with(/RuntimeError: finishing blew up/)
+      expect(Rails.logger).to have_received(:warn).with(/Unavailable: 503 from client/)
+      expect(Rails.error).to have_received(:report).twice
+    end
+  end
+
   it "drops activities the connection already imported when the sync asks it" do
     create(:workout, user:, import_connection: connection, external_id: "7")
     batch = remote_batch(trigger: "scheduled")

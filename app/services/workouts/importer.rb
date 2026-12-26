@@ -10,6 +10,12 @@ module Workouts
     # text reaches the log.
     LOG_BREAKS = /[[:cntrl:]\u0085\u2028\u2029]/
 
+    # Bytes of any encoding are read as UTF-8, so a binary message is logged
+    # rather than refused.
+    def self.log_text(value, limit)
+      value.to_s.dup.force_encoding(Encoding::UTF_8).scrub.gsub(LOG_BREAKS, " ").truncate(limit)
+    end
+
     class ImportError < StandardError
       attr_reader :errors
 
@@ -177,8 +183,9 @@ module Workouts
       raise ImportError, I18n.t("workouts.import.errors.reversed_time")
     rescue Allure::Gpx::InvalidPointError
       raise ImportError, I18n.t("workouts.import.errors.invalid_point")
-    rescue Allure::Gpx::Error, Allure::Fit::Error => e
-      raise ImportError, e.message
+    rescue Allure::Gpx::Error, Allure::Fit::Error => error
+      log_rejection("unreadable track", error)
+      raise ImportError, I18n.t("workouts.import.errors.malformed")
     end
 
     # The localized message stays generic for the user; the parser detail goes
@@ -193,9 +200,7 @@ module Workouts
       nil
     end
 
-    def log_text(value, limit)
-      value.to_s.scrub.gsub(LOG_BREAKS, " ").truncate(limit)
-    end
+    def log_text(value, limit) = self.class.log_text(value, limit)
 
     # A credit row is not a recording, so a credited outing does not stop the
     # participant's own recording of it (docs/dev/SHARED-ACTIVITIES.md).

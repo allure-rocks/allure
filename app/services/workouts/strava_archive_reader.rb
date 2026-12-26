@@ -41,16 +41,16 @@ module Workouts
       validate_directory_entries!(file, max: MAX_DIRECTORY_ENTRIES)
       @zip = file.respond_to?(:path) && file.path ? Zip::File.open(file.path) : Zip::File.open_buffer(file)
       @root = locate_root
-    rescue Zip::Error, IOError => error
-      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+    rescue Zip::Error, IOError
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive")
     end
 
     def close = @zip&.close
 
     def activities
       Allure::StravaArchive::Activities.parse(read_csv!(ACTIVITIES_CSV))
-    rescue Allure::StravaArchive::Activities::MalformedError => error
-      raise Error, I18n.t("workouts.batch_import.errors.malformed_strava_activities", error: error.message)
+    rescue Allure::StravaArchive::Activities::MalformedError
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_strava_activities")
     end
 
     def gear
@@ -107,8 +107,8 @@ module Workouts
         with_member_tempfile(entry, format) { |tempfile| yield Member.new(name:, io: tempfile) }
       end
       true
-    rescue Zlib::Error, Zip::Error, IOError => error
-      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+    rescue Zlib::Error, Zip::Error, IOError
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive")
     end
 
     # Yields one `media/…` photo as a Tempfile, or returns nil when the
@@ -129,8 +129,8 @@ module Workouts
       tempfile.rewind
       yield tempfile
       true
-    rescue Zlib::Error, Zip::Error, IOError => error
-      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+    rescue Zlib::Error, Zip::Error, IOError
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive")
     ensure
       tempfile&.close!
     end
@@ -178,8 +178,8 @@ module Workouts
       entry.get_input_stream { |input| copy_limited(input, output, MAX_CSV_BYTES) }
       reserve_uncompressed!(output.string.bytesize)
       output.string
-    rescue Zip::Error => error
-      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+    rescue Zip::Error
+      raise Error, I18n.t("workouts.batch_import.errors.malformed_archive")
     end
 
     def with_member_tempfile(entry, format)

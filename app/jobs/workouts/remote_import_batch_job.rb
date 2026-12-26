@@ -53,7 +53,7 @@ module Workouts
       rescue Allure::RemoteImports::Error::Unavailable
         raise
       rescue StandardError => error
-        fail_batch(batch, error)
+        fail_batch(batch, error, reraised: true)
         raise
       end
     end
@@ -64,7 +64,10 @@ module Workouts
         fail_open_entries(batch, I18n.t("workouts.batch_import.errors.provider_unavailable"))
         finish_batch(batch)
       end
-    rescue StandardError
+    rescue StandardError => failure
+      # Both are swallowed here: what the provider answered, and what then
+      # went wrong.
+      failure_reason(batch, failure)
       fail_batch(batch, error)
     end
 
@@ -130,7 +133,7 @@ module Workouts
       entry.update!(status: "queued") unless entry.terminal?
       raise
     rescue StandardError => error
-      fail_entry(entry, error.message)
+      fail_entry(entry, failure_reason(batch, error, entry:))
     ensure
       batch.refresh_progress! unless batch.terminal?
     end
@@ -284,12 +287,13 @@ module Workouts
       Rails.error.report(error, handled: true, context: { component: self.class.name, batch_id: batch.id })
     end
 
-    def fail_batch(batch, error)
+    def fail_batch(batch, error, reraised: false)
       return if batch.reload.terminal?
 
-      fail_open_entries(batch, error.message)
+      reason = failure_reason(batch, error, reraised:)
+      fail_open_entries(batch, reason)
       batch.refresh_progress!
-      batch.update_columns(status: "failed", error_message: error.message, completed_at: Time.current,
+      batch.update_columns(status: "failed", error_message: reason, completed_at: Time.current,
                            paused_until: nil, updated_at: Time.current)
     end
 
@@ -318,6 +322,10 @@ module Workouts
 
     def fail_entry(entry, message)
       entry.update!(status: "failed", error_message: message.to_s, completed_at: Time.current)
+    end
+
+    def failure_reason(batch, error, **options)
+      ImportFailure.reason(error, batch:, component: self.class.name, **options)
     end
 
     def digest_io(io)

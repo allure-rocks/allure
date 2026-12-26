@@ -152,6 +152,7 @@ RSpec.describe Workouts::StravaArchiveImportJob do
   end
 
   it "fails without re-raising when an archive CSV is damaged" do
+    allow(Rails.logger).to receive(:warn)
     batch = batch_with(archive_files)
     allow_any_instance_of(Zip::Entry).to receive(:get_input_stream) # rubocop:disable RSpec/AnyInstance
       .and_raise(Zip::Error, "damaged CSV")
@@ -160,9 +161,41 @@ RSpec.describe Workouts::StravaArchiveImportJob do
 
     expect(batch.reload).to have_attributes(
       status: "failed",
-      error_message: I18n.t("workouts.batch_import.errors.malformed_archive", error: "damaged CSV", locale: user.locale)
+      error_message: I18n.t("workouts.batch_import.errors.malformed_archive", locale: user.locale)
     )
     expect(batch.source_files).not_to be_attached
+    expect(Rails.logger).to have_received(:warn).with("workout import failed: batch #{batch.id}: Zip::Error: damaged CSV")
+  end
+
+  describe "an unexpected error (docs/dev/DESIGN.md §11.2)" do
+    let(:user) { create(:user, locale: "es") }
+    let(:reason) { I18n.t("workouts.batch_import.errors.unexpected", locale: "es") }
+
+    before { allow(Rails.logger).to receive(:warn) }
+
+    it "keeps it out of the entry's reason and logs it" do
+      batch = batch_with(archive_files)
+      allow(Workouts::Importer).to receive(:new).and_raise(RuntimeError, "PG::Error: SELECT secret")
+
+      described_class.perform_now(batch)
+
+      entry = batch.entries.order(:position).first
+      expect(entry).to have_attributes(status: "failed", error_message: reason)
+      expect(Rails.logger).to have_received(:warn)
+        .with("workout import failed: batch #{batch.id}, entry #{entry.id}: RuntimeError: PG::Error: SELECT secret")
+    end
+
+    it "fails the whole batch with the generic reason and still raises" do
+      batch = batch_with(archive_files)
+      entry = create(:workout_import_entry, batch:, status: "queued", position: 0, source_key: "strava:101")
+      allow(Workouts::StravaArchiveReader).to receive(:open).and_raise(RuntimeError, "boom")
+
+      expect { described_class.perform_now(batch) }.to raise_error(RuntimeError, "boom")
+
+      expect(batch.reload).to have_attributes(status: "failed", error_message: reason)
+      expect(entry.reload).to have_attributes(status: "failed", error_message: reason)
+      expect(Rails.logger).to have_received(:warn).with("workout import failed: batch #{batch.id}: RuntimeError: boom")
+    end
   end
 
   it "frees the archive once it is imported" do

@@ -833,6 +833,17 @@ RSpec.describe Workouts::Importer do
       expect(Rails.logger).to have_received(:warn).with(a_string_including("malformed XML", "malformed.tcx"))
     end
 
+    it "keeps an unclassified parser error out of the message and logs it" do
+      allow_any_instance_of(Allure::Tcx::Parser).to receive(:parse) # rubocop:disable RSpec/AnyInstance
+        .and_raise(Allure::Gpx::Error, "internal parser state")
+      allow(Rails.logger).to receive(:warn)
+
+      result = described_class.new(user:, sport:, uploaded_file: tcx_upload("normal")).call
+
+      expect(result.errors).to eq([ I18n.t("workouts.import.errors.malformed") ])
+      expect(Rails.logger).to have_received(:warn).with(/unreadable track in normal\.tcx: internal parser state/)
+    end
+
     it "never lets the file name forge a log line" do
       logged = []
       allow(Rails.logger).to receive(:warn) { logged << it }

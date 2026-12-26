@@ -126,7 +126,7 @@ module ImportConnections
         end
         raise Allure::RemoteImports::Error::NotFound, "no track file in the Garmin download"
       rescue Workouts::ArchiveReader::Error => error
-        raise Allure::RemoteImports::Error::Unavailable, "unreadable Garmin download: #{error.message}"
+        raise Allure::RemoteImports::Error::Unavailable, "unreadable Garmin download: #{error.cause&.message || error.message}"
       end
 
       # A download that is not a ZIP is the FIT itself.

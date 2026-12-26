@@ -86,10 +86,11 @@ RSpec.describe Workouts::StravaArchiveReader do
 
       described_class.open(file) do |reader|
         error = stub_csv_error(reader, csv_name)
-        message = I18n.t("workouts.batch_import.errors.malformed_archive", error: error.message)
+        message = I18n.t("workouts.batch_import.errors.malformed_archive")
 
-        expect { reader.public_send(method) }
-          .to raise_error(Workouts::ArchiveReader::Error, message)
+        expect { reader.public_send(method) }.to raise_error(Workouts::ArchiveReader::Error) do |raised|
+          expect(raised).to have_attributes(message:, cause: error)
+        end
       end
     ensure
       file&.close!
