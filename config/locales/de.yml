@@ -5,7 +5,7 @@ de:
     title: Diese Instanz unterstützen
     explanation: Dein Beitrag hilft, das Hosting dieser Instanz zu bezahlen. Er ist freiwillig und schaltet keine Funktionen frei. Du bezahlst auf der Website des Zahlungsanbieters. Du kannst das Abzeichen ausblenden und seine Farbe wählen.
     manual_confirmation: Der Betreiber bestätigt Zahlungen manuell. Dein Abzeichen erscheint nach dieser Bestätigung, nicht sofort nach der Zahlung. Es gilt ein Jahr ab dieser Bestätigung und verlängert sich nicht automatisch.
-    automatic_renewal: Dein Abonnement verlängert sich automatisch jedes Jahr. Die Kündigung erfolgt im Portal des Anbieters; das Abzeichen bleibt bis zum Ende der bereits bezahlten Periode gültig.
+    automatic_renewal: Dein Abonnement verlängert sich automatisch jedes Jahr. Die Kündigung erfolgt im Portal des Anbieters; das Abzeichen bleibt bis zum Ende der bereits bezahlten Periode gültig. Das Ausblenden des Abzeichens kündigt das Abonnement nicht.
     contribute: Unterstützen
     subscribe: Jährlicher Supporter werden
     tier_automatic: Jährliches Abonnement mit automatischer Verlängerung.

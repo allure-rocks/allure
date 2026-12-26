@@ -5,7 +5,7 @@ en:
     title: Support this instance
     explanation: Your contribution helps pay for hosting this instance. It is optional and unlocks no features. Payment takes place on the provider's website. You can hide the badge and choose its colour.
     manual_confirmation: The operator confirms payments manually. Your badge appears after this confirmation, not immediately after payment. It is valid for one year from that confirmation and does not renew automatically.
-    automatic_renewal: Your subscription renews automatically every year. Cancellation happens in the provider's portal; the badge remains valid until the end of the period already paid.
+    automatic_renewal: Your subscription renews automatically every year. Cancellation happens in the provider's portal; the badge remains valid until the end of the period already paid. Hiding the badge does not cancel the subscription.
     contribute: Contribute
     subscribe: Become an annual supporter
     tier_automatic: Annual subscription with automatic renewal.

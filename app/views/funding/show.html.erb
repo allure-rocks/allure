@@ -25,6 +25,9 @@
             <% if @badge_expires_at %>
               <p class="mb-3"><%= t("funding.manage.badge_until", date: l(@badge_expires_at, format: :long)) %></p>
             <% end %>
+            <% unless subscription.cancel_at_period_end? %>
+              <p class="mb-3"><%= t("funding.automatic_renewal") %></p>
+            <% end %>
             <%= button_to t("funding.manage.portal"), funding_portal_path(subscription), class: "btn btn-primary",
                 form: { data: { turbo: false } } %>
           </div>
