@@ -39,7 +39,8 @@ $touch-both: (
   ".navbar .navbar-toggler",
   ".allure-brand",
   ".allure-workout-assistant__info",
-  ".allure-sort-link"
+  ".allure-sort-link",
+  ".allure-map-photo"
 );
 
 // The same, on the height only.
@@ -91,6 +92,13 @@ $touch-height: (
     transform: translateX(-50%);
   }
 
+  // The first analysis list sits close under the tabs: a title's area grows
+  // downwards.
+  .allure-analysis-list .allure-card-title > .allure-touch-area::before {
+    top: -0.5rem;
+    transform: translateX(-50%);
+  }
+
   // A sort header: its table clips anything above the header cell.
   .allure-sort-link::before {
     top: -0.5rem;
@@ -136,9 +144,22 @@ $touch-height: (
     }
   }
 
+  // Camera pills can stand close together: an area never reaches the next one
+  // (the chart gives the distance to it).
+  .allure-chart-photo::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, min(#{$touch-target}, 2 * var(--allure-photo-gap, #{$touch-target}) - 100% - 2px));
+    height: $touch-target;
+    transform: translate(-50%, -50%);
+  }
+
   // The weather badge sits just above the reaction row: its area grows upwards.
   a.allure-weather-badge {
     position: relative;
+    overflow: visible;
 
     &::before {
       content: "";
@@ -156,14 +177,103 @@ $touch-height: (
   .dropdown-item,
   .page-link,
   .nav-pills .nav-link,
-  .allure-about-links a {
+  .allure-about-links a,
+  .maplibregl-ctrl-group button,
+  .allure-photo-dialog__close,
+  .hub-mix .hub-mix-legend-button,
+  table .btn-sm {
     min-height: $touch-target;
   }
 
   .btn.btn-icon:not(.btn-sm, table *),
   .page-link,
-  .allure-about-links a {
+  .allure-about-links a,
+  .maplibregl-ctrl-group button,
+  .allure-photo-dialog__close,
+  table .btn-sm {
     min-width: $touch-target;
+  }
+
+  // The photo viewer's links under the picture.
+  .allure-photo-dialog__links > :is(a, button):not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $touch-target;
+    min-height: $touch-target;
+  }
+
+  // The sport legend: rows in as many columns as fit, under the donut. A name
+  // longer than a column takes the room it needs on a line of its own.
+  .hub-mix .hub-mix-legend {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+
+    > li {
+      flex: 0 0 calc(50% - 0.0625rem);
+      max-width: 100%;
+
+      @include media-breakpoint-up(sm) {
+        flex-basis: 9.5rem;
+      }
+    }
+  }
+
+  .hub-mix .hub-mix-legend-button {
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+    white-space: nowrap;
+  }
+
+  // A row answers for its main link (`allure-row-link`). Safari could not
+  // position a table row before 2026 (WebKit bug 240961), so in a table the
+  // area is positioned on the table and takes its top from the link's first line.
+  .allure-touch-rows {
+    position: relative;
+
+    // The room around the link's cell keeps its area inside its own row,
+    // however tall the row or the cell's content.
+    > tbody > tr > :has(.allure-row-link) {
+      padding-block: calc((#{$touch-target} - 1lh) / 2);
+    }
+
+    .allure-row-link::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      left: 0;
+      height: $touch-target;
+      margin-top: calc((1lh - #{$touch-target}) / 2);
+    }
+  }
+
+  // In a stacked list the item itself is positioned.
+  .allure-touch-row {
+    position: relative;
+    min-height: $touch-target;
+
+    .allure-row-link::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  // The row's other controls stay above its link's area.
+  :is(.allure-touch-rows, .allure-touch-row) :is(a:not(.allure-row-link), button, [data-bs-toggle="tooltip"]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  // A slider is as tall as a finger and draws as before: the padding holds the
+  // room, the margin gives it back.
+  .form-range {
+    $drawn: add($form-range-thumb-height, $form-range-thumb-focus-box-shadow-width * 2);
+
+    height: $touch-target;
+    padding-block: calc((#{$touch-target} - #{$drawn}) / 2);
+    margin-block: calc((#{$drawn} - #{$touch-target}) / 2);
   }
 
   // Flex, not `align-content`: Safari has it on a block from 17.4 only.

@@ -7,6 +7,7 @@ import { overlayAnchorLayerId } from "../lib/map_overlay_anchor";
 import { collapseAttribution } from "../lib/map_attribution";
 import { exposeMapRegion } from "../lib/map_accessibility";
 import { applyBasemapTheme, basemapFollowsPage, documentTheme, resolveBasemapTheme } from "../lib/basemap_theme";
+import { fitPadding } from "../lib/map_fit_padding.js";
 
 // The Découvrir map (DESIGN.md §20.6): one line per course the viewer may see
 // in the current viewport, refreshed as the reader moves. It owns its MapLibre
@@ -310,7 +311,7 @@ export default class extends Controller {
 
     if (!this.fitted && !this.#hasInitialCentre() && drawn.length > 0) {
       this.fitted = true;
-      this.map.fitBounds(this.#dataBounds(drawn), { padding: FIT_PADDING, animate: false });
+      this.map.fitBounds(this.#dataBounds(drawn), { padding: fitPadding(FIT_PADDING), animate: false });
     }
   }
 

@@ -17,7 +17,7 @@
     </div>
   <% else %>
     <div class="table-responsive">
-      <table class="table table-sm table-vcenter card-table">
+      <table class="table table-sm table-vcenter card-table allure-touch-rows">
         <caption class="visually-hidden"><%= t("settings.webhooks.title") %></caption>
         <thead>
           <tr>
@@ -33,7 +33,7 @@
             <% last = last_deliveries[endpoint.id] %>
             <tr>
               <td class="text-break">
-                <%= link_to truncate(endpoint.url.delete_prefix("https://"), length: 60), settings_webhook_path(endpoint), class: "fw-medium" %>
+                <%= link_to truncate(endpoint.url.delete_prefix("https://"), length: 60), settings_webhook_path(endpoint), class: "allure-row-link fw-medium" %>
                 <% if endpoint.description %><div class="small text-secondary"><%= endpoint.description %></div><% end %>
               </td>
               <td>

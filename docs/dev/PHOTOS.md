@@ -311,7 +311,8 @@ array, regardless of the profile's current setting):
   dialog, a counter of the photo's place in the set, caption as visible text
   and `alt`, capture time and distance along the route, « Voir sur la carte »
   when placed; no library.
-- **Map**: thumbnail markers (circular, 36 px, primary ring), clustered with a
+- **Map**: thumbnail markers (circular, 36 px, primary ring, 44 px to a
+  finger), clustered with a
   count when they overlap at the current zoom; a click opens the lightbox;
   owner-only « Déplacer » drag mode snapping to the track. The placement
   instruction and its error are shown on the map itself, with « Annuler ».

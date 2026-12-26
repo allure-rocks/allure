@@ -1286,7 +1286,8 @@ Below the toolbar:
 - the sport mix donut, with a duration/distance/activity selector and its table,
   shown only with several sports and no active filter; each legend entry
   carries its share, and the plot is shorter on phones so no blank band is
-  left under the donut;
+  left under the donut. On a coarse pointer the legend sits under the donut in
+  44 px rows, two columns on a phone, a long name taking a line of its own;
 - the regularity card: the current week against the four-week average, the
   current and best streaks, active days over twelve weeks, the best week, and
   the link into `/me/stats`;
@@ -1771,6 +1772,8 @@ Every badge carries an icon or text beyond its colour (§18.6).
 
 - Numeric columns are right-aligned with tabular figures; text columns are
   left-aligned.
+- On a coarse pointer row actions are 44 px and the row answers for its main
+  link (§18.4).
 - The first column identifies the row and is never icon-only. One exception:
   a multi-selection table may lead with the checkbox column (§10.19), which is
   a control, not the row's identity — the title column keeps that role.
@@ -2444,6 +2447,8 @@ photo and a count badge, and clicking a group zooms until it splits. The
 owner's profile draws a camera pill per photo along the top of the plot, on
 the plot's scale. Every marker and pill is a labelled button opening that
 photo in the card's lightbox; the card's tiles stay the text equivalent.
+On a coarse pointer both answer over 44 px (§18.4), a pill's area stopping
+before the next pill, and the viewer's close button and links are 44 px.
 Nothing of this renders for a reader, a reader preview or a publication.
 
 **Published**. The publish and replace forms carry the photo
@@ -3294,6 +3299,10 @@ placement.
 | `--tall` | 36rem | fullscreen-intent surfaces, segment creation workspace |
 | `--discover` | 36rem; below `md` `clamp(18rem, 100dvh − 19rem, 36rem)` | the Découvrir page, whose card fits the phone's first screen above the bottom bar |
 
+On a coarse pointer the control buttons are 44 px (§18.4): the column of zoom,
+compass, location and fullscreen needs a map of 18rem, the lowest a page draws
+(`--compact` is too low for it and has no page).
+
 - **The basemap variant follows the account**, not only the page: the
   `/settings/appearance` choice « Fond des cartes et images des parcours »
   (`users.route_image_theme`) governs every interactive map as well as the
@@ -3691,8 +3700,17 @@ No keyboard trap. `Escape` closes every overlay.
   never the markup around a link.
 - **Visibly larger** where an invisible area is impossible or would cover a
   neighbour: regular buttons and fields, small selects and fields, menu items,
-  pagination, the import source tabs, and the rows of checkboxes, radios and
-  switches, label included.
+  pagination, the import source tabs, the rows of checkboxes, radios and
+  switches, label included, a table's row actions, the map's zoom, compass,
+  location and fullscreen buttons, the photo viewer's close button and links,
+  and the entries of the sport mix legend.
+- **A row answers for its main link** when that link is a single line: the
+  link takes `allure-row-link`, its table `allure-touch-rows` or its list item
+  `allure-touch-row`, and the row is at least 44 px high. The row's other
+  controls stay above. A table row cannot be positioned in every supported
+  Safari, so never put a `stretched-link` on a `<tr>` for this. A row that is a
+  control of its own (an analysis row) keeps its tap, and only the link's area
+  grows.
 - An invisible area never takes a finger from a neighbour's visible box. Where
   it would, it grows on one side only, or the control or the gap grows.
 - **Accepted exceptions:** the days of the activity calendar (13 px on a 16 px

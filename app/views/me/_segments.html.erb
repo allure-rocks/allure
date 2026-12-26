@@ -5,7 +5,7 @@
   </div>
   <% if @recent_segments.any? %>
     <div class="table-responsive d-none d-md-block">
-      <table class="table table-sm table-vcenter card-table allure-table-nums hub-segments-table">
+      <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows hub-segments-table">
         <caption class="visually-hidden"><%= t("me.segments.title") %></caption>
         <thead>
           <tr>
@@ -37,7 +37,7 @@
               <td class="text-secondary text-nowrap"><%= l(effort.started_at.to_date, format: :short) %></td>
               <td>
                 <% if segment.viewable_by?(current_user) %>
-                  <%= link_to segment.name, segment_path(segment), class: "text-reset" %>
+                  <%= link_to segment.name, segment_path(segment), class: "allure-row-link text-reset" %>
                 <% else %>
                   <%= segment.name %>
                 <% end %>

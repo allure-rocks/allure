@@ -10,7 +10,7 @@
 
   <div class="card">
     <div class="table-responsive">
-      <table class="table table-sm table-vcenter card-table">
+      <table class="table table-sm table-vcenter card-table allure-touch-rows">
         <caption class="visually-hidden"><%= t("publishing_profiles.index.title") %></caption>
         <thead>
           <tr>
@@ -30,7 +30,7 @@
                   </span>
                   <div class="min-width-0">
                     <%= link_to publishing_profile_path(profile),
-                          class: "text-reset text-break d-block fw-medium" do %>
+                          class: "allure-row-link text-reset text-break d-block fw-medium" do %>
                       <%= profile.name %><% if profile.built_in? %> <span class="fw-normal text-secondary">(<%= t("publishing_profiles.status.built_in") %>)</span><% end %>
                     <% end %>
                     <% if profile.auto_publish? %>
