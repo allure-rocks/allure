@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-27
+
 ### Added
 
 - Cyclo-cross is a sport of its own, with its icon, records, leaderboards and
@@ -56,6 +58,10 @@ The developer contracts are published under `docs/dev/`; see
   being set up) and the progress bars of an import, a bulk operation and a
   download from an iGPSPORT device are blue instead of the brand rose, which
   stays for actions and the product's identity.
+- MapLibre 6.23.1, Tabler 1.8.5, Tabler Icons 3.61.0 and Vite 8.4.5 replace
+  6.22.0, 1.8.4, 3.59.0 and 8.4.4. Only the outline icons are served: since 3.60
+  the package's default font also holds 1,377 filled ones, about 90 kB that
+  Allure never draws ([DESIGN.md](docs/dev/DESIGN.md) §5).
 
 ### Fixed
 
@@ -103,6 +109,13 @@ The developer contracts are published under `docs/dev/`; see
   as a failure.
 - The avatar crop window has its rounded corners back, and the values under the
   map legend are muted as intended.
+
+### Security
+
+- pagy 43.8.14 replaces 43.8.9. Neither of its two advisories exposed Allure:
+  GHSA-2jw8-hhc7-wjjv needs the countless or the JavaScript keynav paginator,
+  which Allure does not use, and GHSA-w98v-vjjf-7wjj needs a request to choose
+  the language of `Pagy::I18n`, which Allure never sets.
 
 ## [0.11.1] - 2026-12-24
 
