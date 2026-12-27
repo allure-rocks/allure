@@ -58,7 +58,7 @@ $progress-bg: var(--bg-surface-secondary);
 $font-google: false;
 $font-local: false;
 
-// Tabler's icon webfont declares `src: url('./fonts/...woff2?v3.53.0')`. Vite
+// Tabler's icon webfont declares `src: url('./fonts/...woff2?v3.61.0')`. Vite
 // cannot rebase that through a node_modules @import (the version query defeats
 // it), so the font is served from public/ instead and the path is absolute.
 // bin/sync-icon-fonts copies it there on npm install.
@@ -67,8 +67,18 @@ $font-local: false;
 // `allow_browser versions: :modern`, and every browser meeting that bar
 // supports woff2. That saves 3.4 MB against also carrying woff and ttf.
 //
-// Since 3.53.0 the package splits the font into fifty unicode-range chunks by
+// Since 3.53.0 the package splits the font into unicode-range chunks by
 // default; bin/sync-icon-fonts copies the single file only, so the split stays
 // off.
+//
+// Allure draws no filled icon. Since 3.60 the default stylesheet and font also
+// carry the filled set (1,377 more classes and a larger font), so
+// application.scss imports the package's outline stylesheet and
+// bin/sync-icon-fonts its outline font: same names, same codes. The family
+// name stays `tabler-icons` (the outline stylesheet defaults to
+// `tabler-icons-outline`): the elevation chart asks for `tabler-icons` by name,
+// and `$ti-font-family` is a !default variable that must be set before that
+// stylesheet is imported.
+$ti-font-family: "tabler-icons";
 $ti-font-path: "/fonts/tabler";
 $ti-font-split: false;
