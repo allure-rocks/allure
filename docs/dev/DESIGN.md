@@ -902,8 +902,9 @@ wrapper; each page renders `shared/page_header` for this inner anatomy:
 A word of the title is not broken while the actions can give it room: the title
 column is at least as wide as its longest word, so the actions go below it
 first. A word wider than the screen still breaks rather than widening the page.
-German and Dutch titles also hyphenate where the browser can (with the guided
-setup's progress labels), which may break a long compound beside its actions.
+German and Dutch labels hyphenate where the browser can (with the guided
+setup's progress labels); the page title itself never hyphenates, so a long
+compound stays whole beside its actions.
 
 A page-wide display setting may replace the actions. Filters and search never
 sit in the header; URL tabs (active, `aria-current`) and the toolbar follow it
@@ -2390,8 +2391,8 @@ analysis card only.
   zone table of `/settings/heart-rate`.
 - **Accessibility.** The bar is one `role="img"` whose name lists every zone
   with its name, time and share; the table that follows (zone, name, bpm
-  range, time, share) is its text equivalent. Colour never carries the zone
-  alone.
+  range, time, share), or the stacked list on a narrow card, is its text
+  equivalent. Colour never carries the zone alone.
 - **Where.** A zone row is an analysis row (§20.3): hovering, focusing or
   pinning it shades every stretch ridden in that zone, in the ink band on the
   profile and the ink slice on the map, at once. Stretches closer than 50 m
@@ -2834,6 +2835,7 @@ views that no member sees.
 | API tokens | name and prefix | state or expiry | last use | permissions, « Révoquer » | — |
 | Webhooks | address and description | state | last delivery | events, menu | — |
 | Webhook deliveries | event | status and its error | time | HTTP code, attempts, « Renvoyer » | — |
+| Heart-rate zones | zone and name | time | share | range | — |
 | Heart-rate zone preview | zone | name and description | range | — | — (stays a table; tighter gutters below `sm`) |
 
 The workout list's leading selection column (§10.19) is outside the priority
@@ -6908,6 +6910,13 @@ The sport filter with its counts and one sport selected
 five labels (`workouts/_heart_rate_zones`) render over made-up data, so that
 their contrast is measured.
 
+The section hub renders one group through `shared/section_hub_group` with two
+made-up items: a short one and one carrying a long invented address detail and
+a long state badge. The page headers add a long one-word title beside a button.
+The data tables add a five-column table and its stacked list through
+`allure-fit allure-fit--wide`, as `/settings/api` renders them. The sport icons
+wrap their names on a phone and switch their size table to a stacked list.
+
 The analysis card (§20.3) renders through its own partial over ten synthetic
 tabs, outside any other card so that it folds as it does on a workout page.
 
@@ -6936,6 +6945,9 @@ selector, the language, the width, the theme, the measure and what was expected.
 |---|---|---|
 | Nothing is cut · Values aligned · Equal heights · Unit attached · No cut inside a word | the metric tiles (§10.2), five locales × 375, 768 and 1440 px × both themes | content more than 1px larger than its box; values of one row ending, or tiles differing, by more than 1px; a split or orphaned unit; a line break between two letters of a value without unit |
 | Card stands out from the page · Card edge is visible · Field edge is visible | cards that are not inside another card, and every field, checkbox, radio and switch that is neither checked nor disabled, on the same loads | the minimums of §18.1, translucent colours composited before the ratio is computed |
+| Nothing scrolls sideways | the whole guide, five locales × 375, 768 and 1440 px, light, and the touch contexts `fr` and `de` × 360 px | the page, or a visible box with computed `overflow-x` `auto` or `scroll`, whose content is more than 1px wider than the box. `[data-controller~="scroll-fade"]`, `.allure-sport-filter__options`, `textarea` and `pre` are exempt |
+| No text is cut | the same loads | text cut by more than 1.5px by a box with computed `overflow-x` `hidden` or `clip`, or by the screen edge, without an ellipsis; or an ellipsis-shortened text whose whole text is readable nowhere (no `title`, tooltip or link). Text hidden on purpose (`.visually-hidden`, closed menus, dialogs and details) is not counted |
+| No word is broken | the same loads | a line break between two letters of one word in a heading, button, badge, tab or menu item. Addresses and codes (a word containing a digit or `@ : _ = . ? &`) and computed `hyphens: auto` are exempt, except on `.page-title`, which keeps its words whole without hyphenation |
 | No duplicate id · No console error · No page error · No failed response | the whole guide, on the same loads | the obvious, and any response of 400 or more from the application |
 | Touch target | every control of the guide in a touch context (coarse pointer), `fr` and `de` × 360 px | what answers a finger, under 44×44 px (43.5 measured): the points half that away from the middle of the control are tried first, and only a control that fails one is walked with `elementFromPoint` for its measure; and any point of a control's visible box that answers to another control. The exceptions of §18.4 are exempt by rule, as disabled controls are |
 | Accessibility | the whole guide, `fr` and `de` × 375 and 1440 px, light | axe-core violations of WCAG 2.0 and 2.1, levels A and AA, colour contrast and target size apart: the latter is the Touch target rule, at 44 px |
@@ -6952,10 +6964,10 @@ A defect of a product component that waits for its own fix is recorded in
 matches nothing fails the run. The guide's own markup is fixed instead.
 
 To add a rule, write in `spec/browser/support/rules.js` a function that returns
-its violations, list it in `layoutRules` or `pageRules`, and add in
-`spec/browser/styleguide_test.js` a test that breaks the loaded page and expects
-that rule to report it: a rule that cannot fail is worth nothing. A keyboard
-scenario does the same in `support/keyboard.js` and `keyboard_test.js`.
+its violations, list it in `layoutRules`, `pageRules` or `screenRules`, and add
+in `spec/browser/styleguide_test.js` a test that breaks the loaded page and
+expects that rule to report it: a rule that cannot fail is worth nothing. A
+keyboard scenario does the same in `support/keyboard.js` and `keyboard_test.js`.
 
 It is never routed in production.
 

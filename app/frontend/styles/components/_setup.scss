@@ -170,6 +170,12 @@
     padding: .5rem;
   }
 
+  // The sample sits in a card body; on phones let it use the card's full
+  // width, as the real dialog uses the full viewport.
+  .setup-backdrop--sample {
+    margin-inline: -1.25rem;
+  }
+
   .setup-dialog__header {
     gap: .5rem;
     padding: .75rem;

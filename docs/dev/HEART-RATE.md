@@ -162,7 +162,8 @@ that the session counts in no load; a usable row shows:
 
 - a stacked **zone bar** (`DESIGN.md` §10.21) in the five steps of the primary
   ramp (the calendar's), each segment named with its zone, time and share;
-- the equivalent table: zone, name, bpm range, time, share;
+- the equivalent table, or its stacked list on a narrow card (`DESIGN.md`
+  §12.1): zone, name, bpm range, time, share;
 - « Fréquence cardiaque présente sur N % du temps enregistré (pauses
   exclues) » under 95 %, and the frozen time left out when there is any, with
   a pointer to « Qualité des données » when it holds a heart-rate finding;

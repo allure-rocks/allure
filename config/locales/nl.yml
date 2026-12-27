@@ -5790,6 +5790,7 @@ nl:
       buttons: Knoppen
       badges: Badges
       avatars: Avatars
+      section_hub: Sectiehub
       tables: Gegevenstabellen
       filters: Filterbalk
       fields: Formuliervelden
@@ -5816,6 +5817,7 @@ nl:
         object: Type, totalen en verwijderen in het menu
         person: Persoonsavatar
         service: Servicelogo
+        long_word: Lange titel van één woord en actie
         workout: Lange titel en acties op mobiel
         display: Weergavemodus
       titles:

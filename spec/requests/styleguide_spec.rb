@@ -13,7 +13,7 @@ RSpec.describe "Styleguide" do
     get styleguide_path
 
     expect(response).to have_http_status(:ok)
-    %w[page-headers cards tiles analysis-tabs buttons badges avatars tables filters fields alerts toasts modal states remote sports icons contrast].each do |section|
+    %w[page-headers cards tiles analysis-tabs buttons badges avatars section-hub tables filters fields alerts toasts modal states remote sports icons contrast].each do |section|
       expect(response.body).to include(%(id="sg-#{section}"))
     end
     expect(response.body.scan(/<h1[\s>]/).size).to eq(1)
@@ -36,6 +36,28 @@ RSpec.describe "Styleguide" do
     expect(page.css("#sg-bottom-bar .bottom-bar-item.active[aria-current='page']").size).to eq(1)
     expect(page.css("#sg-heart-rate-zones .allure-zone-bar .progress-bar").map { |bar| bar.text.strip })
       .to eq(%w[Z1 Z2 Z3 Z4 Z5])
+  end
+
+  it "renders the section hub, the long one-word title and the fit table samples" do
+    get styleguide_path(locale: "de")
+
+    page = response.parsed_body
+    hub = page.at_css("#sg-section-hub .settings-hub")
+    items = hub.css("a.list-group-item")
+    expect(items.size).to eq(2)
+    expect(items[0].text).not_to include("@")
+    expect(items[1].text).to include("marie-charlotte.vandenberghe@example.org")
+    expect(items[1].at_css(".badge").text).to eq(I18n.t("settings.connections.states.mfa_pending", locale: "de"))
+
+    long_word = styleguide_header_case(page, "long_word")
+    expect(long_word.at_css("h3.page-title").text).to eq(I18n.t("notifications.title", locale: "de"))
+    expect(long_word.at_css(".allure-page-header__actions .btn").text).to eq(I18n.t("equipments.actions.edit", locale: "de"))
+
+    fit = page.at_css("#sg-tables .allure-fit.allure-fit--wide")
+    table = fit.at_css(".allure-fit-table table")
+    expect(table.css("thead th").size).to eq(5)
+    expect(table.css("tbody tr").size).to eq(2)
+    expect(fit.css(".allure-fit-list > li").size).to eq(2)
   end
 
   it "renders multi-step and single-step progress indicators" do
@@ -225,7 +247,7 @@ RSpec.describe "Styleguide" do
       expect(page.at_css("h1").text).to eq(title)
       expect(page.at_css("title").text).to eq("#{title} · #{I18n.t("app.name", locale:)}")
 
-      names = %w[plain parent object person service workout display]
+      names = %w[plain parent object person service long_word workout display]
       cases = page.css("#sg-page-headers [data-styleguide-header-case]")
       expect(cases.map { |example| [ example["data-styleguide-header-case"], example.at_css("p").text ] }).to eq(
         names.map { |name| [ name, I18n.t("styleguide.page_headers.cases.#{name}", locale:) ] }

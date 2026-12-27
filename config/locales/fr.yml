@@ -5791,6 +5791,7 @@ fr:
       buttons: Boutons
       badges: Badges
       avatars: Avatars
+      section_hub: Hub de section
       tables: Tables de données
       filters: Barre de filtres
       fields: Champs de formulaire
@@ -5817,6 +5818,7 @@ fr:
         object: Type, chiffres et suppression dans le menu
         person: Avatar de personne
         service: Logo du service
+        long_word: Titre long d’un seul mot et action
         workout: Titre long et actions sur mobile
         display: Mode d’affichage
       titles:
