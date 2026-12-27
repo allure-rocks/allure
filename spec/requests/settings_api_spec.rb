@@ -131,6 +131,16 @@ RSpec.describe "Settings: API tokens (docs/dev/API.md, DESIGN.md §20.18)", type
     expect(other.reload).not_to be_revoked
   end
 
+  it "keeps every element id unique when the tokens and webhooks exist" do
+    ApiToken.issue!(user:, name: "Dashboard", scopes: %w[read])
+    user.webhook_endpoints.create!(url: "https://hooks.example.com/", events: [ "*" ])
+
+    get settings_api_path
+
+    ids = response.parsed_body.css("[id]").map { |node| node["id"] }
+    expect(ids).to eq(ids.uniq)
+  end
+
   it "puts token creation in the tokens card header, not the page header" do
     get settings_api_path
 

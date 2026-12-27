@@ -1,0 +1,4 @@
+<%= render "settings/webhooks/delivery_status", delivery: %>
+<% if delivery.last_error %>
+  <div class="small text-secondary"><%= t("settings.webhooks.errors.#{delivery.last_error}", default: delivery.last_error) %></div>
+<% end %>

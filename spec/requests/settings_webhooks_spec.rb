@@ -85,6 +85,17 @@ RSpec.describe "Settings: webhooks (DESIGN.md §20.18)", type: :request do
     expect(WebhookDelivery.where(redelivery_of: delivery)).to exist
   end
 
+  it "keeps every element id unique when the deliveries exist" do
+    create_webhook
+    endpoint = user.webhook_endpoints.sole
+    Webhooks::Management.ping!(endpoint)
+
+    get settings_webhook_path(endpoint)
+
+    ids = response.parsed_body.css("[id]").map { |node| node["id"] }
+    expect(ids).to eq(ids.uniq)
+  end
+
   it "uses the shared overflow with the existing items and confirmed deletion last" do
     create_webhook
     endpoint = user.webhook_endpoints.sole

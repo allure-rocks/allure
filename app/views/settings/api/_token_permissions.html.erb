@@ -1,0 +1,6 @@
+<% token.scopes.each do |scope| %>
+  <span class="badge bg-secondary-lt" title="<%= t("settings.api.scopes.#{scope.tr(':', '_')}.label") %>"><%= scope %></span>
+<% end %>
+<% unless token.mcp_geometry == "none" %>
+  <span class="badge bg-warning-lt"><i class="ti ti-map-pin me-1" aria-hidden="true"></i><%= t("settings.api.mcp_geometry.#{token.mcp_geometry}.badge") %></span>
+<% end %>

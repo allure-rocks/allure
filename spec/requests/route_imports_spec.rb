@@ -94,6 +94,44 @@ RSpec.describe "Member planned-route imports" do
     expect(route.import_digest).to be_present
   end
 
+  it "gives each new course one field of each kind, with its labels" do
+    extra = "<rte><name>Boucle du lac</name><rtept lat=\"45.1\" lon=\"6.5\"/><rtept lat=\"45.11\" lon=\"6.51\"/></rte>"
+    post route_imports_path, params: { file: upload(gpx(extra)) }
+    follow_redirect!
+
+    page = response.parsed_body
+    [ 0, 1 ].each do |index|
+      expect(page.css("input[name='courses[#{index}][name]']").size).to eq(1)
+      expect(page.css("select[name='courses[#{index}][sport]']").size).to eq(1)
+      expect(page.css("input[type='checkbox'][name='courses[#{index}][include]']").size).to eq(1)
+      expect(page.at_css("label[for='route_import_name_#{index}']")).to be_present
+      expect(page.at_css("label[for='route_import_sport_#{index}']")).to be_present
+    end
+  end
+
+  it "shows an existing course's sport by name, not its code" do
+    catalog_sport("cycling_road")
+    geojson = {
+      type: "Feature",
+      properties: { name: "Route du lac", sport: "cycling_road" },
+      geometry: { type: "LineString", coordinates: [ [ 6.4, 45.0 ], [ 6.41, 45.01 ] ] }
+    }.to_json
+    course = Allure::Courses::FileReader.read(StringIO.new(geojson), filename: "route.geojson").courses.first
+    Segments::PlannedRouteImporter.new(user:, course:).call
+    blob = ActiveStorage::Blob.create_and_upload!(
+      io: StringIO.new(geojson), filename: "route.geojson", content_type: "application/geo+json",
+      metadata: { user_id: user.id }
+    )
+
+    get preview_route_imports_path(blob: blob.signed_id(purpose: RouteImportsController::BLOB_PURPOSE, expires_in: 1.day))
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include(I18n.t("route_imports.preview.statuses.existing"))
+    sport_block = response.parsed_body.at_css(".allure-route-preview__sport")
+    expect(sport_block.text).to include(I18n.t("sports.cycling_road"))
+    expect(sport_block.text).not_to include("cycling_road")
+  end
+
   it "previews every track and skips an existing geometry on a repeated import" do
     extra = "<rte><name>Boucle du lac</name><rtept lat=\"45.1\" lon=\"6.5\"/><rtept lat=\"45.11\" lon=\"6.51\"/></rte>"
     post route_imports_path, params: { file: upload(gpx(extra)) }

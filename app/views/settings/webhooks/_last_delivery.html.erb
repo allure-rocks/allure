@@ -1,0 +1,8 @@
+<% if last %>
+  <%= render "settings/webhooks/delivery_status", delivery: last %>
+  <time class="small text-secondary ms-1" datetime="<%= (last.last_attempt_at || last.created_at).iso8601 %>">
+    <%= t("settings.api.tokens.used_ago", time: time_ago_in_words(last.last_attempt_at || last.created_at)) %>
+  </time>
+<% else %>
+  <span class="text-secondary"><%= t("settings.webhooks.never_delivered") %></span>
+<% end %>

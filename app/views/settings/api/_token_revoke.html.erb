@@ -1,0 +1,10 @@
+<% if token.usable? %>
+  <%= button_to t("settings.api.tokens.revoke"), settings_api_token_path(token),
+        method: :delete, class: "btn btn-sm btn-outline-danger",
+        aria: { label: "#{t("settings.api.tokens.revoke")} : #{token.name}" },
+        form: { data: {
+          confirm_title: t("settings.api.tokens.confirm.title"),
+          confirm_body: t("settings.api.tokens.confirm.body", name: token.name),
+          confirm_verb: t("settings.api.tokens.confirm.verb")
+        } } %>
+<% end %>
