@@ -5790,6 +5790,7 @@ es:
       buttons: Botones
       badges: Distintivos
       avatars: Avatares
+      section_hub: Hub de sección
       tables: Tablas de datos
       filters: Barra de filtros
       fields: Campos de formulario
@@ -5816,6 +5817,7 @@ es:
         object: Tipo, totales y eliminación en el menú
         person: Avatar de persona
         service: Logo del servicio
+        long_word: Título largo de una sola palabra y acción
         workout: Título largo y acciones en el móvil
         display: Modo de visualización
       titles:

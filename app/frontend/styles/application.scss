@@ -91,7 +91,7 @@
 // German and Dutch build long compounds (« Durchschnittspace »,
 // « Gemiddelde hartslag »): narrow labels hyphenate at a syllable instead of
 // breaking at an arbitrary letter. The page's `lang` picks the dictionary.
-:where(html:lang(de), html:lang(nl)) :is(.allure-metric-tile dt, .subheader, th, .form-label, .card-title, .page-title, .setup-progress__label) {
+:where(html:lang(de), html:lang(nl)) :is(.allure-metric-tile dt, .subheader, th, .form-label, .card-title, .setup-progress__label) {
   hyphens: auto;
 }
 

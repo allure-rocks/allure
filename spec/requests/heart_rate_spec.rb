@@ -130,6 +130,26 @@ RSpec.describe "Heart rate", type: :request do
       # Each zone row previews where it was ridden on the profile and the map.
       expect(response.body).to include("data-analysis-ranges=\"[[0.0,1200.0]]\"")
       expect(response.body).to include("data-analysis-source=\"heart_rate_zone\"")
+
+      pane = response.parsed_body.at_css("#workout-laps-heart_rate")
+      table_rows = pane.css(".allure-analysis-table table tbody tr")
+      items = pane.css("ul.allure-analysis-list li.list-group-item")
+      expect(items.size).to eq(5)
+      zone_names = %w[recovery endurance tempo threshold maximum].each_with_index.map do |name, index|
+        "Z#{index + 1} · #{I18n.t("heart_rate.zones.names.#{name}")}"
+      end
+      expect(items.map { it.at_css(".allure-card-title").text.squish }).to eq(zone_names)
+      expect(items.map { it.at_css("strong").text.squish }).to eq(%w[0:00 5:00 0:00 0:00 5:00])
+      expect(items.map { it.at_css(".small").text.squish }).to eq([
+        "< 114 bpm · 0 %", "114–132 bpm · 50 %", "133–151 bpm · 0 %", "152–170 bpm · 0 %", "≥ 171 bpm · 50 %"
+      ])
+      row_attributes = lambda do |node|
+        node.attributes.each_with_object({}) do |(name, attribute), attrs|
+          attrs[name] = attribute.value if name == "tabindex" || name.match?(/\A(?:data-analysis-|data-start-|data-end-)/)
+        end
+      end
+      expect(items.map(&row_attributes)).to eq(table_rows.map(&row_attributes))
+      expect(items.map(&row_attributes).count { it.key?("data-analysis-ranges") }).to be >= 1
     end
 
     it "states the basis and the session's load" do

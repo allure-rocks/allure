@@ -7,7 +7,8 @@ import { assertClean } from "./support/assert.js";
 import { launchBrowser, openStyleguide, setTheme } from "./support/browser.js";
 import { RULES as KEYBOARD_RULES } from "./support/keyboard.js";
 import {
-  accessibility, applyExceptions, colourContrast, eventRules, layoutRules, pageRules, unusedExceptions, touchTargets,
+  accessibility, applyExceptions, colourContrast, eventRules, layoutRules, pageRules, screenRules, unusedExceptions,
+  touchTargets,
 } from "./support/rules.js";
 
 const LANGUAGES = ["fr", "en", "de", "es", "nl"];
@@ -59,14 +60,22 @@ describe("styleguide", () => {
             "#sg-bottom-bar .bottom-bar-item.active", "#sg-heart-rate-zones .allure-zone-bar .progress-bar:nth-child(5)",
           ].filter((selector) => document.querySelector(selector)).length,
           fields: document.querySelectorAll("#sg-fields :is(.form-control, .form-select, .form-check-input)").length,
+          hubItems: document.querySelectorAll("#sg-section-hub .settings-hub .list-group-item").length,
+          fitTable: Boolean(document.querySelector("#sg-tables .allure-fit--wide > .allure-fit-table table")),
+          fitList: Boolean(document.querySelector("#sg-tables .allure-fit--wide > .allure-fit-list")),
+          longWordTitle: Boolean(document.querySelector('#sg-page-headers [data-styleguide-header-case="long_word"] h3.page-title')),
         }));
-        if (rendered.language !== language || rendered.tiles < 8 || !rendered.sports || rendered.fields < 10 || rendered.samples < 4) {
+        if (rendered.language !== language || rendered.tiles < 8 || !rendered.sports || rendered.fields < 10 ||
+          rendered.samples < 4 || rendered.hubItems < 2 || !rendered.fitTable || !rendered.fitList || !rendered.longWordTitle) {
           unrendered.push({ language, width, ...rendered });
         }
 
         for (theme of THEMES) {
           await setTheme(page, theme);
           for (const rule of [...layoutRules, ...pageRules]) await record(await rule.check(page));
+          if (theme === "light") {
+            for (const rule of screenRules) await record(await rule.check(page));
+          }
           if (language === CONTRAST_LANGUAGE && AXE_WIDTHS.includes(width)) await record(await colourContrast(page));
         }
 
@@ -87,6 +96,11 @@ describe("styleguide", () => {
       const view = await openStyleguide(browser, { language, width: TOUCH_WIDTH, touch: true });
       const where = { language, width: TOUCH_WIDTH, theme: "light" };
       await setTheme(view.page, where.theme);
+      for (const rule of screenRules) {
+        const applied = await applyExceptions(view.page, await rule.check(view.page), exceptions, view);
+        applied.used.forEach((entry) => used.add(entry));
+        found.push(...applied.kept.map((violation) => ({ ...where, ...violation })));
+      }
       const result = await applyExceptions(view.page, await touchTargets(view.page), exceptions, view);
       result.used.forEach((entry) => used.add(entry));
       found.push(...result.kept.map((violation) => ({ ...where, ...violation })));
@@ -100,7 +114,8 @@ describe("styleguide", () => {
     assert.deepEqual(unrendered, [], "expected the metric tiles, the fields, the samples and the sport catalog (seed the test database)");
   });
 
-  const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name), ...eventRules, "Accessibility", "Colour contrast", "Touch target"];
+  const names = [...layoutRules.map((rule) => rule.name), ...pageRules.map((rule) => rule.name),
+    ...screenRules.map((rule) => rule.name), ...eventRules, "Accessibility", "Colour contrast", "Touch target"];
   for (const name of names) {
     test(name, () => assertClean(found.filter((violation) => violation.rule === name)));
   }
@@ -117,11 +132,18 @@ describe("styleguide", () => {
 // rule to report it.
 describe("a broken page is reported", () => {
   let view;
-  const load = async (width = 375) => {
+  const load = async (width = 375, language = "fr") => {
     await view?.close();
-    view = await openStyleguide(browser, { language: "fr", width });
+    view = await openStyleguide(browser, { language, width });
   };
-  const rule = (name) => [...layoutRules, ...pageRules].find((candidate) => candidate.name === name);
+  const rule = (name) => [...layoutRules, ...pageRules, ...screenRules]
+    .find((candidate) => candidate.name === name);
+  // The styleguide's own markup is clean; a product component waiting for its
+  // fix stays excused by spec/browser/exceptions.js.
+  const clean = async (name) => {
+    const applied = await applyExceptions(view.page, await rule(name).check(view.page), exceptions, view);
+    assert.deepEqual(applied.kept, []);
+  };
   const tile = (name) => `#sg-tiles [data-styleguide-tile-case="${name}"] .allure-metric-tile`;
 
   after(async () => {
@@ -137,15 +159,20 @@ describe("a broken page is reported", () => {
     "Card stands out from the page": "body, .page, .page-wrapper { background: #fbfbfb !important; }",
     "Card edge is visible": ".card { border-color: rgb(0 0 0 / 8%) !important; }",
     "Field edge is visible": "#sg-field-text { border-color: #ccc !important; }",
+    "Nothing scrolls sideways":
+      "#sg-tables .allure-fit--wide > .allure-fit-table { display: block !important; } " +
+      "#sg-tables .allure-fit--wide > .allure-fit-table table { min-width: 60rem; }",
+    "No text is cut": "#sg-section-hub .settings-hub .list-group-item:nth-child(2) .badge { width: 32px; }",
   };
 
   for (const [name, content] of Object.entries(styles)) {
     test(name, async (context) => {
       await load();
-      assert.deepEqual(await rule(name).check(view.page), []);
+      await clean(name);
 
       await view.page.addStyleTag({ content });
-      const violations = await rule(name).check(view.page);
+      const applied = await applyExceptions(view.page, await rule(name).check(view.page), exceptions, view);
+      const violations = applied.kept;
 
       assert.ok(violations.length > 0, `${name} reported nothing`);
       assert.equal(violations[0].rule, name);
@@ -160,6 +187,21 @@ describe("a broken page is reported", () => {
     const violations = await rule("Field edge is visible").check(view.page);
 
     assert.ok(violations.some((violation) => violation.measured.endsWith("track against what surrounds it")), "the switch was not reported");
+    context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
+  });
+
+  test("No word is broken", async (context) => {
+    await load(375, "de");
+    await clean("No word is broken");
+
+    await view.page.addStyleTag({
+      content: '#sg-page-headers [data-styleguide-header-case="long_word"] .allure-page-header__main { min-width: 0 !important; } ' +
+        '#sg-page-headers [data-styleguide-header-case="long_word"] .page-title { overflow-wrap: anywhere !important; hyphens: none !important; }',
+    });
+    const violations = await rule("No word is broken").check(view.page);
+
+    assert.ok(violations.length > 0, "No word is broken reported nothing");
+    assert.equal(violations[0].rule, "No word is broken");
     context.diagnostic(`${violations[0].selector} | ${violations[0].measured}`);
   });
 

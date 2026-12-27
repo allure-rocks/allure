@@ -56,6 +56,8 @@ The developer contracts are published under `docs/dev/`; see
   for its button.
 - The route import preview shows the whole name and sport of each route on a
   phone, and the publishing profiles and heart-rate zones fit the screen.
+- On a phone, a workout's heart-rate zones are a compact list instead of a
+  table that scrolls sideways.
 - In the lists of courses, clicking a row opens that course. On « Autour de vos
   lieux », and on older Macs and iPads in « Mes parcours » and « Favoris », it
   opened the last course of the list.

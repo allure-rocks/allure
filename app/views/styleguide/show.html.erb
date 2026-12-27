@@ -296,6 +296,23 @@
   </div>
 </div>
 
+<section class="mb-3" id="sg-section-hub">
+  <h2 class="h3"><%= t("styleguide.sections.section_hub") %></h2>
+  <% hub_sample = [
+       { label: t("workouts.batch_import.sources.garmin_connect.label"),
+         path: styleguide_path(locale: I18n.locale, anchor: "sg-section-hub"), icon: "plug-connected" },
+       { label: t("workouts.batch_import.sources.my_whoosh.label"),
+         path: styleguide_path(locale: I18n.locale, anchor: "sg-section-hub"), icon: "plug-connected",
+         detail: "marie-charlotte.vandenberghe@example.org",
+         badge: tag.span(t("settings.connections.states.mfa_pending"), class: "badge bg-info-lt") }
+     ] %>
+  <div class="settings-hub">
+    <%= render "shared/section_hub_group",
+          group: { key: :sample, title: t("settings.connections.nav.group"), items: hub_sample },
+          id_prefix: "sg-section-hub" %>
+  </div>
+</section>
+
 <div class="card mb-3" id="sg-tables">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.tables") %></h2></div>
   <div class="table-responsive d-none d-md-block">
@@ -347,6 +364,102 @@
       <% end %>
     </tbody>
   </table>
+  <%# A table and its stacked list switching on their own box (DESIGN.md
+      §12.1), as the API tokens card renders them: five columns, two rows. %>
+  <div class="allure-fit allure-fit--wide">
+    <div class="table-responsive allure-fit-table">
+      <table class="table table-sm table-vcenter card-table">
+        <caption class="visually-hidden"><%= t("settings.api.tokens.title") %></caption>
+        <thead>
+          <tr>
+            <th scope="col"><%= t("settings.api.tokens.table.name") %></th>
+            <th scope="col"><%= t("settings.api.tokens.table.permissions") %></th>
+            <th scope="col"><%= t("settings.api.tokens.table.expires") %></th>
+            <th scope="col"><%= t("settings.api.tokens.table.last_used") %></th>
+            <th scope="col"><span class="visually-hidden"><%= t("settings.api.tokens.table.actions") %></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="fw-medium text-break">allure-ci</div>
+              <code class="small">alr_7f2c…</code>
+            </td>
+            <td>
+              <span class="badge bg-secondary-lt" title="<%= t("settings.api.scopes.read.label") %>">read</span>
+            </td>
+            <td><time datetime="2027-03-01"><%= l(Date.new(2027, 3, 1), format: :day_month_year) %></time></td>
+            <td><span class="text-secondary"><%= t("settings.api.tokens.never_used") %></span></td>
+            <td class="text-end">
+              <button type="button" class="btn btn-sm btn-outline-danger"
+                      aria-label="<%= "#{t("settings.api.tokens.revoke")} : allure-ci" %>">
+                <%= t("settings.api.tokens.revoke") %>
+              </button>
+            </td>
+          </tr>
+          <tr class="text-secondary">
+            <td>
+              <div class="fw-medium text-break">veilleur</div>
+              <code class="small">alr_9c1a…</code>
+            </td>
+            <td>
+              <span class="badge bg-secondary-lt" title="<%= t("settings.api.scopes.write.label") %>">write</span>
+              <span class="badge bg-warning-lt"><i class="ti ti-map-pin me-1" aria-hidden="true"></i><%= t("settings.api.mcp_geometry.filtered.badge") %></span>
+            </td>
+            <td><span class="badge bg-secondary-lt"><%= t("settings.api.tokens.status.expired") %></span></td>
+            <td><%= t("settings.api.tokens.used_ago", time: "2 h") %></td>
+            <td class="text-end">
+              <button type="button" class="btn btn-sm btn-outline-danger"
+                      aria-label="<%= "#{t("settings.api.tokens.revoke")} : veilleur" %>">
+                <%= t("settings.api.tokens.revoke") %>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="list-group list-group-flush allure-fit-list allure-card-list">
+      <li class="list-group-item">
+        <div class="allure-card-title text-break">allure-ci</div>
+        <code class="small">alr_7f2c…</code>
+        <dl class="row small g-1 mt-1 mb-2">
+          <dt class="col-5 text-secondary fw-normal"><%= t("settings.api.tokens.table.expires") %></dt>
+          <dd class="col-7 mb-0"><time datetime="2027-03-01"><%= l(Date.new(2027, 3, 1), format: :day_month_year) %></time></dd>
+          <dt class="col-5 text-secondary fw-normal"><%= t("settings.api.tokens.table.last_used") %></dt>
+          <dd class="col-7 mb-0"><span class="text-secondary"><%= t("settings.api.tokens.never_used") %></span></dd>
+        </dl>
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge bg-secondary-lt" title="<%= t("settings.api.scopes.read.label") %>">read</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-danger"
+                  aria-label="<%= "#{t("settings.api.tokens.revoke")} : allure-ci" %>">
+            <%= t("settings.api.tokens.revoke") %>
+          </button>
+        </div>
+      </li>
+      <li class="list-group-item text-secondary">
+        <div class="allure-card-title text-break">veilleur</div>
+        <code class="small">alr_9c1a…</code>
+        <dl class="row small g-1 mt-1 mb-2">
+          <dt class="col-5 text-secondary fw-normal"><%= t("settings.api.tokens.table.expires") %></dt>
+          <dd class="col-7 mb-0"><span class="badge bg-secondary-lt"><%= t("settings.api.tokens.status.expired") %></span></dd>
+          <dt class="col-5 text-secondary fw-normal"><%= t("settings.api.tokens.table.last_used") %></dt>
+          <dd class="col-7 mb-0"><%= t("settings.api.tokens.used_ago", time: "2 h") %></dd>
+        </dl>
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge bg-secondary-lt" title="<%= t("settings.api.scopes.write.label") %>">write</span>
+            <span class="badge bg-warning-lt"><i class="ti ti-map-pin me-1" aria-hidden="true"></i><%= t("settings.api.mcp_geometry.filtered.badge") %></span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-danger"
+                  aria-label="<%= "#{t("settings.api.tokens.revoke")} : veilleur" %>">
+            <%= t("settings.api.tokens.revoke") %>
+          </button>
+        </div>
+      </li>
+    </ul>
+  </div>
 </div>
 
 <div class="card mb-3" id="sg-filters">
@@ -539,15 +652,20 @@
   </nav>
 </div>
 
-<div class="card mb-3" id="sg-heart-rate-zones">
+<div class="card mb-3 allure-analysis-card" id="sg-heart-rate-zones">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.heart_rate_zones") %></h2></div>
   <%# The workout page's own partial over a made-up profile and recording,
       every zone long enough to print its label. The stretches make each row a
-      tab stop, as on a workout page, so the narrow table scrolls by keyboard. %>
+      tab stop, as on a workout page. The analysis card's `.tab-content` lets
+      the table and the stacked list switch on the sample's own width. %>
   <% sample_zones = Allure::HeartRate::Zones.new(max: 190, rest: nil, basis: "max", bounds: Allure::HeartRate::Zones::DEFAULT_BOUNDS) %>
-  <%= render "workouts/heart_rate_zones", zones: sample_zones, state: :usable,
-        rows: heart_rate_zone_rows(sample_zones, [ 600, 1500, 1200, 900, 600 ]).map { |row| row.merge(ranges: [ [ 0, 100 ] ]) },
-        coverage: 1.0, frozen_seconds: 0, anomalies: false, below_floor: 0, load: 240 %>
+  <div class="tab-content">
+    <div class="tab-pane show active">
+      <%= render "workouts/heart_rate_zones", zones: sample_zones, state: :usable,
+            rows: heart_rate_zone_rows(sample_zones, [ 600, 1500, 1200, 900, 600 ]).map { |row| row.merge(ranges: [ [ 0, 100 ] ]) },
+            coverage: 1.0, frozen_seconds: 0, anomalies: false, below_floor: 0, load: 240 %>
+    </div>
+  </div>
 </div>
 
 <div class="card mb-3" id="sg-alerts">
@@ -781,41 +899,59 @@
       <p class="text-secondary small"><%= t("styleguide.icons_intro") %></p>
       <div class="row row-cards mb-3">
         <% @sports.each do |sport| %>
-          <div class="col-6 col-sm-4 col-lg-3 col-xl-2">
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
             <div class="d-flex align-items-center gap-3">
               <%= sport_tile_tag(sport, size: :lg) %>
-              <div>
-                <div class="fw-bold"><%= sport_display_name(sport) %></div>
-                <code class="text-secondary small"><%= sport.slug %></code>
+              <div class="min-w-0">
+                <div class="fw-bold text-break"><%= sport_display_name(sport) %></div>
+                <code class="text-secondary small text-break"><%= sport.slug %></code>
               </div>
             </div>
           </div>
         <% end %>
       </div>
-      <div class="table-responsive" tabindex="0" role="region" aria-label="<%= t("styleguide.icons.table_caption") %>">
-        <table class="table table-sm table-vcenter">
-          <caption class="visually-hidden"><%= t("styleguide.icons.table_caption") %></caption>
-          <thead>
-            <tr>
-              <th scope="col"><%= t("styleguide.icons.sport") %></th>
-              <th scope="col"><%= t("styleguide.icons.slug") %></th>
-              <% icon_sizes.each do |size| %>
-                <th scope="col"><%= t("styleguide.icons.sizes.#{size}") %></th>
-              <% end %>
-            </tr>
-          </thead>
-          <tbody>
-            <% @sports.each do |sport| %>
+      <div class="allure-fit">
+        <div class="table-responsive allure-fit-table" tabindex="0" role="region" aria-label="<%= t("styleguide.icons.table_caption") %>">
+          <table class="table table-sm table-vcenter">
+            <caption class="visually-hidden"><%= t("styleguide.icons.table_caption") %></caption>
+            <thead>
               <tr>
-                <th scope="row" class="fw-normal"><%= sport_display_name(sport) %></th>
-                <td><code class="text-secondary small"><%= sport.slug %></code></td>
+                <th scope="col"><%= t("styleguide.icons.sport") %></th>
+                <th scope="col"><%= t("styleguide.icons.slug") %></th>
                 <% icon_sizes.each do |size| %>
-                  <td><%= sport_tile_tag(sport, size: size) %></td>
+                  <th scope="col"><%= t("styleguide.icons.sizes.#{size}") %></th>
                 <% end %>
               </tr>
-            <% end %>
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              <% @sports.each do |sport| %>
+                <tr>
+                  <th scope="row" class="fw-normal"><%= sport_display_name(sport) %></th>
+                  <td><code class="text-secondary small"><%= sport.slug %></code></td>
+                  <% icon_sizes.each do |size| %>
+                    <td><%= sport_tile_tag(sport, size: size) %></td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list-group list-group-flush allure-fit-list allure-card-list">
+          <% @sports.each do |sport| %>
+            <li class="list-group-item">
+              <div class="allure-card-title text-break"><%= sport_display_name(sport) %></div>
+              <code class="text-secondary small text-break"><%= sport.slug %></code>
+              <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+                <% icon_sizes.each do |size| %>
+                  <span class="d-inline-flex align-items-center gap-1">
+                    <span class="text-secondary small"><%= t("styleguide.icons.sizes.#{size}") %></span>
+                    <%= sport_tile_tag(sport, size: size) %>
+                  </span>
+                <% end %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
       </div>
     </div>
   </div>

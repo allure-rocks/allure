@@ -5790,6 +5790,7 @@ de:
       buttons: Schaltflächen
       badges: Badges
       avatars: Avatare
+      section_hub: Bereichs-Hub
       tables: Datentabellen
       filters: Filterleiste
       fields: Formularfelder
@@ -5816,6 +5817,7 @@ de:
         object: Typ, Summen und Löschen im Menü
         person: Personen-Avatar
         service: Dienst-Logo
+        long_word: Langer Titel aus einem Wort und Aktion
         workout: Langer Titel und Aktionen auf dem Smartphone
         display: Ansichtsmodus
       titles:

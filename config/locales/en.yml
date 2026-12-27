@@ -5754,6 +5754,7 @@ en:
       buttons: Buttons
       badges: Badges
       avatars: Avatars
+      section_hub: Section hub
       tables: Data tables
       filters: Filter bar
       fields: Form fields
@@ -5780,6 +5781,7 @@ en:
         object: Type, totals and delete action in the menu
         person: Person avatar
         service: Service logo
+        long_word: Long one-word title and action
         workout: Long title and mobile actions
         display: Display mode
       titles:

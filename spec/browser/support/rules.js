@@ -152,6 +152,241 @@ async function noCutInsideAWord(page) {
   });
 }
 
+// Polishing on a narrow screen (DESIGN.md §18.1): nothing slides sideways,
+// no text is cut, and a word stays whole where the design demands it.
+
+const HIDDEN_ON_PURPOSE = ".visually-hidden, .visually-hidden-focusable, .skip-to-content, template, svg, .tooltip";
+
+async function nothingScrollsSideways(page) {
+  return page.evaluate((hiddenSelector) => {
+    const closed = (element) =>
+      Boolean(element.closest(hiddenSelector)) ||
+      Boolean(element.closest(".modal:not(.show), .offcanvas:not(.show), dialog:not([open]), .dropdown-menu:not(.show)")) ||
+      (() => {
+        const details = element.closest("details:not([open])");
+        return Boolean(details) && !element.closest("summary");
+      })();
+    const visible = (element) =>
+      element.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+      !closed(element) &&
+      element.getClientRects().length > 0;
+    const exempt = (element) => element.matches(
+      '[data-controller~="scroll-fade"], .allure-sport-filter__options, textarea, pre',
+    );
+
+    const found = [];
+    const root = document.scrollingElement || document.documentElement;
+    const pageOverflow = root.scrollWidth - root.clientWidth;
+    if (pageOverflow > 1) {
+      found.push({
+        selector: "html",
+        measured: `page content ${root.scrollWidth}px wide in a ${root.clientWidth}px viewport`,
+        expected: "within 1px of the viewport width",
+      });
+    }
+
+    for (const element of document.body.querySelectorAll("*")) {
+      if (!visible(element) || exempt(element)) continue;
+      const style = getComputedStyle(element);
+      if (!/(auto|scroll)/.test(style.overflowX)) continue;
+      if (element.clientWidth <= 0) continue;
+      const overflow = element.scrollWidth - element.clientWidth;
+      if (overflow <= 1) continue;
+
+      found.push({
+        selector: window.allureDescribe(element),
+        measured: `${element.scrollWidth}px content in a ${element.clientWidth}px box (${overflow}px sideways, overflow-x ${style.overflowX})`,
+        expected: "within 1px of its box",
+      });
+    }
+
+    return found;
+  }, HIDDEN_ON_PURPOSE);
+}
+
+async function noTextIsCut(page) {
+  return page.evaluate((hiddenSelector) => {
+    const closed = (element) =>
+      Boolean(element.closest(hiddenSelector)) ||
+      Boolean(element.closest(".modal:not(.show), .offcanvas:not(.show), dialog:not([open]), .dropdown-menu:not(.show)")) ||
+      (() => {
+        const details = element.closest("details:not([open])");
+        return Boolean(details) && !element.closest("summary");
+      })();
+    const visible = (element) =>
+      element.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+      !closed(element) &&
+      element.getClientRects().length > 0;
+    const styleCache = new Map();
+    const css = (element) => {
+      let style = styleCache.get(element);
+      if (!style) {
+        style = getComputedStyle(element);
+        styleCache.set(element, style);
+      }
+      return style;
+    };
+    const shorten = (value) => value.trim().replace(/\s+/g, " ").slice(0, 60);
+    const readable = (element) => {
+      if (element.closest('[data-bs-toggle="tooltip"], [data-controller~="tooltip"]')) return true;
+      if (element.closest("a[href]")) return true;
+      for (let node = element; node && node !== document.body; node = node.parentElement) {
+        const title = node.getAttribute("title");
+        if (title && title.trim()) return true;
+      }
+      return false;
+    };
+
+    const found = [];
+
+    // An ellipsis may shorten a line, but the whole text must be readable
+    // somewhere: its title, a tooltip, or the link it sits in.
+    for (const element of document.body.querySelectorAll("*")) {
+      if (!visible(element)) continue;
+      const style = css(element);
+      if (style.textOverflow !== "ellipsis" || !/(hidden|clip)/.test(style.overflowX)) continue;
+      if (element.clientWidth <= 0 || element.scrollWidth - element.clientWidth <= 1) continue;
+      const content = (element.innerText || element.textContent || "").trim();
+      if (!content || readable(element)) continue;
+
+      found.push({
+        selector: window.allureDescribe(element),
+        measured: `ellipsis shortens “${shorten(content)}” (${element.scrollWidth}px content in ${element.clientWidth}px) with no title, tooltip or link`,
+        expected: "the whole text readable or wrapped",
+      });
+    }
+
+    // Hard cuts: text clipped by a hidden box or the screen edge, with no
+    // ellipsis.
+    const viewport = document.documentElement.clientWidth;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.data.trim()) continue;
+      const parent = node.parentElement;
+      if (!parent || !visible(parent)) continue;
+      if (parent.closest("option, script, style, noscript")) continue;
+
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = [...range.getClientRects()].filter((rect) => rect.width > 1 && rect.height > 1);
+      if (!rects.length) continue;
+
+      let left = 0;
+      let right = viewport;
+      let clipper = null;
+      let scrolled = false;
+      let ellipsis = false;
+      for (let ancestor = parent; ancestor && ancestor !== document.body && ancestor !== document.documentElement;
+        ancestor = ancestor.parentElement) {
+        const style = css(ancestor);
+        if (/(auto|scroll)/.test(style.overflowX)) {
+          scrolled = true;
+          break;
+        }
+        if (/(hidden|clip)/.test(style.overflowX)) {
+          const box = ancestor.getBoundingClientRect();
+          const boxLeft = box.left + ancestor.clientLeft;
+          const boxRight = boxLeft + ancestor.clientWidth;
+          if (boxLeft > left) {
+            left = boxLeft;
+            clipper = ancestor;
+          }
+          if (boxRight < right) {
+            right = boxRight;
+            clipper = ancestor;
+          }
+          if (style.textOverflow === "ellipsis") ellipsis = true;
+        }
+      }
+      if (scrolled || ellipsis || right - left <= 2) continue;
+
+      const over = Math.max(
+        ...rects.map((rect) => rect.right - right),
+        ...rects.map((rect) => left - rect.left),
+      );
+      if (over <= 1.5) continue;
+
+      found.push({
+        selector: window.allureDescribe(parent),
+        measured: `“${shorten(node.data)}” cut ${Math.round(over)}px by ${clipper ? window.allureDescribe(clipper) : "the screen edge"}`,
+        expected: "within 1.5px of its box or the screen edge",
+      });
+    }
+
+    return found;
+  }, HIDDEN_ON_PURPOSE);
+}
+
+async function noWordIsBroken(page) {
+  return page.evaluate((hiddenSelector) => {
+    const HOLDER = "h1, h2, h3, h4, h5, h6, .card-title, .page-title, .btn, .badge, .nav-link, " +
+      ".dropdown-item, [role=tab], [role=menuitem]";
+    const closed = (element) =>
+      Boolean(element.closest(hiddenSelector)) ||
+      Boolean(element.closest(".modal:not(.show), .offcanvas:not(.show), dialog:not([open]), .dropdown-menu:not(.show)")) ||
+      (() => {
+        const details = element.closest("details:not([open])");
+        return Boolean(details) && !element.closest("summary");
+      })();
+    const visible = (element) =>
+      element.checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
+      !closed(element) &&
+      element.getClientRects().length > 0;
+    const styleCache = new Map();
+    const css = (element) => {
+      let style = styleCache.get(element);
+      if (!style) {
+        style = getComputedStyle(element);
+        styleCache.set(element, style);
+      }
+      return style;
+    };
+
+    const found = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.data.trim()) continue;
+      const parent = node.parentElement;
+      if (!parent || !visible(parent)) continue;
+      if (parent.closest("option, script, style, noscript")) continue;
+      const holder = parent.closest(HOLDER);
+      if (!holder) continue;
+
+      // Hyphenation is a deliberate choice except on the page title, which
+      // keeps its words whole without hyphenation.
+      const onPageTitle = Boolean(parent.closest(".page-title"));
+      if (!onPageTitle && (css(parent).hyphens === "auto" || css(holder).hyphens === "auto")) continue;
+
+      const data = node.data;
+      const range = document.createRange();
+      for (const match of data.matchAll(/[^\s\-‐–—/·]+/g)) {
+        const raw = match[0];
+        const core = raw.replace(/^[«»"'“”‘’.,;:!?…()\[\]]+|[«»"'“”‘’.,;:!?…()\[\]]+$/g, "");
+        if (core.length < 2) continue;
+        // Addresses and codes may break anywhere.
+        if (/[\d@:_=.?&]/.test(core)) continue;
+
+        const start = match.index + raw.indexOf(core);
+        range.setStart(node, start);
+        range.setEnd(node, start + core.length);
+        const rects = [...range.getClientRects()].filter((rect) => rect.width > 0.5 && rect.height > 0.5);
+        if (rects.length < 2) continue;
+        const tops = rects.map((rect) => rect.top);
+        if (Math.max(...tops) - Math.min(...tops) <= 2) continue;
+
+        found.push({
+          selector: window.allureDescribe(holder),
+          measured: `line break inside “${core.slice(0, 60)}”`,
+          expected: "the word whole on one line",
+        });
+        break;
+      }
+    }
+
+    return found;
+  }, HIDDEN_ON_PURPOSE);
+}
+
 // Surfaces and edges on a poor screen (DESIGN.md §18.1).
 
 const CARD_ON_PAGE = 1.12;
@@ -516,6 +751,14 @@ export const pageRules = [
   named("Card stands out from the page", cardStandsOut),
   named("Card edge is visible", cardEdgeIsVisible),
   named("Field edge is visible", fieldEdgeIsVisible),
+];
+
+// Run once per language and width, in the light theme, and in the touch
+// contexts: the narrow-screen defects of DESIGN.md §18.1.
+export const screenRules = [
+  named("Nothing scrolls sideways", nothingScrollsSideways),
+  named("No text is cut", noTextIsCut),
+  named("No word is broken", noWordIsBroken),
 ];
 
 // The clean-page rules that openStyleguide collects from the browser's events.

@@ -50,6 +50,12 @@
             title: t("workouts.batch_import.sources.garmin_connect.label"), mark: import_source_icon_tag(source) %>
     </section>
 
+    <section data-styleguide-header-case="long_word">
+      <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.long_word") %></p>
+      <%= render "shared/page_header", inline: true, title: t("notifications.title"),
+            actions: link_to(t("equipments.actions.edit"), guide_path, class: "btn btn-primary") %>
+    </section>
+
     <section data-styleguide-header-case="workout">
       <p class="text-secondary small mb-2"><%= t("styleguide.page_headers.cases.workout") %></p>
       <% demo_sport = @sports.find { |sport| sport.slug == "running" } || @sports.first %>
