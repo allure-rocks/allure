@@ -175,10 +175,10 @@ RSpec.describe "Session hardening" do
       end
 
       it "returns to the page the action came from once confirmed" do
-        delete settings_security_session_path(other), headers: { "Referer" => settings_security_url(sort: "device_asc") }
+        delete settings_security_session_path(other), headers: { "Referer" => settings_security_url(sort: "last_seen_asc") }
         post reauthentication_path, params: { password: "allure-test-password" }
 
-        expect(response).to redirect_to(settings_security_url(sort: "device_asc"))
+        expect(response).to redirect_to(settings_security_url(sort: "last_seen_asc"))
         expect(flash[:notice]).to eq("Identité confirmée. Vous pouvez reprendre votre action.")
 
         delete settings_security_session_path(other)

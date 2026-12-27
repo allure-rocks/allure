@@ -119,7 +119,7 @@
             <tr>
               <td><%= process.kind %></td>
               <td><code><%= process.name %></code></td>
-              <td class="text-secondary"><%= Array(process.metadata["queues"]).join(", ") %></td>
+              <td class="text-secondary"><%= Array(process.metadata["queues"]).join(",").split(",").join(", ") %></td>
               <td class="text-secondary">
                 <%= [ process.metadata["pool_size"], process.metadata["pool_type"] ].compact.join(" ") %>
               </td>

@@ -473,7 +473,9 @@ time, never the IP address in full. No in-app notification kind is added.
   `last_seen_at` at most every 5 minutes.
 - The existing session list on `/settings/security` shows the sign-in time,
   the last activity, and the lifetime rule; the sign-in method and the second
-  factor used are listed with it.
+  factor used are listed with it. It names each device by the browser and
+  system read from the stored user agent (`Allure::UserAgent`); the export keeps
+  the string as recorded.
 - `Users::PruneExpiredSessionsJob` deletes expired rows daily (recurring, 4:30);
   Action Cable and the engagement metrics count live sessions only.
 - Changing or adding a password destroys the other sessions; the current one

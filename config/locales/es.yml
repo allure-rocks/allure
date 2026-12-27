@@ -5260,6 +5260,7 @@ es:
     skis: Esquís
     snowshoes: Raquetas de nieve
   stats:
+    average_short: "med."
     heart_rate:
       title: Zonas de frecuencia cardíaca
       granularities:

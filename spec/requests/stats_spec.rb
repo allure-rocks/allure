@@ -74,6 +74,31 @@ RSpec.describe "Stats" do
     expect(response.body).to include(I18n.l(workout.started_at.to_date, format: :month_year))
   end
 
+  it "puts each average under its total, only for a row of several activities" do
+    running = catalog_sport("running")
+    create(:workout, user:, sport: running, distance: 5000, started_at: Time.zone.parse("2026-02-15 08:00:00"))
+    2.times { |i| create(:workout, user:, sport: running, distance: 3000, started_at: Time.zone.parse("2026-03-1#{i} 08:00:00")) }
+    sign_in_as
+
+    get by_time_stats_path(time: "month")
+
+    table = response.parsed_body.at_css(".table-responsive table")
+    expect(table.css("thead th").map(&:text)).to eq([
+      I18n.t("stats.by_time.period"), "Activités", "Distance", "Durée", "Calories",
+      "Dénivelé positif", "Dénivelé négatif", "Allure"
+    ])
+    march, february = table.css("tbody tr").map { |row| row.css("td")[2] }.sort_by { it.text.include?("5,0") ? 1 : 0 }
+    expect(march.at_css("[aria-hidden='true']").text).to eq("moy. 3,0 km")
+    expect(march.at_css(".visually-hidden").text).to eq("#{I18n.t('stats.metrics.average_distance')} : 3,0 km")
+    expect(february.text.squish).to eq("5,0 km")
+    expect(response.parsed_body.at_css("ul.allure-card-list").text).to include(I18n.t("stats.metrics.average_distance"))
+
+    get by_sport_stats_path
+
+    headers = response.parsed_body.css(".table-responsive thead th").map(&:text)
+    expect(headers.size).to eq(7)
+  end
+
   it "localizes table periods and chart locale in French" do
     running = catalog_sport("running")
     create(:workout, user:, sport: running, distance: 5000, started_at: Time.zone.parse("2026-02-15 08:00:00"))

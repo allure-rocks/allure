@@ -425,16 +425,10 @@ RSpec.describe "Slice 1 authentication" do
       expect(response.parsed_body.css("table tbody tr").length).to eq(5)
     end
 
-    it "sorts the sessions table by device and by last seen" do
+    it "sorts the sessions table by last seen" do
       sign_in_as
       user.sessions.create!(user_agent: "Alpha browser", ip_address: "10.0.0.2", last_seen_at: 1.hour.ago)
       user.sessions.create!(user_agent: "Zulu browser", ip_address: "10.0.0.3", last_seen_at: 2.hours.ago)
-
-      get settings_security_path(sort: "device_asc")
-
-      readers = response.parsed_body.css("table tbody tr td:first-child").map { |cell| cell.text.squish }
-      expect(readers.first).to include("Alpha browser")
-      expect(response.parsed_body.at_css('th[aria-sort="ascending"]')).to be_present
 
       get settings_security_path(sort: "last_seen_asc")
 
@@ -443,13 +437,30 @@ RSpec.describe "Slice 1 authentication" do
       expect(response.parsed_body.at_css('th[aria-sort="ascending"]')).to be_present
     end
 
+    it "names each session by its browser and system, keeping the whole user agent in reach" do
+      sign_in_as
+      firefox = "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0"
+      user.sessions.create!(user_agent: firefox, ip_address: "10.0.0.2")
+      user.sessions.create!(user_agent: "curl/8.9.1", ip_address: "10.0.0.3")
+      user.sessions.create!(user_agent: nil, ip_address: "10.0.0.4")
+
+      get settings_security_path
+
+      devices = response.parsed_body.css("table tbody .session-device")
+      expect(devices.map { it.text.squish }).to include(
+        "Firefox · Linux", "curl/8.9.1", I18n.t("settings.security.sessions.unknown_device")
+      )
+      expect(devices.map { it["title"] }).to include(firefox)
+      expect(response.parsed_body.css("table tbody").text).not_to include("Mozilla/5.0")
+    end
+
     it "keeps the page and the sort after revoking a session" do
       sign_in_as
       other = user.sessions.create!(user_agent: "Other", ip_address: "10.0.0.2")
 
-      delete settings_security_session_path(other, page: 2, sort: "device_asc")
+      delete settings_security_session_path(other, page: 2, sort: "last_seen_asc")
 
-      expect(response).to redirect_to(settings_security_path(page: 2, sort: "device_asc"))
+      expect(response).to redirect_to(settings_security_path(page: 2, sort: "last_seen_asc"))
       expect(user.sessions.exists?(other.id)).to be(false)
     end
 

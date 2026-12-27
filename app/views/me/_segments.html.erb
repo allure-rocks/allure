@@ -1,10 +1,10 @@
-<div class="card h-100">
+<div class="card h-100 allure-fit">
   <div class="card-header">
     <h3 class="card-title"><%= t("me.segments.title") %></h3>
     <div class="card-actions"><%= link_to segments_path(tab: "mine"), class: "btn btn-sm btn-ghost-primary" do %><%= t("me.segments.action") %><i class="ti ti-chevron-right ms-1" aria-hidden="true"></i><% end %></div>
   </div>
   <% if @recent_segments.any? %>
-    <div class="table-responsive d-none d-md-block">
+    <div class="table-responsive allure-fit-table">
       <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows hub-segments-table">
         <caption class="visually-hidden"><%= t("me.segments.title") %></caption>
         <thead>
@@ -72,7 +72,7 @@
     <%# Phones get the §12.3 stacked rows instead of the six columns: the
         sport tile and the name on one truncated line, then the date, the
         time and the two ranks. %>
-    <ul class="list-group list-group-flush hub-segment-list d-md-none">
+    <ul class="list-group list-group-flush hub-segment-list allure-fit-list">
       <% @recent_segments.each do |entry| %>
         <% effort = entry[:effort] %>
         <% segment = entry[:segment] %>

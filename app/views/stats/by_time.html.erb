@@ -45,8 +45,8 @@
           <thead>
             <tr>
               <th scope="col"><%= t("stats.by_time.period") %></th>
-              <% metric_keys.each do |key| %>
-                <th scope="col" class="text-end"><%= t("stats.metrics.#{key}") %></th>
+              <% stat_table_columns(metric_keys).each do |key, _average| %>
+                <th scope="col" class="text-end text-wrap"><%= stat_table_header(key) %></th>
               <% end %>
             </tr>
           </thead>
@@ -54,8 +54,11 @@
             <% buckets.each do |bucket| %>
               <tr>
                 <td><%= format_stat_period(bucket[:period], @granularity) %></td>
-                <% metric_keys.each do |key| %>
-                  <td class="text-end"><%= format_stat_value(key, bucket[key], sport:) %></td>
+                <% stat_table_columns(metric_keys).each do |key, average| %>
+                  <td class="text-end">
+                    <span class="text-nowrap"><%= format_stat_value(key, bucket[key], sport:) %></span>
+                    <%= stat_table_average(average, bucket, sport:) %>
+                  </td>
                 <% end %>
               </tr>
             <% end %>

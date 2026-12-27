@@ -2781,14 +2781,24 @@ priority-1 column is the card title, priority-2 and 3 are the card's primary
 values, the rest move into a secondary line or are dropped.
 
 The breakpoint is `md` (768px) unless the table has three or fewer columns, in
-which case it stays a table at all sizes. The workout analysis card is the
-exception: it sits in the narrow right column of the desktop layout, so its
-tables switch on the card's own width (a 36rem container query) and keep the
-dropped columns of §12.2 for cards at least 56rem wide. Its stacked rows are
-compact: the title and time, then every secondary value on one wrapping line.
+which case it stays a table at all sizes. A table whose box can be much
+narrower than the window (a card in a column) switches on the box's own width
+instead, through a container query, so that a tablet or a half-width card never
+holds a table wider than itself. The workout analysis card switches at 36rem
+and keeps the dropped columns of §12.2 for cards at least 56rem wide; its
+stacked rows are compact: the title and time, then every secondary value on one
+wrapping line. Other cards use the shared pair of `_tables.scss`: `allure-fit`
+on the box, `allure-fit-table` and `allure-fit-list` on the two variants. The
+switch is at 36rem (the latest segments of `/me`), or at 46rem with
+`allure-fit--wide` (the course lists).
 
 Horizontal scrolling is not used. Scroll-hunting on a phone is worse than a
 different layout.
+
+**Accepted exception: the administration.** The tables of `/admin` stay tables
+at every width and scroll sideways on a narrow screen. The operator console is
+used on a computer, where they fit; stacked variants would double a dozen dense
+views that no member sees.
 
 ### 12.2 Declared priorities
 
@@ -2808,7 +2818,9 @@ different layout.
 | Workout list | title (with sport, commute, place) | date | distance | duration, state badge | D+ |
 | Equipment | label | total distance | workouts | type, active state | total duration |
 | Import entries | file name | status | sport | error message | path, distance |
-| Active sessions | device / user agent | last seen | IP | — | — |
+| Active sessions | device (browser · system) | last seen | IP | — | — (sign-in date and method below `md`) |
+| Course lists | course name (badges, place) | distance | own best | sport, D+, record | grade in a box under 50rem, profile below `xl` |
+| Statistics by period and by sport | period (the sport on a by-sport card) | activities | distance | duration, calories, D+, D−, speed or pace | — (the stacked list lists every total and average) |
 | Publishing profiles | name (audience, built-in, unavailable badges) | active publications | — | — | — |
 
 The workout list's leading selection column (§10.19) is outside the priority
@@ -5639,8 +5651,8 @@ figures, so a route image per course spends the screen on little (§12):
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-From `md` up it is a `table` in a card (§12.2), every row the course link
-(linked rows, §10.5); below `md` it becomes the §12.3
+In a box of 46rem or more it is a `table` in a card (§12.1, §12.2), every row
+the course link (linked rows, §10.5); in a narrower one it becomes the §12.3
 list of stacked rows: glyph, name, place, then `sport · distance · D+ · pente`,
 then `Record … · Mon RP …`, the mini profile on the right from `sm`. Each row
 carries:
@@ -6004,6 +6016,13 @@ The granularity links use `active` and `aria-current`, never primary buttons;
 the control sits below the header without a card. Heart-rate filters remain
 body toolbars rather than moving into the header.
 
+The wide tables of the two datasets have one column per total: period (by
+period only), activities, distance, duration, calories, ascent, descent, then
+speed or pace. The average of distance, duration, ascent and descent stands in
+small muted text under its total, only when the row counts several activities
+(with one it repeats the total); it prints short (« moy. », « Ø ») and is
+spoken in full. The stacked list, the chart and the JSON keep every value.
+
 ### 20.11 `/settings` — Universal hub
 
 The grouped settings collection rendered on every breakpoint (§8.5): one card
@@ -6304,13 +6323,17 @@ d'identité » card at equal height on `lg` and wider (the password card spans
 the row, its form kept to a readable width, when no provider is enabled or
 linked); then the « Sessions actives » card, whose header carries « Fermer
 toutes les sessions » behind the §10.10 confirmation instead of a separate
-danger card. Its table names the device (one truncated line, its full user
-agent as a title, « Cette session » beside it), the sign-in date with its
+danger card. Its table names the device by browser and system
+(« Firefox · Linux », the companion as « Allure · iPhone »; an unrecognised user
+agent stays as it is, on one truncated line), its full user agent as a title,
+« Cette session » beside it (under it below `lg`), the sign-in date with its
 method (« Mot de passe » or the provider), the last activity, and a
 ghost-danger « Révoquer ». Below `md` the sign-in column goes, the badge
 drops under the device and « Révoquer » becomes an × with its accessible
 name; below `sm` the last activity joins the device cell, so the table never
-scrolls sideways.
+scrolls sideways. From `md` the device column takes the width the others leave
+and truncates inside it. The device column does not sort: what it shows is read
+from the user agent, not stored.
 
 `/settings/security` adapts to the account's ways in. A password-less account
 sees « Définir un mot de passe » in place of the password change — one

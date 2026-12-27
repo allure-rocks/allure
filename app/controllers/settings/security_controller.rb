@@ -19,8 +19,6 @@ module Settings
     # Sort keys are URL state (DESIGN.md §10.5, §13): one `field_direction`
     # value, whitelisted so a crafted URL never reaches SQL.
     SESSION_SORTS = {
-      "device_asc" => { user_agent: :asc },
-      "device_desc" => { user_agent: :desc },
       "last_seen_asc" => { last_seen_at: :asc },
       "last_seen_desc" => { last_seen_at: :desc }
     }.freeze
