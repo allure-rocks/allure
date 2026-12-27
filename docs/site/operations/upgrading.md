@@ -93,6 +93,34 @@ the migration. A rebuild is idempotent, so retrying it is safe.
 
 ## Release notes for operators
 
+### After 0.11.2: cyclo-cross
+
+Cyclo-cross is now a sport of its own: a watch or bike computer that records a
+cyclo-cross ride imports it as **Cyclo-cross** instead of **Cycling**. The
+sport arrives by itself at the first start, and the migration extends the
+automatic publishing exclusions of every profile that excluded `cycling` or its
+owner's default cycling sport, so those rides are not published by themselves.
+Nothing needs to be run.
+
+Rides imported earlier keep their sport until a rebuild. A rebuild is optional:
+**Administration → Jobs → Workout rebuild** shows the pending count and queues
+one sweep, a member rebuilds their own from **Settings → Data and rebuilds**,
+and the whole instance in one command:
+
+```sh
+allure run --rm rails bin/rails workouts:rebuild
+```
+
+One run also covers the rebuild asked by 0.11.1. It moves a ride whose file is
+detected as cyclo-cross — the FIT `cycling` / `cyclocross` pair, or a GPX type
+or wording naming it — from **Cycling** (or the default cycling sport applied
+at import) to **Cyclo-cross**, and re-applies the member's current default
+cycling sport to a ride detected as plain cycling, so such a ride can change to
+that current default too. It moves only a ride whose import entry still records
+a detected sport: never a sport chosen by hand, declared by a Strava archive,
+or taken from the import fallback. Publications keep the snapshot they were
+made with.
+
 ### After 0.11.1: rebuild the workouts
 
 0.11.1 corrects the maximum grade of climbs and descents. It also corrects the

@@ -79,7 +79,7 @@ built on it, so it must not change.
 
 ### 2.3 Sports catalog
 
-The catalog holds 38 active sports. `slug` is the stable application key and
+The catalog holds 39 active sports. `slug` is the stable application key and
 translation suffix; `label` is the canonical English category sent to peers.
 Behavior is represented by columns, not arrays of English labels. Seed rows are
 reference data and run in every environment.
@@ -89,52 +89,53 @@ reference data and run in every environment.
 | 1 | `cycling` | Cycling | 1.0 | speed |
 | 2 | `cycling_road` | Road Cycling | 1.0 | speed |
 | 3 | `cycling_gravel` | Gravel Cycling | 1.0 | speed |
-| 4 | `cycling_electric` | Cycling (Electric) | 1.0 | speed |
-| 5 | `cycling_trekking` | Cycling (Trekking) | 1.0 | speed |
-| 6 | `cycling_virtual` | Cycling (Virtual) | 1.0 | speed |
-| 7 | `mountain_biking` | Mountain Biking | 1.0 | speed |
-| 8 | `mountain_biking_electric` | Mountain Biking (Electric) | 1.0 | speed |
-| 9 | `halfbike` | Halfbike | 1.0 | speed |
-| 10 | `inline_skating` | Inline Skating | 1.0 | speed |
-| 11 | `running` | Running | 1.0 | pace |
-| 12 | `running_virtual` | Running (Virtual) | 1.0 | pace |
-| 13 | `trail` | Trail | 0.1 | pace |
-| 14 | `walking` | Walking | 0.1 | pace |
-| 15 | `hiking` | Hiking | 0.1 | pace |
-| 16 | `mountaineering` | Mountaineering | 0.1 | speed |
-| 17 | `snowshoes` | Snowshoes | 0.1 | speed |
-| 18 | `skiing_alpine` | Skiing (Alpine) | 1.0 | speed |
-| 19 | `skiing_touring` | Skiing (Touring) | 0.1 | speed |
-| 20 | `skiing_cross_country` | Skiing (Cross Country) | 0.1 | speed |
-| 21 | `snowboarding` | Snowboarding | 1.0 | speed |
-| 22 | `ice_skating` | Ice Skating | 1.0 | speed |
-| 23 | `pool_swimming` | Swimming (Pool) | 0.1 | speed |
-| 24 | `open_water_swimming` | Open Water Swimming | 0.1 | speed |
-| 25 | `swimrun` | Swimrun | 0.1 | speed |
-| 26 | `rowing` | Rowing | 1.0 | speed |
-| 27 | `rowing_virtual` | Rowing (Virtual) | 1.0 | speed |
-| 28 | `kayaking` | Kayaking | 1.0 | speed |
-| 29 | `kayaking_whitewater` | Kayaking (Whitewater) | 1.0 | speed |
-| 30 | `canoeing` | Canoeing | 1.0 | speed |
-| 31 | `canoeing_whitewater` | Canoeing (Whitewater) | 1.0 | speed |
-| 32 | `standup_paddleboarding` | Standup Paddleboarding | 1.0 | speed |
-| 33 | `windsurfing` | Windsurfing | 1.0 | speed |
-| 34 | `tennis_outdoor` | Tennis (Outdoor) | 0.1 | speed |
-| 35 | `padel_outdoor` | Padel (Outdoor) | 0.1 | speed |
-| 36 | `paragliding` | Paragliding | 0.1 | speed |
-| 37 | `strength_training` | Strength Training | 0.1 | speed |
-| 38 | `fitness` | Fitness | 0.1 | speed |
+| 4 | `cyclocross` | Cyclocross | 1.0 | speed |
+| 5 | `cycling_electric` | Cycling (Electric) | 1.0 | speed |
+| 6 | `cycling_trekking` | Cycling (Trekking) | 1.0 | speed |
+| 7 | `cycling_virtual` | Cycling (Virtual) | 1.0 | speed |
+| 8 | `mountain_biking` | Mountain Biking | 1.0 | speed |
+| 9 | `mountain_biking_electric` | Mountain Biking (Electric) | 1.0 | speed |
+| 10 | `halfbike` | Halfbike | 1.0 | speed |
+| 11 | `inline_skating` | Inline Skating | 1.0 | speed |
+| 12 | `running` | Running | 1.0 | pace |
+| 13 | `running_virtual` | Running (Virtual) | 1.0 | pace |
+| 14 | `trail` | Trail | 0.1 | pace |
+| 15 | `walking` | Walking | 0.1 | pace |
+| 16 | `hiking` | Hiking | 0.1 | pace |
+| 17 | `mountaineering` | Mountaineering | 0.1 | speed |
+| 18 | `snowshoes` | Snowshoes | 0.1 | speed |
+| 19 | `skiing_alpine` | Skiing (Alpine) | 1.0 | speed |
+| 20 | `skiing_touring` | Skiing (Touring) | 0.1 | speed |
+| 21 | `skiing_cross_country` | Skiing (Cross Country) | 0.1 | speed |
+| 22 | `snowboarding` | Snowboarding | 1.0 | speed |
+| 23 | `ice_skating` | Ice Skating | 1.0 | speed |
+| 24 | `pool_swimming` | Swimming (Pool) | 0.1 | speed |
+| 25 | `open_water_swimming` | Open Water Swimming | 0.1 | speed |
+| 26 | `swimrun` | Swimrun | 0.1 | speed |
+| 27 | `rowing` | Rowing | 1.0 | speed |
+| 28 | `rowing_virtual` | Rowing (Virtual) | 1.0 | speed |
+| 29 | `kayaking` | Kayaking | 1.0 | speed |
+| 30 | `kayaking_whitewater` | Kayaking (Whitewater) | 1.0 | speed |
+| 31 | `canoeing` | Canoeing | 1.0 | speed |
+| 32 | `canoeing_whitewater` | Canoeing (Whitewater) | 1.0 | speed |
+| 33 | `standup_paddleboarding` | Standup Paddleboarding | 1.0 | speed |
+| 34 | `windsurfing` | Windsurfing | 1.0 | speed |
+| 35 | `tennis_outdoor` | Tennis (Outdoor) | 0.1 | speed |
+| 36 | `padel_outdoor` | Padel (Outdoor) | 0.1 | speed |
+| 37 | `paragliding` | Paragliding | 0.1 | speed |
+| 38 | `strength_training` | Strength Training | 0.1 | speed |
+| 39 | `fitness` | Fitness | 0.1 | speed |
 
 Additional seed behavior:
 
 - `cadence_unit: rpm`: `cycling`, `cycling_road`, `cycling_gravel`,
-  `cycling_electric`, `cycling_trekking`, `cycling_virtual`,
+  `cyclocross`, `cycling_electric`, `cycling_trekking`, `cycling_virtual`,
   `mountain_biking`, `mountain_biking_electric`, `halfbike`, `pool_swimming`,
   `open_water_swimming`.
 - `cadence_unit: spm`: `hiking`, `mountaineering`, `snowshoes`, `running`,
   `running_virtual`, `trail`, `walking`, `rowing`, `rowing_virtual`.
 - `records_power: true`: `cycling`, `cycling_road`, `cycling_gravel`,
-  `cycling_electric`, `cycling_trekking`, `cycling_virtual`,
+  `cyclocross`, `cycling_electric`, `cycling_trekking`, `cycling_virtual`,
   `mountain_biking`, `mountain_biking_electric`, `halfbike`.
 - `records_elevation: false`: `ice_skating`, `padel_outdoor`,
   `tennis_outdoor`, `canoeing`, `kayaking`, `pool_swimming`,

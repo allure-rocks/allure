@@ -372,6 +372,7 @@ Representative mappings:
 | `cycling` | `mountain`, `downhill` | `mountain biking` | `mountain_biking` |
 | `cycling` | `road` | `road cycling` | `cycling_road` |
 | `cycling` | `gravel_cycling`, `mixed_surface` | `gravel` | `cycling_gravel` |
+| `cycling` | `cyclocross` | `cyclocross` | `cyclocross` |
 | `cycling` | `e_bike_mountain` | `emtb` | `mountain_biking_electric` |
 | `cycling` | `e_bike_fitness` | `ebike` | `cycling_electric` |
 | `cycling` | `commuting` | `cycling` (+ `commute_hint`) | `cycling` |

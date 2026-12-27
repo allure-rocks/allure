@@ -1291,6 +1291,7 @@ fr:
     cycling: Vélo
     cycling_road: Vélo route
     cycling_gravel: Gravel
+    cyclocross: Cyclo-cross
     cycling_electric: Vélo électrique
     cycling_trekking: Vélo de randonnée
     cycling_virtual: Vélo virtuel
@@ -5838,8 +5839,8 @@ fr:
       author: Compte distant
       date: 11 sept. 2026
       title: Sortie du matin
-    sports_intro: Les 38 sports, chacun avec sa propre icône sur tuile neutre.
-    icons_intro: Les 38 sports, chacun avec son propre fichier SVG (24×24, trait 2, currentColor) sur tuile neutre, plus les six icônes de famille qui servent de secours pour un sport distant inconnu. Vérifiez la lisibilité à toutes les tailles, en clair et en sombre.
+    sports_intro: Les 39 sports, chacun avec sa propre icône sur tuile neutre.
+    icons_intro: Les 39 sports, chacun avec son propre fichier SVG (24×24, trait 2, currentColor) sur tuile neutre, plus les six icônes de famille qui servent de secours pour un sport distant inconnu. Vérifiez la lisibilité à toutes les tailles, en clair et en sombre.
     icons:
       sport: Sport
       slug: Identifiant

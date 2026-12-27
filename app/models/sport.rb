@@ -41,7 +41,7 @@ class Sport < ApplicationRecord
   # The generic itself comes first and means "keep the detected generic".
   DEFAULT_TARGET_SLUGS = {
     "cycling" => %w[
-      cycling cycling_road cycling_gravel cycling_electric cycling_trekking
+      cycling cycling_road cycling_gravel cyclocross cycling_electric cycling_trekking
       cycling_virtual mountain_biking mountain_biking_electric
     ],
     "running" => %w[running running_virtual trail],

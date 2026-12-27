@@ -11,8 +11,12 @@ module Workouts
   # Version 3 replaced the hand-written FIT manufacturer table, nine of whose
   # codes named the wrong brand, by `Allure::Fit::Devices`, which also names
   # the model.
+  #
+  # Version 4 adds cyclo-cross to the catalog and the alias tables, so a ride
+  # detected as `cycling` before the release is re-detected as `cyclocross`
+  # on the next rebuild.
   module ImportDetection
-    VERSION = 3
+    VERSION = 4
 
     # Every name the version-2 manufacturer table could store. A stored device
     # among them was derived from a code, not read from the file, so the

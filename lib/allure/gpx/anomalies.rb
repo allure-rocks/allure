@@ -43,7 +43,8 @@ module Allure
         "open_water_swimming" => 15.0, "swimrun" => 36.0,
         "rowing" => 30.0, "kayaking" => 30.0, "canoeing" => 30.0, "standup_paddleboarding" => 25.0,
         "inline_skating" => 70.0,
-        "cycling" => 120.0, "cycling_road" => 120.0, "cycling_gravel" => 120.0, "cycling_electric" => 120.0,
+        "cycling" => 120.0, "cycling_road" => 120.0, "cycling_gravel" => 120.0, "cyclocross" => 120.0,
+        "cycling_electric" => 120.0,
         "cycling_trekking" => 120.0, "mountain_biking" => 120.0, "mountain_biking_electric" => 120.0,
         "halfbike" => 120.0
       }.freeze

@@ -107,7 +107,7 @@ the frozen tables.
 | row | `marathon` | 42 195 | Marathon |
 
 Profile mapping: `run` → running, running_virtual, trail; `ride` → cycling,
-cycling_road, cycling_gravel, cycling_electric, cycling_virtual,
+cycling_road, cycling_gravel, cyclocross, cycling_electric, cycling_virtual,
 cycling_trekking, mountain_biking, mountain_biking_electric, halfbike; `row` →
 rowing, rowing_virtual (the Concept2 standard set). Every other sport has no
 effort profile. The tables are code constants; extending a profile is a code

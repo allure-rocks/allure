@@ -320,7 +320,7 @@ boucles » / "Recalculate loops". Their counts include positioned recordings
 without a loop whose detection is out of date; confirmations explain that
 publications do not change ([SEGMENTS.md](SEGMENTS.md)).
 
-Sport names are the 38 seeded slugs, translated under `sports.<slug>`. Never
+Sport names are the 39 seeded slugs, translated under `sports.<slug>`. Never
 invent a display name in a view.
 
 **"Effort" and "split" stay in their English form in French.** Both are already
@@ -630,7 +630,7 @@ remote sport); every seeded sport has its own partial.
 | Family | Fallback partial | Sports |
 |---|---|---|
 | `run` | `families/run` | running, running_virtual, walking, trail, tennis, padel |
-| `ride` | `families/ride` | cycling ×6, mountain biking ×2, halfbike, inline skating |
+| `ride` | `families/ride` | cycling ×7, mountain biking ×2, halfbike, inline skating |
 | `hike` | `families/hike` | hiking, snowshoes, mountaineering |
 | `swim` | `families/swim` | pool and open-water swimming, swimrun, rowing ×2, kayaking ×2, canoeing ×2, windsurfing, SUP |
 | `ski` | `families/ski` | alpine/touring/cross-country ski, snowboarding, ice skating |
@@ -643,7 +643,7 @@ constraint and the seeds. No colour is attached to them anywhere.
 
 Every seeded sport ships its own inline SVG partial under
 `app/views/sports/icons/`; `SportPalette::PARTIALS` is the only mapping. The
-icon is globally distinct across all 38 sports, and no sport is ever drawn from
+icon is globally distinct across all 39 sports, and no sport is ever drawn from
 the icon font.
 
 **Distinctness rule:** icons must be distinct **across the whole catalog**.
@@ -661,6 +661,7 @@ at-a-glance identifier beside the name.
 | ride | `cycling` | bicycle |
 | ride | `cycling_road` | bike + drop handlebar |
 | ride | `cycling_gravel` | bike + terrain |
+| ride | `cyclocross` | bike leaping a barrier |
 | ride | `cycling_electric` | bike + bolt |
 | ride | `cycling_trekking` | bike + pannier |
 | ride | `cycling_virtual` | bike + screen |
@@ -692,9 +693,9 @@ at-a-glance identifier beside the name.
 | other | `fitness` | heartbeat |
 
 The cycling variants stay distinguishable by a small attribute — bolt for
-electric, screen for virtual, terrain for gravel, peaks for the mountain bike
-with a bolt over them for its electric form, pannier for trekking, a drop
-handlebar for road — on the same bike base.
+electric, screen for virtual, terrain for gravel, a barrier the bike leaps for
+cyclo-cross, peaks for the mountain bike with a bolt over them for its electric
+form, pannier for trekking, a drop handlebar for road — on the same bike base.
 
 ### 6.4 Authoring rules
 
@@ -6889,7 +6890,7 @@ every component in this document:
 - each of the four states (§11) for every stateful surface;
 - both themes, switchable in place;
 - all five locales (`fr`, `en`, `de`, `es`, `nl`), switchable in place;
-- the sport identity system for all 38 sports, so a missing or wrong icon is
+- the sport identity system for all 39 sports, so a missing or wrong icon is
   visible at a glance — which is how the `ti-skiing` defect should have been
   caught;
 - the generated-avatar palette and the chart ramp against both backgrounds, with

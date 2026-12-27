@@ -1290,6 +1290,7 @@ nl:
     cycling: Fietsen
     cycling_road: Wielrennen
     cycling_gravel: Gravelfietsen
+    cyclocross: Veldrijden
     cycling_electric: Elektrisch fietsen
     cycling_trekking: Toerfietsen
     cycling_virtual: Virtueel fietsen
@@ -5837,8 +5838,8 @@ nl:
       author: Account op een andere instantie
       date: 11 sep 2026
       title: Ochtendrit
-    sports_intro: Alle 38 sporten, elk met een eigen pictogram op een neutrale tegel.
-    icons_intro: Alle 38 sporten, elk met een eigen SVG-bestand (24×24, lijn 2, currentColor) op een neutrale tegel, plus de zes familiepictogrammen die worden gebruikt voor een onbekende sport van een andere instantie. Controleer de leesbaarheid op elk formaat, licht en donker.
+    sports_intro: Alle 39 sporten, elk met een eigen pictogram op een neutrale tegel.
+    icons_intro: Alle 39 sporten, elk met een eigen SVG-bestand (24×24, lijn 2, currentColor) op een neutrale tegel, plus de zes familiepictogrammen die worden gebruikt voor een onbekende sport van een andere instantie. Controleer de leesbaarheid op elk formaat, licht en donker.
     icons:
       sport: Sport
       slug: Slug

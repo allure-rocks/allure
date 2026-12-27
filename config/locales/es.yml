@@ -1290,6 +1290,7 @@ es:
     cycling: Ciclismo
     cycling_road: Ciclismo en carretera
     cycling_gravel: Gravel
+    cyclocross: Ciclocross
     cycling_electric: Bicicleta eléctrica
     cycling_trekking: Cicloturismo
     cycling_virtual: Ciclismo virtual
@@ -5837,8 +5838,8 @@ es:
       author: Cuenta de otra instancia
       date: 11 sept. 2026
       title: Salida matinal
-    sports_intro: Los 38 deportes, cada uno con su propio icono sobre un mosaico neutro.
-    icons_intro: Los 38 deportes, cada uno con su propio archivo SVG (24×24, trazo 2, currentColor) sobre un mosaico neutro, más los seis iconos de familia que se usan para un deporte desconocido de otra instancia. Comprueba la legibilidad en cada tamaño, en claro y en oscuro.
+    sports_intro: Los 39 deportes, cada uno con su propio icono sobre un mosaico neutro.
+    icons_intro: Los 39 deportes, cada uno con su propio archivo SVG (24×24, trazo 2, currentColor) sobre un mosaico neutro, más los seis iconos de familia que se usan para un deporte desconocido de otra instancia. Comprueba la legibilidad en cada tamaño, en claro y en oscuro.
     icons:
       sport: Deporte
       slug: Slug

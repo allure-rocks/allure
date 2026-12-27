@@ -52,6 +52,7 @@ RSpec.describe Allure::Fit::SportCatalog do
       %i[cycling downhill] => "mountain_biking",
       %i[cycling gravel_cycling] => "cycling_gravel",
       %i[cycling mixed_surface] => "cycling_gravel",
+      %i[cycling cyclocross] => "cyclocross",
       %i[cycling e_bike_mountain] => "mountain_biking_electric",
       %i[cycling e_bike_fitness] => "cycling_electric",
       %i[cycling indoor_cycling] => "cycling_virtual",
@@ -124,7 +125,7 @@ RSpec.describe Allure::Fit::SportCatalog do
     end
 
     it "falls back to the bare sport for an unlisted sub sport" do
-      expect(slug_for(sport: :cycling, sub_sport: :cyclocross)).to eq("cycling")
+      expect(slug_for(sport: :cycling, sub_sport: :track_cycling)).to eq("cycling")
     end
   end
 

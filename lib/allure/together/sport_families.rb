@@ -12,7 +12,7 @@ module Allure
     module SportFamilies
       FAMILIES = {
         "cycling" => %w[
-          cycling cycling_road cycling_gravel cycling_electric cycling_trekking
+          cycling cycling_road cycling_gravel cyclocross cycling_electric cycling_trekking
           mountain_biking mountain_biking_electric
         ],
         "running" => %w[running trail],

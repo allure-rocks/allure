@@ -56,7 +56,7 @@ instances over ActivityPub.
   implausible speed, frozen heart rate — without silently correcting them.
 - Optional terrain elevation, historical weather and wind exposure along the
   route.
-- 38 sports, including virtual rides, runs and rowing, whose worlds are drawn
+- 39 sports, including virtual rides, runs and rowing, whose worlds are drawn
   on their own map.
 
 ### Segments and routes

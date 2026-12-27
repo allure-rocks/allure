@@ -1254,6 +1254,7 @@ en:
     cycling: Cycling
     cycling_road: Road cycling
     cycling_gravel: Gravel cycling
+    cyclocross: Cyclocross
     cycling_electric: Electric cycling
     cycling_trekking: Trekking cycling
     cycling_virtual: Virtual cycling
@@ -5801,8 +5802,8 @@ en:
       author: Remote account
       date: 11 Sep 2026
       title: Morning ride
-    sports_intro: All 38 sports, each with its own icon on a neutral tile.
-    icons_intro: All 38 sports, each with its own SVG file (24×24, stroke 2, currentColor) on a neutral tile, plus the six family icons used as the fallback for an unknown remote sport. Check legibility at every size, in light and dark.
+    sports_intro: All 39 sports, each with its own icon on a neutral tile.
+    icons_intro: All 39 sports, each with its own SVG file (24×24, stroke 2, currentColor) on a neutral tile, plus the six family icons used as the fallback for an unknown remote sport. Check legibility at every size, in light and dark.
     icons:
       sport: Sport
       slug: Slug

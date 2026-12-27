@@ -308,6 +308,42 @@ RSpec.describe Workouts::Importer do
     expect(result.sport_source).to eq("detected")
   end
 
+  it "imports a FIT cyclo-cross recording as cyclocross even with gravel as the default cycling sport" do
+    catalog_sport("cycling")
+    catalog_sport("cycling_road")
+    cyclocross = catalog_sport("cyclocross")
+    gravel = Sport.find_by!(slug: "cycling_gravel")
+    user.update!(default_cycling_sport: gravel)
+
+    result = described_class.new(
+      user: user,
+      uploaded_file: fit_io(build_fit(points: simple_fit_points, sport: 2, sub_sport: 11)),
+      sport: sport,
+      filename: "cyclocross.fit"
+    ).call
+
+    expect(result).to be_success
+    expect(result.workout.sport).to eq(cyclocross)
+    expect(result.sport_source).to eq("detected")
+  end
+
+  it "detects a GPX whose type is cyclocross" do
+    cyclocross = catalog_sport("cyclocross")
+    gpx = Rails.root.join("spec/fixtures/gpx/running_type.gpx").read
+      .sub("<type>Run</type>", "<type>cyclocross</type>")
+    file = Tempfile.new([ "cyclocross-", ".gpx" ])
+    file.write(gpx)
+    file.rewind
+    uploaded = ActionDispatch::Http::UploadedFile.new(tempfile: file, filename: "cyclocross.gpx",
+      type: "application/gpx+xml")
+
+    result = described_class.new(user:, uploaded_file: uploaded, sport: nil).call
+
+    expect(result).to be_success
+    expect(result.workout.sport).to eq(cyclocross)
+    expect(result.sport_source).to eq("detected")
+  end
+
   it "does not map the fallback sport" do
     preferred = catalog_sport("cycling_road")
     fallback = catalog_sport("cycling")
