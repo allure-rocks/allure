@@ -390,6 +390,7 @@ RSpec.describe User do
       cycling = catalog_sport("cycling")
       expect(build(:user, default_cycling_sport: cycling)).to be_valid
       expect(build(:user, default_cycling_sport: catalog_sport("cycling_road"))).to be_valid
+      expect(build(:user, default_cycling_sport: catalog_sport("cyclocross"))).to be_valid
 
       catalog_sport("running")
       expect(build(:user, default_running_sport: catalog_sport("trail"))).to be_valid

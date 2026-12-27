@@ -7,13 +7,14 @@ module Allure
     # slug the local catalog does not know (a remote sport).
     GROUPS = %w[run ride hike swim ski other].freeze
 
-    # The 38 seeded sports. Every one ships its own inline SVG partial under
+    # The 39 seeded sports. Every one ships its own inline SVG partial under
     # app/views/sports/icons/, in the Tabler 24-grid and stroke style, never a
     # webfont glyph.
     ALLURE_ICONS = %w[
       cycling
       cycling_road
       cycling_gravel
+      cyclocross
       cycling_electric
       cycling_trekking
       cycling_virtual

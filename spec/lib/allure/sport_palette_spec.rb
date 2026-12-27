@@ -18,7 +18,7 @@ RSpec.describe Allure::SportPalette do
       expect(described_class.partial_for(slug)).to eq("sports/icons/#{slug}")
     end
 
-    expect(described_class::PARTIALS.size).to eq(38)
+    expect(described_class::PARTIALS.size).to eq(39)
   end
 
   # Colour is gone (DESIGN.md §6), so the glyph is the only at-a-glance

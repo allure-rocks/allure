@@ -44,6 +44,7 @@ RSpec.describe Allure::ActivityDetector do
       "AlpineSki" => "skiing_alpine",
       "EBikeRide" => "cycling_electric",
       "GravelRide" => "cycling_gravel",
+      "Cyclocross" => "cyclocross",
       "Ride" => "cycling",
       "NordicSki" => "skiing_cross_country",
       "OpenWaterSwim" => "open_water_swimming",

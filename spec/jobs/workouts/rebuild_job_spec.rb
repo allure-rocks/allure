@@ -98,6 +98,47 @@ RSpec.describe Workouts::RebuildJob do
     expect(workout.reload.sport).to eq(rowing)
   end
 
+  describe "cyclo-cross detection" do
+    let!(:cycling) { catalog_sport("cycling") }
+    let!(:cyclocross) { catalog_sport("cyclocross") }
+
+    def cyclocross_workout(entry_source: "detected")
+      bytes = build_fit(points: simple_fit_points(start:), sport: 2, sub_sport: 11)
+      Workouts::Importer.new(user:, sport: nil, uploaded_file: fit_upload(bytes)).call!.tap do |workout|
+        workout.update_columns(sport_id: cycling.id, import_detection_version: 0)
+        entry_for(workout, sport_source: entry_source)
+        ActiveJob::Base.queue_adapter.enqueued_jobs.clear
+      end
+    end
+
+    it "moves a detected ride from cycling to cyclocross" do
+      workout = cyclocross_workout
+
+      described_class.perform_now(workout)
+
+      expect(workout.reload.sport).to eq(cyclocross)
+      expect(workout.import_detection_version).to eq(Workouts::ImportDetection::VERSION)
+    end
+
+    it "leaves a sport chosen by hand alone" do
+      workout = cyclocross_workout(entry_source: "manual")
+
+      described_class.perform_now(workout)
+
+      expect(workout.reload.sport).to eq(cycling)
+      expect(workout.import_detection_version).to eq(Workouts::ImportDetection::VERSION)
+    end
+
+    it "leaves a declared sport alone" do
+      workout = cyclocross_workout(entry_source: "declared")
+
+      described_class.perform_now(workout)
+
+      expect(workout.reload.sport).to eq(cycling)
+      expect(workout.import_detection_version).to eq(Workouts::ImportDetection::VERSION)
+    end
+  end
+
   it "re-analyses a stale analyzer generation, parsing the file once" do
     workout = legacy_workout(sport: rowing_virtual)
     workout.update_columns(analysis_version: 1, route_image_version: Workouts::RouteImage::VERSION)

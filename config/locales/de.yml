@@ -1290,6 +1290,7 @@ de:
     cycling: Radfahren
     cycling_road: Rennrad
     cycling_gravel: Gravel
+    cyclocross: Cyclocross
     cycling_electric: E-Bike
     cycling_trekking: Trekkingrad
     cycling_virtual: Virtuelles Radfahren
@@ -5837,8 +5838,8 @@ de:
       author: Konto einer anderen Instanz
       date: 11. Sep. 2026
       title: Morgenrunde
-    sports_intro: Alle 38 Sportarten, jede mit eigenem Symbol auf einer neutralen Kachel.
-    icons_intro: Alle 38 Sportarten, jede mit eigener SVG-Datei (24×24, Strich 2, currentColor) auf einer neutralen Kachel, dazu die sechs Familiensymbole als Ersatz für eine unbekannte Sportart einer anderen Instanz. Prüfe die Lesbarkeit in jeder Größe, hell und dunkel.
+    sports_intro: Alle 39 Sportarten, jede mit eigenem Symbol auf einer neutralen Kachel.
+    icons_intro: Alle 39 Sportarten, jede mit eigener SVG-Datei (24×24, Strich 2, currentColor) auf einer neutralen Kachel, dazu die sechs Familiensymbole als Ersatz für eine unbekannte Sportart einer anderen Instanz. Prüfe die Lesbarkeit in jeder Größe, hell und dunkel.
     icons:
       sport: Sportart
       slug: Slug

@@ -6,7 +6,7 @@
 # databases therefore stay free of bootstrap credentials: their `db:seed` runs
 # the reference section only.
 
-# 36 active sports grouped by icon family. `cycling` is the generic ride
+# 39 active sports grouped by icon family. `cycling` is the generic ride
 # catch-all (the old `cycling_sport`); `cycling_road` is explicit-only. The
 # former `cycling_transport` was deleted: the per-workout `commute` flag
 # replaces it (migration ReworkCyclingCatalog).
@@ -14,6 +14,7 @@ sport_rows = [
   [ "cycling", "Cycling", "ride", 1.0, "speed", "rpm", true, true ],
   [ "cycling_road", "Road Cycling", "ride", 1.0, "speed", "rpm", true, true ],
   [ "cycling_gravel", "Gravel Cycling", "ride", 1.0, "speed", "rpm", true, true ],
+  [ "cyclocross", "Cyclocross", "ride", 1.0, "speed", "rpm", true, true ],
   [ "cycling_electric", "Cycling (Electric)", "ride", 1.0, "speed", "rpm", true, false ],
   [ "cycling_trekking", "Cycling (Trekking)", "ride", 1.0, "speed", "rpm", true, true ],
   [ "cycling_virtual", "Cycling (Virtual)", "ride", 1.0, "speed", "rpm", true, true ],

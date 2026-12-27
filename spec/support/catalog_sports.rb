@@ -39,6 +39,15 @@ module CatalogSports
       records_power: false,
       virtual: true
     },
+    "cyclocross" => {
+      label: "Cyclocross",
+      colour_group: "ride",
+      stopped_speed_threshold: 1.0,
+      pace_speed_display: "speed",
+      cadence_unit: "rpm",
+      records_elevation: true,
+      records_power: true
+    },
     "cycling_virtual" => {
       label: "Cycling (Virtual)",
       colour_group: "ride",

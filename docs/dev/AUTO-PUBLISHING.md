@@ -29,7 +29,10 @@ Course publications (`SegmentPublication`) are out of scope.
   the sports whose workouts are never published by themselves, like commutes.
   An empty list excludes nothing, so every existing automatic profile keeps
   publishing every sport. The model drops blanks and duplicates, sorts the list,
-  and refuses a slug the catalog does not know;
+  and refuses a slug the catalog does not know. When a catalog addition takes
+  rides out of an existing sport — `cyclocross` in 0.11.2 — the migration
+  extends the list of every profile that excludes `cycling` or its owner's
+  default cycling sport, so those rides are not published by themselves;
 - partial unique index `(user_id, audience) WHERE auto_publish`, mirrored by a
   model validation: **at most one automatic profile per audience** and account,
   because a workout carries at most one live publication per audience

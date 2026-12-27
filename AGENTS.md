@@ -650,7 +650,7 @@ a supported test substitute. If the test database is absent, run
 `dip prepare_test_db` before RSpec.
 
 The test database carries the seeded reference catalogs: CI starts from an empty
-PostgreSQL service, and `db:prepare` seeds a freshly created database, so the 38
+PostgreSQL service, and `db:prepare` seeds a freshly created database, so the 39
 sports and the equipment types are already there when RSpec starts. A spec that
 needs a catalog sport must resolve it with the `catalog_sport` helper
 (`find_or_create_by!`) rather than `create(:sport, slug: …)` — the factory raises
@@ -994,7 +994,7 @@ The workout core locks decisions that are easy to accidentally invalidate:
 
 - persisted metric values use SI units;
 - public workout IDs are ShortUUID-encoded UUIDs, not bigint IDs;
-- all 38 sports are slug-keyed seeded reference data;
+- all 39 sports are slug-keyed seeded reference data;
 - GPX algorithms are framework-independent under `lib/allure/gpx/`;
 - segments are ordered explicitly and stay separate;
 - publication state is explicit and sanitized representations are immutable;
@@ -1174,7 +1174,7 @@ container environment.
 
 ## Seeds
 
-`db/seeds.rb` idempotently creates the 38-sport and equipment-type reference
+`db/seeds.rb` idempotently creates the 39-sport and equipment-type reference
 catalogs in every environment, and in development only loads
 `db/seeds/development.rb`, the demo dataset. That dataset is development-only
 twice over: the require is guarded by `Rails.env.development?`, and

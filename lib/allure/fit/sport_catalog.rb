@@ -28,6 +28,7 @@ module Allure
         %i[cycling downhill] => "mountain biking",
         %i[cycling gravel_cycling] => "gravel",
         %i[cycling mixed_surface] => "gravel",
+        %i[cycling cyclocross] => "cyclocross",
         %i[cycling e_bike_mountain] => "emtb",
         %i[cycling e_bike_fitness] => "ebike",
         %i[cycling indoor_cycling] => "indoor cycling",

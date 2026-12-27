@@ -20,6 +20,10 @@ module Allure
         "gravel biking", "gravel cycling", "gravelcycling", "mixed surface",
         "mixed_surface"
       ],
+      "cyclocross" => [
+        "cyclocross", "cyclo cross", "ciclocross", "veldrijden", "querfeldein",
+        "radcross"
+      ],
       "cycling_electric" => [
         "cycling_electric", "e bike", "e_bike", "ebike", "ebikeride", "ebike ride",
         "electric bike", "electric bicycle", "electric cycling", "pedelec",

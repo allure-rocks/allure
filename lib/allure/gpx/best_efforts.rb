@@ -67,6 +67,7 @@ module Allure
         "cycling" => "ride",
         "cycling_road" => "ride",
         "cycling_gravel" => "ride",
+        "cyclocross" => "ride",
         "cycling_electric" => "ride",
         "cycling_virtual" => "ride",
         "cycling_trekking" => "ride",

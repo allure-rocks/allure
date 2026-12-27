@@ -10,6 +10,20 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- Cyclo-cross is a sport of its own, with its icon, records, leaderboards and
+  filters. A FIT recording whose device says cyclo-cross, or a GPX that names
+  it, is imported as such instead of cycling, and it can be the default cycling
+  sport ([WORKOUT.md](docs/dev/WORKOUT.md) §2.3).
+- Rides imported earlier as cycling although their file says cyclo-cross move at
+  the next workout rebuild, which is optional. A sport chosen by hand, declared
+  by a Strava archive or taken from the import fallback never moves.
+- A publishing profile that leaves cycling, or its owner's default cycling
+  sport, out of automatic publishing now leaves cyclo-cross out too, so that no
+  such ride is published by itself
+  ([AUTO-PUBLISHING.md](docs/dev/AUTO-PUBLISHING.md) §2).
+
 ### Changed
 
 - On a touch screen, buttons, menus, tabs, form fields and checkboxes are

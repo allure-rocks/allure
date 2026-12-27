@@ -7,6 +7,7 @@ RSpec.describe "Sport seeds" do
     [ "cycling", "Cycling", "ride", 1.0, "speed", "rpm", true, true, nil ],
     [ "cycling_road", "Road Cycling", "ride", 1.0, "speed", "rpm", true, true, nil ],
     [ "cycling_gravel", "Gravel Cycling", "ride", 1.0, "speed", "rpm", true, true, nil ],
+    [ "cyclocross", "Cyclocross", "ride", 1.0, "speed", "rpm", true, true, nil ],
     [ "cycling_electric", "Cycling (Electric)", "ride", 1.0, "speed", "rpm", true, false, nil ],
     [ "cycling_trekking", "Cycling (Trekking)", "ride", 1.0, "speed", "rpm", true, true, nil ],
     [ "cycling_virtual", "Cycling (Virtual)", "ride", 1.0, "speed", "rpm", true, true, nil ],
@@ -51,9 +52,42 @@ RSpec.describe "Sport seeds" do
     load Rails.root.join("db/seeds.rb")
 
     expect(User.count).to eq(0)
-    expect(Sport.count).to eq(38)
+    expect(Sport.count).to eq(39)
     expect(Sport.catalog_order.pluck(:id, :slug, :updated_at)).to eq(first_snapshot)
-    expect(Sport.catalog_order.pluck(:position)).to eq((1..38).to_a)
+    expect(Sport.catalog_order.pluck(:position)).to eq((1..39).to_a)
+  end
+
+  it "adds cyclocross in the middle of an existing 38-sport catalog without changing the other ids" do
+    Sport.delete_all
+    old_catalog = CATALOG.reject { |row| row.first == "cyclocross" }
+    old_ids = {}
+    old_catalog.each_with_index do |(slug, label, colour_group, threshold, display, cadence, elevation, power, basis), index|
+      sport = Sport.create!(
+        slug:,
+        label:,
+        colour_group:,
+        stopped_speed_threshold: threshold,
+        pace_speed_display: display,
+        pace_basis_metres: basis,
+        cadence_unit: cadence,
+        records_elevation: elevation,
+        records_power: power,
+        position: index + 1
+      )
+      old_ids[slug] = sport.id
+    end
+    expect(Sport.count).to eq(38)
+
+    load Rails.root.join("db/seeds.rb")
+
+    expect(Sport.count).to eq(39)
+    expect(Sport.catalog_order.pluck(:position)).to eq((1..39).to_a)
+    expect(Sport.catalog_order.pluck(:slug)).to eq(CATALOG.map(&:first))
+    CATALOG.each do |row|
+      next if row.first == "cyclocross"
+
+      expect(Sport.find_by!(slug: row.first).id).to eq(old_ids.fetch(row.first))
+    end
   end
 
   it "matches the locked behavior groups" do

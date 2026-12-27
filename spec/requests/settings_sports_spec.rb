@@ -79,6 +79,21 @@ RSpec.describe "Settings sports" do
     expect(user.reload.default_running_sport).to eq(trail)
   end
 
+  it "accepts cyclocross as the default cycling sport" do
+    cyclocross = catalog_sport("cyclocross")
+
+    get settings_sports_path
+    options = Nokogiri::HTML(response.body)
+      .css('select[name="user[default_cycling_sport_id]"] option')
+      .map(&:text)
+    expect(options).to include("Cyclo-cross")
+
+    patch settings_sports_path, params: { user: { default_cycling_sport_id: cyclocross.id } }
+
+    expect(response).to redirect_to(settings_sports_path)
+    expect(user.reload.default_cycling_sport).to eq(cyclocross)
+  end
+
   it "rejects a target outside the generic's family" do
     rowing = catalog_sport("rowing")
 
