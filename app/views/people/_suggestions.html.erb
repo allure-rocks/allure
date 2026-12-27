@@ -12,9 +12,8 @@
           <%= link_to suggestion.name,
                 suggestion.local? ? profile_path(suggestion.user.username) : actor_profile_path(suggestion.actor),
                 class: "allure-touch-area fw-bold text-reset" %>
-          <div class="text-secondary small text-truncate">
-            <%= suggestion.handle %> · <%= t("people.suggestions.reasons.#{suggestion.reason}") %>
-          </div>
+          <div class="text-secondary small text-break"><%= suggestion.handle %></div>
+          <div class="text-secondary small"><%= t("people.suggestions.reasons.#{suggestion.reason}") %></div>
         </div>
         <div class="allure-actions">
           <%= render "follows/button", target: suggestion.target %>

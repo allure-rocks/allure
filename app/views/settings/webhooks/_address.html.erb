@@ -1,0 +1,2 @@
+<%= link_to truncate(endpoint.url.delete_prefix("https://"), length: 60), settings_webhook_path(endpoint), class: "allure-row-link fw-medium" %>
+<% if endpoint.description %><div class="small text-secondary"><%= endpoint.description %></div><% end %>

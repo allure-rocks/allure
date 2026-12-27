@@ -257,19 +257,21 @@
 }
 
 // A place name stays on one line, whole; only a very long one (a segment
-// name) ends with an ellipsis.
+// name) ends with an ellipsis. A detail is never cut: it ends with a climb's
+// slope, readable nowhere else, and the line scrolls sideways anyway.
 .allure-route-timeline__name,
 .allure-route-timeline__detail {
-  max-width: 12rem;
   padding-inline: 0.25rem;
 }
 
 .allure-route-timeline__name {
+  max-width: 12rem;
   margin-top: 0.35rem;
   font-weight: 600;
 }
 
 .allure-route-timeline__detail {
+  max-width: none;
   font-size: 0.75rem;
   color: var(--allure-text-muted);
 }

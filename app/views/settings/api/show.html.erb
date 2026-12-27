@@ -24,65 +24,53 @@
         </div>
       </div>
     <% else %>
-      <div class="table-responsive">
-        <table class="table table-sm table-vcenter card-table">
-          <caption class="visually-hidden"><%= t("settings.api.tokens.title") %></caption>
-          <thead>
-            <tr>
-              <th scope="col"><%= t("settings.api.tokens.table.name") %></th>
-              <th scope="col"><%= t("settings.api.tokens.table.permissions") %></th>
-              <th scope="col"><%= t("settings.api.tokens.table.expires") %></th>
-              <th scope="col"><%= t("settings.api.tokens.table.last_used") %></th>
-              <th scope="col"><span class="visually-hidden"><%= t("settings.api.tokens.table.actions") %></span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @tokens.each do |token| %>
-              <tr class="<%= "text-secondary" unless token.usable? %>">
-                <td>
-                  <div class="fw-medium text-break"><%= token.name %></div>
-                  <code class="small"><%= token.token_prefix %>…</code>
-                </td>
-                <td>
-                  <% token.scopes.each do |scope| %>
-                    <span class="badge bg-secondary-lt" title="<%= t("settings.api.scopes.#{scope.tr(':', '_')}.label") %>"><%= scope %></span>
-                  <% end %>
-                  <% unless token.mcp_geometry == "none" %>
-                    <span class="badge bg-warning-lt"><i class="ti ti-map-pin me-1" aria-hidden="true"></i><%= t("settings.api.mcp_geometry.#{token.mcp_geometry}.badge") %></span>
-                  <% end %>
-                </td>
-                <td>
-                  <% if token.revoked? %>
-                    <span class="badge bg-danger-lt"><%= t("settings.api.tokens.status.revoked") %></span>
-                  <% elsif token.expired? %>
-                    <span class="badge bg-secondary-lt"><%= t("settings.api.tokens.status.expired") %></span>
-                  <% else %>
-                    <time datetime="<%= token.expires_at.iso8601 %>"><%= l(token.expires_at.to_date, format: :day_month_year) %></time>
-                  <% end %>
-                </td>
-                <td>
-                  <% if token.last_used_at %>
-                    <time datetime="<%= token.last_used_at.iso8601 %>"><%= t("settings.api.tokens.used_ago", time: time_ago_in_words(token.last_used_at)) %></time>
-                  <% else %>
-                    <span class="text-secondary"><%= t("settings.api.tokens.never_used") %></span>
-                  <% end %>
-                </td>
-                <td class="text-end">
-                  <% if token.usable? %>
-                    <%= button_to t("settings.api.tokens.revoke"), settings_api_token_path(token),
-                          method: :delete, class: "btn btn-sm btn-outline-danger",
-                          aria: { label: "#{t("settings.api.tokens.revoke")} : #{token.name}" },
-                          form: { data: {
-                            confirm_title: t("settings.api.tokens.confirm.title"),
-                            confirm_body: t("settings.api.tokens.confirm.body", name: token.name),
-                            confirm_verb: t("settings.api.tokens.confirm.verb")
-                          } } %>
-                  <% end %>
-                </td>
+      <div class="allure-fit allure-fit--wide">
+        <div class="table-responsive allure-fit-table">
+          <table class="table table-sm table-vcenter card-table">
+            <caption class="visually-hidden"><%= t("settings.api.tokens.title") %></caption>
+            <thead>
+              <tr>
+                <th scope="col"><%= t("settings.api.tokens.table.name") %></th>
+                <th scope="col"><%= t("settings.api.tokens.table.permissions") %></th>
+                <th scope="col"><%= t("settings.api.tokens.table.expires") %></th>
+                <th scope="col"><%= t("settings.api.tokens.table.last_used") %></th>
+                <th scope="col"><span class="visually-hidden"><%= t("settings.api.tokens.table.actions") %></span></th>
               </tr>
-            <% end %>
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              <% @tokens.each do |token| %>
+                <tr class="<%= "text-secondary" unless token.usable? %>">
+                  <td>
+                    <div class="fw-medium text-break"><%= token.name %></div>
+                    <code class="small"><%= token.token_prefix %>…</code>
+                  </td>
+                  <td><%= render "settings/api/token_permissions", token: %></td>
+                  <td><%= render "settings/api/token_expiry", token: %></td>
+                  <td><%= render "settings/api/token_last_use", token: %></td>
+                  <td class="text-end"><%= render "settings/api/token_revoke", token: %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list-group list-group-flush allure-fit-list allure-card-list">
+          <% @tokens.each do |token| %>
+            <li class="<%= class_names("list-group-item", "text-secondary": !token.usable?) %>">
+              <div class="allure-card-title text-break"><%= token.name %></div>
+              <code class="small"><%= token.token_prefix %>…</code>
+              <dl class="row small g-1 mt-1 mb-2">
+                <dt class="col-5 text-secondary fw-normal"><%= t("settings.api.tokens.table.expires") %></dt>
+                <dd class="col-7 mb-0"><%= render "settings/api/token_expiry", token: %></dd>
+                <dt class="col-5 text-secondary fw-normal"><%= t("settings.api.tokens.table.last_used") %></dt>
+                <dd class="col-7 mb-0"><%= render "settings/api/token_last_use", token: %></dd>
+              </dl>
+              <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+                <div class="d-flex flex-wrap gap-1"><%= render "settings/api/token_permissions", token: %></div>
+                <%= render "settings/api/token_revoke", token: %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
       </div>
     <% end %>
   </div>

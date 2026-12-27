@@ -899,6 +899,12 @@ wrapper; each page renders `shared/page_header` for this inner anatomy:
 - **Destructive.** Only the separated, red last item in `⋯`, behind the shared
   confirmation (§10.10); cancelling returns focus to the visible `⋯`.
 
+A word of the title is not broken while the actions can give it room: the title
+column is at least as wide as its longest word, so the actions go below it
+first. A word wider than the screen still breaks rather than widening the page.
+German and Dutch titles also hyphenate where the browser can (with the guided
+setup's progress labels), which may break a long compound beside its actions.
+
 A page-wide display setting may replace the actions. Filters and search never
 sit in the header; URL tabs (active, `aria-current`) and the toolbar follow it
 (§§10.6, 10.15), then chips in the body.
@@ -1339,7 +1345,10 @@ defines the calendar: one link per non-empty day.
 `/settings` is the universal settings hub on every breakpoint, reached from the
 account menu; it is never a topbar dropdown. It renders the grouped collection as
 full-width cards: one card per group, one full-width link per sub-page with its
-Tabler icon, label and chevron, each link at least 44 px high. Every sub-page
+Tabler icon, label and chevron, each link at least 44 px high. A state badge
+(the connected services) never shrinks: the text beside it wraps, a long account
+address included, and the badge drops under it rather than leave it less than
+8rem. Every sub-page
 keeps its own URL, so deep links and browser history keep working.
 
 The sub-page shell is the Tabler settings pattern (`settings.html` /
@@ -2821,7 +2830,11 @@ views that no member sees.
 | Active sessions | device (browser · system) | last seen | IP | — | — (sign-in date and method below `md`) |
 | Course lists | course name (badges, place) | distance | own best | sport, D+, record | grade in a box under 50rem, profile below `xl` |
 | Statistics by period and by sport | period (the sport on a by-sport card) | activities | distance | duration, calories, D+, D−, speed or pace | — (the stacked list lists every total and average) |
-| Publishing profiles | name (audience, built-in, unavailable badges) | active publications | — | — | — |
+| Publishing profiles | name (audience, built-in, unavailable badges) | active publications | — | — | — (its two actions stack below `sm`) |
+| API tokens | name and prefix | state or expiry | last use | permissions, « Révoquer » | — |
+| Webhooks | address and description | state | last delivery | events, menu | — |
+| Webhook deliveries | event | status and its error | time | HTTP code, attempts, « Renvoyer » | — |
+| Heart-rate zone preview | zone | name and description | range | — | — (stays a table; tighter gutters below `sm`) |
 
 The workout list's leading selection column (§10.19) is outside the priority
 system: it is a control column that exists only in the table view from `lg` up.
@@ -5816,9 +5829,12 @@ once; a larger gap is refused, and the point limit applies after joining. The
 upload is parsed before a short-lived, owner-bound temporary file is stored.
 
 The preview lists every accepted candidate with its shape, editable name and
-sport, distance, and whether it is new or already present. Each row has an
-accessible include checkbox; existing rows are skipped by default and are
-never rewritten by a retry. Rejected candidates appear beside the reason.
+sport, distance, and whether it is new or already present. It is one list at
+every width, so each field exists once: in a box of 46rem or more a candidate
+is one line; in a narrower one a block (checkbox, shape and status, then the
+name at full width, the sport and the distance). Every field keeps a visible
+label naming the candidate to assistive technology. Existing rows are skipped by
+default and are never rewritten by a retry. Rejected candidates appear beside the reason.
 Nothing is written until **Importer les itinéraires** is submitted. Confirmed
 routes are private, have no source workout, and immediately use the ordinary
 route backfill to find past recordings. The cancel action purges the temporary
@@ -6440,6 +6456,9 @@ empty states keep their own CTAs.
   deliveries of the last 30 days as a paginated table (event, time, status
   badge, HTTP code, attempts) with « Renvoyer » per row; refreshed through the
   live-frame pattern while a delivery is pending.
+- **Narrow boxes.** The three tables (tokens, webhooks, deliveries) are tables
+  in a box of 46rem or more and stacked lists in a narrower one (§12.1), with
+  the same actions.
 - State badges: « Actif », « En pause » (owner), « Désactivé — échecs
   répétés », « Désactivé — adresse supprimée » (410), « Désactivé par
   l'opérateur ».

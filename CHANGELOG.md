@@ -21,6 +21,8 @@ The developer contracts are published under `docs/dev/`; see
   with a mouse.
 - The statistics by period and by sport have fewer columns: each average now
   stands under its total, when there are several activities.
+- On a phone, the API tokens, the webhooks and their deliveries are lists, and
+  the route import preview shows one block per route.
 - Active sessions are named by browser and system (« Firefox · Linux ») instead
   of the technical string, and that column no longer sorts.
 - On a phone, the analysis tabs of a workout drop their icons, so that two of
@@ -47,6 +49,13 @@ The developer contracts are published under `docs/dev/`; see
   sideways on a computer: « Revoke » stays in sight.
 - On a tablet, the course lists and the latest segments of « Me » fit their
   cards.
+- On a phone, the state of a connected service is no longer cut off, the reason
+  of a follow suggestion can be read whole, and so can the slope of a climb on
+  the route timeline.
+- A long page title is no longer broken in the middle of a word to make room
+  for its button.
+- The route import preview shows the whole name and sport of each route on a
+  phone, and the publishing profiles and heart-rate zones fit the screen.
 - In the lists of courses, clicking a row opens that course. On « Autour de vos
   lieux », and on older Macs and iPads in « Mes parcours » and « Favoris », it
   opened the last course of the list.

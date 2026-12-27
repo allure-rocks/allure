@@ -29,13 +29,19 @@
               <% else %>
                 <i class="ti ti-<%= item[:icon] %> fs-2 text-primary" aria-hidden="true"></i>
               <% end %>
-              <span class="flex-fill">
-                <span class="fw-medium d-block"><%= item[:label] %></span>
-                <% if item[:detail].present? %>
-                  <span class="text-secondary small"><%= item[:detail] %></span>
+              <%# The badge keeps its size and drops under the text rather than
+                  leaving it less than 8rem. %>
+              <span class="d-flex flex-wrap flex-fill min-w-0 align-items-center column-gap-3 row-gap-1">
+                <span class="allure-hub-text text-break">
+                  <span class="fw-medium d-block"><%= item[:label] %></span>
+                  <% if item[:detail].present? %>
+                    <span class="text-secondary small"><%= item[:detail] %></span>
+                  <% end %>
+                </span>
+                <% if item[:badge].present? %>
+                  <span class="flex-shrink-0"><%= item[:badge] %></span>
                 <% end %>
               </span>
-              <%= item[:badge] if item[:badge].present? %>
               <i class="ti ti-chevron-right text-secondary" aria-hidden="true"></i>
             <% end %>
           <% end %>

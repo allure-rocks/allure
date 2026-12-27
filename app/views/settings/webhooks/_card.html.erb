@@ -16,45 +16,47 @@
       </div>
     </div>
   <% else %>
-    <div class="table-responsive">
-      <table class="table table-sm table-vcenter card-table allure-touch-rows">
-        <caption class="visually-hidden"><%= t("settings.webhooks.title") %></caption>
-        <thead>
-          <tr>
-            <th scope="col"><%= t("settings.webhooks.table.address") %></th>
-            <th scope="col"><%= t("settings.webhooks.table.events") %></th>
-            <th scope="col"><%= t("settings.webhooks.table.state") %></th>
-            <th scope="col"><%= t("settings.webhooks.table.last_delivery") %></th>
-            <th scope="col"><span class="visually-hidden"><%= t("settings.webhooks.table.actions") %></span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% webhooks.each do |endpoint| %>
-            <% last = last_deliveries[endpoint.id] %>
+    <div class="allure-fit allure-fit--wide">
+      <div class="table-responsive allure-fit-table">
+        <table class="table table-sm table-vcenter card-table allure-touch-rows">
+          <caption class="visually-hidden"><%= t("settings.webhooks.title") %></caption>
+          <thead>
             <tr>
-              <td class="text-break">
-                <%= link_to truncate(endpoint.url.delete_prefix("https://"), length: 60), settings_webhook_path(endpoint), class: "allure-row-link fw-medium" %>
-                <% if endpoint.description %><div class="small text-secondary"><%= endpoint.description %></div><% end %>
-              </td>
-              <td>
-                <%= endpoint.all_events? ? t("settings.webhooks.all_events") : t("settings.webhooks.event_count", count: endpoint.events.size) %>
-              </td>
-              <td><%= render "settings/webhooks/state", endpoint: %></td>
-              <td>
-                <% if last %>
-                  <%= render "settings/webhooks/delivery_status", delivery: last %>
-                  <time class="small text-secondary ms-1" datetime="<%= (last.last_attempt_at || last.created_at).iso8601 %>">
-                    <%= t("settings.api.tokens.used_ago", time: time_ago_in_words(last.last_attempt_at || last.created_at)) %>
-                  </time>
-                <% else %>
-                  <span class="text-secondary"><%= t("settings.webhooks.never_delivered") %></span>
-                <% end %>
-              </td>
-              <td class="text-end"><%= render "settings/webhooks/menu", endpoint: %></td>
+              <th scope="col"><%= t("settings.webhooks.table.address") %></th>
+              <th scope="col"><%= t("settings.webhooks.table.events") %></th>
+              <th scope="col"><%= t("settings.webhooks.table.state") %></th>
+              <th scope="col"><%= t("settings.webhooks.table.last_delivery") %></th>
+              <th scope="col"><span class="visually-hidden"><%= t("settings.webhooks.table.actions") %></span></th>
             </tr>
-          <% end %>
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            <% webhooks.each do |endpoint| %>
+              <tr>
+                <td class="text-break"><%= render "settings/webhooks/address", endpoint: %></td>
+                <td><%= render "settings/webhooks/event_count", endpoint: %></td>
+                <td><%= render "settings/webhooks/state", endpoint: %></td>
+                <td><%= render "settings/webhooks/last_delivery", last: last_deliveries[endpoint.id] %></td>
+                <td class="text-end"><%= render "settings/webhooks/menu", endpoint: %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <ul class="list-group list-group-flush allure-fit-list allure-card-list">
+        <% webhooks.each do |endpoint| %>
+          <li class="list-group-item allure-touch-row">
+            <div class="d-flex align-items-start gap-2">
+              <div class="flex-fill min-w-0 text-break"><%= render "settings/webhooks/address", endpoint: %></div>
+              <div class="position-relative z-2"><%= render "settings/webhooks/menu", endpoint: %></div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center column-gap-2 row-gap-1 small mt-1">
+              <%= render "settings/webhooks/state", endpoint: %>
+              <span><%= render "settings/webhooks/last_delivery", last: last_deliveries[endpoint.id] %></span>
+            </div>
+            <div class="small text-secondary mt-1"><%= render "settings/webhooks/event_count", endpoint: %></div>
+          </li>
+        <% end %>
+      </ul>
     </div>
   <% end %>
 </div>

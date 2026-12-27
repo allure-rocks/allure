@@ -121,3 +121,56 @@
 .allure-favorite-button.is-on .ti-star {
   color: var(--yellow);
 }
+
+// The planned-route import preview (docs/dev/SEGMENTS.md §4.4): one block per
+// course in a narrow box, one line in a wide one. The fields exist once.
+.allure-route-preview {
+  container-type: inline-size;
+}
+
+.allure-route-preview__item {
+  display: grid;
+  grid-template-areas:
+    "include shape status"
+    "name name name"
+    "sport sport sport"
+    "distance distance distance";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+.allure-route-preview__include {
+  grid-area: include;
+
+  .form-check {
+    margin-bottom: 0;
+  }
+}
+
+.allure-route-preview__shape {
+  grid-area: shape;
+}
+
+.allure-route-preview__status {
+  grid-area: status;
+}
+
+.allure-route-preview__name {
+  grid-area: name;
+}
+
+.allure-route-preview__sport {
+  grid-area: sport;
+}
+
+.allure-route-preview__distance {
+  grid-area: distance;
+}
+
+@container (min-width: 46rem) {
+  .allure-route-preview__item {
+    grid-template-areas: "include shape name sport distance status";
+    grid-template-columns: 8rem auto minmax(0, 1fr) minmax(0, 16rem) 6rem 8rem;
+  }
+}

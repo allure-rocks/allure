@@ -77,15 +77,21 @@
 // than `hidden`: it does not make the body a scroll container, so the sticky
 // map rail and scroll anchoring keep working.
 
-.page-title,
 .page-pretitle {
   overflow-wrap: anywhere;
+}
+
+// `break-word`, not `anywhere`: the longest word still counts in the title's
+// minimum width, so the header's actions go below it before it is broken
+// (§7.4). A word wider than the screen still breaks.
+.page-title {
+  overflow-wrap: break-word;
 }
 
 // German and Dutch build long compounds (« Durchschnittspace »,
 // « Gemiddelde hartslag »): narrow labels hyphenate at a syllable instead of
 // breaking at an arbitrary letter. The page's `lang` picks the dictionary.
-:where(html:lang(de), html:lang(nl)) :is(.allure-metric-tile dt, .subheader, th, .form-label, .card-title) {
+:where(html:lang(de), html:lang(nl)) :is(.allure-metric-tile dt, .subheader, th, .form-label, .card-title, .page-title, .setup-progress__label) {
   hyphens: auto;
 }
 

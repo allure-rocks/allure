@@ -1,0 +1,4 @@
+<% unless delivery.pending? || !endpoint.deliverable? %>
+  <%= button_to t("settings.webhooks.redeliver.button"), settings_webhook_delivery_redelivery_path(delivery),
+                class: "btn btn-sm btn-outline-secondary" %>
+<% end %>

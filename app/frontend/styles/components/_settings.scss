@@ -62,3 +62,25 @@
     max-width: 100%;
   }
 }
+
+// The text of a section hub's row (DESIGN.md §8.5).
+.allure-hub-text {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+// The zone preview stays a table of three columns on a phone (DESIGN.md §12.1):
+// narrower gutters let its longest words fit.
+@include media-breakpoint-down(sm) {
+  .card-table.allure-zones-table tr > * {
+    padding-inline: 0.375rem;
+
+    &:first-child {
+      padding-inline-start: 0.75rem;
+    }
+
+    &:last-child {
+      padding-inline-end: 0.75rem;
+    }
+  }
+}

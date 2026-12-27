@@ -10,42 +10,50 @@
     </div>
   </div>
 <% else %>
-  <div class="table-responsive">
-    <table class="table table-sm table-vcenter card-table">
-      <caption class="visually-hidden"><%= t("settings.webhooks.show.deliveries") %></caption>
-      <thead>
-        <tr>
-          <th scope="col"><%= t("settings.webhooks.show.table.event") %></th>
-          <th scope="col"><%= t("settings.webhooks.show.table.time") %></th>
-          <th scope="col"><%= t("settings.webhooks.show.table.status") %></th>
-          <th scope="col" class="text-end"><%= t("settings.webhooks.show.table.code") %></th>
-          <th scope="col" class="text-end"><%= t("settings.webhooks.show.table.attempts") %></th>
-          <th scope="col"><span class="visually-hidden"><%= t("settings.webhooks.table.actions") %></span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% deliveries.each do |delivery| %>
+  <div class="allure-fit allure-fit--wide">
+    <div class="table-responsive allure-fit-table">
+      <table class="table table-sm table-vcenter card-table">
+        <caption class="visually-hidden"><%= t("settings.webhooks.show.deliveries") %></caption>
+        <thead>
           <tr>
-            <td><code><%= delivery.webhook_event.event_type %></code></td>
-            <td><time datetime="<%= delivery.created_at.iso8601 %>"><%= l(delivery.created_at.in_time_zone(current_user.time_zone), format: :short) %></time></td>
-            <td>
-              <%= render "settings/webhooks/delivery_status", delivery: %>
-              <% if delivery.last_error %>
-                <div class="small text-secondary"><%= t("settings.webhooks.errors.#{delivery.last_error}", default: delivery.last_error) %></div>
-              <% end %>
-            </td>
-            <td class="text-end font-monospace"><%= delivery.last_status_code || "—" %></td>
-            <td class="text-end"><%= delivery.attempts %></td>
-            <td class="text-end">
-              <% unless delivery.pending? || !endpoint.deliverable? %>
-                <%= button_to t("settings.webhooks.redeliver.button"), settings_webhook_delivery_redelivery_path(delivery),
-                              class: "btn btn-sm btn-outline-secondary" %>
-              <% end %>
-            </td>
+            <th scope="col"><%= t("settings.webhooks.show.table.event") %></th>
+            <th scope="col"><%= t("settings.webhooks.show.table.time") %></th>
+            <th scope="col"><%= t("settings.webhooks.show.table.status") %></th>
+            <th scope="col" class="text-end"><%= t("settings.webhooks.show.table.code") %></th>
+            <th scope="col" class="text-end"><%= t("settings.webhooks.show.table.attempts") %></th>
+            <th scope="col"><span class="visually-hidden"><%= t("settings.webhooks.table.actions") %></span></th>
           </tr>
-        <% end %>
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          <% deliveries.each do |delivery| %>
+            <tr>
+              <td><code><%= delivery.webhook_event.event_type %></code></td>
+              <td><%= render "settings/webhooks/delivery_time", delivery: %></td>
+              <td><%= render "settings/webhooks/delivery_outcome", delivery: %></td>
+              <td class="text-end font-monospace"><%= delivery.last_status_code || "—" %></td>
+              <td class="text-end"><%= delivery.attempts %></td>
+              <td class="text-end"><%= render "settings/webhooks/redeliver", delivery:, endpoint: %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <ul class="list-group list-group-flush allure-fit-list allure-card-list">
+      <% deliveries.each do |delivery| %>
+        <li class="list-group-item">
+          <div class="text-break"><code><%= delivery.webhook_event.event_type %></code></div>
+          <div class="mt-1"><%= render "settings/webhooks/delivery_outcome", delivery: %></div>
+          <div class="small mt-1"><%= render "settings/webhooks/delivery_time", delivery: %></div>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-1">
+            <div class="small text-secondary">
+              <%= t("settings.webhooks.show.table.code") %> <span class="font-monospace"><%= delivery.last_status_code || "—" %></span>
+              · <%= t("settings.webhooks.show.table.attempts") %> <%= delivery.attempts %>
+            </div>
+            <%= render "settings/webhooks/redeliver", delivery:, endpoint: %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
   </div>
   <% if page > 1 || next_page %>
     <div class="card-footer d-flex justify-content-between">
