@@ -7,6 +7,15 @@
 # One locale root, one exact Allure::VERSION key per release, a list of short
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
+  "0.11.2":
+    - "Le cyclo-cross devient un sport à part entière, reconnu à l'import quand votre appareil l'indique, avec ses propres records et classements."
+    - "Les encadrés, les champs et les textes pâles se lisent mieux, en thème clair comme en thème sombre, même sur un écran de qualité moyenne."
+    - "Sur un écran tactile, les boutons, les menus, les onglets et les cases à cocher sont plus faciles à toucher."
+    - "Sur téléphone, les zones cardiaques d'une activité s'affichent en liste, et le menu des notifications n'est plus coupé."
+    - "Sur ordinateur, les statistiques et vos sessions actives tiennent à l'écran sans défiler sur le côté."
+    - "Quand un import, un changement de sport ou une publication échoue, la raison s'affiche dans votre langue, sans message technique."
+    - "Changer de profil au moment de publier décoche les photos prises dans une zone de confidentialité : un accord donné pour une audience ne vaut plus pour une autre."
+    - "Dans « Autour de vos lieux », cliquer sur un parcours ouvre bien sa page."
   "0.11.1":
     - "Une place au classement demande désormais au moins deux athlètes classés : seul sur un segment, vous voyez « Seul classé » au lieu d'une première place."
     - "La pente maximale d'une montée ou d'une descente n'est plus exagérée par un dernier tronçon très court."
@@ -303,6 +312,15 @@ fr:
     - "Le badge de record de l'en-tête couvre désormais tous les records détenus par l'activité : types classiques, meilleurs efforts et plus grande ascension. Les tuiles de résumé portent le même trophée."
     - "Un nouveau réglage « records » des profils de publication, désactivé par défaut, partage ces marqueurs avec vos abonnés. Aucun chiffre n'est publié, et les marqueurs ne se mettent à jour qu'à la republication."
 en:
+  "0.11.2":
+    - "Cyclocross is now a sport of its own: an import recognizes it when your device says so, and it has its own records and leaderboards."
+    - "Panels, fields and pale text are easier to read, in the light theme and the dark one, even on an average screen."
+    - "On a touch screen, buttons, menus, tabs and checkboxes are easier to tap."
+    - "On a phone, a workout's heart-rate zones are shown as a list, and the notifications menu is no longer cut off."
+    - "On a computer, the statistics and your active sessions fit the screen without scrolling sideways."
+    - "When an import, a sport change or a publication fails, the reason is shown in your language, without a technical message."
+    - "Changing the profile while publishing unticks the photos taken inside a privacy zone: an agreement given for one audience no longer applies to another."
+    - "Under ‘Around your places’, clicking a course now opens its page."
   "0.11.1":
     - "A leaderboard place now needs at least two ranked athletes: alone on a segment, you see ‘Only one ranked’ instead of a first place."
     - "The maximum grade of a climb or a descent is no longer exaggerated by a very short last stretch."
@@ -601,6 +619,15 @@ en:
 # Release 0.9.4 adds native notes for the remaining supported locales; older
 # releases continue to use the English fallback when no translation exists.
 de:
+  "0.11.2":
+    - "Cyclocross ist jetzt eine eigene Sportart: Der Import erkennt sie, wenn dein Gerät sie angibt, und sie hat eigene Rekorde und Bestenlisten."
+    - "Rahmen, Felder und blasse Texte sind besser zu erkennen, im hellen wie im dunklen Design, auch auf einem durchschnittlichen Bildschirm."
+    - "Auf einem Touchscreen lassen sich Schaltflächen, Menüs, Tabs und Kästchen leichter antippen."
+    - "Auf dem Handy erscheinen die Herzfrequenzzonen einer Aktivität als Liste, und das Benachrichtigungsmenü ist nicht mehr abgeschnitten."
+    - "Am Computer passen die Statistiken und deine aktiven Sitzungen ohne seitliches Scrollen auf den Bildschirm."
+    - "Wenn ein Import, ein Wechsel der Sportart oder eine Veröffentlichung fehlschlägt, steht der Grund in deiner Sprache da, ohne technische Meldung."
+    - "Wenn du beim Veröffentlichen das Profil wechselst, werden Fotos aus einer Privatsphäre-Zone abgewählt: Eine Zustimmung für ein Publikum gilt nicht mehr für ein anderes."
+    - "Unter „Rund um deine Orte“ öffnet ein Klick auf eine Strecke jetzt ihre Seite."
   "0.11.1":
     - "Ein Rang in der Bestenliste braucht jetzt mindestens zwei gewertete Personen: Bist du auf einem Segment allein, siehst du „Allein in der Wertung“ statt eines ersten Platzes."
     - "Ein sehr kurzes letztes Teilstück übertreibt die maximale Steigung eines Anstiegs oder Abstiegs nicht mehr."
@@ -694,6 +721,15 @@ de:
     - "Eine vollständige Runde reicht jetzt aus, um einen bekannten Rundkurs wiederzuerkennen, auch nach einem Anlaufweg. Für einen neuen Rundkurs sind weiterhin zwei Runden nötig."
     - "Ältere Aktivitäten werden im Hintergrund neu berechnet: Doppelte Rundkurse werden zusammengeführt, ihr Name und ihr Verlauf bleiben erhalten. Deine Veröffentlichungen ändern sich nicht."
 es:
+  "0.11.2":
+    - "El ciclocross pasa a ser un deporte propio: la importación lo reconoce cuando tu dispositivo lo indica, y tiene sus propios récords y clasificaciones."
+    - "Los recuadros, los campos y los textos pálidos se leen mejor, en el tema claro y en el oscuro, incluso en una pantalla de calidad media."
+    - "En una pantalla táctil, los botones, los menús, las pestañas y las casillas son más fáciles de tocar."
+    - "En el móvil, las zonas de frecuencia cardíaca de una actividad se muestran en forma de lista, y el menú de notificaciones ya no aparece cortado."
+    - "En el ordenador, las estadísticas y tus sesiones activas caben en la pantalla sin desplazarse hacia los lados."
+    - "Cuando falla una importación, un cambio de deporte o una publicación, el motivo aparece en tu idioma, sin mensajes técnicos."
+    - "Cambiar de perfil al publicar desmarca las fotos tomadas dentro de una zona de privacidad: un consentimiento dado para una audiencia ya no vale para otra."
+    - "En «Cerca de tus lugares», hacer clic en un recorrido abre ahora su página."
   "0.11.1":
     - "Un puesto en la clasificación necesita ahora al menos dos deportistas: si nadie más está clasificado en un segmento, ves «Solo en la clasificación» en lugar de un primer puesto."
     - "Un último tramo muy corto ya no exagera la pendiente máxima de una subida o una bajada."
@@ -787,6 +823,15 @@ es:
     - "Una vuelta completa ya basta para reconocer un circuito conocido, incluso tras un tramo de aproximación. Para descubrir un circuito nuevo siguen haciendo falta dos vueltas."
     - "Las actividades antiguas se recalculan en segundo plano: los circuitos duplicados se agrupan conservando su nombre y su historial. Tus publicaciones no cambian."
 nl:
+  "0.11.2":
+    - "Veldrijden is nu een eigen sport: de import herkent het als je apparaat het aangeeft, en het heeft eigen records en klassementen."
+    - "Kaders, velden en bleke teksten zijn beter te lezen, in het lichte en het donkere thema, ook op een gemiddeld scherm."
+    - "Op een aanraakscherm zijn knoppen, menu's, tabbladen en selectievakjes makkelijker aan te tikken."
+    - "Op een telefoon staan de hartslagzones van een activiteit in een lijst, en het meldingenmenu wordt niet meer afgesneden."
+    - "Op een computer passen de statistieken en je actieve sessies op het scherm zonder zijwaarts te scrollen."
+    - "Als een import, een sportwijziging of een publicatie mislukt, zie je de reden in je taal, zonder technische melding."
+    - "Wissel je bij het publiceren van profiel, dan worden foto's uit een privacyzone uitgevinkt: een toestemming voor het ene publiek geldt niet meer voor het andere."
+    - "Onder ‘Rond je plekken’ opent een klik op een parcours nu de pagina ervan."
   "0.11.1":
     - "Voor een positie in het klassement zijn nu minstens twee atleten nodig: sta je alleen op een segment, dan zie je ‘Alleen in het klassement’ in plaats van een eerste plaats."
     - "Een heel kort laatste stuk overdrijft de maximale helling van een klim of afdaling niet meer."
