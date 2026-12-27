@@ -433,7 +433,7 @@ Allure styles **Tabler**, it does not replace it. Three rules:
 | `$primary` | `#c5426c` | The Allure rose. Route tracks and metric shades derive from it. |
 | `$border-radius`, `$border-radius-lg` | `6px`, `8px` | Tabler's defaults, no override: `--border-radius`, and `--border-radius-lg` for cards. |
 | Typography | system stack | `$font-google: false`, `$font-local: false`. No third-party font request from a self-hosted instance, ever. |
-| Icon font | `@tabler/icons-webfont` at the version `package.json` pins, a single woff2 file (`$ti-font-split: false`), served from `/fonts/tabler` | |
+| Icon font | `@tabler/icons-webfont` at the version `package.json` pins, the **outline** variant (`tabler-icons-outline.scss`, `$ti-font-family: "tabler-icons"`, `$ti-font-split: false`), a single woff2 file served from `/fonts/tabler` | Allure draws no filled icon. Since 3.60 the package's default stylesheet and font also carry the filled set; the outline files keep the same names and codes without it, and the family name stays `tabler-icons` for the elevation chart's glyphs. |
 | Brand mark | inline SVG partial `shared/_brand_mark`, mirrored in `public/icon.svg` | The Allure monogram: an A holding a shield and two orbital nodes (§23). |
 | Wordmark | shared partial `shared/_brand_wordmark` | `allure` in lowercase with a rose full stop: `allure.` The name remains **Allure** in prose, accessible names, page titles and installable identity. |
 
