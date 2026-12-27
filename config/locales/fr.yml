@@ -5261,6 +5261,7 @@ fr:
     skis: Skis
     snowshoes: Raquettes à neige
   stats:
+    average_short: "moy."
     heart_rate:
       title: Zones cardiaques
       granularities:

@@ -14,6 +14,39 @@
   min-width: 0 !important;
 }
 
+// A table and its stacked list that switch on the width of their own box, not
+// the window's (DESIGN.md §12.1): a card in a column can be far narrower than
+// the screen. The box takes `allure-fit`, the two variants `allure-fit-table`
+// and `allure-fit-list`; `allure-fit--wide` is for a table of many columns,
+// which needs a wider box.
+.allure-fit {
+  container-type: inline-size;
+}
+
+.allure-fit-table {
+  display: none;
+}
+
+@container (min-width: 36rem) {
+  .allure-fit:not(.allure-fit--wide) > .allure-fit-table {
+    display: block;
+  }
+
+  .allure-fit:not(.allure-fit--wide) > .allure-fit-list {
+    display: none;
+  }
+}
+
+@container (min-width: 46rem) {
+  .allure-fit--wide > .allure-fit-table {
+    display: block;
+  }
+
+  .allure-fit--wide > .allure-fit-list {
+    display: none;
+  }
+}
+
 // The workout table's title cell (DESIGN.md §20.4): it takes the free width
 // and wraps a long title, even an unbroken one, instead of widening the
 // table past its card.

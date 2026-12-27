@@ -5260,6 +5260,7 @@ de:
     skis: Ski
     snowshoes: Schneeschuhe
   stats:
+    average_short: "Ø"
     heart_rate:
       title: Herzfrequenzzonen
       granularities:

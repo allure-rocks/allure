@@ -19,6 +19,10 @@ The developer contracts are published under `docs/dev/`; see
   legend are a little larger. In a list or a table, tapping a row follows its
   main link, and a map frames its route clear of its buttons. Nothing changes
   with a mouse.
+- The statistics by period and by sport have fewer columns: each average now
+  stands under its total, when there are several activities.
+- Active sessions are named by browser and system (« Firefox · Linux ») instead
+  of the technical string, and that column no longer sorts.
 - On a phone, the analysis tabs of a workout drop their icons, so that two of
   them stay on the line.
 - Cards, fields and switches are easier to tell from their background,
@@ -39,6 +43,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- The statistics tables and the list of active sessions no longer scroll
+  sideways on a computer: « Revoke » stays in sight.
+- On a tablet, the course lists and the latest segments of « Me » fit their
+  cards.
 - In the lists of courses, clicking a row opens that course. On « Autour de vos
   lieux », and on older Macs and iPads in « Mes parcours » and « Favoris », it
   opened the last course of the list.

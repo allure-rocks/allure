@@ -22,6 +22,20 @@
   z-index: 2;
 }
 
+// In a narrow box (DESIGN.md §12.2) the name column gives up some width, and
+// below 50rem the grade column goes; the sort menu still sorts by it.
+@container (max-width: 55.99rem) {
+  .allure-segment-table .allure-table-title {
+    min-width: 12rem;
+  }
+}
+
+@container (max-width: 49.99rem) {
+  .allure-segment-table .allure-col-grade {
+    display: none;
+  }
+}
+
 // The course glyph: the simplified line in the brand primary on a
 // transparent ground.
 .allure-segment-thumbnail {

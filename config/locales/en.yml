@@ -5224,6 +5224,7 @@ en:
     skis: Skis
     snowshoes: Snowshoes
   stats:
+    average_short: "avg"
     heart_rate:
       title: Heart-rate zones
       granularities:

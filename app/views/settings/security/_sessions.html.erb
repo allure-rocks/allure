@@ -1,4 +1,5 @@
-<%# Active sessions (docs/dev/AUTH.md): the device, how and when it signed in,
+<%# Active sessions (docs/dev/AUTH.md): the device by its browser and system, the
+    whole user agent in its `title`, how and when it signed in,
     its last activity, and closing it; closing every session, this one
     included, sits in the header behind the §10.10 confirmation.
     Locals: sessions, pagy, sort. %>
@@ -18,8 +19,7 @@
       <table class="table table-vcenter card-table" aria-labelledby="sessions-title">
         <thead>
           <tr>
-            <%= settings_sort_header t("settings.security.sessions.device"), "device",
-                  route: :settings_security_path, current_sort: sort %>
+            <th scope="col"><%= t("settings.security.sessions.device") %></th>
             <th scope="col" class="d-none d-md-table-cell"><%= t("settings.security.sessions.signed_in") %></th>
             <%= settings_sort_header t("settings.security.sessions.last_seen"), "last_seen",
                   route: :settings_security_path, current_sort: sort, cell_class: "d-none d-sm-table-cell" %>
@@ -29,10 +29,10 @@
         <tbody>
           <% sessions.each do |session| %>
             <tr>
-              <td>
-                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-md-2">
+              <td class="session-device-cell">
+                <div class="d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-lg-2">
                   <span class="text-truncate session-device" title="<%= session.user_agent %>">
-                    <%= session.user_agent.presence || t("settings.security.sessions.unknown_device") %>
+                    <%= Allure::UserAgent.label(session.user_agent) || session.user_agent.presence || t("settings.security.sessions.unknown_device") %>
                   </span>
                   <% if session == Current.session %>
                     <span class="badge bg-primary-lt flex-shrink-0"><%= t("settings.security.sessions.current") %></span>

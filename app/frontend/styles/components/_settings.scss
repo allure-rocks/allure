@@ -45,16 +45,20 @@
   }
 }
 
-// Security settings: a session's user agent is truncated to one line, its
-// full value in the title (DESIGN.md §20.15).
+// Security settings: a session's device is one truncated line, the whole user
+// agent in the title (DESIGN.md §20.15). From md the device cell takes the
+// width the other columns leave, so no string can push « Revoke » out of sight.
 .session-device {
   max-width: 13rem;
+}
 
-  @include media-breakpoint-up(md) {
-    max-width: 18rem;
+@include media-breakpoint-up(md) {
+  .session-device-cell {
+    width: 100%;
+    max-width: 0;
   }
 
-  @include media-breakpoint-up(lg) {
-    max-width: 32rem;
+  .session-device {
+    max-width: 100%;
   }
 }

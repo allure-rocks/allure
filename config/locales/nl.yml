@@ -5260,6 +5260,7 @@ nl:
     skis: Ski's
     snowshoes: Sneeuwschoenen
   stats:
+    average_short: "gem."
     heart_rate:
       title: Hartslagzones
       granularities:

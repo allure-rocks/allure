@@ -8,7 +8,8 @@
     Locals: `segments` (rows carrying `row_sport_id`), `podiums`, and
     `show_kind` for the lists that mix segments, routes and loops. %>
 <% show_kind = local_assigns.fetch(:show_kind, false) %>
-<div class="card d-none d-md-block allure-table-card">
+<div class="allure-fit allure-fit--wide">
+<div class="card allure-fit-table allure-table-card">
   <div class="table-responsive">
     <table class="table table-sm table-vcenter card-table allure-table-nums allure-segment-table allure-linked-rows">
       <caption class="visually-hidden"><%= t("segments.index.table.caption") %></caption>
@@ -19,7 +20,7 @@
           <th scope="col" class="w-1"><%= t("segments.index.table.sport") %></th>
           <%= segment_sort_header t("segments.index.table.distance"), "distance", align: :end %>
           <%= segment_sort_header t("segments.index.table.ascent"), "ascent", align: :end %>
-          <%= segment_sort_header t("segments.index.table.grade"), "grade", align: :end %>
+          <%= segment_sort_header t("segments.index.table.grade"), "grade", align: :end, extra_classes: "allure-col-grade" %>
           <th scope="col" class="d-none d-xl-table-cell"><%= t("segments.index.table.profile") %></th>
           <% if list_query.records? %>
             <%= segment_sort_header t("segments.index.table.record"), "record", align: :end %>
@@ -50,7 +51,7 @@
             <td><%= render "segments/row_sport", sport: podium.sport %></td>
             <td class="text-end text-nowrap"><%= format_distance(segment.distance) %></td>
             <td class="text-end text-nowrap"><%= segment_elevation_label(segment) || "—" %></td>
-            <td class="text-end text-nowrap"><%= segment_grade_label(segment) %></td>
+            <td class="text-end text-nowrap allure-col-grade"><%= segment_grade_label(segment) %></td>
             <td class="d-none d-xl-table-cell"><%= segment_sparkline_tag(segment) %></td>
             <% if list_query.records? %>
               <td class="text-end"><%= render "segments/row_record", segment:, podium:, owner_view: %></td>
@@ -64,7 +65,7 @@
   </div>
 </div>
 
-<div class="card d-md-none">
+<div class="card allure-fit-list">
   <ul class="list-group list-group-flush allure-segment-list" data-infinite-scroll-target="items">
     <% segments.each do |segment| %>
       <% podium = podiums.fetch([ segment.id, Segments::Podiums.sport_id(segment) ]) %>
@@ -113,4 +114,5 @@
       </li>
     <% end %>
   </ul>
+</div>
 </div>
