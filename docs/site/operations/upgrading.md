@@ -93,6 +93,18 @@ the migration. A rebuild is idempotent, so retrying it is safe.
 
 ## Release notes for operators
 
+### After 0.11.3: update soon, and fetch the refused MyWhoosh rides
+
+0.11.3 updates Nokogiri, the library that cleans the texts received from other
+instances. A small crafted text could exhaust the memory of a server, so an
+instance that federates should update without waiting. The release adds no
+migration, and nothing needs to be run.
+
+MyWhoosh rides whose original is a GPX used to be refused; they are now imported
+like the FIT ones. The hourly sync only looks back one day, so it does not fetch
+the earlier ones again: each member retrieves them from the connected service's
+page, with **Retrieve activities** and a date range.
+
 ### After 0.11.2: cyclo-cross
 
 Cyclo-cross is now a sport of its own: a watch or bike computer that records a

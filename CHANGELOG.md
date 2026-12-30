@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.11.3] - 2026-12-30
+
 ### Fixed
 
 - MyWhoosh rides whose original is a GPX are now imported and count on the
