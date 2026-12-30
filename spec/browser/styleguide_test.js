@@ -156,6 +156,7 @@ describe("a broken page is reported", () => {
     "Equal heights": `${tile("alignment")}:first-child { display: block; align-self: start; }`,
     "Unit attached": `${tile("normal")} dd.allure-metric-value > small { display: block; }`,
     "No cut inside a word": `${tile("text_value")} dd.allure-metric-value { width: 2.5em; word-break: break-all; }`,
+    "One line between two parts": "#sg-border-top > .list-group { border-bottom: 2px solid #f00 !important; }",
     "Card stands out from the page": "body, .page, .page-wrapper { background: #fbfbfb !important; }",
     "Card edge is visible": ".card { border-color: rgb(0 0 0 / 8%) !important; }",
     "Field edge is visible": "#sg-field-text { border-color: #ccc !important; }",

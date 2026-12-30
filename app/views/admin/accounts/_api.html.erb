@@ -6,7 +6,7 @@
     <div class="card-body text-secondary"><%= t("admin.accounts.api.empty") %></div>
   <% else %>
     <% if tokens.any? %>
-      <h3 class="card-subtitle px-3 pt-3 mb-2"><%= t("admin.accounts.api.tokens") %></h3>
+      <h3 class="card-subtitle allure-table-heading pt-3 mb-2"><%= t("admin.accounts.api.tokens") %></h3>
       <div class="table-responsive">
         <table class="table table-sm table-vcenter card-table">
           <thead>
@@ -49,7 +49,7 @@
       </div>
     <% end %>
     <% if webhooks.any? %>
-      <h3 class="card-subtitle px-3 pt-3 mb-2"><%= t("admin.accounts.api.webhooks") %></h3>
+      <h3 class="card-subtitle allure-table-heading pt-3 mb-2"><%= t("admin.accounts.api.webhooks") %></h3>
       <div class="table-responsive">
         <table class="table table-sm table-vcenter card-table">
           <thead>

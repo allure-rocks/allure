@@ -152,6 +152,80 @@ async function noCutInsideAWord(page) {
   });
 }
 
+// One separator between adjacent parts of a card (DESIGN.md §22). Wide
+// elements are compared by the centre of each drawn horizontal border, so two
+// touching borders are measured rather than inferred from the markup.
+async function oneLineBetweenParts(page) {
+  return page.evaluate(() => {
+    const alpha = (color) => {
+      if (color === "transparent") return 0;
+      const match = color.match(/rgba?\(([^)]+)\)/);
+      if (!match) return 1;
+      const parts = match[1].split(/[,/\s]+/).filter(Boolean);
+      if (parts.length < 4) return 1;
+      const value = parts[3];
+      return value.endsWith("%") ? Number.parseFloat(value) / 100 : Number(value);
+    };
+    const horizontalBorders = (element) => {
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return ["Top", "Bottom"].flatMap((side) => {
+        const width = Number.parseFloat(style[`border${side}Width`]) || 0;
+        const borderStyle = style[`border${side}Style`];
+        const color = style[`border${side}Color`];
+        if (!width || borderStyle === "none" || borderStyle === "hidden" || alpha(color) === 0) return [];
+        return [{ position: side === "Top" ? rect.top + width / 2 : rect.bottom - width / 2 }];
+      });
+    };
+    const ids = new WeakMap();
+    let nextId = 0;
+    const id = (element) => {
+      if (!ids.has(element)) ids.set(element, nextId += 1);
+      return ids.get(element);
+    };
+    const reported = new Set();
+    const found = [];
+
+    for (const card of document.querySelectorAll(".card")) {
+      const cardWidth = card.getBoundingClientRect().width;
+      if (!cardWidth) continue;
+      const elements = [...card.querySelectorAll("*")].filter((element) => {
+        if (!element.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || !element.getClientRects().length) return false;
+        return element.getBoundingClientRect().width >= cardWidth * 0.9;
+      });
+
+      for (let first = 0; first < elements.length; first += 1) {
+        for (let second = first + 1; second < elements.length; second += 1) {
+          const a = elements[first];
+          const b = elements[second];
+          if (a.contains(b) || b.contains(a)) continue;
+          const aBox = a.getBoundingClientRect();
+          const bBox = b.getBoundingClientRect();
+          const overlap = Math.min(aBox.right, bBox.right) - Math.max(aBox.left, bBox.left);
+          if (overlap <= 0) continue;
+
+          const aBorders = horizontalBorders(a);
+          const bBorders = horizontalBorders(b);
+          const distances = aBorders.flatMap((aBorder) => bBorders.map((bBorder) =>
+            Math.abs(aBorder.position - bBorder.position)));
+          const distance = distances.length ? Math.min(...distances) : Infinity;
+          if (distance >= 4.5) continue;
+
+          const key = [id(a), id(b)].sort((left, right) => left - right).join(":");
+          if (reported.has(key)) continue;
+          reported.add(key);
+          found.push({
+            selector: window.allureDescribe(b),
+            measured: `${window.allureDescribe(a)} and ${window.allureDescribe(b)} draw horizontal borders ${distance.toFixed(1)}px apart`,
+            expected: "at least 4.5px between horizontal borders",
+          });
+        }
+      }
+    }
+    return found;
+  });
+}
+
 // Polishing on a narrow screen (DESIGN.md §18.1): nothing slides sideways,
 // no text is cut, and a word stays whole where the design demands it.
 
@@ -744,6 +818,7 @@ export const layoutRules = [
   named("Equal heights", equalHeights),
   named("Unit attached", unitAttached),
   named("No cut inside a word", noCutInsideAWord),
+  named("One line between two parts", oneLineBetweenParts),
 ];
 
 export const pageRules = [

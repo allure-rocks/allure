@@ -55,6 +55,11 @@
   overflow-wrap: anywhere;
 }
 
+// Headings above a table use the same inline gutter as its first cell.
+.allure-table-heading {
+  padding-inline: var(--card-spacer-x);
+}
+
 .allure-card-list {
   .allure-card-title {
     font-weight: 600;
@@ -63,6 +68,9 @@
 
 // A hidden responsive table between the header and the list must not leave a second top border on phones.
 .card > .card-header + .d-none + .list-group { border-top: 0; }
+
+// The list only appears when the container-switched table is hidden.
+.card > .card-header + .allure-fit-table + .list-group { border-top: 0; }
 
 // List section separators (DESIGN.md §20.4, §8.3): the feed's day rules and
 // the workout list's month rules are one component — Tabler's `hr-text`, with

@@ -34,13 +34,13 @@
         <% powers = @power_records_by_sport[sport] || [] %>
         <section class="paged-panels__panel" id="records-<%= sport.slug %>"
                  aria-labelledby="records-name-<%= sport.slug %>" data-paged-panels-target="panel">
-          <h2 class="h4 px-3 pt-3 mb-2" id="records-name-<%= sport.slug %>">
+          <h2 class="h4 allure-table-heading pt-3 mb-2" id="records-name-<%= sport.slug %>">
             <span class="d-inline-flex align-items-center gap-2"><%= sport_tile_tag(sport, size: :xs) %><%= sport_display_name(sport) %></span>
           </h2>
           <div class="records-panel__tables">
             <% if records.any? %>
               <section class="records-panel__table" aria-labelledby="records-classic-<%= sport.slug %>">
-                <h3 class="h5 px-3 mb-1 text-secondary" id="records-classic-<%= sport.slug %>"><%= t("records.index.classic_title") %></h3>
+                <h3 class="h5 allure-table-heading mb-1 text-secondary" id="records-classic-<%= sport.slug %>"><%= t("records.index.classic_title") %></h3>
                 <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows mb-0">
                   <caption class="visually-hidden"><%= sport_display_name(sport) %> — <%= t("records.index.classic_title") %></caption>
                   <thead>
@@ -71,7 +71,7 @@
             <% end %>
             <% if efforts.any? %>
               <section class="records-panel__table" aria-labelledby="records-efforts-<%= sport.slug %>">
-                <h3 class="h5 px-3 mb-1 text-secondary" id="records-efforts-<%= sport.slug %>"><%= t("records.efforts.title") %></h3>
+                <h3 class="h5 allure-table-heading mb-1 text-secondary" id="records-efforts-<%= sport.slug %>"><%= t("records.efforts.title") %></h3>
                 <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows mb-0">
                   <caption class="visually-hidden"><%= sport_display_name(sport) %> — <%= t("records.efforts.title") %></caption>
                   <thead>
@@ -102,7 +102,7 @@
             <% end %>
             <% if powers.any? %>
               <section class="records-panel__table" aria-labelledby="records-power-<%= sport.slug %>">
-                <h3 class="h5 px-3 mb-1 text-secondary" id="records-power-<%= sport.slug %>"><%= t("records.power.title") %></h3>
+                <h3 class="h5 allure-table-heading mb-1 text-secondary" id="records-power-<%= sport.slug %>"><%= t("records.power.title") %></h3>
                 <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows mb-0">
                   <caption class="visually-hidden"><%= sport_display_name(sport) %> — <%= t("records.power.title") %></caption>
                   <thead>

@@ -105,6 +105,9 @@ RSpec.describe "Optional profile statistics and records" do
     get profile_path(owner.username)
 
     page = response.parsed_body
+    expect(statistics_card["class"]).to include("paged-panels")
+    expect(records_card["class"]).to include("paged-panels")
+    expect(records_card.at_css("h3.allure-table-heading")).to be_present
     expect(page.at_css(".profile-layout--sidebar .profile-intro #profile-statistics-title")).to be_present
     expect(page.at_css(".profile-intro #profile-records-title")).to be_present
     expect(page.css(".profile-journal #profile-statistics-title, .profile-journal #profile-records-title")).to be_empty

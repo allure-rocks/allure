@@ -1,4 +1,4 @@
-<section class="card profile-records" aria-labelledby="profile-records-title"
+<section class="card profile-records paged-panels" aria-labelledby="profile-records-title"
          data-controller="paged-panels" data-action="turbo:before-cache@document->paged-panels#disconnect">
   <div class="card-header">
     <h2 class="card-title" id="profile-records-title"><%= t("profile.records.title") %></h2>
@@ -32,7 +32,7 @@
     <% groups.each do |group| %>
       <section class="paged-panels__panel" id="profile-records-<%= group.sport.slug %>"
                aria-labelledby="profile-records-name-<%= group.sport.slug %>" data-paged-panels-target="panel">
-        <h3 class="h4 px-3 pt-3" id="profile-records-name-<%= group.sport.slug %>">
+        <h3 class="h4 allure-table-heading pt-3" id="profile-records-name-<%= group.sport.slug %>">
           <span class="d-inline-flex align-items-center gap-2"><%= sport_tile_tag(group.sport, size: :xs) %><%= sport_display_name(group.sport) %></span>
         </h3>
         <table class="table table-sm table-vcenter card-table allure-table-nums mb-3">

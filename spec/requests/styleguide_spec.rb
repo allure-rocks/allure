@@ -162,6 +162,15 @@ RSpec.describe "Styleguide" do
     expect(tiles.count { it.at_css("dd.allure-metric-caption") }).to eq(1)
   end
 
+  it "renders the card border examples" do
+    get styleguide_path
+
+    page = response.parsed_body
+    expect(page.at_css("#sg-responsive-border > .allure-fit-table + .list-group")).to be_present
+    expect(page.at_css("#sg-border-top > .list-group + .border-top")).to be_present
+    expect(page.at_css("#sg-bottom-bar > .card-header")["class"]).to include("border-bottom-0")
+  end
+
   it "renders the real analysis card over ten synthetic tabs" do
     get styleguide_path(locale: "de")
 
