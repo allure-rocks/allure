@@ -152,6 +152,16 @@ RSpec.describe "Styleguide" do
     end
   end
 
+  it "renders a narrow card with four metric tiles and one caption" do
+    get styleguide_path(locale: "en")
+
+    card = response.parsed_body.at_css("#sg-narrow-metrics")
+    expect(card["class"]).to include("allure-styleguide-card-narrow")
+    tiles = card.css(".allure-primary-metrics > .allure-metric-tile")
+    expect(tiles.size).to eq(4)
+    expect(tiles.count { it.at_css("dd.allure-metric-caption") }).to eq(1)
+  end
+
   it "renders the real analysis card over ten synthetic tabs" do
     get styleguide_path(locale: "de")
 

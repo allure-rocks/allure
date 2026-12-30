@@ -193,6 +193,20 @@
         <%= render "workouts/metric_tile", metric: caption_metric %>
       </dl>
     </section>
+
+    <section class="mt-4">
+      <h3 class="h5"><%= t("styleguide.tiles.cases.normal") %></h3>
+      <div class="card allure-styleguide-card-narrow" id="sg-narrow-metrics">
+        <div class="card-body">
+          <dl class="allure-primary-metrics mb-0">
+            <%= render "workouts/metric_tile", metric: distance_metric %>
+            <%= render "workouts/metric_tile", metric: ascent_metric %>
+            <%= render "workouts/metric_tile", metric: { label: t("styleguide.tiles.heart_rate"), value: "72 bpm", has_unit: false } %>
+            <%= render "workouts/metric_tile", metric: caption_metric %>
+          </dl>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
