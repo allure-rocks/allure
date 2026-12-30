@@ -33,6 +33,10 @@ RSpec.describe "Allure::MyWhoosh" do
     "\x0E\x10\x00\x00\x00\x00\x00\x00.FIT\x00\x00".b
   end
 
+  def gpx_bytes
+    "\xEF\xBB\xBF".b + Rails.root.join("spec/fixtures/gpx/with_extensions.gpx").binread
+  end
+
   describe Allure::MyWhoosh::Auth do
     it "signs in with the payload the web client sends" do
       stub = stub_request(:post, login_url)
@@ -220,6 +224,27 @@ RSpec.describe "Allure::MyWhoosh" do
       expect(io.read).to eq(fit_bytes)
     end
 
+    it "accepts a GPX original with a UTF-8 BOM" do
+      signed = "https://mywhoosh-activities.s3.amazonaws.com/activity.gpx"
+      stub_request(:post, download_url).to_return(body: JSON.generate("data" => signed))
+      stub_request(:get, signed).to_return(body: gpx_bytes)
+      io = StringIO.new(+"", "w+b")
+
+      expect(client.download_activity_file("file-one", io:)).to equal(io)
+      expect(Allure::ImportFormat.detect(io)).to eq(Allure::ImportFormat::GPX)
+      expect(io.read).to eq(gpx_bytes)
+    end
+
+    it "downloads a recognized format other than FIT or GPX without judging it" do
+      signed = "https://mywhoosh-activities.s3.amazonaws.com/activity.tcx"
+      stub_request(:post, download_url).to_return(body: JSON.generate("data" => signed))
+      stub_request(:get, signed).to_return(body: "<TrainingCenterDatabase></TrainingCenterDatabase>")
+      io = StringIO.new(+"", "w+b")
+
+      expect(client.download_activity_file("file-one", io:)).to equal(io)
+      expect(io.read).to eq("<TrainingCenterDatabase></TrainingCenterDatabase>")
+    end
+
     it "refuses a file pointer that is not HTTPS" do
       stub_request(:post, download_url)
         .to_return(body: JSON.generate("data" => "http://files.example.test/activity.fit"))
@@ -259,13 +284,14 @@ RSpec.describe "Allure::MyWhoosh" do
       end
     end
 
-    it "refuses a download that is not a FIT file" do
+    it "downloads an unrecognised content without judging it" do
       signed = "https://mywhoosh-activities.s3.amazonaws.com/activity.fit"
       stub_request(:post, download_url).to_return(body: JSON.generate("data" => signed))
       stub_request(:get, signed).to_return(body: "<html>nope</html>")
+      io = StringIO.new(+"", "w+b")
 
-      expect { client.download_activity_file("file-one", io: StringIO.new(+"", "w+b")) }
-        .to raise_error(Allure::MyWhoosh::Error::Unavailable)
+      expect(client.download_activity_file("file-one", io:)).to equal(io)
+      expect(io.read).to eq("<html>nope</html>")
     end
 
     it "reports a download answer with no URL" do

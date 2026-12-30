@@ -67,7 +67,11 @@ recognition and the image are both withheld rather than guessed (§2,
 whenever a file carries a lap distance, the recorded-distance calibration
 (§7, §7.1); the MyWhoosh files measured so far carry none, and their drawn
 length matched the listed distance within 0.2 %,
-so the calibration stays fail-closed and changes nothing.
+so the calibration stays fail-closed and changes nothing. Only three things
+are FIT-only: the `file_id` fingerprint, the teleport split and the distance
+calibration (§7, §7.1). A GPX original is still recognised as MyWhoosh and
+matched against the catalog's courses, because the import connection names
+the device ([REMOTE-IMPORTS.md](REMOTE-IMPORTS.md) §7).
 
 The entry bumps no generation marker, although §6 asks for one when a provider
 changes: its source name and its sport are the ones the file already gives (the

@@ -20,6 +20,13 @@ module Allure
       # imports positioned sessions only.
       class NoGeometry < Error; end
 
+      # The file's own sport signal cannot be trusted for this activity: the
+      # listing named a sport Allure does not know and the file is not a FIT
+      # (which names its virtual sport itself), so importing it would file a
+      # virtual ride as a real-world one. The entry is skipped as
+      # `unsupported_sport`.
+      class UnsupportedSport < Error; end
+
       # The provider's quota is spent; work resumes at `retry_at`.
       class RateLimited < Error
         attr_reader :retry_at

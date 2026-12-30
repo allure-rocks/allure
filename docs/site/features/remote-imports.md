@@ -9,7 +9,7 @@ automatically. Each source is **off** until you enable it.
 | EXR (virtual rowing) | `EXR_IMPORT_ENABLED=true` | FIT files of rowing sessions. |
 | Withings | `WITHINGS_IMPORT_ENABLED=true` | TCX originals synthesized from the Health Mate series; positioned sessions by default. |
 | Zwift | `ZWIFT_IMPORT_ENABLED=true` | Original FIT files of rides and runs, with their world. |
-| MyWhoosh | `MY_WHOOSH_IMPORT_ENABLED=true` | Original FIT files of rides. |
+| MyWhoosh | `MY_WHOOSH_IMPORT_ENABLED=true` | Original FIT or GPX files of rides. |
 
 Members who are moving from Strava can always import the archive Strava sends
 them; it needs no setting. A direct Strava connection is not available.
@@ -82,6 +82,11 @@ forward them.
 MyWhoosh answers a new device with « Device trust verification required » and
 mails an approval link. Run the probe once, approve the device, then run it
 again with the same `DEVICE_ID` the first run printed.
+
+With `DOWNLOAD=1`, `my_whoosh:probe` downloads and parses one original:
+`ACTIVITY_ID=<id>` chooses it among the listed activities; without it, the
+newest one with a file. It prints how many points carry each reading
+(elevation, heart rate, cadence, power, temperature).
 
 ## Operator controls
 

@@ -74,6 +74,25 @@ RSpec.describe Workouts::Importer do
     end
   end
 
+  describe "with a device name (docs/dev/REMOTE-IMPORTS.md)" do
+    it "replaces the creator the file names" do
+      catalog_sport("cycling")
+
+      workout = described_class.new(user:, sport:, uploaded_file: uploaded_gpx("multi_segment"),
+                                    device_name: "MyWhoosh").call.workout
+
+      expect(workout.source).to eq("MyWhoosh")
+    end
+
+    it "keeps the file's own creator when no device name is given" do
+      catalog_sport("cycling")
+
+      workout = importer.call.workout
+
+      expect(workout.source).to eq("Allure Test Suite")
+    end
+  end
+
   it "stores the heart-rate histogram with the workout (docs/dev/HEART-RATE.md)" do
     user.update!(max_heart_rate: 190)
 

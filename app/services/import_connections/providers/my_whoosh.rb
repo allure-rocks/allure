@@ -8,10 +8,11 @@ module ImportConnections
     # `Allure::MyWhoosh::Client`. The connection holds an access token MyWhoosh
     # issues for a trusted device, good for about fifteen days and not
     # refreshable — the probe found no working refresh endpoint — so the token
-    # is kept until it ends and the owner reconnects then. The FIT file names
-    # its platform and its virtual sport, so neither equipment nor a fallback
-    # sport exists. The listing carries the activity's file id, kept in the
-    # entry's provider metadata so the fetch needs no extra API call.
+    # is kept until it ends and the owner reconnects then. The listing declares
+    # the virtual sport, so neither equipment nor a fallback sport exists. The
+    # original may be FIT or GPX; its content determines the stored extension.
+    # The listing carries the activity's file id, kept in the entry's provider
+    # metadata so the fetch needs no extra API call.
     class MyWhoosh
       RATE_LIMIT_PAUSE = 15.minutes
       TITLE_LENGTH = 255
@@ -52,11 +53,26 @@ module ImportConnections
       end
 
       def fetch(activity)
-        file = Tempfile.new([ "my-whoosh-#{activity.external_id}", ".fit" ], binmode: true)
+        file = Tempfile.new([ "my-whoosh-#{activity.external_id}", ".bin" ], binmode: true)
         call { client.download_activity_file(file_id(activity), io: file) }
+        format = Allure::ImportFormat.detect(file)
+        # Unrecognised content still gets a name the importer accepts, so
+        # the importer is the one that refuses it: only that entry fails, and
+        # the batch goes on instead of reading the refusal as an outage.
+        extension = format&.extension || Allure::ImportFormat::FIT.extension
+        # A FIT names its virtual sport itself; any other format leans on the
+        # listing's sport hint. When the listing named a sport Allure does not
+        # know, the file's own signal (a GPX <type>cycling</type>) would file
+        # a virtual ride as a real-world one.
+        if format && format != Allure::ImportFormat::FIT && activity.sport_hint.blank?
+          raise Allure::RemoteImports::Error::UnsupportedSport,
+                "the listing named a sport Allure does not know for a #{format.key} original"
+        end
+
         Allure::RemoteImports::FetchedActivity.new(
-          io: file, filename: "my-whoosh-#{activity.external_id}.fit",
-          title: activity.name.presence, declared_sport: activity.sport_hint
+          io: file, filename: "my-whoosh-#{activity.external_id}#{extension}",
+          title: activity.name.presence, declared_sport: activity.sport_hint,
+          device_name: Allure::Virtual::Platforms.fetch("my_whoosh").name
         )
       rescue ArgumentError => error
         file&.close!
@@ -68,8 +84,8 @@ module ImportConnections
 
       def equipment = []
 
-      # MyWhoosh publishes no photo endpoint: the activity files the game keeps
-      # are the FIT itself.
+      # MyWhoosh publishes no photo endpoint: the game keeps only the original
+      # activity file.
       def photos(_activity) = Allure::RemoteImports::PhotoSet.new
 
       # No sign-out endpoint is known; the token dies on its own within

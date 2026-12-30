@@ -11,8 +11,8 @@ module Allure
     # A small HTTPS client for MyWhoosh's web API (docs/dev/REMOTE-IMPORTS.md):
     # `services.mywhoosh.com` for the sign-in and `service14.mywhoosh.com` for
     # the activity list and the file pointer, which answers a pre-signed URL
-    # the FIT itself is read from. MyWhoosh documents no public API; these are
-    # the endpoints its own web client uses.
+    # the activity's original file is read from. MyWhoosh documents no public
+    # API; these are the endpoints its own web client uses.
     #
     # Only HTTPS is spoken, redirects are never followed, every JSON body is
     # bounded, and requests are spaced by `min_interval`. The pre-signed URL is
