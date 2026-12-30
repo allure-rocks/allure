@@ -138,10 +138,10 @@
   </div>
 
   <% if @pending_count.positive? %>
-    <div class="alert alert-info" role="status">
+    <%= render "shared/alert", type: "info", attributes: { role: "status" } do %>
       <%= t("settings.heart_rate.pending", count: @pending_count) %>
-      <%= link_to t("settings.heart_rate.pending_action"), settings_data_path, class: "alert-link" %>
-    </div>
+      <%= link_to t("settings.heart_rate.pending_action"), settings_data_path, class: "alert-link allure-touch-area" %>
+    <% end %>
   <% end %>
 
   <p class="text-secondary"><i class="ti ti-lock me-1" aria-hidden="true"></i><%= t("settings.heart_rate.privacy") %> <%= help_link("training-load") %></p>

@@ -1,6 +1,6 @@
 <% panel_first = local_assigns.fetch(:panel_first, false) %>
 <% sharing_privacy_panel = capture do %>
-  <div class="alert alert-info mb-0" role="note" id="profile-sharing-privacy"><%= t("settings.profile.sharing.privacy") %></div>
+  <%= render "shared/alert", type: "info", class: "mb-0", attributes: { role: "note", id: "profile-sharing-privacy" } do %><%= t("settings.profile.sharing.privacy") %><% end %>
 <% end %>
 <%= sharing_privacy_panel if panel_first %>
 <%= form.label :profile_statistics_audience, t("settings.profile.sharing.statistics"), class: "form-label" %>

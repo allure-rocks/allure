@@ -192,6 +192,27 @@ RSpec.describe "Styleguide" do
     expect(page.at_css(".alert-danger a[href='#sg-field-invalid']")).to be_present
   end
 
+  it "renders every alert type with titled, linked, dismissible and wrapping samples" do
+    get styleguide_path
+
+    page = response.parsed_body
+    alerts = page.css("#sg-alerts .alert")
+    expect(alerts.map { |alert| alert["class"].to_s.split.grep(/\Aalert-(info|warning|danger|success|secondary)\z/) }.flatten).to include(
+      "alert-info", "alert-warning", "alert-danger", "alert-success", "alert-secondary"
+    )
+    expect(page.at_css("#sg-alerts .alert-title")).to be_present
+    expect(page.at_css("#sg-alerts .btn-close")).to be_present
+    expect(page.at_css("#sg-alert-long")).to be_present
+
+    button_links = page.css("#sg-alerts .alert a.btn")
+    expect(button_links).to be_present
+    expect(button_links).to all(satisfy { |link| !link["class"].to_s.split.include?("alert-link") })
+
+    text_links = page.css("#sg-alerts .alert a:not(.btn):not(.btn-close)")
+    expect(text_links).to be_present
+    expect(text_links).to all(satisfy { |link| link["class"].to_s.split.include?("alert-link") })
+  end
+
   it "renders the real analysis card over ten synthetic tabs" do
     get styleguide_path(locale: "de")
 

@@ -6,8 +6,11 @@
      field_ids: local_assigns.fetch(:field_ids, {})
    ).entries %>
 <% if entries.any? %>
-  <div class="alert alert-danger form-errors" role="alert" tabindex="-1" <%= "autofocus" if local_assigns.fetch(:autofocus, true) %> data-controller="form-errors" data-unsaved-changes="forced">
-    <h4 class="alert-title"><%= t("forms.errors.title") %></h4>
+  <%= render "shared/alert", type: "danger", class: "form-errors", title: t("forms.errors.title"), title_tag: "h4",
+             attributes: {
+               role: "alert", tabindex: -1, autofocus: local_assigns.fetch(:autofocus, true),
+               data: { controller: "form-errors", "unsaved-changes": "forced" }
+             } do %>
     <ul class="mb-0 form-errors-list">
       <% entries.each do |entry| %>
         <li>
@@ -19,5 +22,5 @@
         </li>
       <% end %>
     </ul>
-  </div>
+  <% end %>
 <% end %>

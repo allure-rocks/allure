@@ -1,10 +1,10 @@
 <%= render "shared/page_header", title: t("funding.title") %>
 <p><%= t("funding.explanation") %></p>
 <% if @automatic_flow %>
-  <div class="alert alert-info" role="note"><%= t("funding.automatic_renewal") %></div>
+  <%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= t("funding.automatic_renewal") %><% end %>
 <% end %>
 <% if @manual_flow %>
-  <div class="alert alert-info" role="note"><%= t("funding.manual_confirmation") %></div>
+  <%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= t("funding.manual_confirmation") %><% end %>
 <% end %>
 <% if @live_subscriptions.any? %>
   <div class="row row-deck row-cards">

@@ -17,7 +17,7 @@
       <p><%= t("settings.connections.#{source.key}.description") %></p>
 
       <% if connection.last_sync_error.present? && state != "unlinking" %>
-        <div class="alert alert-warning" role="status"><%= connection.last_sync_error %></div>
+        <%= render "shared/alert", type: "warning", attributes: { role: "status" } do %><%= connection.last_sync_error %><% end %>
       <% end %>
 
       <% case state %>

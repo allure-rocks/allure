@@ -54,12 +54,12 @@
   Ambas medias empiezan desde cero en tu primera actividad con frecuencia
   cardíaca: la forma física solo es representativa al cabo de unas seis semanas.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[4] %>
-</div>
-<div class="alert alert-info" role="note">
+<% end %>
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[5] %>
-</div>
+<% end %>
 
 <h2>Las zonas a lo largo del tiempo</h2>
 <p>
@@ -70,9 +70,9 @@
 </p>
 
 <h2>Sigue siendo privado</h2>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.heart_rate.privacy") %>
-</div>
+<% end %>
 <p>
   Un perfil de publicación puede compartir la frecuencia cardíaca media y
   máxima de una actividad, solo si las marcas.

@@ -89,9 +89,9 @@
   Das Löschen einer Veröffentlichung entfernt sie von dieser Instanz und
   fordert die anderen Server, die sie haben, auf, sie ebenfalls zu löschen.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   Das Löschen der Aktivität löscht ihre Veröffentlichungen auf dieselbe
   Weise.
@@ -125,6 +125,6 @@
   ohne das Wischen zwischen Kennzahlen oder das Scrollen der Seite zu blockieren.
   Die Balken bieten dieselbe Anzeige, und die Tabellen enthalten alle Werte.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.profile.sharing.privacy") %>
-</div>
+<% end %>

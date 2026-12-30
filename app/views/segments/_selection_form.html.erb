@@ -100,10 +100,9 @@
     </div>
 
     <% if @corridor_intersects && form.object.visibility != "private" %>
-      <div class="alert alert-warning" role="alert">
-        <h4 class="alert-title"><%= t("segments.form.corridor.title") %></h4>
+      <%= render "shared/alert", type: "warning", title: t("segments.form.corridor.title"), title_tag: "h4", attributes: { role: "alert" } do %>
         <p class="mb-0"><%= t("segments.form.corridor.body") %></p>
-      </div>
+      <% end %>
       <label class="form-check mb-3">
         <%= check_box_tag "segment[acknowledge_privacy_zones]", "1", false, class: "form-check-input", id: "segment_acknowledge_privacy_zones" %>
         <span class="form-check-label"><%= t("segments.form.corridor.confirm") %></span>

@@ -790,10 +790,39 @@
 <div class="card mb-3" id="sg-alerts">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.alerts") %></h2></div>
   <div class="card-body d-flex flex-column gap-2">
-    <div class="alert alert-success" role="alert"><%= t("styleguide.alerts.success") %></div>
-    <div class="alert alert-warning" role="alert"><%= t("styleguide.alerts.warning") %></div>
-    <div class="alert alert-danger" role="alert"><%= t("styleguide.alerts.danger") %></div>
-    <div class="alert alert-info" role="note"><%= t("segments.leaderboard.residual_risk") %></div>
+    <%= render "shared/alert", type: "success", attributes: { role: "alert" } do %><%= t("styleguide.alerts.success") %><% end %>
+    <%= render "shared/alert", type: "warning", attributes: { role: "alert" } do %><%= t("styleguide.alerts.warning") %><% end %>
+    <%= render "shared/alert", type: "danger", attributes: { role: "alert" } do %><%= t("styleguide.alerts.danger") %><% end %>
+    <%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= t("segments.leaderboard.residual_risk") %><% end %>
+    <%= render "shared/alert", type: "secondary" do %><%= t("styleguide.alerts.info") %><% end %>
+    <%= render "shared/alert", type: "info", title: t("styleguide.toasts.title"), title_tag: "h2", title_class: "h4" do %>
+      <%= t("styleguide.toasts.body") %>
+    <% end %>
+    <%= render "shared/alert", type: "info", attributes: { role: "note", id: "sg-alert-link" } do %>
+      <%= t("people.discoverability.hidden") %>
+      <%= link_to t("people.discoverability.action"), settings_profile_path, class: "alert-link allure-touch-area" %>
+    <% end %>
+    <%= render "shared/alert", type: "info", attributes: { role: "note", id: "sg-alert-link-inline" } do %>
+      <%= t("styleguide.buttons.ghost") %>
+      <%= link_to t("people.discoverability.action"), settings_profile_path, class: "alert-link allure-touch-area" %>
+    <% end %>
+    <%= render "shared/alert", type: "info", attributes: { role: "note", id: "sg-alert-link-start" } do %>
+      <%= t("settings.profile.sharing.privacy") %>
+      <%= link_to t("people.discoverability.action"), settings_profile_path, class: "alert-link allure-touch-area" %>
+    <% end %>
+    <%= render "shared/alert", type: "warning", dismissible: true, attributes: { role: "alert" } do %>
+      <%= t("styleguide.alerts.warning") %>
+    <% end %>
+    <%= render "shared/alert", type: "info", attributes: { role: "note", id: "sg-alert-long" } do %>
+      <%= t("settings.profile.sharing.privacy") %>
+    <% end %>
+    <div id="sg-alert-button-sample">
+      <%= render "shared/alert", type: "info", content_class: "d-flex align-items-center gap-2 flex-wrap" do %>
+        <span><%= t("styleguide.alerts.info") %></span>
+        <%= link_to t("styleguide.buttons.ghost"), "#", class: "btn btn-primary" %>
+      <% end %>
+      <%= link_to t("styleguide.buttons.ghost"), "#", class: "btn btn-primary", id: "sg-alert-button-reference" %>
+    </div>
   </div>
 </div>
 
@@ -956,7 +985,7 @@
       <p class="empty-subtitle text-secondary"><%= t("styleguide.states.error_body") %></p>
       <div class="empty-action"><button type="button" class="btn btn-outline-primary"><%= t("styleguide.states.retry") %></button></div>
     </div>
-    <div class="alert alert-warning mb-0" role="alert"><%= t("styleguide.states.partial") %></div>
+    <%= render "shared/alert", type: "warning", class: "mb-0", attributes: { role: "alert" } do %><%= t("styleguide.states.partial") %><% end %>
     <div class="empty">
       <div class="empty-icon"><i class="ti ti-mountain fs-1 text-primary"></i></div>
       <p class="empty-title"><%= t("styleguide.states.empty_filtered") %></p>
@@ -994,7 +1023,7 @@
         <p class="text-secondary mb-0"><%= t("remote_notes.media.pending") %></p>
       </div>
     </div>
-    <div class="alert alert-warning mb-0" role="alert"><%= t("remote_notes.media.unavailable") %></div>
+    <%= render "shared/alert", type: "warning", class: "mb-0", attributes: { role: "alert" } do %><%= t("remote_notes.media.unavailable") %><% end %>
     <div class="empty">
       <div class="empty-icon"><i class="ti ti-world-off fs-1 text-secondary" aria-hidden="true"></i></div>
       <p class="empty-title"><%= t("remote_notes.deleted.title") %></p>

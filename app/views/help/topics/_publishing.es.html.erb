@@ -86,9 +86,9 @@
   Eliminar una publicación la quita de esta instancia y pide a los demás
   servidores que la tienen que también la eliminen.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   Eliminar la actividad retira sus publicaciones de la misma manera.
 </p>
@@ -122,6 +122,6 @@
   bloquear los deslizamientos entre métricas ni el desplazamiento de la página.
   Las barras ofrecen la misma lectura y las tablas conservan todos los valores.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.profile.sharing.privacy") %>
-</div>
+<% end %>

@@ -12,9 +12,10 @@
               data: { controller: class_names("igpsport-device", "bridge--igpsport": native),
                       igpsport_device_messages_value: device_messages.to_json,
                       igpsport_device_native_value: native } do %>
-    <div class="alert alert-warning mb-0" data-igpsport-device-target="unsupported" hidden>
-      <i class="ti ti-bluetooth-off me-1"></i><%= t("workouts.batch_import.sources.igpsport_device.#{hotwire_native_app? ? 'requirements_native' : 'requirements'}") %>
-    </div>
+    <%= render "shared/alert", type: "warning", icon: "bluetooth-off", class: "mb-0",
+               attributes: { data: { igpsport_device_target: "unsupported" }, hidden: true } do %>
+      <%= t("workouts.batch_import.sources.igpsport_device.#{hotwire_native_app? ? 'requirements_native' : 'requirements'}") %>
+    <% end %>
 
     <div data-igpsport-device-target="supported" hidden>
       <div class="d-flex flex-wrap align-items-center gap-2">

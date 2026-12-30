@@ -259,6 +259,226 @@ describe("right-aligned card header actions", () => {
   });
 });
 
+describe("inline alerts", () => {
+  test("keeps icons, wrapped text and dismissal readable at 360 px", async (context) => {
+    for (const theme of ["light", "dark"]) {
+      const view = await openStyleguide(browser, { language: "fr", width: 360, touch: true });
+      try {
+        await setTheme(view.page, theme);
+        const result = await view.page.evaluate(() => {
+          const rectBox = (rect) => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height });
+          const box = (element) => rectBox(element.getBoundingClientRect());
+          const textLines = (element) => {
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+            const lines = [];
+            let node;
+            while ((node = walker.nextNode())) {
+              if (!node.textContent.trim()) continue;
+              const range = document.createRange();
+              range.selectNodeContents(node);
+              lines.push(...[...range.getClientRects()].map(rectBox));
+            }
+            return lines.sort((a, b) => a.top - b.top || a.left - b.left);
+          };
+          const linkMetrics = (content, link) => {
+            const linkBox = box(link);
+            const previous = link.previousSibling;
+            let previousWordRight = null;
+            let whitespaceWidth = 0;
+            let opensLine = false;
+            if (previous?.nodeType === Node.TEXT_NODE) {
+              const text = previous.textContent;
+              const trimmed = text.replace(/\s+$/, "");
+              const wordRange = document.createRange();
+              wordRange.setStart(previous, 0);
+              wordRange.setEnd(previous, trimmed.length);
+              const wordRects = [...wordRange.getClientRects()];
+              previousWordRight = wordRects.at(-1)?.right ?? null;
+              const spaceRange = document.createRange();
+              spaceRange.setStart(previous, trimmed.length);
+              spaceRange.setEnd(previous, text.length);
+              whitespaceWidth = [...spaceRange.getClientRects()].reduce((sum, rect) => sum + rect.width, 0);
+              opensLine = wordRects.length > 0 && linkBox.top > wordRects.at(-1).top + 1;
+            }
+            return {
+              box: linkBox,
+              previousWordRight,
+              whitespaceWidth,
+              opensLine,
+              contentLeft: box(content).left,
+              marginLeft: getComputedStyle(link).marginLeft,
+              touchHeight: Number.parseFloat(getComputedStyle(link, "::before").height),
+            };
+          };
+          const alerts = [...document.querySelectorAll("#sg-alerts .alert")].map((alert) => {
+            const icon = alert.querySelector(".alert-icon");
+            const content = alert.querySelector(":scope > div");
+            const close = alert.querySelector(":scope > .btn-close");
+            return {
+              icon: icon ? box(icon) : null,
+              fontSize: icon ? getComputedStyle(icon).fontSize : null,
+              beforeFontSize: icon ? getComputedStyle(icon, "::before").fontSize : null,
+              content: box(content),
+              lines: textLines(content),
+              close: close ? box(close) : null,
+              links: [...alert.querySelectorAll(".alert-link")].map((link) => linkMetrics(content, link)),
+              linkDecorations: [...alert.querySelectorAll(".alert-link")].map((link) => getComputedStyle(link).textDecorationLine),
+              buttonLinks: [...alert.querySelectorAll("a.btn, button.btn")].map((button) => ({
+                alertLink: button.classList.contains("alert-link"),
+                color: getComputedStyle(button).color,
+              })),
+            };
+          });
+          const long = document.querySelector("#sg-alert-long");
+          const longContent = long.querySelector(":scope > div");
+
+          return {
+            alerts,
+            longLines: textLines(longContent),
+          };
+        });
+        context.diagnostic(`${theme}: ${JSON.stringify(result)}`);
+
+        for (const alert of result.alerts) {
+          assert.ok(alert.icon, `${theme}: missing alert icon`);
+          assert.ok(alert.lines.length > 0, `${theme}: missing alert text`);
+          assert.ok(alert.icon.right <= alert.lines[0].left + 1,
+            `${theme}: icon and text are not side by side: ${JSON.stringify(alert)}`);
+          assert.ok(Math.abs(alert.icon.width - 20) <= 0.5 && Math.abs(alert.icon.height - 20) <= 0.5,
+            `${theme}: icon is not 20 px: ${JSON.stringify(alert.icon)}`);
+          const gap = alert.lines[0].left - alert.icon.right;
+          assert.ok(gap >= 8 && gap <= 12, `${theme}: icon gap is ${gap}px: ${JSON.stringify(alert)}`);
+          const centreDelta = Math.abs((alert.icon.top + alert.icon.height / 2) - (alert.lines[0].top + alert.lines[0].height / 2));
+          assert.ok(centreDelta <= 2, `${theme}: icon is not centred on the first line: ${JSON.stringify(alert)}`);
+          assert.equal(alert.fontSize, "20px", `${theme}: icon font-size is wrong: ${JSON.stringify(alert)}`);
+          assert.equal(alert.beforeFontSize, "20px", `${theme}: icon ::before font-size is wrong: ${JSON.stringify(alert)}`);
+          for (const link of alert.links) {
+            assert.ok(link.touchHeight >= 44, `${theme}: link lost its vertical touch area: ${JSON.stringify(link)}`);
+            assert.equal(link.marginLeft, "0px", `${theme}: alert link has inline margin: ${JSON.stringify(link)}`);
+            if (link.opensLine) {
+              assert.ok(Math.abs(link.box.left - link.contentLeft) <= 1,
+                `${theme}: line-opening link is indented: ${JSON.stringify(link)}`);
+            } else if (link.previousWordRight !== null) {
+              const gap = link.box.left - link.previousWordRight;
+              assert.ok(Math.abs(gap - link.whitespaceWidth) <= 1,
+                `${theme}: link does not have one ordinary space: ${JSON.stringify(link)}`);
+            }
+          }
+          assert.ok(alert.linkDecorations.every((decoration) => decoration.includes("underline")),
+            `${theme}: alert link is not underlined: ${JSON.stringify(alert.linkDecorations)}`);
+          assert.ok(alert.buttonLinks.every((button) => !button.alertLink),
+            `${theme}: button carries alert-link: ${JSON.stringify(alert.buttonLinks)}`);
+          if (alert.close) {
+            const overlaps = alert.lines.some((line) => line.right > alert.close.left && line.left < alert.close.right &&
+              line.top < alert.close.bottom && line.bottom > alert.close.top);
+            assert.equal(overlaps, false, `${theme}: text goes under the close button: ${JSON.stringify(alert)}`);
+          }
+        }
+
+        assert.ok(result.longLines.length >= 2, `${theme}: long alert did not wrap: ${JSON.stringify(result.longLines)}`);
+        assert.ok(Math.abs(result.longLines[0].left - result.longLines[1].left) <= 2,
+          `${theme}: second line is not aligned with the first: ${JSON.stringify(result.longLines)}`);
+
+        const contrast = await applyExceptions(view.page, await colourContrast(view.page), exceptions, view);
+        assert.deepEqual(contrast.kept, [], `${theme}: ${JSON.stringify(contrast.kept)}`);
+      } finally {
+        await view.close();
+      }
+    }
+  });
+});
+
+describe("alert link flow", () => {
+  test("keeps line-opening links at the text edge and one space after words", async () => {
+    const view = await openStyleguide(browser, { language: "fr", width: 412, touch: true });
+    try {
+      const result = await view.page.evaluate(() => {
+        const metrics = (selector) => {
+          const alert = document.querySelector(selector);
+          const content = alert.querySelector(":scope > div");
+          const link = alert.querySelector(".alert-link");
+          const linkBox = link.getBoundingClientRect();
+          const contentBox = content.getBoundingClientRect();
+          const previous = link.previousSibling;
+          const text = previous.textContent;
+          const trimmed = text.replace(/\s+$/, "");
+          const wordRange = document.createRange();
+          wordRange.setStart(previous, 0);
+          wordRange.setEnd(previous, trimmed.length);
+          const wordRects = [...wordRange.getClientRects()];
+          const spaceRange = document.createRange();
+          spaceRange.setStart(previous, trimmed.length);
+          spaceRange.setEnd(previous, text.length);
+          return {
+            opensLine: wordRects.length > 0 && linkBox.top > wordRects.at(-1).top + 1,
+            linkLeft: linkBox.left,
+            contentLeft: contentBox.left,
+            previousWordRight: wordRects.at(-1)?.right ?? null,
+            whitespaceWidth: [...spaceRange.getClientRects()].reduce((sum, rect) => sum + rect.width, 0),
+            marginLeft: getComputedStyle(link).marginLeft,
+            touchHeight: Number.parseFloat(getComputedStyle(link, "::before").height),
+          };
+        };
+        return { start: metrics("#sg-alert-link-start"), inline: metrics("#sg-alert-link-inline") };
+      });
+
+      assert.equal(result.start.opensLine, true, JSON.stringify(result.start));
+      assert.ok(Math.abs(result.start.linkLeft - result.start.contentLeft) <= 1, JSON.stringify(result.start));
+      assert.equal(result.start.marginLeft, "0px", JSON.stringify(result.start));
+      assert.ok(result.start.touchHeight >= 44, JSON.stringify(result.start));
+      assert.equal(result.inline.opensLine, false, JSON.stringify(result.inline));
+      const gap = result.inline.linkLeft - result.inline.previousWordRight;
+      assert.ok(Math.abs(gap - result.inline.whitespaceWidth) <= 1, JSON.stringify(result.inline));
+      assert.equal(result.inline.marginLeft, "0px", JSON.stringify(result.inline));
+      assert.ok(result.inline.touchHeight >= 44, JSON.stringify(result.inline));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
+describe("alert buttons", () => {
+  test("keeps a sentence and button side by side without changing the button colour", async () => {
+    const view = await openStyleguide(browser, { language: "fr", width: 1280 });
+    try {
+      const wide = await view.page.evaluate(() => {
+        const rect = (element) => {
+          const box = element.getBoundingClientRect();
+          return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height };
+        };
+        const alert = document.querySelector("#sg-alert-button-sample .alert");
+        const content = alert.querySelector(":scope > div");
+        const sentence = content.querySelector("span");
+        const button = content.querySelector(".btn");
+        const reference = document.querySelector("#sg-alert-button-reference");
+        return {
+          sentence: rect(sentence),
+          button: rect(button),
+          buttonColor: getComputedStyle(button).color,
+          referenceColor: getComputedStyle(reference).color,
+          alertLink: button.classList.contains("alert-link"),
+          pageScrollWidth: document.documentElement.scrollWidth,
+          innerWidth,
+        };
+      });
+
+      assert.ok(wide.sentence.right <= wide.button.left + 1, JSON.stringify(wide));
+      const sentenceCentre = wide.sentence.top + wide.sentence.height / 2;
+      const buttonCentre = wide.button.top + wide.button.height / 2;
+      assert.ok(Math.abs(sentenceCentre - buttonCentre) <= 2, JSON.stringify(wide));
+      assert.equal(wide.buttonColor, wide.referenceColor, JSON.stringify(wide));
+      assert.equal(wide.alertLink, false, JSON.stringify(wide));
+      assert.ok(wide.pageScrollWidth <= wide.innerWidth, JSON.stringify(wide));
+
+      await view.page.setViewportSize({ width: 360, height: 915 });
+      const narrow = await view.page.evaluate(() => ({ pageScrollWidth: document.documentElement.scrollWidth, innerWidth }));
+      assert.ok(narrow.pageScrollWidth <= narrow.innerWidth, JSON.stringify(narrow));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
 describe("stacked card headers", () => {
   for (const language of ["fr", "de"]) {
     test(`phone controls align and share a line in ${language}`, async (context) => {

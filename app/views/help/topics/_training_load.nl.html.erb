@@ -55,12 +55,12 @@
   Beide gemiddelden beginnen bij nul bij je eerste activiteit met hartslag:
   fitheid zegt pas iets na ongeveer zes weken.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[4] %>
-</div>
-<div class="alert alert-info" role="note">
+<% end %>
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[5] %>
-</div>
+<% end %>
 
 <h2>Zones door de tijd</h2>
 <p>
@@ -71,9 +71,9 @@
 </p>
 
 <h2>Het blijft privé</h2>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.heart_rate.privacy") %>
-</div>
+<% end %>
 <p>
   Een publicatieprofiel kan de gemiddelde en maximale hartslag van een activiteit
   delen, maar alleen als je die aanvinkt.

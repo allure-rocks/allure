@@ -17,12 +17,13 @@
         </div>
       <% end %>
       <% if notes.present? %>
-        <aside class="alert alert-secondary mb-0<%= " mt-3" if description.present? %>" aria-labelledby="private-notes-title">
-          <h3 class="h4 alert-title" id="private-notes-title">
-            <i class="ti ti-lock me-1" aria-hidden="true"></i><%= t("workouts.show.private_notes") %>
-          </h3>
+        <%= render "shared/alert", type: "secondary", tag: "aside", icon: "lock",
+                   title: t("workouts.show.private_notes"), title_tag: "h3", title_class: "h4",
+                   title_attributes: { id: "private-notes-title" },
+                   class: class_names("mb-0", "mt-3": description.present?),
+                   attributes: { aria: { labelledby: "private-notes-title" } } do %>
           <%= simple_format(h(notes), class: "mb-0") %>
-        </aside>
+        <% end %>
       <% end %>
     </div>
   </div>

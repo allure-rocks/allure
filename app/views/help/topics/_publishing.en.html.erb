@@ -79,9 +79,9 @@
   Deleting a publication removes it from this instance and tells the other
   servers that have it to delete it too.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   Deleting the workout withdraws its publications the same way.
 </p>
@@ -114,6 +114,6 @@
   or page scrolling. The bars offer the same reading, and the tables keep every
   value.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.profile.sharing.privacy") %>
-</div>
+<% end %>

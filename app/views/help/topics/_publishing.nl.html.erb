@@ -85,9 +85,9 @@
   Een publicatie verwijderen haalt haar van deze instantie en vraagt de andere
   servers die haar hebben om haar ook te verwijderen.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   De activiteit verwijderen verwijdert haar publicaties op dezelfde manier.
 </p>
@@ -120,6 +120,6 @@
   maatstaven of het scrollen van de pagina te blokkeren. De balken bieden dezelfde
   weergave en de tabellen bevatten alle waarden.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.profile.sharing.privacy") %>
-</div>
+<% end %>

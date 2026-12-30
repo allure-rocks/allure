@@ -1,12 +1,9 @@
 <%# The manual source (docs/dev/MANUAL-ENTRY.md): a workout typed in by hand,
     with no file. It owns its form, outside the upload form, so `form` is
     unused here. %>
-<div class="alert alert-info" role="note">
-  <div class="d-flex gap-2">
-    <i class="ti ti-pencil mt-1" aria-hidden="true"></i>
-    <div><%= t("workouts.manual.form.intro") %></div>
-  </div>
-</div>
+<%= render "shared/alert", type: "info", icon: "pencil", attributes: { role: "note" } do %>
+  <%= t("workouts.manual.form.intro") %>
+<% end %>
 <%= render "workouts/manual_form", manual: @manual_form, equipments: @equipments || [],
                                    url: manual_workouts_path, method: :post,
                                    submit_label: t("workouts.manual.form.create"), cancel_path: workouts_path %>

@@ -3,7 +3,7 @@
   <div class="card">
     <div class="card-body">
       <p><%= t("settings.recovery_codes.show.copy") %></p>
-      <div class="alert alert-warning" role="alert"><%= t("settings.recovery_codes.show.once") %></div>
+      <%= render "shared/alert", type: "warning", attributes: { role: "alert" } do %><%= t("settings.recovery_codes.show.once") %><% end %>
       <ol class="recovery-codes row row-cols-2 g-2 list-unstyled font-monospace fs-3 mb-4">
         <% @codes.each do |code| %>
           <li class="col"><%= code %></li>

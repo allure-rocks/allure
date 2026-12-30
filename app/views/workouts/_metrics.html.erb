@@ -90,12 +90,12 @@
     <% end %>
 
     <% if local_assigns[:notes].present? %>
-      <aside class="alert alert-secondary mt-4 mb-0" aria-labelledby="private-notes-title">
-        <h3 class="h4 alert-title" id="private-notes-title">
-          <i class="ti ti-lock me-1" aria-hidden="true"></i><%= t("workouts.show.private_notes") %>
-        </h3>
+      <%= render "shared/alert", type: "secondary", tag: "aside", icon: "lock",
+                 title: t("workouts.show.private_notes"), title_tag: "h3", title_class: "h4",
+                 title_attributes: { id: "private-notes-title" }, class: "mt-4 mb-0",
+                 attributes: { aria: { labelledby: "private-notes-title" } } do %>
         <%= simple_format(h(local_assigns[:notes]), class: "mb-0") %>
-      </aside>
+      <% end %>
     <% end %>
   </div>
 </div>

@@ -53,9 +53,9 @@
   aucune activité d'origine : Allure recherche ensuite vos activités passées
   et futures qui le parcourent pour y enregistrer vos efforts.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("route_imports.privacy") %>
-</div>
+<% end %>
 
 <h2>Qui voit un segment</h2>
 <p>
@@ -70,18 +70,18 @@
   Sur la page d'un segment, vous ne voyez jamais en détail que vos propres
   efforts. Le <strong>classement</strong> est différent : il suit son lecteur.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.listing.notice") %>
-</div>
+<% end %>
 <p>
   Deux personnes peuvent donc voir des classements différents, et une activité
   non publiée, ou publiée sans son parcours, ne vous y fait jamais figurer. Sur
   chaque segment où vous avez un effort, une ligne vous dit qui vous y voit — ou
   pourquoi personne ne vous y voit.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.leaderboard.residual_risk") %>
-</div>
+<% end %>
 
 <h2>Quitter un classement</h2>
 <ul>

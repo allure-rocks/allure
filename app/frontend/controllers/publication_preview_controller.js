@@ -79,7 +79,10 @@ export default class extends Controller {
   }
 
   renderWarnings(warnings) {
-    this.warningsTarget.replaceChildren(
+    // The alert root also carries visibility state; write only into its content
+    // div so replacing warnings never removes the alert icon.
+    const content = this.warningsTarget.querySelector(":scope > div");
+    content?.replaceChildren(
       ...warnings.map((warning) => {
         const paragraph = document.createElement("p");
         paragraph.className = "mb-1";

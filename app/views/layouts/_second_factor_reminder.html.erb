@@ -1,9 +1,9 @@
 <%# Grace-period reminder (docs/dev/AUTH.md, DESIGN.md §10.7). Hidden for the
     rest of the day once dismissed; the obligation itself does not move. %>
 <% if (policy = second_factor_reminder) %>
-  <div class="alert alert-warning second-factor-reminder" role="status">
+  <%= render "shared/alert", type: "warning", icon: "shield-lock",
+             class: "second-factor-reminder", attributes: { role: "status" } do %>
     <div class="d-flex align-items-center gap-3 flex-wrap">
-      <i class="ti ti-shield-lock fs-2" aria-hidden="true"></i>
       <div class="flex-fill">
         <%= t("second_factor.reminder.copy", count: policy.days_left, date: l(reader_date(policy.deadline), format: :day_month_year)) %>
       </div>
@@ -11,5 +11,5 @@
       <%= button_to t("second_factor.reminder.dismiss"), settings_dismiss_second_factor_reminder_path,
             class: "btn btn-ghost-secondary btn-sm" %>
     </div>
-  </div>
+  <% end %>
 <% end %>

@@ -1,0 +1,20 @@
+.alert {
+  --alert-icon-size: 20px;
+  --alert-gap: 10px;
+}
+
+.alert > .alert-icon {
+  font-size: 20px;
+  line-height: 20px;
+  top: calc(var(--alert-padding-y) + (1lh - 20px) / 2);
+}
+
+.alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert .alert-link {
+  margin-inline-start: 0;
+  text-decoration: underline;
+}

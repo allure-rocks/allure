@@ -4,7 +4,7 @@
     counts twice, and the banner says so. %>
 <% source = participation.workout %>
 <% recording = participation.suggested_workout %>
-<div class="alert alert-info allure-link-suggestion mb-3" role="note">
+<%= render "shared/alert", type: "info", class: "allure-link-suggestion mb-3", attributes: { role: "note" } do %>
   <div class="d-flex flex-column flex-md-row align-items-md-center gap-2">
     <div class="me-md-auto">
       <h2 class="alert-title h4 mb-1"><%= t("workouts.participations.link_suggestion.title") %></h2>
@@ -23,4 +23,4 @@
                     method: :patch, class: "btn btn-outline-secondary" %>
     </div>
   </div>
-</div>
+<% end %>

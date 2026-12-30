@@ -33,15 +33,15 @@
         <h2 class="card-title h3"><%= t("settings.notifications.push.title") %></h2>
       </div>
       <div class="card-body">
-        <div class="alert alert-info" data-bridge--push-target="unavailable" hidden>
+        <%= render "shared/alert", type: "info", attributes: { data: { "bridge--push-target": "unavailable" }, hidden: true } do %>
           <%= t("settings.notifications.push.unavailable") %>
-        </div>
-        <div class="alert alert-warning" data-bridge--push-target="denied" hidden>
+        <% end %>
+        <%= render "shared/alert", type: "warning", attributes: { data: { "bridge--push-target": "denied" }, hidden: true } do %>
           <%= t("settings.notifications.push.denied") %>
-        </div>
-        <div class="alert alert-danger" role="alert" data-bridge--push-target="failed" hidden>
+        <% end %>
+        <%= render "shared/alert", type: "danger", attributes: { role: "alert", data: { "bridge--push-target": "failed" }, hidden: true } do %>
           <%= t("settings.notifications.push.failed") %>
-        </div>
+        <% end %>
 
         <label class="form-check form-switch">
           <input type="checkbox" class="form-check-input" role="switch" disabled

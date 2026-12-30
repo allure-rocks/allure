@@ -39,10 +39,10 @@
       <small class="form-text"><%= t("workouts.batch_import.sources.strava_archive.sport_hint") %></small>
     </div>
 
-    <div class="alert alert-info mb-3">
+    <%= render "shared/alert", type: "info", class: "mb-3" do %>
       <p class="mb-1"><%= t("workouts.batch_import.sources.strava_archive.#{Allure::Photos::Config.enabled? ? "privacy_photos" : "privacy"}") %></p>
       <p class="mb-0"><%= t("workouts.batch_import.sources.strava_archive.duration") %></p>
-    </div>
+    <% end %>
 
     <div class="allure-actions">
       <button type="submit" class="btn btn-primary" name="commit" value=""

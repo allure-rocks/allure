@@ -16,9 +16,7 @@
     <% end %>
   </ul>
 <% else %>
-  <div class="alert alert-warning" role="note">
-    <i class="ti ti-alert-triangle me-2" aria-hidden="true"></i><%= t("setup.privacy_zones.no_zone_warning") %>
-  </div>
+  <%= render "shared/alert", type: "warning", icon: "alert-triangle", attributes: { role: "note" } do %><%= t("setup.privacy_zones.no_zone_warning") %><% end %>
 <% end %>
 
 <% zone_form = capture do %>

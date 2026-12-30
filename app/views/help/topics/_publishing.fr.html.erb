@@ -87,9 +87,9 @@
   Supprimer une publication la retire de cette instance et demande aux autres
   serveurs qui l'ont reçue de la supprimer aussi.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   Supprimer l'activité retire ses publications de la même façon.
 </p>
@@ -122,6 +122,6 @@
   balayer les mesures ou de faire défiler la page. Les barres offrent la même
   lecture et les tableaux gardent toutes les valeurs.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.profile.sharing.privacy") %>
-</div>
+<% end %>

@@ -25,7 +25,7 @@
         </div>
       </div>
 
-      <div class="alert alert-info" role="note"><%= t("route_imports.privacy") %></div>
+      <%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= t("route_imports.privacy") %><% end %>
 
       <div class="form-footer">
         <%= form.submit t("route_imports.form.submit"), class: "btn btn-primary" %>

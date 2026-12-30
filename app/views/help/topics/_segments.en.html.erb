@@ -48,9 +48,9 @@
   imported route is private and has no source workout: Allure then searches
   your past and future workouts that cover it to record your efforts.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("route_imports.privacy") %>
-</div>
+<% end %>
 
 <h2>Who sees a segment</h2>
 <p>
@@ -65,17 +65,17 @@
   On a segment's page you only ever see your own efforts in full. The
   <strong>leaderboard</strong> is different: it follows its reader.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.listing.notice") %>
-</div>
+<% end %>
 <p>
   So two people may see different leaderboards, and an unpublished workout, or
   one published without its route, never puts you on one. On every segment where
   you have an effort, a line tells you who sees you there — or why nobody does.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.leaderboard.residual_risk") %>
-</div>
+<% end %>
 
 <h2>Leaving a leaderboard</h2>
 <ul>

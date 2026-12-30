@@ -1873,10 +1873,26 @@ active-filter count, a clear-all action, and the result count.
 
 ### 10.7 Alerts (inline)
 
-Bootstrap alerts at the top of `.page-body`, in flow, dismissible. Used for
-flash messages and for persistent explanatory panels.
+`shared/_alert` is the member-view implementation of Tabler's inline alert.
+It takes `type`, a content block and an optional title. The decorative icon is
+`aria-hidden`; its default and allowed type icons are:
 
-- They stay until dismissed or navigated away from; they never auto-hide.
+| Type | Default icon |
+|---|---|
+| `info` | `info-circle` |
+| `warning` | `alert-triangle` |
+| `danger` | `alert-circle` |
+| `success` | `check` |
+| `secondary` | `lock` |
+
+A caller may name a more specific icon, and existing specific icons stay. The
+structure is `.alert-icon` beside one content `div`, so wrapped lines align
+with the first line and never slide under the icon. `role`, `id`, `hidden`,
+extra classes, `data-*`, `tabindex`, `autofocus` and dismissal pass through;
+links carry `alert-link` and keep their touch area, while buttons stay buttons.
+Privacy texts (§19) do not change.
+
+- Alerts stay until dismissed or navigated away from; they never auto-hide.
 - Form validation summaries are alerts, never toasts.
 - An explanatory panel (info) is not dismissible if it carries a privacy
   obligation (§19).
@@ -1897,9 +1913,10 @@ available, a recompute completing, a publication being delivered.
 
 ### 10.9 Modal
 
-Three uses only: **destructive confirmation** (§10.10), **focused creation**
-that would otherwise lose page context (adding equipment from a workout page),
-and the **release notes dialog** below.
+The uses are **destructive confirmation** (§10.10), **focused creation** that
+would otherwise lose page context (adding equipment from a workout page), the
+**release notes dialog** below, the **About dialog**, and the **unsaved-changes
+dialog**.
 
 Everything else is a page. Modals are hostile to deep links, Turbo caching and
 small screens. The guided setup is a page drawn as a dialog (§10.29), not a

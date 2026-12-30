@@ -64,9 +64,9 @@
   your account, this instance tells the other instances, and well-behaved ones
   delete their copy. But a copy that has left cannot be taken back by force.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   So the rule is simple: publish what you would be comfortable seeing kept. The
   publication delay and privacy zones are there to help.

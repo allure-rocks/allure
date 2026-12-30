@@ -1,6 +1,6 @@
 <% if rejections.any? %>
-  <div class="alert alert-warning" role="alert">
-    <h2 class="alert-title h4"><%= t("route_imports.rejected", count: rejections.size) %></h2>
+  <%= render "shared/alert", type: "warning", title: t("route_imports.rejected", count: rejections.size),
+             title_tag: "h2", title_class: "h4", attributes: { role: "alert" } do %>
     <ul class="mb-0">
       <% rejections.each do |rejection| %>
         <li>
@@ -9,5 +9,5 @@
         </li>
       <% end %>
     </ul>
-  </div>
+  <% end %>
 <% end %>

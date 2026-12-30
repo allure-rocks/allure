@@ -2,7 +2,7 @@
             parent: { label: workout_display_title(@workout), path: workout_path(@workout) } %>
 
 <% if @has_active_publication %>
-  <div class="alert alert-info" role="note"><%= t("workouts.edit.published_notice") %></div>
+  <%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= t("workouts.edit.published_notice") %><% end %>
 <% end %>
 
 <% if @workout.manual? %>
