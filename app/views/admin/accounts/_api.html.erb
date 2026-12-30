@@ -29,7 +29,7 @@
                   <% elsif token.expired? %>
                     <span class="badge bg-secondary-lt"><%= t("settings.api.tokens.status.expired") %></span>
                   <% else %>
-                    <%= l(token.expires_at.to_date, format: :day_month_year) %>
+                    <%= l(reader_date(token.expires_at), format: :day_month_year) %>
                   <% end %>
                 </td>
                 <td><%= token.last_used_at ? t("settings.api.tokens.used_ago", time: time_ago_in_words(token.last_used_at)) : t("settings.api.tokens.never_used") %></td>

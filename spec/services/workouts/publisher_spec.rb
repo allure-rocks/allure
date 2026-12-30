@@ -51,6 +51,16 @@ RSpec.describe Workouts::Publisher do
     expect(Federation::ExpandOutboxEventJob).not_to have_been_enqueued
   end
 
+  it "keeps snapshot timestamps in UTC for a member outside UTC" do
+    user.update!(time_zone: "Europe/Brussels")
+    workout.update!(started_at: Time.utc(2026, 12, 30, 10, 43).in_time_zone("Europe/Brussels"))
+
+    publication = publish
+
+    expect(publication.representation["started_at"]).to end_with("Z")
+    expect(Time.iso8601(publication.representation["started_at"]).utc_offset).to eq(0)
+  end
+
   it "creates a scheduled frozen snapshot with no federation trace" do
     ActiveJob::Base.queue_adapter.enqueued_jobs.clear
     publication = publish(delay: PublishingProfile::PUBLISH_DELAYS.fetch("1_day"))

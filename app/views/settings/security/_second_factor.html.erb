@@ -14,7 +14,7 @@
       <div class="alert alert-danger" role="alert"><%= t("settings.second_factor.status.required") %></div>
     <% elsif policy.grace? %>
       <div class="alert alert-warning" role="alert">
-        <%= t("settings.second_factor.status.grace", date: l(policy.deadline.to_date, format: :day_month_year), count: policy.days_left) %>
+        <%= t("settings.second_factor.status.grace", date: l(reader_date(policy.deadline), format: :day_month_year), count: policy.days_left) %>
       </div>
     <% end %>
     <p class="text-secondary"><%= t(current_user.password? ? "settings.second_factor.copy" : "settings.second_factor.copy_passwordless") %></p>

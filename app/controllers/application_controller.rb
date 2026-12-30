@@ -22,7 +22,7 @@ class ApplicationController < ActionController::Base
   before_action :set_locale
   after_action :vary_signed_out_pages_by_language
 
-  helper_method :current_user, :signed_in?, :instance_operator?
+  helper_method :current_user, :signed_in?, :instance_operator?, :viewer_time_zone
 
   private
 

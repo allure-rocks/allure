@@ -34,7 +34,7 @@
             <% segment = entry[:segment] %>
             <% standing = entry[:standing] %>
             <tr>
-              <td class="text-secondary text-nowrap"><%= l(effort.started_at.to_date, format: :short) %></td>
+              <td class="text-secondary text-nowrap"><%= l(reader_date(effort.started_at), format: :short) %></td>
               <td>
                 <% if segment.viewable_by?(current_user) %>
                   <%= link_to segment.name, segment_path(segment), class: "allure-row-link text-reset" %>
@@ -89,7 +89,7 @@
                 <% end %>
               </div>
               <div class="text-secondary small allure-table-nums d-flex flex-wrap align-items-center column-gap-2">
-                <span><%= l(effort.started_at.to_date, format: :short) %></span>
+                <span><%= l(reader_date(effort.started_at), format: :short) %></span>
                 <span class="text-body fw-medium"><%= format_duration(effort.elapsed_time) %></span>
                 <span class="text-nowrap" title="<%= t("me.segments.personal_rank_hint") %>">
                   <%= personal_place_icon(entry[:personal_rank], segment.name, extra_classes: "me-1") if entry[:personal_total] > 1 %><%= t("me.segments.personal_rank") %> <%= entry[:personal_rank] %>/<%= entry[:personal_total] %>

@@ -54,7 +54,10 @@ RSpec.describe "Funding administration", :funding do
     expect(response).to have_http_status(:ok)
     row = Nokogiri::HTML(response.body).at_css("tbody tr").text
     expect(row).to include(I18n.t("funding.admin.states.upcoming"))
-    expect(row).to include(I18n.l(contribution.starts_at, format: :long), I18n.l(contribution.expires_at, format: :long))
+    expect(row).to include(
+      I18n.l(contribution.starts_at.in_time_zone(operator.time_zone || Time.zone), format: :long),
+      I18n.l(contribution.expires_at.in_time_zone(operator.time_zone || Time.zone), format: :long)
+    )
   end
 
   it "shows reversal badges with kind, outcome and amount in the contributions table (PAY-105)" do

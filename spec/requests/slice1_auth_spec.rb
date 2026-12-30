@@ -413,6 +413,21 @@ RSpec.describe "Slice 1 authentication" do
       expect(response.body).to include("Toutes vos sessions sont fermées")
     end
 
+    it "shows session times in the reader's zone" do
+      sign_in_as
+      user.update!(time_zone: "Europe/Brussels")
+      session = user.sessions.first
+      session.update!(created_at: Time.utc(2026, 12, 30, 10, 43),
+                      last_seen_at: Time.utc(2026, 12, 30, 10, 43),
+                      user_agent: "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0")
+
+      get settings_security_path
+
+      row = response.parsed_body.at_xpath("//tr[td[contains(., 'Firefox')]]")
+      expect(row.text).to include("11:43")
+      expect(row.text).not_to include("10:43")
+    end
+
     it "paginates the sessions table" do
       sign_in_as
       14.times { |index| user.sessions.create!(user_agent: "Agent #{index}", ip_address: "10.0.0.#{index}") }

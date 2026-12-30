@@ -58,9 +58,9 @@
                         <td class="text-end text-nowrap"><strong><%= format_record_value(record) %></strong></td>
                         <td class="text-end text-nowrap">
                           <% if record.workout %>
-                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout), class: "allure-row-link" %>
+                            <%= link_to l(reader_date(record.workout_started_at)), workout_path(record.workout), class: "allure-row-link" %>
                           <% else %>
-                            <%= l(record.workout_started_at.to_date) %>
+                            <%= l(reader_date(record.workout_started_at)) %>
                           <% end %>
                         </td>
                       </tr>
@@ -89,9 +89,9 @@
                         <td class="text-end text-nowrap"><strong><%= format_duration(record.duration_seconds) %></strong></td>
                         <td class="text-end text-nowrap">
                           <% if record.workout %>
-                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout), class: "allure-row-link" %>
+                            <%= link_to l(reader_date(record.workout_started_at)), workout_path(record.workout), class: "allure-row-link" %>
                           <% else %>
-                            <%= l(record.workout_started_at.to_date) %>
+                            <%= l(reader_date(record.workout_started_at)) %>
                           <% end %>
                         </td>
                       </tr>
@@ -120,9 +120,9 @@
                         <td class="text-end text-nowrap"><strong><%= format_power(record.average_power) %></strong></td>
                         <td class="text-end text-nowrap">
                           <% if record.workout %>
-                            <%= link_to l(record.workout_started_at.to_date), workout_path(record.workout), class: "allure-row-link" %>
+                            <%= link_to l(reader_date(record.workout_started_at)), workout_path(record.workout), class: "allure-row-link" %>
                           <% else %>
-                            <%= l(record.workout_started_at.to_date) %>
+                            <%= l(reader_date(record.workout_started_at)) %>
                           <% end %>
                         </td>
                       </tr>

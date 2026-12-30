@@ -9,6 +9,49 @@ RSpec.describe ApplicationHelper do
     Nokogiri::HTML.fragment(html).at_css(selector)["class"].split
   end
 
+  describe "reader time localization" do
+    around { |example| Time.use_zone("UTC") { example.run } }
+
+    let(:zone) { ActiveSupport::TimeZone["Europe/Brussels"] }
+    let(:utc_time) { Time.utc(2026, 12, 30, 10, 43).in_time_zone("UTC") }
+
+    before do
+      zone = self.zone
+      helper.define_singleton_method(:viewer_time_zone) { zone }
+    end
+
+    it "converts a UTC TimeWithZone through both l and localize" do
+      expected = I18n.l(utc_time.in_time_zone(zone), format: :short)
+
+      expect(helper.l(utc_time, format: :short)).to eq(expected)
+      expect(helper.localize(utc_time, format: :short)).to eq(expected)
+    end
+
+    it "leaves dates, plain Times and times already in another zone untouched" do
+      date = Date.new(2026, 12, 30)
+      plain = Time.utc(2026, 12, 30, 10, 43)
+      other = utc_time.in_time_zone("Europe/Paris")
+
+      [ date, plain, other ].each do |value|
+        expect(helper.l(value, format: :short)).to eq(I18n.l(value, format: :short))
+        expect(helper.localize(value, format: :short)).to eq(I18n.l(value, format: :short))
+      end
+    end
+
+    it "leaves the time alone when viewer_time_zone is unavailable" do
+      helper.singleton_class.send(:remove_method, :viewer_time_zone)
+
+      expect(helper.l(utc_time, format: :short)).to eq(I18n.l(utc_time, format: :short))
+      expect(helper.localize(utc_time, format: :short)).to eq(I18n.l(utc_time, format: :short))
+    end
+
+    it "uses the viewer's day for reader_date across midnight" do
+      late = Time.utc(2026, 12, 30, 23, 30).in_time_zone("UTC")
+
+      expect(helper.reader_date(late)).to eq(Date.new(2026, 12, 31))
+    end
+  end
+
   describe "#avatar_tag" do
     it "overlays the highest tier with a bounded colour, without changing avatar bytes", :funding do
       user = create(:user, funding_badge_color: "teal")

@@ -35,6 +35,17 @@ RSpec.describe "Notifications" do
       expect(response.body).not_to include(notification_path(other))
     end
 
+    it "shows notification times in the reader's zone" do
+      user.update!(time_zone: "Europe/Brussels")
+      notification.update!(created_at: Time.utc(2026, 12, 30, 10, 43))
+
+      get notifications_path
+
+      row = response.parsed_body.at_css("a[href='#{notification_path(notification)}']")
+      expect(row.text).to include("11:43")
+      expect(row.text).not_to include("10:43")
+    end
+
     it "keeps notification links out of Turbo prefetch and frame navigation" do
       get notifications_path
 

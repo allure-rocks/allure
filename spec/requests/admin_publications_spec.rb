@@ -69,7 +69,8 @@ RSpec.describe "Admin publications" do
       expect(response.body).to include("Ride to the lake")
       expect(response.body).to include(I18n.t("admin.publications.statuses.scheduled"))
       expect(response.body).to include(
-        I18n.t("admin.publications.scheduled_for", time: I18n.l(publication.scheduled_for, format: :long))
+        I18n.t("admin.publications.scheduled_for",
+          time: I18n.l(publication.scheduled_for.in_time_zone(operator.time_zone || Time.zone), format: :long))
       )
     end
 
