@@ -38,6 +38,7 @@ The developer contracts are published under `docs/dev/`; see
 - Validation messages now use noun field labels in every language.
 - Empty states now share one accessible component across member views, with consistent icons, spacing and actions.
 - Inline alerts now share one accessible component with consistent icons, layout, links and dismissal.
+- French copy keeps punctuation and guillemets attached to the adjacent word with non-breaking spaces on narrow screens.
 
 ## [0.11.3] - 2026-12-30
 

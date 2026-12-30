@@ -22,7 +22,7 @@
 <h2>Le temps par zone</h2>
 <p>
   Chaque activité avec fréquence cardiaque reçoit un onglet <strong>Zones
-  cardiaques</strong> : le temps passé dans chaque zone. Un enregistrement où la
+  cardiaques</strong> : le temps passé dans chaque zone. Un enregistrement où la
   fréquence cardiaque est trop espacée, ou présente moins de la moitié du
   temps, n'a pas de zones, et l'onglet dit pourquoi. Les valeurs qu'une
   ceinture qui décroche répète sont mises de côté plutôt que comptées.
@@ -31,7 +31,7 @@
 <h2>La charge</h2>
 <p>
   La <strong>charge</strong> d'une activité, ce sont les minutes passées dans
-  chaque zone, multipliées par le numéro de la zone (méthode d'Edwards) : dix
+  chaque zone, multipliées par le numéro de la zone (méthode d'Edwards) : dix
   minutes en Z4 comptent 40 points, dix minutes en Z1 en comptent 10. Le temps
   sous le plancher de vos zones — 50 % de votre maximum avec les seuils par
   défaut — ne compte pas.
@@ -40,7 +40,7 @@
 <h2>Condition, fatigue et forme</h2>
 <p>
   Sur votre page, la carte <strong>Charge d'entraînement</strong> suit trois
-  chiffres sur les 90 derniers jours, tous sports confondus :
+  chiffres sur les 90 derniers jours, tous sports confondus :
 </p>
 <ul>
   <li><strong>Condition</strong> — la moyenne de votre charge quotidienne sur
@@ -49,12 +49,12 @@
   <li><strong>Fatigue</strong> — la même moyenne sur 7 jours. C'est ce que vous
     encaissez.</li>
   <li><strong>Forme</strong> — la condition de la veille moins sa fatigue.
-    Positive, vous êtes frais ; négative, vous êtes en pleine charge, ce qui est
+    Positive, vous êtes frais ; négative, vous êtes en pleine charge, ce qui est
     normal au milieu d'un bloc d'entraînement.</li>
 </ul>
 <p>
   Les deux moyennes partent de zéro à votre première activité avec fréquence
-  cardiaque : la condition n'est représentative qu'après environ six semaines.
+  cardiaque : la condition n'est représentative qu'après environ six semaines.
 </p>
 <%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[4] %>

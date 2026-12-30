@@ -61,7 +61,7 @@ RSpec.describe "Instance funding", :funding do
     # Spelled out: a lookup through I18n would follow a truncated translation.
     let(:renewal_terms) do
       "Votre abonnement se renouvelle automatiquement chaque année. La résiliation se fait dans le portail " \
-        "du prestataire ; le badge reste valable jusqu'à la fin de la période déjà payée. " \
+        "du prestataire ; le badge reste valable jusqu'à la fin de la période déjà payée. " \
         "Masquer le badge ne résilie pas l'abonnement."
     end
 

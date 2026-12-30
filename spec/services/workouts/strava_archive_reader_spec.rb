@@ -37,7 +37,7 @@ RSpec.describe Workouts::StravaArchiveReader do
     expect(Zip::File).not_to receive(:open_buffer)
 
     expect { described_class.open(file) { nil } }
-      .to raise_error(Workouts::ArchiveReader::Error, /trop d'entrées \(maximum : 100000\)/)
+      .to raise_error(Workouts::ArchiveReader::Error, /trop d'entrées \(maximum : 100000\)/)
   ensure
     file&.close!
   end
@@ -49,7 +49,7 @@ RSpec.describe Workouts::StravaArchiveReader do
 
     described_class.open(file) do |reader|
       expect { reader.activity_files }
-        .to raise_error(Workouts::ArchiveReader::Error, /trop d'entrées \(maximum : 10000\)/)
+        .to raise_error(Workouts::ArchiveReader::Error, /trop d'entrées \(maximum : 10000\)/)
     end
   ensure
     file&.close!
@@ -65,7 +65,7 @@ RSpec.describe Workouts::StravaArchiveReader do
     described_class.open(file) do |reader|
       expect(reader.extract("activities/1.gpx") { nil }).to be(true)
       expect { reader.extract("activities/2.gpx") { nil } }
-        .to raise_error(Workouts::ArchiveReader::Error, /trop de données décompressées \(maximum : 20 GB\)/)
+        .to raise_error(Workouts::ArchiveReader::Error, /trop de données décompressées \(maximum : 20 GB\)/)
 
       # Spent: the next member is refused before a byte of it is read.
       expect_any_instance_of(Zip::Entry).not_to receive(:get_input_stream) # rubocop:disable RSpec/AnyInstance

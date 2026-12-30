@@ -197,7 +197,7 @@ RSpec.describe "Push subscriptions" do
       expect(card["data-bridge--push-server-digest-value"]).to eq("")
       expect(card["data-bridge--push-vapid-key-value"]).to eq(PushHelpers::VAPID[:public_key])
       expect(card.text).to include("Sur cet iPhone", "Recevoir sur cet iPhone", "Masquer le contenu",
-                                   "Le contenu est chiffré pour cet iPhone ; ni le relais d'Allure ni Apple ne peuvent le lire.",
+                                   "Le contenu est chiffré pour cet iPhone ; ni le relais d'Allure ni Apple ne peuvent le lire.",
                                    "Cette version de l'app ne peut pas recevoir de notifications.",
                                    "Notifications refusées dans les Réglages de l'iPhone.")
     end

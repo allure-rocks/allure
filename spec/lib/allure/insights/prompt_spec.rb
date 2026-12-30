@@ -13,11 +13,11 @@ RSpec.describe Allure::Insights::Prompt do
       fact("baseline:date", "17 novembre 2026"),
       fact("baseline:sport", "Vélo route"),
       fact("baseline:distance", "62,4 km"),
-      fact("record:km10", "Meilleur temps sur 10 km : 41:32", kind: "record", weight: 92),
+      fact("record:km10", "Meilleur temps sur 10 km : 41:32", kind: "record", weight: 92),
       fact("company:with", "Avec Sophie", kind: "company", weight: 80)
     ]
   end
-  let(:climb) { fact("climb:1", "Col du Galibier : 8,5 km à 6,8 %", kind: "climb", weight: 55) }
+  let(:climb) { fact("climb:1", "Col du Galibier : 8,5 km à 6,8 %", kind: "climb", weight: 55) }
   let(:prompt) { described_class.new(facts:, locale: "fr") }
 
   it "writes English instructions that name the member's language" do
@@ -89,7 +89,7 @@ RSpec.describe Allure::Insights::Prompt do
     expect(prompt.user).to include("Facts the page does not show:")
     expect(prompt.user.index("baseline:distance")).to be < prompt.user.index("Facts the page does not show:")
     expect(prompt.user.index("record:km10")).to be > prompt.user.index("Facts the page does not show:")
-    expect(prompt.user).to include("record:km10 | Meilleur temps sur 10 km : 41:32")
+    expect(prompt.user).to include("record:km10 | Meilleur temps sur 10 km : 41:32")
     expect(prompt.user).not_to include("| neutral")
   end
 
@@ -106,7 +106,7 @@ RSpec.describe Allure::Insights::Prompt do
               fact("place:route", "Par Chevreuse", kind: "place", weight: 45) ]
     single = described_class.new(facts: quiet, locale: "fr")
     rich = described_class.new(facts: facts + [
-      fact("record:km5", "Meilleur temps sur 5 km : 19:40", kind: "record", weight: 82),
+      fact("record:km5", "Meilleur temps sur 5 km : 19:40", kind: "record", weight: 82),
       fact("weather:conditions", "Pluie, 4 à 8 °C", kind: "weather", weight: 50)
     ], locale: "fr")
 
@@ -119,7 +119,7 @@ RSpec.describe Allure::Insights::Prompt do
   it "tables the course apart from the facts" do
     sections = [
       fact("section:1", "de 0,0 km à 4,2 km · plat · 5:05 /km", kind: "section", weight: 0),
-      fact("section:2", "de 4,2 km à 9,8 km · montée « Col », 5,6 km à 6,0 %, 340 m", kind: "section", weight: 0)
+      fact("section:2", "de 4,2 km à 9,8 km · montée « Col », 5,6 km à 6,0 %, 340 m", kind: "section", weight: 0)
     ]
     prompt = described_class.new(facts: facts + sections, locale: "fr")
 

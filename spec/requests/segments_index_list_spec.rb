@@ -84,7 +84,7 @@ RSpec.describe "Segment index list" do
 
     expect(row_names).to eq([ "Descente du Galibier", "Faux plat" ])
     row = Nokogiri::HTML(response.body).at_css("table.allure-segment-table tbody tr")
-    expect(row.text.squish).to include(I18n.t("segments.index.table.descent_label"), "90", "-9,0")
+    expect(row.text.gsub(/[ \t\r\n]+/, " ").strip).to include(I18n.t("segments.index.table.descent_label"), "90", "-9,0")
     expect(row.at_css(".ti-trending-down")).to be_present
   end
 

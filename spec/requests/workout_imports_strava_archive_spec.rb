@@ -84,7 +84,7 @@ RSpec.describe "Strava archive imports" do
     get workout_import_path(batch)
 
     expect(response.body).to include("Archive Strava", "Col du Galibier", "activities/9001.fit.gz")
-    expect(response.body).to include("Équipement créé : Canyon")
+    expect(response.body).to include("Équipement créé : Canyon")
     expect(response.body).to include("3 photos jointes · 2 photos absentes de l’archive · 1 photo refusée")
   end
 

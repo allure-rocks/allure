@@ -221,6 +221,9 @@ only for emphasis.
   `Intl.NumberFormat` on the page's `lang` (`lib/number_format.js`). Never
   interpolate a raw Float into copy. Machine values — GPX, JSON payloads,
   coordinates in form fields — keep the decimal point.
+- **French punctuation keeps its word.** French copy uses U+00A0, not U+202F,
+  before `:`, `;`, `!`, `?`, `»` and after `«`. This rule covers locale values,
+  French help topics, release notes and the §19 reference texts verbatim.
 - **Times and dates belong to the reader.** `l` converts an instant to the
   account's time zone, `reader_date` gives its day, and a photo's capture time
   stays the camera's clock.
@@ -3931,9 +3934,9 @@ leaves out with a cross, and closes with the sentence's second half, verbatim
 zones de confidentialité ne sont jamais partagés. ». The owner reads the
 published page itself through « Voir comme vos lecteurs ».
 
-> **FR** — « Voici exactement ce qui sera partagé : {liste des champs}. Le
+> **FR** — « Voici exactement ce qui sera partagé : {liste des champs}. Le
 > fichier d'origine, vos notes privées et les points masqués par vos zones de
-> confidentialité ne sont jamais partagés. »
+> confidentialité ne sont jamais partagés. »
 >
 > **EN** — "Here is exactly what will be shared: {field list}. Your original
 > file, your private notes, and the points hidden by your privacy zones are
@@ -3943,9 +3946,9 @@ published page itself through « Voir comme vos lecteurs ».
 
 Placement: the confirmation modal body. Non-dismissible.
 
-> **FR** — « La publication est retirée de cette instance et un avis de
+> **FR** — « La publication est retirée de cette instance et un avis de
 > suppression est envoyé aux serveurs qui la connaissent. Les copies déjà
-> récupérées par d'autres serveurs ne peuvent pas être rappelées. »
+> récupérées par d'autres serveurs ne peuvent pas être rappelées. »
 >
 > **EN** — "The publication is withdrawn from this instance and a deletion
 > notice is sent to the servers that know about it. Copies already fetched by
@@ -3955,9 +3958,9 @@ Placement: the confirmation modal body. Non-dismissible.
 
 Placement: persistent info panel at the top of the form.
 
-> **FR** — « Les modifications de ce profil s'appliquent aux publications
-> futures. Les publications existantes ne changent pas : pour appliquer de
-> nouveaux réglages, supprimez la publication et republiez. »
+> **FR** — « Les modifications de ce profil s'appliquent aux publications
+> futures. Les publications existantes ne changent pas : pour appliquer de
+> nouveaux réglages, supprimez la publication et republiez. »
 >
 > **EN** — "Changes to this profile apply to future publications. Existing
 > publications do not change: to apply new settings, delete the publication and
@@ -3967,9 +3970,9 @@ Placement: persistent info panel at the top of the form.
 
 Placement: shown only when the workout has an active publication.
 
-> **FR** — « Cette activité est publiée. Modifier le titre, la description ou le
+> **FR** — « Cette activité est publiée. Modifier le titre, la description ou le
 > sport ne modifie pas la publication existante. Supprimez-la et republiez pour
-> partager la version à jour. »
+> partager la version à jour. »
 >
 > **EN** — "This workout is published. Editing the title, description or sport
 > does not change the existing publication. Delete it and republish to share the
@@ -3978,9 +3981,9 @@ Placement: shown only when the workout has an active publication.
 Changing the sport is not a metadata edit: the sport selector carries its own
 permanent hint, and a missing original file is refused.
 
-> **FR** — « Changer le sport réanalyse l'activité (temps de mouvement, dénivelé,
+> **FR** — « Changer le sport réanalyse l'activité (temps de mouvement, dénivelé,
 > allure ajustée) et recalcule les meilleurs efforts, les records et les
-> segments. Les publications existantes ne changent pas. »
+> segments. Les publications existantes ne changent pas. »
 >
 > **EN** — "Changing the sport re-analyses the workout (moving time, elevation,
 > grade-adjusted pace) and rebuilds best efforts, records, and segments.
@@ -3989,10 +3992,10 @@ permanent hint, and a missing original file is refused.
 The bulk review page (§10.19) carries the same obligations in their plural
 form, with the exclusion it already knows:
 
-> **FR** — « Changer le sport de {N} activités les réanalyse (temps de
+> **FR** — « Changer le sport de {N} activités les réanalyse (temps de
 > mouvement, dénivelé, allure ajustée) et recalcule leurs meilleurs efforts,
 > leurs records et leurs segments. Les publications existantes ne changent pas.
-> Les activités sans fichier d'origine seront ignorées. »
+> Les activités sans fichier d'origine seront ignorées. »
 >
 > **EN** — "Changing the sport of {N} workouts re-analyses them (moving time,
 > elevation, grade-adjusted pace) and rebuilds their best efforts, records, and
@@ -4001,8 +4004,8 @@ form, with the exclusion it already knows:
 
 When a single workout is selected, the page shows the singular text above.
 
-> **FR** — « Le fichier d'origine de cette activité n'est plus disponible ; son
-> sport ne peut pas être modifié. »
+> **FR** — « Le fichier d'origine de cette activité n'est plus disponible ; son
+> sport ne peut pas être modifié. »
 >
 > **EN** — "This workout's original file is no longer available; its sport
 > cannot be changed."
@@ -4013,10 +4016,10 @@ Placement: persistent, non-dismissible info panel. Required by
 [SEGMENTS.md](SEGMENTS.md), which makes the residual risk a UI obligation rather
 than internal documentation.
 
-> **FR** — « Les alias ne sont pas des identités : ils masquent le nom, mais
+> **FR** — « Les alias ne sont pas des identités : ils masquent le nom, mais
 > l'administrateur de l'instance peut les rattacher à un compte, et sur une
 > petite instance un alias peut être devinable par élimination. Les dates sont
-> volontairement réduites au mois. Un classement reste une donnée personnelle. »
+> volontairement réduites au mois. Un classement reste une donnée personnelle. »
 >
 > **EN** — "Aliases are not identities: they hide the name, but the instance
 > administrator can link them to an account, and on a small instance an alias
@@ -4041,10 +4044,10 @@ The container states what participation means: the board follows its reader
 — an athlete appears as soon as their workout is published with its route,
 to whoever can see that workout — and only followers read names.
 
-> **FR** — « Vous figurez au classement dès que votre activité est publiée
-> avec son parcours : chacun vous y voit s'il peut voir cette activité. Vos
-> abonnés lisent votre nom ; les autres lisent un alias et la date réduite au
-> mois. »
+> **FR** — « Vous figurez au classement dès que votre activité est publiée
+> avec son parcours : chacun vous y voit s'il peut voir cette activité. Vos
+> abonnés lisent votre nom ; les autres lisent un alias et la date réduite au
+> mois. »
 >
 > **EN** — "You are on the leaderboard as soon as your workout is published
 > with its route: anyone who can see that workout sees you here. Your
@@ -4075,10 +4078,10 @@ sports step ([SETUP.md](SETUP.md) §4.3).** A « Classements » card
 holds three radios (Non précisé, Femmes, Hommes; `unspecified` by default),
 a hint naming the threshold, and a persistent info panel:
 
-> **FR** — « Toute personne qui lit un classement où vous figurez peut voir
+> **FR** — « Toute personne qui lit un classement où vous figurez peut voir
 > que vous avez déclaré cette catégorie, même sous un alias. Elle ne quitte
-> pas cette instance et ne figure sur aucune publication. Revenir à « Non
-> précisé » vous retire aussitôt de ces vues. »
+> pas cette instance et ne figure sur aucune publication. Revenir à « Non
+> précisé » vous retire aussitôt de ces vues. »
 >
 > **EN** — "Anyone who reads a leaderboard you appear on can see that you
 > declared this category, even under an alias. It never leaves this instance
@@ -4090,11 +4093,11 @@ a hint naming the threshold, and a persistent info panel:
 Placement: persistent info panel. Also rendered verbatim on the guided
 setup's privacy-zones step ([SETUP.md](SETUP.md) §4.5).
 
-> **FR** — « Une zone de confidentialité supprime les points GPS situés à
+> **FR** — « Une zone de confidentialité supprime les points GPS situés à
 > l'intérieur de son rayon dans tout ce que vous publiez. Le départ et l'arrivée
-> suivent les réglages du profil de publication : un masque désactivé les laisse
+> suivent les réglages du profil de publication : un masque désactivé les laisse
 > visibles, même dans une zone. Elle ne modifie ni vos données d'origine, ni les
-> publications déjà créées. Créez vos zones avant de publier. »
+> publications déjà créées. Créez vos zones avant de publier. »
 >
 > **EN** — "A privacy zone removes the GPS points inside its radius from
 > everything you publish. The start and the finish follow the publishing
@@ -4104,18 +4107,18 @@ setup's privacy-zones step ([SETUP.md](SETUP.md) §4.5).
 
 ### 19.8 Deleting a privacy zone
 
-> **FR** — « Les publications existantes ne sont pas modifiées. Vos prochaines
-> publications ne masqueront plus cette zone. »
+> **FR** — « Les publications existantes ne sont pas modifiées. Vos prochaines
+> publications ne masqueront plus cette zone. »
 >
 > **EN** — "Existing publications are not changed. Your future publications will
 > no longer hide this area."
 
 ### 19.9 Deleting a workout
 
-> **FR** — « L'activité, son fichier d'origine, ses tronçons et ses passages de
+> **FR** — « L'activité, son fichier d'origine, ses tronçons et ses passages de
 > segment sont supprimés définitivement. Si elle est publiée, la publication est
-> retirée ; les copies déjà récupérées par d'autres serveurs ne peuvent pas être
-> rappelées. »
+> retirée ; les copies déjà récupérées par d'autres serveurs ne peuvent pas être
+> rappelées. »
 >
 > **EN** — "The workout, its original file, its recording segments and its
 > segment efforts are permanently deleted. If it is published, the publication is
@@ -4124,9 +4127,9 @@ setup's privacy-zones step ([SETUP.md](SETUP.md) §4.5).
 The bulk review page (§10.19) states the same consequences for the whole
 selection:
 
-> **FR** — « Les {N} activités, leurs fichiers d'origine, leurs tronçons et
+> **FR** — « Les {N} activités, leurs fichiers d'origine, leurs tronçons et
 > leurs passages de segment sont supprimés définitivement. Les publications
-> retirées ne peuvent pas être rappelées sur les autres serveurs. »
+> retirées ne peuvent pas être rappelées sur les autres serveurs. »
 >
 > **EN** — "The {N} workouts, their original files, their recording segments
 > and their segment efforts are permanently deleted. Withdrawn publications
@@ -4136,10 +4139,10 @@ When a single workout is selected, the page shows the singular text above.
 
 ### 19.10 Gravatar opt-in — on the profile setting
 
-> **FR** — « Activer Gravatar autorise cette instance à récupérer votre avatar
+> **FR** — « Activer Gravatar autorise cette instance à récupérer votre avatar
 > depuis un service tiers à partir de l'empreinte de votre adresse e-mail.
-> L'image est mise en cache ici : votre navigateur et ceux des personnes qui
-> consultent votre profil ne contactent jamais ce service. »
+> L'image est mise en cache ici : votre navigateur et ceux des personnes qui
+> consultent votre profil ne contactent jamais ce service. »
 >
 > **EN** — "Enabling Gravatar allows this instance to fetch your avatar from a
 > third-party service using a hash of your email address. The image is cached
@@ -4162,8 +4165,8 @@ selector, updating live:
 
 ### 19.12 Signing out everywhere
 
-> **FR** — « Toutes vos sessions sont fermées, y compris celle-ci et celles de
-> vos autres appareils. Vous devrez vous reconnecter partout. »
+> **FR** — « Toutes vos sessions sont fermées, y compris celle-ci et celles de
+> vos autres appareils. Vous devrez vous reconnecter partout. »
 >
 > **EN** — "All your sessions are closed, including this one and those on your
 > other devices. You will need to sign in again everywhere."
@@ -4180,17 +4183,17 @@ otherwise.
 
 Federation off (`local`):
 
-> **FR** — « Seuls vous et vos abonnés acceptés sur cette instance voient ces
-> publications. Cette instance ne communique pas avec les autres. »
+> **FR** — « Seuls vous et vos abonnés acceptés sur cette instance voient ces
+> publications. Cette instance ne communique pas avec les autres. »
 >
 > **EN** — "Only you and your accepted followers on this instance see these
 > publications. This instance does not communicate with others."
 
 Federation on, restricted federation off (`not_federated`):
 
-> **FR** — « Seuls vous et vos abonnés acceptés sur cette instance voient ces
-> publications. Vos abonnés des autres instances ne les reçoivent pas :
-> l'opérateur de cette instance n'a pas activé leur envoi. »
+> **FR** — « Seuls vous et vos abonnés acceptés sur cette instance voient ces
+> publications. Vos abonnés des autres instances ne les reçoivent pas :
+> l'opérateur de cette instance n'a pas activé leur envoi. »
 >
 > **EN** — "Only you and your accepted followers on this instance see these
 > publications. Your followers on other instances do not receive them: this
@@ -4198,11 +4201,11 @@ Federation on, restricted federation off (`not_federated`):
 
 Restricted federation on (`federated`):
 
-> **FR** — « Vos abonnés acceptés sur cette instance voient ces publications.
+> **FR** — « Vos abonnés acceptés sur cette instance voient ces publications.
 > Sur les autres instances, seuls les comptes des instances approuvées par ce
 > serveur les reçoivent. Une instance approuvée en reçoit une copie et peut la
-> conserver ; retirer la publication plus tard ne rappelle pas les copies déjà
-> récupérées. »
+> conserver ; retirer la publication plus tard ne rappelle pas les copies déjà
+> récupérées. »
 >
 > **EN** — "Your accepted followers on this instance see these publications.
 > On other instances, only accounts on instances this server has approved
@@ -4220,11 +4223,11 @@ The acknowledgment checkbox sits under the copy and is required before the
 change is accepted. A segment corridor is not filtered like a workout
 publication: the owner chose the line, so the control is informed consent.
 
-> **FR** — « Ce parcours traverse une de vos zones de confidentialité.
+> **FR** — « Ce parcours traverse une de vos zones de confidentialité.
 > Contrairement à une publication d'activité, les points situés dans la zone ne
-> sont pas retirés du tracé : le segment partagé passera à l'intérieur. Ne
+> sont pas retirés du tracé : le segment partagé passera à l'intérieur. Ne
 > confirmez que si le tracé que vous partagez ne révèle rien que vous voulez
-> garder privé. »
+> garder privé. »
 >
 > **EN** — "This course passes through one of your privacy zones. Unlike a
 > workout publication, the points inside the zone are not removed from the
@@ -4243,9 +4246,9 @@ what never does and lives; it, the stale hint, blocking warnings and private
 hint are non-interactive text in the header's `⋯` menu above publish, republish
 and withdraw. Withdrawal reuses the §19.2 irrevocability wording.
 
-> **FR** — « Ce qui sera partagé : le tracé, le nom, la description, le sport et
+> **FR** — « Ce qui sera partagé : le tracé, le nom, la description, le sport et
 > les métriques du parcours. Les efforts, les athlètes et le classement ne sont
-> jamais partagés. »
+> jamais partagés. »
 >
 > **EN** — "What will be shared: the course geometry, name, description, sport,
 > and course metrics. Efforts, athletes, and the leaderboard are never shared."
@@ -4260,9 +4263,9 @@ copy is a local, private segment; the only irrevocable fact to state is that it
 survives the remote course's withdrawal or an unfollow, and that the origin
 leaderboard is not copied.
 
-> **FR** — « La copie devient un segment privé qui n'appartient qu'à vous : il
+> **FR** — « La copie devient un segment privé qui n'appartient qu'à vous : il
 > est chronométré localement et survit au retrait du parcours distant ou à un
-> désabonnement. Le classement d'origine n'est pas copié. »
+> désabonnement. Le classement d'origine n'est pas copié. »
 >
 > **EN** — "The copy becomes a private segment that belongs to you only: it is
 > timed locally and survives the remote course's withdrawal or an unfollow. The
@@ -4272,8 +4275,8 @@ leaderboard is not copied.
 
 Placement: the tombstone empty state, shown to former recipients only.
 
-> **FR** — « Ce parcours a été retiré sur son instance d'origine. Les copies
-> déjà récupérées ne peuvent pas être rappelées. »
+> **FR** — « Ce parcours a été retiré sur son instance d'origine. Les copies
+> déjà récupérées ne peuvent pas être rappelées. »
 >
 > **EN** — "This course was removed on its origin instance. Copies already
 > fetched cannot be recalled."
@@ -4286,12 +4289,12 @@ guided setup's enrichments step when the instance configures a provider
 ([SETUP.md](SETUP.md) §4.4). `%{provider}` is the configured
 service URL, rendered as plain text.
 
-> **FR** — « Activer l'altitude estimée autorise cette instance à envoyer les
+> **FR** — « Activer l'altitude estimée autorise cette instance à envoyer les
 > coordonnées échantillonnées de vos parcours sans altitude à %{provider}. Les
-> altitudes renvoyées sont mises en cache ici et servent à analyser l'activité ;
+> altitudes renvoyées sont mises en cache ici et servent à analyser l'activité ;
 > votre navigateur et ceux des personnes qui consultent vos activités ne
 > contactent jamais ce service. Vos zones de confidentialité ne filtrent pas
-> cet envoi. »
+> cet envoi. »
 >
 > **EN** — "Enabling estimated elevation allows this instance to send sampled
 > coordinates of your elevation-less tracks to %{provider}. The returned
@@ -4306,17 +4309,17 @@ workout page, visible for the whole safety delay. Non-dismissible. The card
 states what the delay means; the two confirmations state the consequences of
 leaving it early or cancelling it.
 
-> **FR** — « Rien n'est partagé avant cette date. Modifier l'activité, ce profil
-> ou vos zones de confidentialité ne modifie pas la publication programmée. »
+> **FR** — « Rien n'est partagé avant cette date. Modifier l'activité, ce profil
+> ou vos zones de confidentialité ne modifie pas la publication programmée. »
 >
 > **EN** — "Nothing is shared before that date. Editing the workout, this
 > profile, or your privacy zones does not change the scheduled publication."
 
 Publishing now is immediate and irrevocable. The confirmation body is:
 
-> **FR** — « La publication devient immédiatement visible et un avis est envoyé
+> **FR** — « La publication devient immédiatement visible et un avis est envoyé
 > aux serveurs qui la connaissent. Les copies déjà récupérées par d'autres
-> serveurs ne peuvent pas être rappelées. »
+> serveurs ne peuvent pas être rappelées. »
 >
 > **EN** — "The publication becomes visible immediately and a notice is sent to
 > the servers that know about it. Copies already fetched by other servers
@@ -4324,8 +4327,8 @@ Publishing now is immediate and irrevocable. The confirmation body is:
 
 Cancelling inside the delay shared nothing. The confirmation body is:
 
-> **FR** — « Rien n'a été partagé. La publication programmée est supprimée ;
-> vous pourrez republier à tout moment. »
+> **FR** — « Rien n'a été partagé. La publication programmée est supprimée ;
+> vous pourrez republier à tout moment. »
 >
 > **EN** — "Nothing was shared. The scheduled publication is deleted; you can
 > publish again at any time."
@@ -4342,18 +4345,18 @@ metrics-only presentation. Non-dismissible, sober register.
 
 The owner's card states, under the add field:
 
-> **FR** — « La personne devra confirmer. Elle verra les mesures de l'activité ;
-> la trace reste régie par votre profil de publication. »
+> **FR** — « La personne devra confirmer. Elle verra les mesures de l'activité ;
+> la trace reste régie par votre profil de publication. »
 >
 > **EN** — "The person must confirm. They will see the activity's metrics; the
 > route stays governed by your publishing profile."
 
 The participant's confirmation view states, above Confirmer:
 
-> **FR** — « En confirmant, votre nom apparaît sur cette activité. La trace
-> reste régie par le profil de publication de son propriétaire ; elle peut
+> **FR** — « En confirmant, votre nom apparaît sur cette activité. La trace
+> reste régie par le profil de publication de son propriétaire ; elle peut
 > donc ne pas être visible. Vous pouvez retirer votre participation à tout
-> moment. »
+> moment. »
 >
 > **EN** — "By confirming, your name appears on this activity. The route stays
 > governed by its owner's publishing profile, so it may not be visible. You
@@ -4362,10 +4365,10 @@ The participant's confirmation view states, above Confirmer:
 An account invited from another instance reads, on the received note's
 card:
 
-> **FR** — « En confirmant, elle comptera pour vous avec ses mesures :
+> **FR** — « En confirmant, elle comptera pour vous avec ses mesures :
 > distance, durée, dénivelé et vitesse. Sa trace reste régie par la
 > publication de son propriétaire. Vous pourrez retirer votre participation à
-> tout moment. »
+> tout moment. »
 >
 > **EN** — "By confirming, it counts for you with its metrics: distance,
 > duration, elevation and speed. Its route stays governed by its owner's
@@ -4374,10 +4377,10 @@ card:
 When the owner's invitation of a remote handle is refused, the alert names
 the conditions:
 
-> **FR** — « Ce compte ne peut pas être invité. Sur une autre instance, il
+> **FR** — « Ce compte ne peut pas être invité. Sur une autre instance, il
 > doit vous suivre, avoir reçu la publication de cette activité, et la
 > publication doit partager la distance, la durée, le temps en mouvement, le
-> dénivelé et la vitesse moyenne. »
+> dénivelé et la vitesse moyenne. »
 >
 > **EN** — "This account cannot be invited. On another instance, it must
 > follow you and have received this activity's publication, and the
@@ -4386,17 +4389,17 @@ the conditions:
 
 The metrics-only presentation carries, under the tiles:
 
-> **FR** — « Les mesures de cette activité sont partagées avec vous. Son
-> itinéraire reste régi par le profil de publication de son propriétaire. »
+> **FR** — « Les mesures de cette activité sont partagées avec vous. Son
+> itinéraire reste régi par le profil de publication de son propriétaire. »
 >
 > **EN** — "This activity's metrics are shared with you. Its route stays
 > governed by its owner's publishing profile."
 
 The participant's own credit row carries, under its tiles:
 
-> **FR** — « Cette activité compte pour vous. Elle ne garde que ses mesures :
+> **FR** — « Cette activité compte pour vous. Elle ne garde que ses mesures :
 > la trace et les données de l'appareil restent à la personne qui l'a
-> enregistrée. »
+> enregistrée. »
 >
 > **EN** — "This activity counts for you. It keeps its metrics only: the route
 > and the device's data stay with whoever recorded it."
@@ -4404,8 +4407,8 @@ The participant's own credit row carries, under its tiles:
 When no publication of the source shows its route to the participant, the
 summary adds:
 
-> **FR** — « Le parcours n'est pas visible pour vous : il reste régi par le
-> profil de publication de la personne qui a enregistré cette sortie. »
+> **FR** — « Le parcours n'est pas visible pour vous : il reste régi par le
+> profil de publication de la personne qui a enregistré cette sortie. »
 >
 > **EN** — "The route is not visible to you: it stays governed by the
 > publishing profile of whoever recorded this outing."
@@ -4416,9 +4419,9 @@ source activity was deleted."
 
 A detected outing (lot 3) states, above the suggested rows of either card:
 
-> **FR** — « Allure a trouvé une activité enregistrée au même moment, au même
-> endroit. Si vous avez fait cette sortie ensemble, confirmez : les deux
-> activités seront liées une fois que vous aurez confirmé tous les deux. »
+> **FR** — « Allure a trouvé une activité enregistrée au même moment, au même
+> endroit. Si vous avez fait cette sortie ensemble, confirmez : les deux
+> activités seront liées une fois que vous aurez confirmé tous les deux. »
 >
 > **EN** — "Allure found an activity recorded at the same time, in the same
 > place. If you did this outing together, confirm: the two activities are
@@ -4426,10 +4429,10 @@ A detected outing (lot 3) states, above the suggested rows of either card:
 
 The detection switch in the notification settings states:
 
-> **FR** — « Allure compare vos enregistrements avec ceux des comptes que vous
+> **FR** — « Allure compare vos enregistrements avec ceux des comptes que vous
 > suivez et qui vous suivent, s'ils l'acceptent aussi. Une suggestion ne
-> montre ni lieu, ni distance, ni score ; rien n'est lié sans votre
-> confirmation. »
+> montre ni lieu, ni distance, ni score ; rien n'est lié sans votre
+> confirmation. »
 >
 > **EN** — "Allure compares your recordings with those of accounts you follow
 > and that follow you, if they accept it too. A suggestion shows no place, no
@@ -4437,9 +4440,9 @@ The detection switch in the notification settings states:
 
 The link suggestion banner states, under « Vous avez enregistré cette sortie »:
 
-> **FR** — « « *recording* » (*date*) semble être votre propre enregistrement
-> de « *credit* ». Liez-le : il remplacera le crédit. En attendant, cette
-> sortie compte deux fois. »
+> **FR** — « « *recording* » (*date*) semble être votre propre enregistrement
+> de « *credit* ». Liez-le : il remplacera le crédit. En attendant, cette
+> sortie compte deux fois. »
 >
 > **EN** — "“*recording*” (*date*) looks like your own recording of
 > “*credit*”. Link it: it will replace the credit. Until then, this outing
@@ -4454,16 +4457,16 @@ comment reaches once the thread federates ([COMMENTS.md](COMMENTS.md)).
 
 On a public publication:
 
-> **FR** — « Votre commentaire est visible par toutes les personnes qui
-> voient cette activité, ici et sur les autres instances qui l'ont reçue. »
+> **FR** — « Votre commentaire est visible par toutes les personnes qui
+> voient cette activité, ici et sur les autres instances qui l'ont reçue. »
 >
 > **EN** — "Your comment is visible to everyone who can see this workout,
 > here and on the other instances that received it."
 
 On a followers publication:
 
-> **FR** — « Votre commentaire est visible par les personnes qui suivent ce
-> compte, ici et sur leurs instances. »
+> **FR** — « Votre commentaire est visible par les personnes qui suivent ce
+> compte, ici et sur leurs instances. »
 >
 > **EN** — "Your comment is visible to the people who follow this account,
 > here and on their instances."
@@ -4471,9 +4474,9 @@ On a followers publication:
 On a received public note, whose origin hosts the thread and passes every
 comment it takes on to the other instances the workout went to:
 
-> **FR** — « Votre commentaire est envoyé à l'instance de @handle, qui le
+> **FR** — « Votre commentaire est envoyé à l'instance de @handle, qui le
 > transmet aux autres instances qui ont reçu cette activité. Le supprimer ici
-> en demande la suppression partout, sans garantie. »
+> en demande la suppression partout, sans garantie. »
 >
 > **EN** — "Your comment is sent to @handle's instance, which passes it on to
 > the other instances that received this workout. Deleting it here asks for
@@ -4481,16 +4484,16 @@ comment it takes on to the other instances the workout went to:
 
 On a received followers-only note, whose origin keeps the thread to itself:
 
-> **FR** — « Votre commentaire est envoyé à l'instance de @handle, qui en
+> **FR** — « Votre commentaire est envoyé à l'instance de @handle, qui en
 > conserve une copie. Le supprimer ici en demande la suppression là-bas, sans
-> garantie. »
+> garantie. »
 >
 > **EN** — "Your comment is sent to @handle's instance, which keeps a copy.
 > Deleting it here asks for its deletion there, without guarantee."
 
 On a closed thread:
 
-> **FR** — « Les commentaires sont fermés sur cette activité. »
+> **FR** — « Les commentaires sont fermés sur cette activité. »
 >
 > **EN** — "Comments are closed on this workout."
 
@@ -4499,12 +4502,12 @@ On a closed thread:
 Placement: the Garmin Connect page of `/connections`, under the link
 form and on the connected card. Persistent and non-dismissible.
 
-> **FR** — « Garmin ne propose pas d'API publique : cette connexion utilise
+> **FR** — « Garmin ne propose pas d'API publique : cette connexion utilise
 > votre compte Garmin et peut cesser de fonctionner à tout moment. Votre mot
-> de passe sert une seule fois à établir la connexion : il est conservé
+> de passe sert une seule fois à établir la connexion : il est conservé
 > chiffré pendant l'exécution de la tâche (quelques minutes au plus), puis
-> effacé ; seuls les jetons de session sont conservés, chiffrés. Les activités
-> importées restent privées jusqu'à ce que vous les publiiez. »
+> effacé ; seuls les jetons de session sont conservés, chiffrés. Les activités
+> importées restent privées jusqu'à ce que vous les publiiez. »
 >
 > **EN** — "Garmin offers no public API: this connection uses your Garmin
 > account and may stop working at any time. Your password is used once to
@@ -4519,14 +4522,14 @@ the connected card. Persistent and non-dismissible
 ([REMOTE-IMPORTS.md](REMOTE-IMPORTS.md)). Without equipment, the unlink checkbox of
 §19.24 names the workouts only.
 
-> **FR** — « EXR ne propose pas d'API publique : cette connexion utilise votre
+> **FR** — « EXR ne propose pas d'API publique : cette connexion utilise votre
 > compte EXR et peut cesser de fonctionner à tout moment. Votre mot de passe
-> sert une seule fois à établir la connexion : il est conservé chiffré
-> pendant l'exécution de la tâche (quelques minutes au plus), puis effacé ;
+> sert une seule fois à établir la connexion : il est conservé chiffré
+> pendant l'exécution de la tâche (quelques minutes au plus), puis effacé ;
 > seul le jeton de connexion durable d'EXR est conservé, chiffré. Vous
-> déconnecter du site EXR peut l'invalider : il faudra alors reconnecter EXR
+> déconnecter du site EXR peut l'invalider : il faudra alors reconnecter EXR
 > ici. Les activités importées restent privées jusqu'à ce que vous les
-> publiiez. »
+> publiiez. »
 >
 > **EN** — "EXR offers no public API: this connection uses your EXR account
 > and may stop working at any time. Your password is used once to establish
@@ -4550,21 +4553,21 @@ parcours GPS » switch ([REMOTE-IMPORTS.md](REMOTE-IMPORTS.md), on by
 default): an Apple Health-fed account lists auto-detected sessions without a
 route beside real workouts, and only the route tells them apart.
 
-> **FR** — « N'importer que les séances avec un parcours GPS. Les séances sans
+> **FR** — « N'importer que les séances avec un parcours GPS. Les séances sans
 > position (détections automatiques d'Apple Santé, tapis, vélo
-> d'appartement, aviron) sont ignorées. »
+> d'appartement, aviron) sont ignorées. »
 >
 > **EN** — "Import only sessions with a GPS track. Sessions without a
 > position (automatic Apple Health detections, treadmill, stationary bike,
 > rowing) are skipped."
 
-> **FR** — « Withings ne propose pas d'API publique pour les parcours : cette
+> **FR** — « Withings ne propose pas d'API publique pour les parcours : cette
 > connexion utilise votre compte Withings et peut cesser de fonctionner à
-> tout moment. Votre mot de passe sert une seule fois à établir la connexion :
+> tout moment. Votre mot de passe sert une seule fois à établir la connexion :
 > il est conservé chiffré pendant l'exécution de la tâche (quelques minutes au
-> plus), puis effacé ; la session Withings expire au bout d'un jour, vous
+> plus), puis effacé ; la session Withings expire au bout d'un jour, vous
 > resaisirez votre mot de passe à chaque reconnexion. Les activités importées
-> restent privées jusqu'à ce que vous les publiiez. »
+> restent privées jusqu'à ce que vous les publiiez. »
 >
 > **EN** — "Withings offers no public API for routes: this connection uses
 > your Withings account and may stop working at any time. Your password is
@@ -4584,14 +4587,14 @@ lasts eight days without a sync: the copy says so, and the connected card's
 « Connexion valable jusqu'au » shows its end. Zwift exposes only the newest
 250 activities, which the copy also says.
 
-> **FR** — « Zwift ne propose pas d'API publique : cette connexion utilise
+> **FR** — « Zwift ne propose pas d'API publique : cette connexion utilise
 > votre compte Zwift et peut cesser de fonctionner à tout moment. Votre mot
-> de passe sert une seule fois à établir la connexion : il est conservé
+> de passe sert une seule fois à établir la connexion : il est conservé
 > chiffré pendant l'exécution de la tâche (quelques minutes au plus), puis
-> effacé ; seul le jeton de renouvellement est conservé, chiffré, et il expire
+> effacé ; seul le jeton de renouvellement est conservé, chiffré, et il expire
 > après huit jours sans synchronisation. Zwift n'expose que vos 250 dernières
 > activités. Les activités importées restent privées jusqu'à ce que vous les
-> publiiez. »
+> publiiez. »
 >
 > **EN** — "Zwift offers no public API: this connection uses your Zwift
 > account and may stop working at any time. Your password is used once to
@@ -4615,14 +4618,14 @@ lasts about fifteen days and is not refreshable, so the connected card's
 « Connexion valable jusqu'au » shows its end and the copy says the password is
 asked again then.
 
-> **FR** — « MyWhoosh ne propose pas d'API publique : cette connexion utilise
+> **FR** — « MyWhoosh ne propose pas d'API publique : cette connexion utilise
 > votre compte MyWhoosh et peut cesser de fonctionner à tout moment. Votre mot
-> de passe sert une seule fois à établir la connexion : il est conservé chiffré
+> de passe sert une seule fois à établir la connexion : il est conservé chiffré
 > pendant l'exécution de la tâche (quelques minutes au plus), puis effacé. Un
 > appareil inconnu doit d'abord être approuvé par e-mail depuis votre compte.
-> Seul le jeton d'accès est conservé, chiffré, et il expire après quinze jours ;
+> Seul le jeton d'accès est conservé, chiffré, et il expire après quinze jours ;
 > vous resaisirez alors votre mot de passe. Les activités importées restent
-> privées jusqu'à ce que vous les publiiez. »
+> privées jusqu'à ce que vous les publiiez. »
 >
 > **EN** — "MyWhoosh offers no public API: this connection uses your MyWhoosh
 > account and may stop working at any time. Your password is used once to
@@ -4639,12 +4642,12 @@ checkbox, checked by default with the live counts, and its consequence as the
 hint; the confirmation dialog (§10.10) repeats the first sentence and the
 withdrawal of publications.
 
-> **FR** — « Déconnecter %{provider} révoque l'accès de cette instance.
+> **FR** — « Déconnecter %{provider} révoque l'accès de cette instance.
 > ☑ Supprimer aussi les %{workouts} activités et %{equipments} équipements
 > importés depuis %{provider}. Les publications de ces activités sont
-> retirées ; ce qui a déjà été reçu ailleurs ne peut pas être rappelé. Les
+> retirées ; ce qui a déjà été reçu ailleurs ne peut pas être rappelé. Les
 > activités conservées deviennent des activités ordinaires et ne seront pas
-> réimportées. »
+> réimportées. »
 >
 > **EN** — "Disconnecting %{provider} revokes this instance's access.
 > ☑ Also delete the %{workouts} workouts and %{equipments} equipment items
@@ -4663,18 +4666,18 @@ sport exclusion fieldset offers every active sport as the workout list's own
 `form-selectgroup` pills (§10.6); none ticked excludes nothing, and the hint
 says so.
 
-> **FR** — « Seules les activités de moins de 7 jours importées après
+> **FR** — « Seules les activités de moins de 7 jours importées après
 > l'activation sont concernées. Les imports de plus de 5 fichiers et les
 > récupérations par période depuis un service connecté ne sont jamais publiés
 > automatiquement. Vos zones de confidentialité et les réglages de ce profil
-> s'appliquent comme pour une publication à la main ; si la publication est
-> refusée, rien n'est partagé et vous êtes prévenu. »
-> « Sans délai, l'activité est partagée dès la fin de son analyse, et les
+> s'appliquent comme pour une publication à la main ; si la publication est
+> refusée, rien n'est partagé et vous êtes prévenu. »
+> « Sans délai, l'activité est partagée dès la fin de son analyse, et les
 > copies reçues par d'autres instances ne peuvent pas être rappelées.
 > Choisissez un délai pour garder le temps de vérifier, reprogrammer ou
-> annuler. »
-> ☐ « Je comprends que mes nouvelles activités seront publiées sans autre
-> confirmation de ma part. »
+> annuler. »
+> ☐ « Je comprends que mes nouvelles activités seront publiées sans autre
+> confirmation de ma part. »
 >
 > **EN** — "Only workouts less than 7 days old imported after you turn it on
 > are affected. Imports of more than 5 files and date-range retrievals from a
@@ -4695,8 +4698,8 @@ it too, or introduces the option in an `alert-info` while every profile is off.
 A waiting automatic publication leads the workout's sharing card with « Ne pas
 publier », whose confirmation reads:
 
-> **FR** — « Rien n'a été partagé. L'activité reste non publiée ; vous pourrez
-> la publier à la main à tout moment. »
+> **FR** — « Rien n'a été partagé. L'activité reste non publiée ; vous pourrez
+> la publier à la main à tout moment. »
 >
 > **EN** — "Nothing was shared. The workout stays unpublished; you can publish
 > it by hand at any time."
@@ -4709,36 +4712,36 @@ second beside the secret; the webhook form carries the third as a persistent
 `alert-warning`; the description of the `read` permission on the token form
 carries the fourth. None is dismissible ([API.md](API.md)).
 
-> **FR** — « Un jeton d'API agit en votre nom, sans double authentification,
+> **FR** — « Un jeton d'API agit en votre nom, sans double authentification,
 > avec les permissions que vous cochez — y compris sur vos activités non
 > publiées. Avec la permission de publier, un programme peut partager vos
 > activités sans autre confirmation de votre part. Ne cochez que ce dont le
-> programme a besoin. »
+> programme a besoin. »
 >
 > **EN** — "An API token acts on your behalf, without two-step verification,
 > with the permissions you tick — including on your unpublished workouts.
 > With the permission to publish, a program can share your workouts without
 > any further confirmation from you. Tick only what the program needs."
 
-> **FR** — « Copiez ce jeton maintenant : il ne sera plus jamais affiché.
-> Gardez-le comme un mot de passe ; s'il fuit, révoquez-le. »
+> **FR** — « Copiez ce jeton maintenant : il ne sera plus jamais affiché.
+> Gardez-le comme un mot de passe ; s'il fuit, révoquez-le. »
 >
 > **EN** — "Copy this token now: it will never be shown again. Keep it like a
 > password; if it leaks, revoke it."
 
-> **FR** — « Allure envoie à cette adresse, à chaque événement choisi, un
-> résumé signé : identifiants, mesures, noms des comptes qui commentent ou
+> **FR** — « Allure envoie à cette adresse, à chaque événement choisi, un
+> résumé signé : identifiants, mesures, noms des comptes qui commentent ou
 > réagissent. Jamais de tracé ni de fichier. Ce qui a été envoyé ne peut pas
-> être rappelé. »
+> être rappelé. »
 >
 > **EN** — "For each chosen event, Allure sends this address a signed summary:
 > identifiers, metrics, the names of accounts that comment or react. Never a
 > track or a file. What has been sent cannot be recalled."
 
-> **FR** — « Activités, itinéraires enregistrés, tracés, fichiers d'origine,
+> **FR** — « Activités, itinéraires enregistrés, tracés, fichiers d'origine,
 > équipement, records et profils de publication. Par l'API, les tracés et les
-> itinéraires sont complets : vos zones de confidentialité ne sont pas
-> appliquées. »
+> itinéraires sont complets : vos zones de confidentialité ne sont pas
+> appliquées. »
 >
 > **EN** — "Workouts, saved routes, tracks, original files, equipment, records
 > and publishing profiles. Through the API, tracks and routes are complete:
@@ -4751,10 +4754,10 @@ token creation form, a persistent `alert-warning`, not dismissible
 ([MCP.md](MCP.md)). The creation mail repeats the level in one sentence
 for `filtered` and `raw`.
 
-> **FR** — « Allure ne peut pas savoir où un assistant envoie ce qu'il lit :
+> **FR** — « Allure ne peut pas savoir où un assistant envoie ce qu'il lit :
 > c'est le détenteur du jeton qui décide. Un modèle qui tourne sur votre
-> propre machine y garde vos tracés ; un assistant commercial les envoie à son
-> fournisseur. »
+> propre machine y garde vos tracés ; un assistant commercial les envoie à son
+> fournisseur. »
 >
 > **EN** — "Allure cannot know where an assistant sends what it reads: whoever
 > holds the token decides. A model running on your own machine keeps your
@@ -4766,13 +4769,13 @@ Placement: the last line of the card (§7.7), muted, with a lock glyph, always
 visible while the card is ([PUSH.md](PUSH.md)). With « Masquer le contenu »
 on, the iPhone shows the generic sentence instead of the inbox's.
 
-> **FR** — « Le contenu est chiffré pour cet iPhone ; ni le relais d'Allure ni
-> Apple ne peuvent le lire. »
+> **FR** — « Le contenu est chiffré pour cet iPhone ; ni le relais d'Allure ni
+> Apple ne peuvent le lire. »
 >
 > **EN** — "The content is encrypted for this iPhone; neither Allure's relay
 > nor Apple can read it."
 
-> **FR** — « Vous avez une nouvelle notification »
+> **FR** — « Vous avez une nouvelle notification »
 >
 > **EN** — "You have a new notification"
 
@@ -4787,15 +4790,15 @@ the danger button, whose confirmation dialog (§10.10) repeats the window
 ([ACCOUNT.md](ACCOUNT.md)). The values interpolate
 `Users::DeletionSchedule::GRACE`.
 
-> **FR** — « Elle ne contient aucun secret : ni mot de passe, ni double
-> authentification, ni jeton d'API, ni identifiant de service connecté. »
-> « La suppression a lieu 7 jours après votre demande. Pendant ce délai, votre
-> compte est désactivé : vos publications et vos segments ne sont plus
+> **FR** — « Elle ne contient aucun secret : ni mot de passe, ni double
+> authentification, ni jeton d'API, ni identifiant de service connecté. »
+> « La suppression a lieu 7 jours après votre demande. Pendant ce délai, votre
+> compte est désactivé : vos publications et vos segments ne sont plus
 > visibles, rien n'est envoyé aux autres serveurs, et vous pouvez annuler en
-> vous reconnectant. » « Les autres serveurs qui ont reçu vos publications sont
+> vous reconnectant. » « Les autres serveurs qui ont reçu vos publications sont
 > prévenus de la suppression, mais les copies déjà récupérées ne peuvent pas
 > être rappelées. Votre nom d'utilisateur ne pourra plus être utilisé sur cette
-> instance. »
+> instance. »
 >
 > **EN** — "It holds no secret: no password, two-step verification, API token
 > or connected-service credential." "Deletion happens 7 days after your
@@ -4812,13 +4815,13 @@ import page, and the muted line under the summary of the entry's page
 ([MANUAL-ENTRY.md](MANUAL-ENTRY.md)). Both say what a typed figure counts for and
 that the entry cannot be published.
 
-> **FR** — « Saisissez une activité sans fichier, une séance en salle ou une
+> **FR** — « Saisissez une activité sans fichier, une séance en salle ou une
 > sortie dont la montre n'a rien enregistré. Elle compte dans vos totaux et vos
 > statistiques, mais ni dans vos records ni sur les segments, et elle ne peut
-> pas être publiée. » « Saisie à la main : cette activité compte dans vos
+> pas être publiée. » « Saisie à la main : cette activité compte dans vos
 > totaux, vos statistiques et l'usure de votre équipement, mais ni dans vos
 > records, ni dans vos meilleurs efforts, ni sur les segments. Sans parcours,
-> elle ne peut pas être publiée. »
+> elle ne peut pas être publiée. »
 >
 > **EN** — "Enter an activity without a file: an indoor session, or an outing
 > your watch did not record. It counts in your totals and statistics, but not
@@ -4835,14 +4838,14 @@ device's reading is not the air temperature. Also rendered verbatim on the
 guided setup's enrichments step when the instance enables weather
 ([SETUP.md](SETUP.md) §4.4).
 
-> **FR** — « Activer la météo autorise cette instance à envoyer à Open-Meteo,
+> **FR** — « Activer la météo autorise cette instance à envoyer à Open-Meteo,
 > pour chaque activité, des positions arrondies à environ 10 km, leur altitude
 > et les heures de l'activité. Rien n'est partagé sans votre accord dans un
-> profil de publication. » « Partage un résumé de la météo rencontrée
+> profil de publication. » « Partage un résumé de la météo rencontrée
 > (conditions, températures, vent, précipitations, part de vent de face).
-> Jamais la météo heure par heure. Désactivé par défaut. » « Mesurée par votre
-> appareil : au soleil ou contre le corps, il indique souvent plus chaud que
-> l'air. »
+> Jamais la météo heure par heure. Désactivé par défaut. » « Mesurée par votre
+> appareil : au soleil ou contre le corps, il indique souvent plus chaud que
+> l'air. »
 >
 > **EN** — "Enabling weather allows this instance to send Open-Meteo, for each
 > workout, positions rounded to about 10 km, their elevation and the workout's
@@ -4859,11 +4862,11 @@ with the lock glyph; under the « Capteurs » metric group of the publishing
 profile form, described-by of both heart-rate boxes (§3.6). New profiles start
 with both boxes unticked.
 
-> **FR** — « Ces réglages et tout ce qui en découle — zones, temps par zone,
-> charge — restent privés : ils ne sont jamais publiés ni fédérés. » « La
-> fréquence cardiaque est une donnée de santé : elle n'est partagée que si
+> **FR** — « Ces réglages et tout ce qui en découle — zones, temps par zone,
+> charge — restent privés : ils ne sont jamais publiés ni fédérés. » « La
+> fréquence cardiaque est une donnée de santé : elle n'est partagée que si
 > vous cochez ces cases. Vos zones et votre fréquence maximale ne le sont
-> jamais. »
+> jamais. »
 >
 > **EN** — "These settings and everything derived from them — zones, time in
 > zone, load — stay private: they are never published or federated." "Heart
@@ -4878,11 +4881,11 @@ cardiaques » tab ([HEART-RATE.md](HEART-RATE.md)). The figures are never
 presented as comparable with another application or another person, and a
 missing heart rate is never presented as estimated.
 
-> **FR** — « Ces points sont propres à Allure : ils ne se comparent ni à la
+> **FR** — « Ces points sont propres à Allure : ils ne se comparent ni à la
 > charge, ni à la condition ou à la forme d'autres applications, ni d'une
-> personne à l'autre. Suivez leur évolution. » « Une séance sans fréquence cardiaque
-> compte pour zéro ; une séance où elle n'a été enregistrée qu'en partie ne
-> compte que cette partie. Rien n'est estimé à sa place. »
+> personne à l'autre. Suivez leur évolution. » « Une séance sans fréquence cardiaque
+> compte pour zéro ; une séance où elle n'a été enregistrée qu'en partie ne
+> compte que cette partie. Rien n'est estimé à sa place. »
 >
 > **EN** — "These points are Allure's own: they compare neither with another
 > application's load, nor with its fitness or form, nor from one person to
@@ -4938,11 +4941,11 @@ position GPS. »
 
 Placement: the panel of the Strava archive source ([STRAVA-ARCHIVE.md](STRAVA-ARCHIVE.md)), in an `alert-info` above its submit. Persistent and non-dismissible.
 
-> **FR** — « Seuls activities.csv, le dossier activities, bikes.csv et
-> shoes.csv sont lus ; les photos, abonnés, commentaires et le reste de
+> **FR** — « Seuls activities.csv, le dossier activities, bikes.csv et
+> shoes.csv sont lus ; les photos, abonnés, commentaires et le reste de
 > l'archive sont ignorés. Rien ne quitte cette instance, et les activités
 > importées restent privées jusqu'à ce que vous les publiiez. L'équipement
-> nommé dans l'archive et absent de votre compte est créé. »
+> nommé dans l'archive et absent de votre compte est créé. »
 >
 > **EN** — "Only activities.csv, the activities folder, bikes.csv and shoes.csv
 > are read; photos, followers, comments and the rest of the archive are
@@ -4968,12 +4971,12 @@ manual confirmation. The explanation appears on `/funding` and in the profile
 settings; the manual confirmation appears on `/funding` for a manually
 confirmed tier.
 
-> **FR** — « Votre soutien aide à payer l'hébergement de cette instance. Il est
+> **FR** — « Votre soutien aide à payer l'hébergement de cette instance. Il est
 > facultatif et ne débloque aucune fonctionnalité. Le paiement se fait sur le
 > site du prestataire. Vous pouvez masquer le badge et choisir sa couleur.
 > L'hébergeur confirme les paiements manuellement. Votre badge apparaît après
 > cette confirmation, pas immédiatement après le paiement. Il est valable un an
-> à partir de cette confirmation et ne se renouvelle pas automatiquement. »
+> à partir de cette confirmation et ne se renouvelle pas automatiquement. »
 >
 > **EN** — "Your contribution helps pay for hosting this instance. It is
 > optional and unlocks no features. Payment takes place on the provider's
@@ -4986,10 +4989,10 @@ Automated-subscription wording (shown on `/funding` for a provider-backed
 tier, and beside « Gérer mon abonnement » except once the cancellation is
 scheduled):
 
-> **FR** — « Votre abonnement se renouvelle automatiquement chaque année. La
-> résiliation se fait dans le portail du prestataire ; le badge reste valable
+> **FR** — « Votre abonnement se renouvelle automatiquement chaque année. La
+> résiliation se fait dans le portail du prestataire ; le badge reste valable
 > jusqu'à la fin de la période déjà payée. Masquer le badge ne résilie pas
-> l'abonnement. »
+> l'abonnement. »
 >
 > **EN** — "Your subscription renews automatically every year. Cancellation
 > happens in the provider's portal; the badge remains valid until the end of
@@ -5030,11 +5033,11 @@ setup's sharing step, the panel comes **before the choices** instead
 An « En savoir plus » link after the panel opens the publishing help (§20.20),
 which distinguishes these optional whole-history figures from publications.
 
-> **FR** — « Ces chiffres portent sur tout votre carnet, y compris vos activités
-> non publiées. Pour chaque bloc, vous choisissez qui peut le voir : vos abonnés
+> **FR** — « Ces chiffres portent sur tout votre carnet, y compris vos activités
+> non publiées. Pour chaque bloc, vous choisissez qui peut le voir : vos abonnés
 > acceptés ou tous les membres de cette instance. Aucun titre, date, lien ni
 > parcours d'activité n'est partagé. Ces chiffres ne sont pas envoyés aux autres
-> instances. « Ne pas partager » retire le bloc de votre profil. »
+> instances. « Ne pas partager » retire le bloc de votre profil. »
 >
 > **EN** — "These figures cover your whole workout history, including
 > unpublished workouts. For each section, choose who can see it: your accepted
@@ -5057,17 +5060,17 @@ group, `none` selected by default for every account: « Personne » / "Nobody"
 and « Les membres de cette instance » / "Members of this instance". Each option
 carries its own consequence line, and one hint states what a result shows.
 
-> **FR** — « La recherche ne montre que votre avatar, votre nom et votre
+> **FR** — « La recherche ne montre que votre avatar, votre nom et votre
 > identifiant. Votre biographie, vos lieux et vos activités n'y figurent
-> jamais. »
+> jamais. »
 >
 > **EN** — "Search shows only your avatar, name and handle. Your biography,
 > places and activities never appear there."
 
 The hidden note on `/people` is a persistent info panel, not a warning:
 
-> **FR** — « Vous n'apparaissez pas dans la recherche par nom : seules les
-> personnes qui saisissent votre identifiant complet peuvent vous trouver. »
+> **FR** — « Vous n'apparaissez pas dans la recherche par nom : seules les
+> personnes qui saisissent votre identifiant complet peuvent vous trouver. »
 >
 > **EN** — "You do not appear in name search: only people who type your full
 > handle can find you."
@@ -5085,12 +5088,12 @@ setup's enrichments step when the instance configures a model
 ([SETUP.md](SETUP.md) §4.4). The first sentence is the same key on both
 surfaces; the second appears only on the settings page.
 
-> **FR** — « Cette synthèse est rédigée automatiquement à partir des mesures de
-> cette activité et du nom de ses participants confirmés. Elle peut se tromper :
+> **FR** — « Cette synthèse est rédigée automatiquement à partir des mesures de
+> cette activité et du nom de ses participants confirmés. Elle peut se tromper :
 > les chiffres des cartes font foi. Ces informations sont envoyées au modèle
-> configuré par l'opérateur de cette instance. »
-> « Désactiver l'assistant arrête toute nouvelle rédaction ; les synthèses déjà
-> écrites restent jusqu'à leur suppression. »
+> configuré par l'opérateur de cette instance. »
+> « Désactiver l'assistant arrête toute nouvelle rédaction ; les synthèses déjà
+> écrites restent jusqu'à leur suppression. »
 >
 > **EN** — "This summary is written automatically from this workout's
 > measurements and the names of its confirmed participants. It can be wrong:
@@ -5109,9 +5112,9 @@ Placement: a persistent info panel on the planned-route upload and preview.
 The import itself is private; the warning concerns the separate owner-token
 API export, which deliberately does not apply privacy zones.
 
-> **FR** — « Les itinéraires importés sont privés. Leur export GPX par jeton
+> **FR** — « Les itinéraires importés sont privés. Leur export GPX par jeton
 > d’API contient le tracé complet, sans appliquer vos zones de
-> confidentialité. Ne partagez ce jeton qu’avec une application de confiance. »
+> confidentialité. Ne partagez ce jeton qu’avec une application de confiance. »
 >
 > **EN** — "Imported routes are private. Their GPX export through an API token
 > contains the complete track, without applying your privacy zones. Only share

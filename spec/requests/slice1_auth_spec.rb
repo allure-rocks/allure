@@ -17,7 +17,7 @@ RSpec.describe "Slice 1 authentication" do
       get new_session_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Connexion", "Mot de passe oublié ?", "Créer un compte")
+      expect(response.body).to include("Connexion", "Mot de passe oublié ?", "Créer un compte")
       expect(response.body).to include(%(href="#{new_registration_path}"))
       expect(response.body).not_to include('style="color:red"')
     end
@@ -282,7 +282,7 @@ RSpec.describe "Slice 1 authentication" do
       get new_password_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Mot de passe oublié ?", "Retour à la connexion")
+      expect(response.body).to include("Mot de passe oublié ?", "Retour à la connexion")
     end
 
     it "always answers neutrally" do

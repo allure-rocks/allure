@@ -303,7 +303,7 @@ RSpec.describe Workouts::ArchiveReader do
         source = source_file(name, zip_declaring(count))
 
         expect { described_class.new.each_entry(source, filename: name) { nil } }
-          .to raise_error(described_class::Error, /trop d'entrées \(maximum : 10000\)/)
+          .to raise_error(described_class::Error, /trop d'entrées \(maximum : 10000\)/)
         expect { described_class.new.each_manifest_entry(source, filename: name) { nil } }
           .to raise_error(described_class::Error, /trop d'entrées/) if name.end_with?(".zip")
       ensure

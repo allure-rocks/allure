@@ -40,7 +40,7 @@ RSpec.describe Workouts::SummaryFacts do
     history = described_class.new(other).call.facts.select { it.kind == "history" }
 
     expect(history.map(&:id)).to eq([ "history:sport_count" ])
-    expect(history.first.display).to eq("Course à pied : première sortie")
+    expect(history.first.display).to eq("Course à pied : première sortie")
   end
 
   it "keeps a stable digest for unchanged facts" do
@@ -91,7 +91,7 @@ RSpec.describe Workouts::SummaryFacts do
 
     expect(snapshot.course.mode).to eq(:terrain)
     expect(snapshot.course.sections.map { it.ascent.round }).to eq([ 8, 72 ])
-    expect(snapshot.facts.find { it.id == "section:2" }.display).to include("montée « Le refuge »")
+    expect(snapshot.facts.find { it.id == "section:2" }.display).to include("montée « Le refuge »")
   end
 
   it "falls back to equal parts when no climb was detected" do

@@ -103,8 +103,26 @@ RSpec.describe Notifications::PushJob do
 
     push!(record)
 
-    expect(payload["body"]).to eq("Paul a commenté votre activité « Sortie <b>du</b> dimanche & co »")
+    expect(payload["body"]).to eq("Paul a commenté votre activité «\u00A0Sortie <b>du</b> dimanche & co\u00A0»")
     expect(payload["thread"]).to eq("comment")
+  end
+
+  it "strips edge non-breaking spaces without removing them inside the body" do
+    stub_relay
+    allow(ApplicationController).to receive(:renderer).and_return(double(render: "\u00A0Paul\u00A0: sortie\u00A0"))
+
+    push!
+
+    expect(payload["body"]).to eq("Paul\u00A0: sortie")
+  end
+
+  it "uses the hidden-content fallback when the rendered text is only non-breaking spaces" do
+    stub_relay
+    allow(ApplicationController).to receive(:renderer).and_return(double(render: "\u00A0 \u00A0"))
+
+    push!
+
+    expect(payload["body"]).to eq(I18n.t("push.hidden_body", locale: "fr"))
   end
 
   it "keeps the plaintext under 2 KB" do

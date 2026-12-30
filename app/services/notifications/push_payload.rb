@@ -54,7 +54,7 @@ module Notifications
                                                 locals: { notification: })
         end
       end
-      rendered.to_str.squish
+      rendered.to_str.gsub(/[ \t\r\n]+/, " ").gsub(/\A[[:space:]]+|[[:space:]]+\z/, "")
     end
 
     private
