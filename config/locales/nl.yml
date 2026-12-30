@@ -1871,8 +1871,7 @@ nl:
       action: Import bekijken
       completed:
         subject: Je Strava-archief is geïmporteerd
-        body: "Je Strava-archief is geïmporteerd: %{imported} activiteiten geïmporteerd, %{duplicates} duplicaten, %{skipped} overgeslagen, %{failed} mislukt."
-        photos: "Foto's: %{attached} toegevoegd, %{missing} ontbreken in het archief, %{refused} geweigerd."
+        body: "Je Strava-archief is geïmporteerd: %{summary}."
         enrichment: Kaarten, plaatsen en segmenten van deze activiteiten worden de komende uren verder aangevuld. Ze blijven niet gepubliceerd tot je ze publiceert.
       failed:
         subject: Het importeren van je Strava-archief is mislukt
@@ -3241,7 +3240,9 @@ nl:
             handoff_failed: Deze browser kan de import niet voorbereiden.
             unknown_size: Onbekende grootte
             empty: Geen opgenomen activiteiten op het apparaat.
-            summary: "%{count} opgenomen activiteit(en)"
+            summary:
+              one: 1 opgenomen activiteit
+              other: "%{count} opgenomen activiteiten"
       remote:
         untitled: "Activiteit %{id}"
         not_linked: "Verbind je %{provider}-account via ‘Gekoppelde diensten’ om je activiteiten op te halen."
@@ -3265,18 +3266,31 @@ nl:
         created_equipment:
           one: "Uitrusting aangemaakt: %{labels}"
           other: "Uitrusting aangemaakt: %{labels}"
-        skipped:
-          one: "%{count} overgeslagen"
-          other: "%{count} overgeslagen"
+        nothing_imported: Geen activiteit geïmporteerd
+        parts:
+          imported:
+            one: 1 activiteit geïmporteerd
+            other: "%{count} activiteiten geïmporteerd"
+          duplicates:
+            one: 1 duplicaat
+            other: "%{count} duplicaten"
+          skipped:
+            one: 1 overgeslagen
+            other: "%{count} overgeslagen"
+          failed:
+            one: 1 mislukt
+            other: "%{count} mislukt"
+          cancelled:
+            one: 1 geannuleerd
+            other: "%{count} geannuleerd"
         paused: "Wachten op het %{provider}-quotum, gaat verder om %{time}."
         session_ended: "De %{provider}-sessie is verlopen."
         reconnect: Opnieuw verbinden en doorgaan
-        progress: "%{processed} van %{total} bestanden verwerkt"
+        progress: "Verwerkte bestanden: %{processed} van %{total}"
         waiting:
           one: "%{count} bestand wacht"
           other: "%{count} bestanden wachten"
         current: "Bezig met importeren: %{name}"
-        summary: "%{imported} geïmporteerd, %{failed} mislukt, %{duplicates} duplicaten, %{cancelled} geannuleerd"
         view_workouts: Activiteiten bekijken
         labels:
           queued: Wachtend
@@ -3287,13 +3301,13 @@ nl:
       notices:
         completed:
           title: Import voltooid
-          body: "%{imported} geïmporteerd, %{failed} mislukt, %{duplicates} duplicaten, %{cancelled} geannuleerd"
+          body: "%{summary}."
         failed:
           title: Import mislukt
           body: Bekijk de details van de bestanden hieronder.
         cancelled:
           title: Import geannuleerd
-          body: "%{imported} geïmporteerd vóór de annulering."
+          body: "%{summary}."
       cancel:
         button: Import annuleren
         requested: Annulering aangevraagd
@@ -4541,7 +4555,13 @@ nl:
       last_synced_at: Laatste synchronisatie
       never: Nooit
       imported: Geïmporteerd
-      imported_counts: "%{workouts} activiteit(en), %{equipments} uitrustingsstuk(ken)"
+      imported_parts:
+        workouts:
+          one: 1 activiteit
+          other: "%{count} activiteiten"
+        equipments:
+          one: 1 uitrustingsstuk
+          other: "%{count} uitrustingsstukken"
       imported_workouts:
         one: "%{count} activiteit"
         other: "%{count} activiteiten"
@@ -4573,7 +4593,7 @@ nl:
         in_progress: Bezig met ontkoppelen…
         confirm_title: "%{provider} ontkoppelen?"
         confirm_body: "Door %{provider} te ontkoppelen trek je de toegang van deze instantie in. De publicaties van verwijderde activiteiten worden verwijderd; wat elders al is ontvangen, kan niet worden teruggehaald."
-        delete_data: "Ook de %{workouts} activiteit(en) en %{equipments} uitrustingsstuk(ken) verwijderen die uit %{provider} zijn geïmporteerd."
+        delete_data: "Ook verwijderen wat uit %{provider} is geïmporteerd: %{summary}."
         delete_data_hint: "Hun publicaties worden verwijderd; wat elders al is ontvangen, kan niet worden teruggehaald. Bewaarde activiteiten worden gewone activiteiten en worden niet opnieuw geïmporteerd."
         delete_workouts:
           one: "Ook de activiteit verwijderen die uit %{provider} is geïmporteerd."

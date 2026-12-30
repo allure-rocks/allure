@@ -77,6 +77,12 @@ RSpec.describe "Connected services actions" do
       expect(response.body).to include(connection_retrievals_path("garmin_connect"))
       expect(response.body).to include(%(name="delete_data"), "checked")
       expect(response.body).to include("data-live-frame-done")
+      summary = I18n.t("settings.connections.imported_workouts", count: 0)
+      expect(response.body).to include(summary)
+      expect(response.body).to include(ERB::Util.html_escape(
+        I18n.t("settings.connections.unlink.delete_data",
+          provider: I18n.t("workouts.batch_import.sources.garmin_connect.label"), summary:)
+      ))
     end
 
     it "starts a retrieval and shows its batch" do

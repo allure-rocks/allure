@@ -2,12 +2,10 @@
 <%= t("import_mailer.greeting", name: @user.display_name) %>
 
 <% if @batch.status == "completed" -%>
-<%= t("#{scope}.completed.body", imported: @batch.imported_entries, duplicates: @batch.duplicate_entries,
-                                 skipped: @batch.skipped_entries, failed: @batch.failed_entries) %>
-<% if @photos -%>
+<%= t("#{scope}.completed.body", summary: import_batch_summary(@batch)) %>
+<% if (photos = import_batch_photo_line(@batch.entries)) -%>
 
-<%= t("#{scope}.completed.photos", attached: @photos["photos"], missing: @photos["photos_missing"],
-                                   refused: @photos["photos_refused"]) %>
+<%= photos %>
 <% end -%>
 
 <%= t("#{scope}.completed.enrichment") %>

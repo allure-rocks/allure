@@ -76,6 +76,14 @@ module ImportConnectionsHelper
         } } ]
   end
 
+  def connection_imported_counts(connection)
+    workouts = connection.workouts.count
+    equipments = connection.equipments.count
+    return t("settings.connections.imported_workouts", count: 0) if workouts.zero? && equipments.zero?
+
+    counted_parts("settings.connections.imported_parts", workouts:, equipments:)
+  end
+
   private
 
   def connections_hub_item(card)

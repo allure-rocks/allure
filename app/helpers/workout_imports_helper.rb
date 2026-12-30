@@ -51,6 +51,17 @@ module WorkoutImportsHelper
     end
   end
 
+  # « 3 activités importées, 1 doublon »: what an import did, without its zeros.
+  # An import that brought nothing says so first.
+  def import_batch_summary(batch)
+    parts = counted_parts("workouts.batch_import.status.parts",
+      imported: batch.imported_entries, duplicates: batch.duplicate_entries, skipped: batch.skipped_entries,
+      failed: batch.failed_entries, cancelled: batch.cancelled_entries)
+    return parts if batch.imported_entries.positive?
+
+    [ t("workouts.batch_import.status.nothing_imported"), parts.presence ].compact.join(", ")
+  end
+
   # The equipment a Strava archive created (docs/dev/STRAVA-ARCHIVE.md).
   def import_batch_created_equipment(entries)
     entries.filter_map { |entry| entry.metadata["created_equipment"] }.uniq
@@ -64,7 +75,8 @@ module WorkoutImportsHelper
     end
     return if counts.values.all?(&:zero?)
 
-    parts = [ t("workouts.batch_import.status.photos_attached", count: counts["photos"]) ]
+    parts = []
+    parts << t("workouts.batch_import.status.photos_attached", count: counts["photos"]) if counts["photos"].positive?
     parts << t("workouts.batch_import.status.photos_missing", count: counts["photos_missing"]) if counts["photos_missing"].positive?
     parts << t("workouts.batch_import.status.photos_refused", count: counts["photos_refused"]) if counts["photos_refused"].positive?
     parts.join(" · ")

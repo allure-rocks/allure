@@ -16,9 +16,18 @@ RSpec.describe ImportMailer do
 
         expect(mail.to).to eq([ user.email_address ])
         expect(mail.subject).to eq(I18n.t("import_mailer.strava_archive_finished.completed.subject", locale:))
-        body = mail.text_part.body.to_s
-        expect(body).to include("1220", "14", "106", "76", "/workout_imports/#{batch.to_param}")
-        expect(mail.html_part.body.to_s).to include("/workout_imports/#{batch.to_param}")
+        summary = [
+          I18n.t("workouts.batch_import.status.parts.imported.other", count: 1220, locale:),
+          I18n.t("workouts.batch_import.status.parts.duplicates.other", count: 14, locale:)
+        ].join(", ")
+        photo_line = [
+          I18n.t("workouts.batch_import.status.photos_attached", count: 106, locale:),
+          I18n.t("workouts.batch_import.status.photos_missing", count: 76, locale:)
+        ].join(" · ")
+        completed_body = I18n.t("import_mailer.strava_archive_finished.completed.body", summary:, locale:)
+        expect(mail.text_part.body.to_s).to include(completed_body, photo_line, "/workout_imports/#{batch.to_param}")
+        expect(mail.html_part.body.to_s).to include(ERB::Util.html_escape(completed_body), ERB::Util.html_escape(photo_line),
+          "/workout_imports/#{batch.to_param}")
       end
 
       it "names why a Strava archive failed" do
