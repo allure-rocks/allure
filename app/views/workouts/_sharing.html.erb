@@ -20,7 +20,7 @@
      (row.skipped? || row.failed?) && !row.reason.in?(%w[cancelled_by_owner already_published]) && !live_audiences.include?(row.audience)
    end %>
 <div class="card mb-3 allure-sharing-card">
-  <div class="card-header">
+  <div class="card-header allure-card-header--actions-right">
     <div>
       <h2 class="card-title"><%= t("workouts.publication.list_title") %></h2>
       <% if !listed %>

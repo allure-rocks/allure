@@ -142,6 +142,20 @@
   <div class="card-body"><%= t("styleguide.alerts.info") %></div>
 </div>
 
+<div class="card mb-3" id="sg-actions-right-card-header">
+  <div class="card-header allure-card-header--actions-right">
+    <h3 class="card-title">
+      <%= t("photos.title") %>
+      <span class="text-secondary fw-normal">· <%= t("photos.count", count: 12) %></span>
+    </h3>
+    <div class="card-actions d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary"><%= t("photos.manage") %></button>
+      <button type="button" class="btn btn-sm btn-primary"><%= t("photos.add") %></button>
+    </div>
+  </div>
+  <div class="card-body"><%= t("styleguide.alerts.info") %></div>
+</div>
+
 <div class="card mb-3" id="sg-tiles">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.tiles") %></h2></div>
   <div class="card-body">

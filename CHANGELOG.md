@@ -30,6 +30,7 @@ The developer contracts are published under `docs/dev/`; see
 - Card sections keep one border between them, and table titles line up with the
   first table cell.
 - Calendar and leaderboard controls line up below their card titles on phones.
+- Photo and publication card headers keep their text actions together on the right on phones.
 - Validation messages now appear beside their fields with accessible descriptions,
   including fields for associations.
 - Validation summaries now take focus and link to their fields, with one message
