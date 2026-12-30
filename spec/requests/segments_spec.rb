@@ -406,6 +406,7 @@ RSpec.describe "Segments" do
       expect(favorite.at_css("form[action='#{segment_favorite_path(segment)}']")).to be_present
       expect(favorite.at_css("button")["class"]).to include("dropdown-item", "d-md-none")
       deletion = menu.element_children.last
+      expect(menu.at_css("form[action='#{segment_path(segment)}']")).to be_present
       expect(deletion["action"]).to eq(segment_path(segment))
       expect(deletion["data-confirm-title"]).to eq(I18n.t("segments.show.confirm.title"))
       expect(deletion.at_css("button")["class"]).to include("dropdown-item", "text-danger")
@@ -649,7 +650,8 @@ RSpec.describe "Segments" do
         expect(response.body).to include(I18n.t("segments.details.descent"), I18n.t("segments.details.participants"))
         expect(response.body).not_to include("Secret source workout")
         expect(response.body).not_to include(edit_segment_path(segment))
-        expect(response.body).not_to include(I18n.t("segments.show.delete"))
+        # The form, not its word: release notes sit in every page and may use it.
+        expect(response.parsed_body.at_css("form[action='#{segment_path(segment)}']")).to be_nil
       end
 
       it "uses the shared header with creator metadata and regular non-owner actions" do
