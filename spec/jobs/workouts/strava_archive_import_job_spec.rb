@@ -298,7 +298,7 @@ RSpec.describe Workouts::StravaArchiveImportJob do
       described_class.perform_now(batch)
 
       first, second = batch.entries.order(:position).first(2)
-      expect(first).to have_attributes(status: "failed", error_message: "Date Strava illisible : un mardi")
+      expect(first).to have_attributes(status: "failed", error_message: "Date Strava illisible : un mardi")
       expect(second).to have_attributes(status: "skipped", skip_reason: "unsupported_sport")
     end
   end

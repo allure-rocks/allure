@@ -12,7 +12,7 @@ RSpec.describe Allure::Insights::Verifier do
     [
       fact("baseline:distance", "62,4 km"),
       fact("baseline:ascent", "2 068 m"),
-      fact("best_effort:km10", "Meilleur temps sur 10 km : 41:32")
+      fact("best_effort:km10", "Meilleur temps sur 10 km : 41:32")
     ]
   end
   let(:verifier) { described_class.new(facts) }

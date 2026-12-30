@@ -79,7 +79,7 @@ RSpec.describe "Comments" do
       sign_in_as(owner)
       get workout_path(workout)
       expect(response.parsed_body.at_css("section#comments").text)
-        .to include("Le profil de publication « Profil public » ferme les commentaires.")
+        .to include("Le profil de publication « Profil public » ferme les commentaires.")
 
       sign_in_as(viewer)
       get workout_path(workout)
@@ -466,7 +466,7 @@ RSpec.describe "Comments" do
       section = response.parsed_body.at_css("section#comments")
       expect(section.at_css("script")).to be_nil
       expect(section.at_css("strong").text).to eq("à tous")
-      expect(section.text).to include("Trop tard ?", "Refusé : les commentaires sont fermés")
+      expect(section.text).to include("Trop tard ?", "Refusé : les commentaires sont fermés")
       expect(section.css(".allure-comment__actions button").map(&:text).map(&:squish)).not_to include("Retirer")
     end
 
@@ -551,7 +551,7 @@ RSpec.describe "Comments" do
       sign_in_as(owner)
       get notifications_path
 
-      expect(response.body).to include("Paul Martin a commenté votre activité « Col du Galibier »")
+      expect(response.body).to include("Paul Martin a commenté votre activité « Col du Galibier »")
     end
 
     it "honours the notification switch" do

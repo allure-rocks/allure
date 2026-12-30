@@ -307,7 +307,7 @@ RSpec.describe "Workout batch imports" do
     expect(response.parsed_body.at_css(".progress-bar")["class"].split).to include("bg-info")
     expect(response.body).to include(I18n.t("workouts.batch_import.status.progress", processed: 1, total: 4))
     expect(response.body).to include("3 fichiers en attente")
-    expect(response.body).to include("Import en cours : ride.gpx")
+    expect(response.body).to include("Import en cours : ride.gpx")
     expect(response.body).to include("En attente")
     expect(response.body).not_to include("data-batch-import-notice")
   end

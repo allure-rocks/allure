@@ -8,12 +8,16 @@ RSpec.describe "Design reference: funding copy" do
   let(:section) do
     design = Rails.root.join("docs/dev/DESIGN.md").read
     body = design[/^### 19\.37 .*?(?=^### )/m].to_s
-    body.gsub(/^> ?/, "").squish
+    body.gsub(/^> ?/, "").gsub(/[ \t\r\n]+/, " ").strip
   end
 
   # The delimiters are part of the match: a truncated text is still a substring.
   def quoted(text, locale)
-    locale.to_sym == :en ? %("#{text.squish}") : "« #{text.squish} »"
+    text = text.gsub(/[ \t\r\n]+/, " ").strip
+    return %("#{text}") if locale.to_sym == :en
+    return "«\u00A0#{text}\u00A0»" if locale.to_sym == :fr
+
+    "« #{text} »"
   end
 
   I18n.available_locales.each do |locale|

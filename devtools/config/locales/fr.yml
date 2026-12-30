@@ -2,7 +2,7 @@ fr:
   dev_tools:
     menu: Agir en tant que…
     bar:
-      copy: "Mode développement : vous agissez en tant que @%{username}."
+      copy: "Mode développement : vous agissez en tant que @%{username}."
       stop: Revenir à @%{operator}
     impersonations:
       show:

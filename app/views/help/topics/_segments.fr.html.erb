@@ -1,6 +1,6 @@
 <p>
   Un <strong>segment</strong> est une portion de route ou de chemin sur
-  laquelle vous voulez vous comparer : une montée, un sprint, un tour de parc.
+  laquelle vous voulez vous comparer : une montée, un sprint, un tour de parc.
   Chaque fois qu'une de vos activités le parcourt, Allure enregistre un
   <strong>effort</strong>. À côté des segments, il y a les
   <strong>itinéraires</strong> (un parcours entier à suivre) et les
@@ -8,7 +8,7 @@
 </p>
 
 <p>
-  Un itinéraire est reconnu même si votre sortie continue après son arrivée :
+  Un itinéraire est reconnu même si votre sortie continue après son arrivée :
   l'échauffement avant le départ et le retour au calme après l'arrivée ne
   comptent pas, et sur un parcours qui revient à son départ, le temps s'arrête
   au passage de la ligne.
@@ -17,17 +17,17 @@
 <h2>La page Parcours</h2>
 <p>
   La page Parcours réunit les segments, les itinéraires et les boucles. Elle
-  s'ouvre sur <strong>Découvrir</strong> : la carte des parcours visibles et,
-  dessous, les segments « autour de vos lieux » que vous n'avez encore jamais
+  s'ouvre sur <strong>Découvrir</strong> : la carte des parcours visibles et,
+  dessous, les segments « autour de vos lieux » que vous n'avez encore jamais
   parcourus, à moins de 10 km de vos départs récents. Allure n'affiche jamais
   la distance qui les sépare de vous. <strong>Mes parcours</strong> réunit
   ceux que vous avez parcourus ou créés, du plus récemment parcouru au plus
-  ancien, quel qu'en soit le type : un segment, un itinéraire (un tracé entier)
+  ancien, quel qu'en soit le type : un segment, un itinéraire (un tracé entier)
   ou une boucle détectée dans vos activités. <strong>Filtres</strong> les
-  restreint à un type ou à une origine, et « Nouveau parcours » y crée un
+  restreint à un type ou à une origine, et « Nouveau parcours » y crée un
   segment ou un itinéraire à partir d'une activité.
   <strong>Catalogues</strong> présente les catalogues activés par l'instance,
-  ceux qui vous concernent d'abord : votre plateforme virtuelle, vos lieux,
+  ceux qui vous concernent d'abord : votre plateforme virtuelle, vos lieux,
   vos passages. Chaque catalogue s'ouvre sur sa propre page, un type de
   parcours à la fois. <strong>Favoris</strong> tient les parcours que vous avez
   marqués d'une étoile, sur leur ligne ou leur page.
@@ -37,20 +37,20 @@
 <p>
   Quand vous avez fait au moins trois fois le même parcours complet sans
   l'enregistrer, Allure le suggère sur chacune de ces activités.
-  « Enregistrer en itinéraire » ouvre le formulaire : les activités du groupe y
-  seront rattachées. « Ignorer » ferme la suggestion pour ce parcours, et les
+  « Enregistrer en itinéraire » ouvre le formulaire : les activités du groupe y
+  seront rattachées. « Ignorer » ferme la suggestion pour ce parcours, et les
   sorties suivantes le rejoignent sans rien afficher. Une suggestion n'est
   jamais publiée.
 </p>
 
 <h2>Importer un itinéraire</h2>
 <p>
-  « Importer un itinéraire », dans <strong>Mes parcours</strong>, accepte un
+  « Importer un itinéraire », dans <strong>Mes parcours</strong>, accepte un
   GPX préparé dans un autre outil, avec ou sans horodatage. Chaque trace ou
   route du fichier apparaît dans un aperçu où vous pouvez changer son nom et
-  son sport avant de confirmer. Un tracé interrompu est refusé ; des parties qui
+  son sport avant de confirmer. Un tracé interrompu est refusé ; des parties qui
   se touchent sont réunies. L'itinéraire importé est privé et n'est lié à
-  aucune activité d'origine : Allure recherche ensuite vos activités passées
+  aucune activité d'origine : Allure recherche ensuite vos activités passées
   et futures qui le parcourent pour y enregistrer vos efforts.
 </p>
 <%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
@@ -59,8 +59,8 @@
 
 <h2>Qui voit un segment</h2>
 <p>
-  Celui qui le crée choisit : lui seul, ses abonnés ou tout le monde sur cette
-  instance. Un segment privé n'a pas de classement ; il ne réunit que vos
+  Celui qui le crée choisit : lui seul, ses abonnés ou tout le monde sur cette
+  instance. Un segment privé n'a pas de classement ; il ne réunit que vos
   propres efforts. Quiconque voit un segment partagé peut le copier dans ses
   propres segments privés, dans un sens ou dans l'autre.
 </p>
@@ -68,7 +68,7 @@
 <h2>Qui voit vos efforts</h2>
 <p>
   Sur la page d'un segment, vous ne voyez jamais en détail que vos propres
-  efforts. Le <strong>classement</strong> est différent : il suit son lecteur.
+  efforts. Le <strong>classement</strong> est différent : il suit son lecteur.
 </p>
 <%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.listing.notice") %>
@@ -95,7 +95,7 @@
 
 <h2>Les activités qui ne comptent pas</h2>
 <p>
-  La case « Exclure des records », sur la page de modification d'une activité,
+  La case « Exclure des records », sur la page de modification d'une activité,
   lui laisse son analyse mais la retire de tous les classements, de tous les
   records et de tous les records personnels. Servez-vous-en pour une sortie dont
   les chiffres ne viennent pas de votre effort — un entraînement Zwift en
@@ -103,10 +103,10 @@
 </p>
 
 <p>
-  La case « Distance calculée par le jeu », juste à côté, traite un autre cas :
+  La case « Distance calculée par le jeu », juste à côté, traite un autre cas :
   un sport virtuel dont vous faites l'effort avec une autre machine, comme du
   rameur dans un jeu de vélo. Le jeu a calculé la distance avec le modèle d'un
-  vélo : votre distance reste visible, mais ni l'allure, ni la vitesse, ni le
+  vélo : votre distance reste visible, mais ni l'allure, ni la vitesse, ni le
   dénivelé ne sont affichés, et l'activité ne figure ni aux classements, ni aux
   records de distance. Sa puissance, sa durée et son cœur restent vos mesures.
 </p>
@@ -116,7 +116,7 @@
   Dans les <%= link_to "réglages de votre profil", settings_profile_path %>,
   vous pouvez déclarer une catégorie de classement (Femmes ou Hommes). C'est
   facultatif et cela ajoute une vue filtrée aux classements qui comptent assez
-  d'athlètes dans cette catégorie ; vous restez toujours au classement général.
+  d'athlètes dans cette catégorie ; vous restez toujours au classement général.
   Toute personne qui lit un classement où vous figurez peut voir la catégorie
   que vous avez déclarée, même sous un alias.
 </p>
@@ -126,6 +126,6 @@
   Le trophée marque vos propres places — votre record et vos deuxième et
   troisième meilleurs temps, face à vous-même. La couronne de laurier marque
   une place au classement, face aux autres, uniquement lorsqu'au moins un autre
-  athlète y figure ; seul classé, vous lisez « Seul classé » sans laurier. Vos
+  athlète y figure ; seul classé, vous lisez « Seul classé » sans laurier. Vos
   deuxième et troisième meilleurs temps ne sont montrés qu'à vous.
 </p>

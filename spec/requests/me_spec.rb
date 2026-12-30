@@ -319,7 +319,7 @@ RSpec.describe "Me hub" do
 
       get me_path(period: "days30")
       page = Nokogiri::HTML(response.body)
-      expect(page.at_css(".hub-pulse-reading").text).to include("Pic :")
+      expect(page.at_css(".hub-pulse-reading").text).to include("Pic :")
       # No week is chosen yet: the peak is information, and the callout and
       # its button wait for a selection.
       expect(page.at_css('[data-hub-pulse-target="callout"]').key?("hidden")).to be(true)
@@ -420,7 +420,7 @@ RSpec.describe "Me hub" do
       get me_path(period: "week")
 
       expect(response.body).to include("Aucune activité sur la période.")
-      expect(response.body).not_to include("Pic :")
+      expect(response.body).not_to include("Pic :")
       expect(pulse_payload["points"].none? { |point| point["peak"] }).to be(true)
       expect(pulse_payload["points"].last["in_period"]).to be(true)
     end
@@ -585,7 +585,7 @@ RSpec.describe "Me hub" do
 
       expect(response.body).to include("Segments récents", "Col du Test", "2:05", "2:20")
       rows = Nokogiri::HTML(response.body).css("table tbody tr").select { |row| row.text.include?("Col du Test") }
-      cells = rows.map { |row| row.css("td").map { |cell| cell.text.squish } }
+      cells = rows.map { |row| row.css("td").map { |cell| cell.text.gsub(/[ \t\r\n]+/, " ").strip } }
       expect(cells.map { |row| row[-2] })
         .to eq([ "#{I18n.t('medals.personal_place.second', record: 'Col du Test')} 2 / 2",
                  "#{I18n.t('medals.record', record: 'Col du Test')} 1 / 2" ])

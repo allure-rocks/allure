@@ -89,8 +89,8 @@ RSpec.describe Allure::Insights::Facts do
       ]
       facts = build(context)
 
-      expect(fact(facts, "record:best_effort:km10").display).to eq("Meilleur temps sur 10 km : 41:32")
-      expect(fact(facts, "record:best_effort:km5").display).to eq("2e meilleur temps sur 5 km : 19:40")
+      expect(fact(facts, "record:best_effort:km10").display).to eq("Meilleur temps sur 10 km : 41:32")
+      expect(fact(facts, "record:best_effort:km5").display).to eq("2e meilleur temps sur 5 km : 19:40")
       expect(fact(facts, "record:best_effort:km10").weight).to be > fact(facts, "record:best_effort:km5").weight
     end
 
@@ -159,7 +159,7 @@ RSpec.describe Allure::Insights::Facts do
           leaderboard: { rank: 17, participants: 42 } }
       ]
 
-      expect(fact(build(context), "segment:best:seg").display).to eq("2e meilleur temps sur Le lac : 20:00")
+      expect(fact(build(context), "segment:best:seg").display).to eq("2e meilleur temps sur Le lac : 20:00")
       expect(fact(build(context), "segment:rank:seg")).to be_nil
     end
 
@@ -367,7 +367,7 @@ RSpec.describe Allure::Insights::Facts do
       ])
 
       expect(fact(build(context), "history:similar").display)
-        .to eq("Sortie comparable du 2 octobre 2026 (62,0 km, 800 m) : 2,6 km/h moins vite")
+        .to eq("Sortie comparable du 2 octobre 2026 (62,0 km, 800 m) : 2,6 km/h moins vite")
     end
 
     it "stays quiet when the comparable outing held the same pace, whatever the clock says" do
@@ -398,7 +398,7 @@ RSpec.describe Allure::Insights::Facts do
       with_history(context, [], last_same_sport_at: "2026-10-25T08:00:00Z")
 
       expect(fact(build(context), "history:gap").display)
-        .to eq("Vélo route : première activité depuis 23 jours")
+        .to eq("Vélo route : première activité depuis 23 jours")
     end
 
     it "says nothing about a gap on the very first workout of a sport" do
@@ -447,7 +447,7 @@ RSpec.describe Allure::Insights::Facts do
       facts = build(context)
 
       expect(fact(facts, "place:route").display).to eq("Par Chevreuse, Cernay")
-      expect(fact(facts, "place:regular:0").display).to eq("Chevreuse : 9 activités cette année")
+      expect(fact(facts, "place:regular:0").display).to eq("Chevreuse : 9 activités cette année")
       expect(fact(facts, "place:first:0")).to be_nil
     end
 
@@ -457,7 +457,7 @@ RSpec.describe Allure::Insights::Facts do
 
       visit = fact(build(context), "place:first:0")
 
-      expect(visit.display).to eq("Première visite : Cernay (départ)")
+      expect(visit.display).to eq("Première visite : Cernay (départ)")
       expect(visit).to have_attributes(kind: "place", sentiment: :good)
     end
 
@@ -466,7 +466,7 @@ RSpec.describe Allure::Insights::Facts do
                             history_places: { "Herbagères" => { seen_before: false, year_count: 0 } })
 
       expect(fact(build(context), "place:first:2").display)
-        .to eq("Première visite : Herbagères (arrivée)")
+        .to eq("Première visite : Herbagères (arrivée)")
     end
 
     it "does not call everything a first visit on a new account" do
@@ -485,7 +485,7 @@ RSpec.describe Allure::Insights::Facts do
 
       facts = build(context)
 
-      expect(fact(facts, "place:venue").display).to eq("Monde : Watopia")
+      expect(fact(facts, "place:venue").display).to eq("Monde : Watopia")
       expect(facts.count { it.kind == "place" }).to eq(1)
     end
 
@@ -539,14 +539,14 @@ RSpec.describe Allure::Insights::Facts do
       lifetime = fact(build(context), "history:sport_count")
 
       expect(lifetime).to have_attributes(value: 4, unit: "count")
-      expect(lifetime.display).to eq("Vélo route : 4e sortie à ce jour")
+      expect(lifetime.display).to eq("Vélo route : 4e sortie à ce jour")
     end
 
     it "states the first outing of a sport, so a first record can be weighed" do
       context = base_context
       context[:history] = { sport_workouts: 0 }
 
-      expect(fact(build(context), "history:sport_count").display).to eq("Vélo route : première sortie")
+      expect(fact(build(context), "history:sport_count").display).to eq("Vélo route : première sortie")
     end
   end
 
@@ -580,7 +580,7 @@ RSpec.describe Allure::Insights::Facts do
       context[:history] = { sport_workouts: 1 }
 
       expect(fact(build(context), "record:best_effort:km10").display)
-        .to eq("Meilleur temps sur 10 km : 41:32 (sur 2 sorties)")
+        .to eq("Meilleur temps sur 10 km : 41:32 (sur 2 sorties)")
     end
   end
 
@@ -613,7 +613,7 @@ RSpec.describe Allure::Insights::Facts do
         { number: 4, distance: 800.0, elapsed_time: 100, partial: true }
       ]
 
-      expect(fact(build(context), "pacing:best_split").display).to eq("Meilleur 5,0 km : 18:20")
+      expect(fact(build(context), "pacing:best_split").display).to eq("Meilleur 5,0 km : 18:20")
     end
 
     it "writes nothing with fewer than three full splits" do
@@ -680,7 +680,7 @@ RSpec.describe Allure::Insights::Facts do
       facts = build(context)
 
       expect(fact(facts, "section:1").display)
-        .to eq("de 0 m à 4,0 km · montée « Col », 4,0 km à 6,0 %, 240 m · 6:40 /km · 152 bpm")
+        .to eq("de 0 m à 4,0 km · montée « Col », 4,0 km à 6,0 %, 240 m · 6:40 /km · 152 bpm")
       expect(fact(facts, "section:2").display).to eq("de 4,0 km à 10,0 km · plat · 6:40 /km")
       expect(fact(facts, "section:1")).to have_attributes(kind: "section", weight: 0)
     end
@@ -748,7 +748,7 @@ RSpec.describe Allure::Insights::Facts do
       item = fact(build(context), "course:finish")
 
       expect(item.display)
-        .to eq("Fin de parcours plus rapide qu'au départ, à terrain égal : 6:07 /km contre 6:40 /km")
+        .to eq("Fin de parcours plus rapide qu'au départ, à terrain égal : 6:07 /km contre 6:40 /km")
       expect(item).to have_attributes(kind: "course", sentiment: :good, weight: 70)
     end
 
@@ -763,7 +763,7 @@ RSpec.describe Allure::Insights::Facts do
       item = fact(build(context), "course:fade")
 
       expect(item.display)
-        .to eq("Plus lent en fin de parcours qu'au départ, à terrain égal : 6:57 /km contre 6:23 /km")
+        .to eq("Plus lent en fin de parcours qu'au départ, à terrain égal : 6:57 /km contre 6:23 /km")
       expect(item).to have_attributes(sentiment: :neutral, weight: 62)
     end
 
@@ -794,7 +794,7 @@ RSpec.describe Allure::Insights::Facts do
 
       item = fact(build(context), "course:climb_held")
 
-      expect(item.display).to eq("Effort régulier dans Col : 6:00 /km à plat équivalent, 6:00 /km sur le plat")
+      expect(item.display).to eq("Effort régulier dans Col : 6:00 /km à plat équivalent, 6:00 /km sur le plat")
       expect(item).to have_attributes(sentiment: :good, weight: 72)
     end
 
@@ -933,7 +933,7 @@ RSpec.describe Allure::Insights::Facts do
 
       facts = build(context)
 
-      expect(fact(facts, "climb:1").display).to eq("Route de Goncelin : 4,4 km à 4,6 %")
+      expect(fact(facts, "climb:1").display).to eq("Route de Goncelin : 4,4 km à 4,6 %")
       expect(fact(facts, "interval:speed").display).to eq("3 efforts rapides, le plus long 2,1 km à 38,2 km/h")
     end
   end

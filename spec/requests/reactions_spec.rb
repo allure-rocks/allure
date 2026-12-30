@@ -172,7 +172,7 @@ RSpec.describe "Reactions" do
       expect(response.body).to include("allure-reactions__pill--empty")
       expect(response.body).not_to include("allure-reactions__pill--active")
       expect(response.body).to include(%(data-controller="tooltip"))
-      expect(response.body).to include(%(data-bs-title="Réagir : Bière"))
+      expect(response.body).to include(%(data-bs-title="Réagir : Bière"))
 
       sign_in_as(owner)
       create(:reaction, :beer, workout:, actor: create(:actor))
