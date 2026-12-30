@@ -58,15 +58,7 @@
       </div>
       <%= form_with url: workout_bulk_operation_path(@operation), method: :patch do |form| %>
         <div class="card-body">
-          <% if @operation.errors.any? %>
-            <div class="alert alert-danger" role="alert">
-              <ul class="mb-0">
-                <% @operation.errors.full_messages.each do |message| %>
-                  <li><%= message %></li>
-                <% end %>
-              </ul>
-            </div>
-          <% end %>
+          <%= render "shared/form_errors", errors: @operation.errors, field_ids: { sport_id: "bulk-operation-sport" } %>
 
           <% if @operation.operation == "sport_change" %>
             <div class="mb-3">

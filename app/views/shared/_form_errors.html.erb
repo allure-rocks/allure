@@ -1,15 +1,20 @@
-<%# Validation summary (DESIGN.md §14.2): every error as a link to its field,
-    announced via role="alert" and focused on render through autofocus. %>
-<% if form.object.errors.any? %>
-  <div class="alert alert-danger" role="alert" tabindex="-1" autofocus data-unsaved-changes="forced">
+<%# Validation summary (DESIGN.md §14.2): the first message per field, linked
+    to its input when a target exists, announced via role="alert" and focused
+    on render through autofocus. %>
+<% entries = Allure::FormErrors::Summary.new(
+     form: local_assigns[:form], errors: local_assigns[:errors],
+     field_ids: local_assigns.fetch(:field_ids, {})
+   ).entries %>
+<% if entries.any? %>
+  <div class="alert alert-danger form-errors" role="alert" tabindex="-1" <%= "autofocus" if local_assigns.fetch(:autofocus, true) %> data-controller="form-errors" data-unsaved-changes="forced">
     <h4 class="alert-title"><%= t("forms.errors.title") %></h4>
-    <ul class="mb-0">
-      <% form.object.errors.each do |error| %>
+    <ul class="mb-0 form-errors-list">
+      <% entries.each do |entry| %>
         <li>
-          <% if error.attribute == :base %>
-            <%= error.full_message %>
+          <% if entry.target_id %>
+            <%= link_to entry.message, "##{entry.target_id}", class: "alert-link allure-touch-area text-wrap d-block" %>
           <% else %>
-            <%= link_to error.full_message, "##{form.field_id(error.attribute)}", class: "alert-link" %>
+            <%= entry.message %>
           <% end %>
         </li>
       <% end %>

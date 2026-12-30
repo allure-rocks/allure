@@ -225,6 +225,25 @@ RSpec.describe "Member planned-route imports" do
     expect(flash[:alert]).to eq(I18n.t("route_imports.errors.expired"))
   end
 
+  it "prints every distinct correction error in the preview summary" do
+    post route_imports_path, params: { file: upload }
+    follow_redirect!
+    token = preview_token
+
+    post confirm_route_imports_path, params: {
+      blob: token,
+      courses: { "0" => { include: "1", name: "x" * 121, sport: "unknown" } }
+    }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    summary = response.parsed_body.at_css(".alert-danger")
+    expect(summary.css("li").map { it.text.strip }).to eq([
+      "Le nom d’un itinéraire ne peut pas dépasser 120 caractères.",
+      "Choisissez un sport dans la liste."
+    ])
+    expect(summary.css("a").map { it["href"] }).to eq([ "#route-import-confirm", "#route-import-confirm" ])
+  end
+
   it "requires at least one selected row and purges a cancelled preview" do
     post route_imports_path, params: { file: upload }
     follow_redirect!
@@ -232,7 +251,7 @@ RSpec.describe "Member planned-route imports" do
 
     post confirm_route_imports_path, params: { blob: token, courses: { "0" => { include: "0" } } }
     expect(response).to have_http_status(:unprocessable_content)
-    expect(response.body).to include(I18n.t("route_imports.errors.no_selection"))
+    expect(response.parsed_body.at_css(".alert-danger li").text.strip).to eq("Sélectionnez au moins un itinéraire à importer.")
     expect(user.segments).to be_empty
 
     delete cancel_route_imports_path(blob: token)

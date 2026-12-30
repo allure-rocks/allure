@@ -282,6 +282,7 @@ RSpec.describe "Segments" do
       expect(field["aria-invalid"]).to eq("true")
       expect(field["aria-describedby"]).to include("segment_name_error")
       expect(response.parsed_body.at_css("#segment_name_error").text).to include("Nom")
+      expect(response.parsed_body.at_css(".alert-danger a[href='#segment_name']")).to be_present
     end
 
     it "cannot select another user's workout" do
