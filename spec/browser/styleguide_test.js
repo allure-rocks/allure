@@ -207,6 +207,58 @@ async function stackedHeaderMeasurements(page) {
   });
 }
 
+describe("right-aligned card header actions", () => {
+  test("keeps text buttons together and right aligned at phone widths", async (context) => {
+    for (const language of ["fr", "de"]) {
+      for (const width of [360, 390, 412]) {
+        const view = await openStyleguide(browser, { language, width, touch: true });
+        try {
+          const result = await view.page.evaluate(() => {
+            const card = document.querySelector("#sg-actions-right-card-header");
+            const header = card.querySelector(".card-header");
+            const title = header.querySelector(".card-title");
+            const actions = header.querySelector(".card-actions");
+            const buttons = [...actions.querySelectorAll("button")];
+            const cardBox = card.getBoundingClientRect();
+            const actionsBox = actions.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(title);
+
+            return {
+              buttonTops: buttons.map((button) => button.getBoundingClientRect().top),
+              buttons: buttons.map((button) => {
+                const box = button.getBoundingClientRect();
+                return { left: box.left, right: box.right, top: box.top, width: box.width, height: box.height };
+              }),
+              cardRight: cardBox.right,
+              actionsRight: actionsBox.right,
+              expectedRight: cardBox.right - 13,
+              titleLines: new Set([...range.getClientRects()].map((rect) => rect.top)).size,
+              pageScrollWidth: document.documentElement.scrollWidth,
+              innerWidth,
+            };
+          });
+          const where = `${language} ${width}px`;
+          context.diagnostic(`${where}: ${JSON.stringify(result)}`);
+
+          assert.ok(
+            result.buttonTops.every((top) => Math.abs(top - result.buttonTops[0]) <= 1),
+            `${where}: buttons do not share a line: ${JSON.stringify(result)}`
+          );
+          assert.ok(
+            Math.abs(result.actionsRight - result.expectedRight) <= 2,
+            `${where}: actions are not right aligned: ${JSON.stringify(result)}`
+          );
+          assert.equal(result.titleLines, 1, `${where}: title wraps: ${JSON.stringify(result)}`);
+          assert.ok(result.pageScrollWidth <= result.innerWidth, `${where}: sideways scroll: ${JSON.stringify(result)}`);
+        } finally {
+          await view.close();
+        }
+      }
+    }
+  });
+});
+
 describe("stacked card headers", () => {
   for (const language of ["fr", "de"]) {
     test(`phone controls align and share a line in ${language}`, async (context) => {

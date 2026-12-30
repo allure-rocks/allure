@@ -2,7 +2,7 @@
 <% quota = Workouts::PhotoQuota.new(user: workout.user) %>
 <section id="section-photos" class="allure-detail-section card mb-3"
          <%= photo_upload_attributes(workout, frame_id: photo_gallery_frame_id(workout)) %>>
-  <div class="card-header">
+  <div class="card-header allure-card-header--actions-right">
     <h2 class="card-title">
       <%= t("photos.title") %>
       <% if photos_count.positive? %>

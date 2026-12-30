@@ -1649,6 +1649,10 @@ The default container. `card` / `card-header` (title + optional actions) /
   lets the controls use a full-width wrapping row from the title's left edge,
   first at the left and last at the right, while preserving 44 px touch targets;
   from `md` nothing changes.
+- Below `md`, `.allure-card-header--actions-right` keeps two or more text actions
+  together on one right-aligned line. If the title and actions do not fit, the
+  actions move together to a second line at the right; when they fit, and from
+  `md`, nothing changes. It does not spread the controls like `--stacked`.
 - Cards in a grid use `row-deck row-cards` so heights match.
 - A card never scrolls internally except a map or chart canvas.
 - When a card's whole surface is a link (workout cards, feed
