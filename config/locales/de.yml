@@ -862,7 +862,18 @@ de:
           too_many_courses: Diese Datei enthält zu viele Strecken.
           expired: Diese Vorschau ist abgelaufen. Importiere die Datei erneut.
         flash:
-          applied: "Import abgeschlossen: %{created} neu, %{updated} aktualisiert, %{replaced} ersetzt."
+          applied: "Import abgeschlossen: %{summary}."
+          nothing_new: "Import abgeschlossen: Nichts hat sich geändert."
+          parts:
+            created:
+              one: 1 Strecke hinzugefügt
+              other: "%{count} Strecken hinzugefügt"
+            updated:
+              one: 1 Strecke aktualisiert
+              other: "%{count} Strecken aktualisiert"
+            replaced:
+              one: 1 Strecke ersetzt
+              other: "%{count} Strecken ersetzt"
       courses:
         title:
           one: Eine Strecke
@@ -3525,7 +3536,17 @@ de:
       confirm: Routen importieren
       cancel: Import abbrechen
     confirm:
-      success: "Import abgeschlossen: %{created} erstellt, %{unchanged} bereits vorhanden."
+      success: "Import abgeschlossen: %{summary}."
+      parts:
+        created:
+          one: 1 Route importiert
+          other: "%{count} Routen importiert"
+        unchanged:
+          one: 1 bereits vorhanden
+          other: "%{count} bereits vorhanden"
+      nothing_new:
+        one: "Diese Route war bereits importiert: Nichts hat sich geändert."
+        other: "Diese %{count} Routen waren bereits importiert: Nichts hat sich geändert."
     cancel:
       success: Import abgebrochen.
   segments:

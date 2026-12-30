@@ -826,7 +826,18 @@ en:
           too_many_courses: This file contains too many courses.
           expired: This preview has expired. Import the file again.
         flash:
-          applied: "Import done: %{created} new, %{updated} updated, %{replaced} replaced."
+          applied: "Import done: %{summary}."
+          nothing_new: "Import done: nothing changed."
+          parts:
+            created:
+              one: 1 course added
+              other: "%{count} courses added"
+            updated:
+              one: 1 course updated
+              other: "%{count} courses updated"
+            replaced:
+              one: 1 course replaced
+              other: "%{count} courses replaced"
       courses:
         title:
           one: One course
@@ -3489,7 +3500,17 @@ en:
       confirm: Import routes
       cancel: Cancel import
     confirm:
-      success: "Import complete: %{created} created, %{unchanged} already present."
+      success: "Import complete: %{summary}."
+      parts:
+        created:
+          one: 1 route imported
+          other: "%{count} routes imported"
+        unchanged:
+          one: 1 already present
+          other: "%{count} already present"
+      nothing_new:
+        one: "This route was already imported: nothing changed."
+        other: "These %{count} routes were already imported: nothing changed."
     cancel:
       success: Import cancelled.
   segments:

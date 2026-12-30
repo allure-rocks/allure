@@ -862,7 +862,18 @@ es:
           too_many_courses: Este archivo contiene demasiados recorridos.
           expired: Esta vista previa ha caducado. Vuelve a importar el archivo.
         flash:
-          applied: "Importación terminada: %{created} nuevos, %{updated} actualizados, %{replaced} sustituidos."
+          applied: "Importación terminada: %{summary}."
+          nothing_new: "Importación terminada: nada ha cambiado."
+          parts:
+            created:
+              one: 1 recorrido añadido
+              other: "%{count} recorridos añadidos"
+            updated:
+              one: 1 recorrido actualizado
+              other: "%{count} recorridos actualizados"
+            replaced:
+              one: 1 recorrido sustituido
+              other: "%{count} recorridos sustituidos"
       courses:
         title:
           one: Un recorrido
@@ -3525,7 +3536,17 @@ es:
       confirm: Importar rutas
       cancel: Cancelar importación
     confirm:
-      success: "Importación terminada: %{created} creadas, %{unchanged} ya presentes."
+      success: "Importación terminada: %{summary}."
+      parts:
+        created:
+          one: 1 ruta importada
+          other: "%{count} rutas importadas"
+        unchanged:
+          one: 1 ya presente
+          other: "%{count} ya presentes"
+      nothing_new:
+        one: "Esta ruta ya estaba importada: nada ha cambiado."
+        other: "Estas %{count} rutas ya estaban importadas: nada ha cambiado."
     cancel:
       success: Importación cancelada.
   segments:

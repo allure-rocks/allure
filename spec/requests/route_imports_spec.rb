@@ -92,6 +92,10 @@ RSpec.describe "Member planned-route imports" do
                                      source_workout: nil, sport: sport)
     expect(route.import_key).to be_present
     expect(route.import_digest).to be_present
+    expect(flash[:notice]).to eq(
+      I18n.t("route_imports.confirm.success",
+        summary: I18n.t("route_imports.confirm.parts.created.one"))
+    )
   end
 
   it "gives each new course one field of each kind, with its labels" do
@@ -146,6 +150,10 @@ RSpec.describe "Member planned-route imports" do
       }
     }
     expect(user.segments.count).to eq(2)
+    expect(flash[:notice]).to eq(
+      I18n.t("route_imports.confirm.success",
+        summary: I18n.t("route_imports.confirm.parts.created.other", count: 2))
+    )
 
     post route_imports_path, params: { file: upload(gpx(extra)) }
     follow_redirect!
@@ -154,6 +162,31 @@ RSpec.describe "Member planned-route imports" do
       blob: preview_token,
       courses: { "0" => { include: "1" }, "1" => { include: "1" } }
     }
+    expect(user.segments.count).to eq(2)
+    expect(flash[:notice]).to eq(I18n.t("route_imports.confirm.nothing_new", count: 2))
+  end
+
+  it "names a new route and an existing one separately" do
+    extra = "<rte><name>Boucle du lac</name><rtept lat=\"45.1\" lon=\"6.5\"/><rtept lat=\"45.11\" lon=\"6.51\"/></rte>"
+    courses = Allure::Courses::FileReader.read(StringIO.new(gpx(extra)), filename: "planned.gpx").courses
+    Segments::PlannedRouteImporter.new(user:, course: courses.first).call
+
+    post route_imports_path, params: { file: upload(gpx(extra)) }
+    follow_redirect!
+
+    post confirm_route_imports_path, params: {
+      blob: preview_token,
+      courses: {
+        "0" => { include: "1", name: "Col de la Croix", sport: "cycling" },
+        "1" => { include: "1", name: "Boucle du lac", sport: "" }
+      }
+    }
+
+    summary = [
+      I18n.t("route_imports.confirm.parts.created.one"),
+      I18n.t("route_imports.confirm.parts.unchanged.one")
+    ].join(", ")
+    expect(flash[:notice]).to eq(I18n.t("route_imports.confirm.success", summary:))
     expect(user.segments.count).to eq(2)
   end
 

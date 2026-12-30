@@ -863,7 +863,18 @@ fr:
           too_many_courses: Ce fichier contient trop de parcours.
           expired: Cet aperçu a expiré. Importez le fichier à nouveau.
         flash:
-          applied: "Import terminé : %{created} nouveaux, %{updated} mis à jour, %{replaced} remplacés."
+          applied: "Import terminé : %{summary}."
+          nothing_new: "Import terminé : rien n'a changé."
+          parts:
+            created:
+              one: 1 parcours ajouté
+              other: "%{count} parcours ajoutés"
+            updated:
+              one: 1 parcours mis à jour
+              other: "%{count} parcours mis à jour"
+            replaced:
+              one: 1 parcours remplacé
+              other: "%{count} parcours remplacés"
       courses:
         title:
           one: Un parcours
@@ -3526,7 +3537,17 @@ fr:
       confirm: Importer les itinéraires
       cancel: Annuler l’import
     confirm:
-      success: "Import terminé : %{created} créés, %{unchanged} déjà présents."
+      success: "Import terminé : %{summary}."
+      parts:
+        created:
+          one: 1 itinéraire importé
+          other: "%{count} itinéraires importés"
+        unchanged:
+          one: 1 déjà présent
+          other: "%{count} déjà présents"
+      nothing_new:
+        one: "Cet itinéraire était déjà importé : rien n'a changé."
+        other: "Ces %{count} itinéraires étaient déjà importés : rien n'a changé."
     cancel:
       success: Import annulé.
   segments:

@@ -71,6 +71,19 @@ RSpec.describe "Admin catalogs" do
       expect(response).to redirect_to(admin_catalog_path(catalog))
       expect(catalog.segments.sole).to have_attributes(name: "Croix", catalog_key: "col-de-la-croix", visibility: "public")
       expect(AdminEvent.last).to have_attributes(action: "catalog_imported")
+      expect(flash[:notice]).to eq(
+        I18n.t("admin.catalogs.import.flash.applied",
+          summary: I18n.t("admin.catalogs.import.flash.parts.created.one"))
+      )
+
+      post admin_catalog_import_path(catalog), params: { file: gpx }
+      follow_redirect!
+      token = response.body[/name="blob" value="([^"]+)"/, 1]
+
+      post admin_confirm_catalog_import_path(catalog),
+           params: { blob: token, courses: { "0" => { include: "1", name: "Croix", kind: "segment", sport: "" } } }
+
+      expect(flash[:notice]).to eq(I18n.t("admin.catalogs.import.flash.nothing_new"))
     end
 
     it "refuses a confirmation whose preview expired or was forged" do

@@ -208,6 +208,9 @@ only for emphasis.
 - **No terminal period** on labels, buttons, table headers or single-sentence
   empty-state headings. Full sentences in body copy and warnings take periods.
 - **Numbers before nouns**: "12 activités", not "activités (12)".
+- **Counts are written in the singular or the plural** (`one` / `other`), never
+  « (s) ». A message that counts several things names only those that are not
+  zero (`CountsHelper#counted_parts`).
 - **Numbers follow the locale.** French prints a decimal comma and a narrow
   no-break space between thousands (« 345,3 km », « 4 381 m », « 12,5 % »);
   English prints a decimal point and comma thousands ("345.3 km", "4,381 m");

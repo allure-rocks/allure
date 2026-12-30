@@ -70,9 +70,7 @@ class RouteImportsController < ApplicationController
     end
 
     blob.purge_later
-    redirect_to segments_path(tab: "mine", type: "route"),
-                notice: t("route_imports.confirm.success", created: outcomes.count(&:created?),
-                          unchanged: outcomes.count { |outcome| outcome.status == :unchanged })
+    redirect_to segments_path(tab: "mine", type: "route"), notice: import_notice(outcomes)
   rescue Segments::PlannedRouteImporter::ImportConflict
     @errors << t("route_imports.errors.key_reused")
     render :preview, status: :unprocessable_content
@@ -90,6 +88,15 @@ class RouteImportsController < ApplicationController
   end
 
   private
+
+  def import_notice(outcomes)
+    created = outcomes.count(&:created?)
+    unchanged = outcomes.count { |outcome| outcome.status == :unchanged }
+    return t("route_imports.confirm.nothing_new", count: unchanged) if created.zero?
+
+    t("route_imports.confirm.success",
+      summary: helpers.counted_parts("route_imports.confirm.parts", created:, unchanged:))
+  end
 
   def set_sports
     @sports = Sport.alphabetical.to_a
