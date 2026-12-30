@@ -120,6 +120,28 @@
   </div>
 </div>
 
+<div class="card mb-3" id="sg-stacked-card-header">
+  <div class="card-header allure-card-header--stacked">
+    <h3 class="card-title"><%= t("stats.calendar.label") %></h3>
+    <div class="card-actions d-flex align-items-center gap-2">
+      <%= tag.select class: "form-select form-select-sm", aria: { label: t("stats.calendar.metric_label") } do %>
+        <% %w[duration distance count].each do |metric| %>
+          <%= tag.option t("stats.calendar.metrics.#{metric}"), value: metric, selected: metric == "duration" %>
+        <% end %>
+      <% end %>
+      <div class="btn-list">
+        <button type="button" class="btn btn-sm btn-ghost-secondary hub-touch-target" aria-label="<%= t("stats.calendar.navigation.previous") %>">
+          <i class="ti ti-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost-secondary hub-touch-target" aria-label="<%= t("stats.calendar.navigation.next") %>">
+          <i class="ti ti-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="card-body"><%= t("styleguide.alerts.info") %></div>
+</div>
+
 <div class="card mb-3" id="sg-tiles">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.tiles") %></h2></div>
   <div class="card-body">

@@ -1645,6 +1645,10 @@ The default container. `card` / `card-header` (title + optional actions) /
   small primary ghost button (`btn-sm btn-ghost-primary`), the counterpart
   of the publications card's danger ghost « Retirer toutes les
   publications ».
+- Below `md`, `.allure-card-header--stacked` gives the title its own line and
+  lets the controls use a full-width wrapping row from the title's left edge,
+  first at the left and last at the right, while preserving 44 px touch targets;
+  from `md` nothing changes.
 - Cards in a grid use `row-deck row-cards` so heights match.
 - A card never scrolls internally except a map or chart canvas.
 - When a card's whole surface is a link (workout cards, feed

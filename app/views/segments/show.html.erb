@@ -146,7 +146,7 @@
 <div class="allure-detail-fullwidth">
   <% if @segment.ranked? %>
     <div class="card mb-3" id="classements">
-      <div class="card-header">
+      <div class="card-header allure-card-header--stacked">
         <h3 class="card-title"><%= t("segments.leaderboard.container_title") %></h3>
         <div class="card-actions d-flex flex-wrap align-items-center gap-2">
           <%= segment_board_scope_nav(@board_scope) { |board| segment_path(@segment, board:, anchor: "classements") } %>

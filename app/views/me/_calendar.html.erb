@@ -20,7 +20,7 @@
      data-calendar-open-one-value="<%= t("stats.calendar.open.one") %>"
      data-calendar-open-other-value="<%= t("stats.calendar.open.other") %>"
      data-calendar-rest-value="<%= t("stats.calendar.rest") %>">
-  <div class="card-header flex-wrap flex-md-nowrap gap-2">
+  <div class="card-header allure-card-header--stacked flex-wrap flex-md-nowrap gap-md-2">
     <div class="d-flex align-items-center gap-1">
       <h3 class="card-title"><%= t("stats.calendar.label") %></h3>
       <% hint = t("stats.calendar.hint") %>
@@ -31,7 +31,7 @@
         <i class="ti ti-info-circle" aria-hidden="true"></i>
       </button>
     </div>
-    <div class="card-actions d-flex align-items-center flex-nowrap">
+    <div class="card-actions d-flex align-items-center flex-md-nowrap">
       <%# Phones get a native select bound to the same action (DESIGN.md §10.15);
           the controller keeps both controls in step. %>
       <%= tag.select class: "form-select form-select-sm hub-calendar-metric-select d-md-none",
@@ -50,7 +50,7 @@
           <%= tag.label t("stats.calendar.metrics.#{metric}"), for: "calendar-metric-#{metric}", class: "nav-link" %>
         <% end %>
       </nav>
-      <div class="btn-list flex-nowrap ms-2">
+      <div class="btn-list flex-nowrap ms-md-2">
         <button type="button" class="btn btn-sm btn-ghost-secondary hub-touch-target" data-action="calendar#previousWindow"
                 aria-label="<%= t("stats.calendar.navigation.previous") %>">
           <i class="ti ti-chevron-left" aria-hidden="true"></i>

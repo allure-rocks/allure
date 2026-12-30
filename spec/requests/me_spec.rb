@@ -242,6 +242,7 @@ RSpec.describe "Me hub" do
       select = page.at_css("select.hub-calendar-metric-select")
       expect(select.css("option").map { |option| option["value"] }).to eq(%w[duration distance count])
       expect(select.at_css("option[selected]")["value"]).to eq("duration")
+      expect(page.at_css("[data-controller='calendar'] > .card-header")["class"]).to include("allure-card-header--stacked")
     end
 
     it "offers the sport-mix metrics as radios and as the phone select" do
