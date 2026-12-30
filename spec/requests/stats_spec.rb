@@ -140,8 +140,9 @@ RSpec.describe "Stats" do
 
     get by_time_stats_path(time: "month")
 
-    expect(response.body).to include("mi")
-    expect(response.body).not_to include("km")
+    text = response.parsed_body.at_css(".page-body").text
+    expect(text).to include("mi")
+    expect(text).not_to include("km")
   end
 
   it "shows only the current user's stats" do
