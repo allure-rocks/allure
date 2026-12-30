@@ -90,6 +90,25 @@ RSpec.describe "Equipments" do
     expect(response).to have_http_status(:unprocessable_content)
   end
 
+  it "marks invalid fields and ties their messages to them" do
+    sign_in_as
+
+    post equipments_path, params: { equipment: { label: "", equipment_type_id: "" } }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    page = response.parsed_body
+    label = page.at_css("input[name='equipment[label]']")
+    type = page.at_css("select[name='equipment[equipment_type_id]']")
+    expect(label["class"]).to include("is-invalid")
+    expect(type["class"]).to include("is-invalid")
+    expect(label["aria-invalid"]).to eq("true")
+    expect(type["aria-invalid"]).to eq("true")
+    expect(label["aria-describedby"]).to include("equipment_label_error")
+    expect(type["aria-describedby"]).to include("equipment_equipment_type_id_error")
+    expect(page.at_css("#equipment_label_error")).to be_present
+    expect(page.at_css("#equipment_equipment_type_id_error")).to be_present
+  end
+
   it "updates owned items and 404s others" do
     equipment = create(:equipment, user:)
     other = create(:equipment)

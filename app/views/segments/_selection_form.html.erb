@@ -1,7 +1,3 @@
-<% name_errors = form.object.errors[:name] %>
-<% description_errors = form.object.errors[:description] %>
-<% tolerance_errors = form.object.errors[:match_tolerance_meters] %>
-
 <%= render "shared/form_errors", form: form %>
 
 <div class="card mb-3">
@@ -12,27 +8,19 @@
     <div class="mb-3">
       <%= form.label :name, t("segments.form.name"), class: "form-label required" %>
       <%= form.text_field :name,
-                         class: "form-control#{' is-invalid' if name_errors.any?}",
+                         class: "form-control",
                          maxlength: 120,
                          size: nil,
                          required: true,
-                         autofocus: form.object.errors.empty?,
-                         aria: (name_errors.any? ? { describedby: "segment-name-error" } : {}) %>
-      <% if name_errors.any? %>
-        <div id="segment-name-error" class="invalid-feedback"><%= name_errors.to_sentence %></div>
-      <% end %>
+                         autofocus: form.object.errors.empty? %>
     </div>
 
     <div class="mb-3">
       <%= form.label :description, t("segments.form.description"), class: "form-label" %>
       <%= form.text_area :description,
-                        class: "form-control#{' is-invalid' if description_errors.any?}",
+                        class: "form-control",
                         rows: 3,
-                        maxlength: 2_000,
-                        aria: (description_errors.any? ? { describedby: "segment-description-error" } : {}) %>
-      <% if description_errors.any? %>
-        <div id="segment-description-error" class="invalid-feedback"><%= description_errors.to_sentence %></div>
-      <% end %>
+                        maxlength: 2_000 %>
     </div>
   </div>
 </div>
@@ -90,16 +78,12 @@
     <div class="mb-3">
       <%= form.label :match_tolerance_meters, t("segments.form.tolerance"), class: "form-label" %>
       <%= form.number_field :match_tolerance_meters,
-                            class: "form-control#{' is-invalid' if tolerance_errors.any?}",
+                            class: "form-control",
                             min: 5,
                             max: 100,
                             step: 1,
-                            required: true,
-                            aria: (tolerance_errors.any? ? { describedby: "segment-tolerance-error" } : {}) %>
+                            required: true %>
       <small class="form-text"><%= t("segments.form.tolerance_hint") %></small>
-      <% if tolerance_errors.any? %>
-        <div id="segment-tolerance-error" class="invalid-feedback"><%= tolerance_errors.to_sentence %></div>
-      <% end %>
     </div>
 
     <div class="mb-3">

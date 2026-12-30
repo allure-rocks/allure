@@ -73,9 +73,12 @@
               <%= form.label :sport_id, t("workouts.form.sport"), class: "form-label required" %>
               <%= form.select :sport_id, sport_options_for_select,
                     { prompt: t("workouts.form.sport_prompt") },
-                    class: "form-select#{' is-invalid' if @operation.errors[:sport].present?}" %>
+                    id: "bulk-operation-sport",
+                    class: "form-select#{' is-invalid' if @operation.errors[:sport].present?}",
+                    aria: { describedby: ("bulk-operation-sport-error" if @operation.errors[:sport].present?),
+                            invalid: (@operation.errors[:sport].present? ? "true" : nil) } %>
               <% if @operation.errors[:sport].present? %>
-                <div class="invalid-feedback d-block"><%= @operation.errors[:sport].join(", ") %></div>
+                <div class="invalid-feedback d-block" id="bulk-operation-sport-error"><%= @operation.errors[:sport].join(", ") %></div>
               <% end %>
             </div>
             <div class="alert alert-info mb-0" role="note">
