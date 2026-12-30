@@ -2388,10 +2388,12 @@ nl:
       action: Zichtbaarheid kiezen
     following:
       title: Volgend
-      empty: Je volgt nog niemand.
+      empty: Je volgt nog niemand
+      empty_subtitle: "Zoek hierboven een account om de activiteiten te volgen."
     followers:
       title: Volgers
-      empty: Nog niemand volgt je.
+      empty: Nog niemand volgt je
+      empty_subtitle: "Mensen die je volgen, verschijnen hier."
       remove: Verwijderen
       remove_title: "%{name} uit je volgers verwijderen?"
       remove_body: "Deze persoon ziet je publicaties die alleen voor volgers bestemd zijn niet meer. Die kan je een nieuw verzoek sturen."
@@ -2409,7 +2411,8 @@ nl:
         leaderboard: Rijdt dezelfde parcours als jij
     incoming:
       title: Volgverzoeken
-      empty: Geen openstaande verzoeken.
+      empty: "Geen openstaande verzoeken."
+      combined_empty: "Geen openstaande verzoeken"
     outgoing:
       title: Verzonden verzoeken
       empty: Geen openstaande verzoeken.
@@ -2821,7 +2824,7 @@ nl:
         open: Openen
         sort_by: Sorteren op %{column}
       filtered_empty:
-        title: Geen activiteiten voldoen aan deze filters.
+        title: Geen activiteiten voldoen aan deze filters
         action: Filters wissen
       pagination:
         previous: Vorige
@@ -4291,7 +4294,7 @@ nl:
     webhooks:
       title: Webhooks
       new_button: Webhook toevoegen
-      empty: Geen webhooks.
+      empty: Geen webhooks
       empty_hint: Een webhook laat een van je eigen diensten, op een adres van jou, weten wanneer er iets gebeurt in je account.
       all_events: Alle gebeurtenissen
       event_count:
@@ -4388,7 +4391,7 @@ nl:
       show:
         title: Webhook
         deliveries: Bezorgingen van de afgelopen 30 dagen
-        no_deliveries: Nog niets verzonden.
+        no_deliveries: Nog niets verzonden
         no_deliveries_hint: Verstuur een test via het menu ⋯ om te controleren of je dienst de aanroepen ontvangt.
         newer: Nieuwer
         older: Ouder
@@ -4417,7 +4420,7 @@ nl:
       tokens:
         title: API-tokens
         new_button: Token aanmaken
-        empty: Geen tokens.
+        empty: Geen tokens
         empty_hint: Maak er een aan om de API te gebruiken vanuit een script of een eigen dienst.
         used_ago: "%{time} geleden"
         never_used: Nooit gebruikt

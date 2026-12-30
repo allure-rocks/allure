@@ -76,12 +76,10 @@
   <% else %>
     <div class="card">
       <div class="card-body">
-        <div class="empty">
-          <div class="empty-icon"><i class="ti ti-shield-lock fs-1 text-primary"></i></div>
-          <p class="empty-title"><%= t("privacy_zones.empty.title") %></p>
-          <p class="empty-subtitle text-secondary"><%= t("privacy_zones.empty.subtitle") %></p>
-          <div class="empty-action"><%= link_to t("privacy_zones.index.new_button"), new_privacy_zone_path, class: "btn btn-primary" %></div>
-        </div>
+        <%= render "shared/empty", icon: "shield-lock", title: t("privacy_zones.empty.title"),
+                   subtitle: t("privacy_zones.empty.subtitle"), kind: "new" do %>
+          <%= link_to t("privacy_zones.index.new_button"), new_privacy_zone_path, class: "btn btn-primary" %>
+        <% end %>
       </div>
     </div>
   <% end %>

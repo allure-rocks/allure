@@ -1,0 +1,23 @@
+<%# Shared empty state (DESIGN.md §10.11). Locals: icon, title, kind,
+    subtitle, hint, compact. At most one action is passed as a block. %>
+<% icon = local_assigns.fetch(:icon) %>
+<% title = local_assigns.fetch(:title) %>
+<% kind = local_assigns.fetch(:kind) %>
+<% raise ArgumentError, "unknown empty state kind: #{kind}" unless %w[new filtered].include?(kind) %>
+<% action = capture { yield } if block_given? %>
+<div class="empty<%= " py-4" if local_assigns[:compact] %>">
+  <div class="empty-icon">
+    <%= tag.i class: class_names("ti", "ti-#{icon}", "fs-1", "text-primary": kind == "new", "text-secondary": kind == "filtered"),
+              aria: { hidden: true } %>
+  </div>
+  <p class="empty-title"><%= title %></p>
+  <% if local_assigns[:subtitle] %>
+    <p class="empty-subtitle text-secondary"><%= local_assigns[:subtitle] %></p>
+  <% end %>
+  <% if local_assigns[:hint] %>
+    <p class="empty-subtitle text-secondary"><%= local_assigns[:hint] %></p>
+  <% end %>
+  <% if action.to_s.strip.present? %>
+    <div class="empty-action"><%= action %></div>
+  <% end %>
+</div>

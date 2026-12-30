@@ -67,42 +67,26 @@
       <% if @follows_anyone %>
         <div class="card">
           <div class="card-body">
-            <div class="empty">
-              <div class="empty-icon"><i class="ti ti-mailbox fs-1 text-secondary" aria-hidden="true"></i></div>
-              <p class="empty-title"><%= t("feed.nothing.title") %></p>
-              <p class="empty-subtitle text-secondary"><%= t("feed.nothing.subtitle") %></p>
-            </div>
+            <%= render "shared/empty", icon: "mailbox", title: t("feed.nothing.title"),
+                       subtitle: t("feed.nothing.subtitle"), kind: "filtered" %>
           </div>
         </div>
       <% elsif !@include_public %>
         <div class="card">
           <div class="card-body">
-            <div class="empty">
-              <div class="empty-icon"><i class="ti ti-users fs-1 text-primary" aria-hidden="true"></i></div>
-              <p class="empty-title"><%= t("feed.no_follows.title") %></p>
-              <p class="empty-subtitle text-secondary"><%= t("feed.no_follows.subtitle") %></p>
-              <p class="empty-subtitle text-secondary"><%= t("feed.no_follows.hint") %></p>
-              <div class="empty-action">
-                <%= link_to t("feed.no_follows.action"), people_path, class: "btn btn-primary" %>
-              </div>
-            </div>
+            <%= render "shared/empty", icon: "users", title: t("feed.no_follows.title"),
+                       subtitle: t("feed.no_follows.subtitle"), hint: t("feed.no_follows.hint"), kind: "new" do %>
+              <%= link_to t("feed.no_follows.action"), people_path, class: "btn btn-primary" %>
+            <% end %>
           </div>
         </div>
       <% else %>
         <div class="card">
           <div class="card-body">
-            <div class="empty">
-              <div class="empty-icon">
-                <i class="ti ti-world fs-1 text-primary" aria-hidden="true"></i>
-              </div>
-              <p class="empty-title"><%= t("feed.empty.title") %></p>
-              <p class="empty-subtitle text-secondary">
-                <%= t("feed.empty.subtitle") %>
-              </p>
-              <div class="empty-action">
-                <%= link_to t("feed.empty.import"), new_workout_import_path, class: "btn btn-primary" %>
-              </div>
-            </div>
+            <%= render "shared/empty", icon: "world", title: t("feed.empty.title"),
+                       subtitle: t("feed.empty.subtitle"), kind: "new" do %>
+              <%= link_to t("feed.empty.import"), new_workout_import_path, class: "btn btn-primary" %>
+            <% end %>
           </div>
         </div>
       <% end %>

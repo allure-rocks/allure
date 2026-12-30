@@ -21,12 +21,9 @@
 <% else %>
   <div class="card">
     <div class="card-body">
-      <div class="empty">
-        <div class="empty-icon"><i class="ti ti-activity fs-1 text-secondary" aria-hidden="true"></i></div>
-        <% key = @journal.filtered? ? "profile.filtered_empty" : "profile.empty" %>
-        <p class="empty-title"><%= t("#{key}.title") %></p>
-        <p class="empty-subtitle text-secondary"><%= t("#{key}.subtitle") %></p>
-      </div>
+      <% key = @journal.filtered? ? "profile.filtered_empty" : "profile.empty" %>
+      <%= render "shared/empty", icon: "activity", title: t("#{key}.title"),
+                 subtitle: t("#{key}.subtitle"), kind: "filtered" %>
     </div>
   </div>
 <% end %>

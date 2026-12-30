@@ -26,11 +26,8 @@
         </div>
       <% else %>
         <div class="card-body">
-          <div class="empty">
-            <div class="empty-icon"><i class="ti ti-bell fs-1 text-primary"></i></div>
-            <p class="empty-title"><%= t("notifications.empty.title") %></p>
-            <p class="empty-subtitle text-secondary"><%= t("notifications.empty.subtitle") %></p>
-          </div>
+          <%= render "shared/empty", icon: "bell", title: t("notifications.empty.title"),
+                     subtitle: t("notifications.empty.subtitle"), kind: "new" %>
         </div>
       <% end %>
 

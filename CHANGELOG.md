@@ -36,6 +36,7 @@ The developer contracts are published under `docs/dev/`; see
 - Validation summaries now take focus and link to their fields, with one message
   per field and every distinct fieldless message.
 - Validation messages now use noun field labels in every language.
+- Empty states now share one accessible component across member views, with consistent icons, spacing and actions.
 
 ## [0.11.3] - 2026-12-30
 

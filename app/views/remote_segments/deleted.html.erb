@@ -4,11 +4,8 @@
   <div class="col-12">
     <div class="card">
       <div class="card-body">
-        <div class="empty">
-          <div class="empty-icon"><i class="ti ti-world-off fs-1 text-secondary" aria-hidden="true"></i></div>
-          <p class="empty-title"><%= t("remote_segments.deleted.title") %></p>
-          <p class="empty-subtitle text-secondary"><%= t("remote_segments.deleted.body") %></p>
-        </div>
+        <%= render "shared/empty", icon: "world-off", title: t("remote_segments.deleted.title"),
+                   subtitle: t("remote_segments.deleted.body"), kind: "filtered" %>
       </div>
     </div>
   </div>

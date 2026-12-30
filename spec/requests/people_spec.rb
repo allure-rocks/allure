@@ -44,6 +44,45 @@ RSpec.describe "People" do
     expect(active["aria-selected"]).to be_nil
   end
 
+  it "uses the shared empty state for the following and followers tabs" do
+    sign_in_as(user)
+
+    { "following" => "users", "followers" => "users" }.each do |tab, icon|
+      get people_path(tab:)
+
+      empty = response.parsed_body.at_css(".card-body .empty")
+      expect(empty.at_css(".empty-icon .ti-#{icon}.fs-1.text-primary[aria-hidden='true']")).to be_present
+      expect(empty.at_css(".empty-title").text).to eq(I18n.t("people.#{tab}.empty"))
+      expect(empty.at_css(".empty-subtitle").text).to eq(I18n.t("people.#{tab}.empty_subtitle"))
+      expect(empty.at_css(".empty-action")).to be_nil
+    end
+  end
+
+  it "uses one empty state when both request lists are empty" do
+    sign_in_as(user)
+
+    get people_path(tab: "requests")
+
+    page = response.parsed_body
+    expect(page.css(".card-body .empty").size).to eq(1)
+    expect(page.at_css(".empty .ti-user-check.fs-1.text-primary[aria-hidden='true']")).to be_present
+    expect(page.at_css(".empty-title").text).to eq(I18n.t("people.incoming.combined_empty"))
+    expect(page.at_css(".list-group-header")).to be_nil
+    expect(page.at_css(".empty-action")).to be_nil
+  end
+
+  it "keeps the two request sections when only one list is empty" do
+    sign_in_as(user)
+    create(:following, follower_actor: local, followed_actor: remote)
+
+    get people_path(tab: "requests")
+
+    page = response.parsed_body
+    expect(page.css(".list-group-header").size).to eq(2)
+    expect(page.text).to include(I18n.t("people.incoming.empty"), I18n.t("people.outgoing.title"))
+    expect(page.at_css(".card-body .empty")).to be_nil
+  end
+
   it "lists accepted relationships and pending requests" do
     sign_in_as(user)
     follower = create(:actor, uri: "https://remote.example/users/follower", handle: "follower@remote.example")

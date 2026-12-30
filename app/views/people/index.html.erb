@@ -26,6 +26,11 @@
       </div>
 
       <% if @tab == "requests" %>
+        <% if @incoming_requests.empty? && @outgoing_requests.empty? %>
+          <div class="card-body">
+            <%= render "shared/empty", icon: "user-check", title: t("people.incoming.combined_empty"), kind: "new" %>
+          </div>
+        <% else %>
         <div class="list-group list-group-flush">
           <div class="list-group-header"><%= t("people.incoming.title") %></div>
           <% if @incoming_requests.any? %>
@@ -72,6 +77,7 @@
             <div class="list-group-item text-secondary"><%= t("people.outgoing.empty") %></div>
           <% end %>
         </div>
+        <% end %>
       <% elsif @people.any? %>
         <% removable = @tab == "followers" %>
         <div class="list-group list-group-flush">
@@ -85,7 +91,8 @@
         <% end %>
       <% else %>
         <div class="card-body">
-          <p class="text-secondary mb-0"><%= t("people.#{@tab}.empty") %></p>
+          <%= render "shared/empty", icon: "users", title: t("people.#{@tab}.empty"),
+                     subtitle: t("people.#{@tab}.empty_subtitle"), kind: "new" %>
         </div>
       <% end %>
     </div>
