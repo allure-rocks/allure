@@ -11,6 +11,10 @@ export default class extends Controller {
   static values = { media: String };
 
   connect() {
+    // Tabler gives every tooltip of a freshly loaded page an instance of its
+    // own. This controller is the only owner, so a badge that prints its label
+    // never repeats it in a tooltip.
+    window.bootstrap.Tooltip.getInstance(this.element)?.dispose();
     this.mediaQuery = this.mediaValue ? window.matchMedia(this.mediaValue) : null;
     // Only a focus stop this controller put there is its to take away; an
     // icon-only badge carries its own in the markup.

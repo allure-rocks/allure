@@ -19,6 +19,9 @@ The developer contracts are published under `docs/dev/`; see
   service's page, with « Retrieve activities » and a date range.
 - One unreadable file in a MyWhoosh sync no longer stops the rides listed after
   it: it fails its own entry with the reason, and the batch goes on.
+- On a phone, tapping the badges on your own feed card now names them instead of
+  opening the workout; unread dots stay round and « Mark all as read » looks like
+  a button. On a computer, a badge no longer repeats its own text in a tooltip.
 
 ### Security
 

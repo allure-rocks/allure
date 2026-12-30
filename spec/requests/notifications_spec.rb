@@ -329,6 +329,9 @@ RSpec.describe "Notifications" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include(%(id="notification-menu"), notification_path(notification))
       expect(response.headers["Cache-Control"]).to eq("no-store")
+      menu = response.parsed_body
+      expect(menu.at_css(".status-dot")["class"]).to include("flex-shrink-0")
+      expect(menu.at_css("form[action='#{mark_all_read_notifications_path}'] button")["class"]).to include("btn-outline-secondary")
     end
 
     it "marks all of the current account's notifications read" do

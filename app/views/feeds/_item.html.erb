@@ -1,7 +1,7 @@
 <%# The feed card (DESIGN.md §8.3, §20.1): the linked workout-card anatomy
     with an author header, for a local publication and a received note alike.
-    The whole card is the link; only the author links, the sport tile and the
-    record badge sit above the stretched link. Locals: `item`
+    The whole card is the link; the author links, the sport tile and the badges
+    sit above the stretched link. Locals: `item`
     (Federation::FollowingFeed::Item), `show_author` (false on a profile page
     that already names the author), `editorial` (the profile's story and media,
     without performance tiles, records or the device line). %>
@@ -25,8 +25,10 @@
         <span class="fw-bold"><%= link_to author.name, author.path, class: "text-reset feed-item__link" %></span>
         <span class="text-secondary small text-truncate"><%= author.handle %></span>
         <% if presentation.owner_view %>
-          <%= mine_badge(label: t("feed.you")) %>
-          <%= publication_badge(presentation.audience) %>
+          <span class="d-inline-flex align-items-center gap-2 feed-item__lift">
+            <%= mine_badge(label: t("feed.you")) %>
+            <%= publication_badge(presentation.audience) %>
+          </span>
         <% end %>
         <% if author.remote %>
           <span class="badge bg-secondary-lt">
@@ -112,7 +114,8 @@
         <% primary_metrics.each do |metric| %>
           <% record_label = record_labels[metric[:key]] %>
           <%= render "workouts/metric_tile", metric:,
-                     trophy_label: (record_label && t("medals.record", record: record_label)) %>
+                     trophy_label: (record_label && t("medals.record", record: record_label)),
+                     tooltip: false %>
         <% end %>
       </dl>
     <% end %>

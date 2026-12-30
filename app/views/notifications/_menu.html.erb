@@ -12,7 +12,7 @@
   <div class="card-footer d-flex flex-wrap align-items-center column-gap-2 row-gap-3">
     <% if unread_count.positive? %>
       <%= button_to t("notifications.mark_all_read.action"), mark_all_read_notifications_path,
-                    method: :post, class: "btn btn-sm btn-ghost-secondary",
+                    method: :post, class: "btn btn-sm btn-outline-secondary",
                     form: { data: { turbo_frame: "_top" } } %>
     <% end %>
     <%= link_to t("notifications.view_all"), notifications_path,
