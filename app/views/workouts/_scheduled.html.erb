@@ -37,7 +37,7 @@
                   class: "btn btn-sm btn-ghost-danger" %>
     <%= button_to t("workouts.scheduled.publish_now"), activate_publication_workout_path(workout), method: :post,
                   params: { publication_id: publication.to_param },
-                  form: { data: { confirm_title: t("workouts.scheduled.publish_now_confirm.title"), confirm_body: t("workouts.scheduled.publish_now_confirm.body"), confirm_verb: t("workouts.scheduled.publish_now_confirm.verb") } },
+                  form: { data: { confirm_title: t("workouts.scheduled.publish_now_confirm.title"), confirm_body: t("workouts.scheduled.publish_now_confirm.body"), confirm_verb: t("workouts.scheduled.publish_now_confirm.verb"), confirm_tone: "primary" } },
                   class: "btn btn-sm btn-primary" %>
   </div>
 </li>

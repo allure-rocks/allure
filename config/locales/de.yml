@@ -6071,6 +6071,10 @@ de:
       title: Dieses Beispiel löschen?
       body: Dieses Demo-Beispiel wird endgültig gelöscht. Nach der Bestätigung wird diese Seite neu geladen.
       verb: Löschen
+      primary_button: Neu berechnen
+      primary_title: Aktivitäten neu berechnen?
+      primary_body: Die Aktivitäten werden aus ihren Originaldateien erneut gelesen. Bestehende Veröffentlichungen bleiben unverändert.
+      primary_verb: Neu berechnen
     unsaved_changes:
       hint: Die Seite verlassen, neu laden oder ein anderes Formular speichern, während Änderungen offen sind, fragt zuerst nach.
       dialog_button: Bestätigung anzeigen

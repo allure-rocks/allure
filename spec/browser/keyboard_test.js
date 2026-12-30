@@ -98,6 +98,43 @@ describe("the keyboard", () => {
   });
 });
 
+describe("the confirmation tone", () => {
+  test("red, then primary, then red again", async () => {
+    const view = await open(375);
+    try {
+      const { page } = view;
+      const submit = page.locator("#confirm-modal [data-confirm-target='submit']");
+      const tone = () => submit.evaluate((button) => ({
+        danger: button.classList.contains("btn-danger"),
+        primary: button.classList.contains("btn-primary"),
+      }));
+      const openDialog = async (selector) => {
+        await page.locator(selector).click();
+        await page.waitForFunction(() => {
+          const modal = document.querySelector("#confirm-modal");
+          return modal.classList.contains("show") && modal.contains(document.activeElement);
+        });
+        return tone();
+      };
+      const closeDialog = async () => {
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => getComputedStyle(document.querySelector("#confirm-modal")).display === "none");
+      };
+      const danger = "#sg-modal form:not([data-confirm-tone]) button";
+      const primary = "#sg-modal form[data-confirm-tone='primary'] button";
+
+      assert.deepEqual(await openDialog(danger), { danger: true, primary: false });
+      await closeDialog();
+      assert.deepEqual(await openDialog(primary), { danger: false, primary: true });
+      await closeDialog();
+      assert.deepEqual(await openDialog(danger), { danger: true, primary: false });
+      await closeDialog();
+    } finally {
+      await view.close();
+    }
+  });
+});
+
 // Each scenario must be able to fail: break the loaded page and expect it to be
 // reported.
 describe("a broken keyboard is reported", () => {

@@ -6035,6 +6035,10 @@ en:
       title: Delete this example?
       body: This demo example is permanently deleted. Confirming reloads this page.
       verb: Delete
+      primary_button: Rebuild
+      primary_title: Rebuild workouts?
+      primary_body: Workouts will be re-read from their original files. Existing publications do not change.
+      primary_verb: Rebuild
     unsaved_changes:
       hint: Leaving a page, reloading it, or saving another form while changes are pending asks first.
       dialog_button: Show the confirmation

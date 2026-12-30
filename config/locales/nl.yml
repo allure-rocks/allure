@@ -6071,6 +6071,10 @@ nl:
       title: Dit voorbeeld verwijderen?
       body: Dit demovoorbeeld wordt definitief verwijderd. Na bevestiging wordt deze pagina opnieuw geladen.
       verb: Verwijderen
+      primary_button: Herberekenen
+      primary_title: Activiteiten herberekenen?
+      primary_body: De activiteiten worden opnieuw gelezen uit hun originele bestanden. Bestaande publicaties blijven ongewijzigd.
+      primary_verb: Herberekenen
     unsaved_changes:
       hint: De pagina verlaten, herladen of een ander formulier opslaan terwijl er wijzigingen openstaan, vraagt eerst om bevestiging.
       dialog_button: Bevestiging tonen

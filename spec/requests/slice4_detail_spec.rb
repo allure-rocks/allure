@@ -201,6 +201,7 @@ RSpec.describe "Workout detail layout" do
       deletion = menu.at_css("form[action='#{workout_path(workout)}']:last-child")
       expect(deletion).to be_present
       expect(deletion["data-confirm-title"]).to eq(I18n.t("workouts.show.confirm.title"))
+      expect(deletion["data-confirm-tone"]).to be_nil
       expect(deletion.at_css("button")["class"]).to include("dropdown-item", "text-danger")
       # The menu is the only place for both: no original-data card, no danger zone.
       expect(page.css("a[href='#{workout_original_file_path(workout)}']").size).to eq(1)

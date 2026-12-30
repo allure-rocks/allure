@@ -1956,6 +1956,9 @@ Rules:
 - the title is a question naming the object;
 - the body states what is lost and what cannot be undone, in the sober register;
 - the confirm button repeats the **verb**, never "OK" or "Yes";
+- the confirm button is red when something is lost or withdrawn, and primary
+  otherwise; a non-destructive form opts into the primary tone with
+  `confirm_tone: "primary"` (`data-confirm-tone="primary"`);
 - the cancel button is focused on open;
 - `Escape` and backdrop click cancel;
 - browser history navigation never restores the shared confirmation open;
