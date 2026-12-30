@@ -31,6 +31,10 @@ RSpec.describe "Discover page" do
       I18n.t("segments.index.discover_title")
     )
     expect(response.body).not_to include("allure-segment-card", "allure-filter-bar")
+    controller = response.parsed_body.at_css('[data-controller="segments-map"]')
+    expect(controller["data-segments-map-count-one-value"]).to eq(I18n.t("segments.discover.map.count.one"))
+    expect(controller["data-segments-map-count-other-value"])
+      .to eq(I18n.t("segments.discover.map.count.other", count: "%{count}"))
   end
 
   it "feeds the localized region label without labelling a generic map div" do

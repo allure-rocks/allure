@@ -33,6 +33,9 @@ The developer contracts are published under `docs/dev/`; see
   1 duplicate »), and so do the connected services.
 - The bulk operation pages use the singular for one activity, say what was done
   without the zeros, and call a deleted activity « Deleted » instead of « Modified ».
+- The other messages that count something (Settings → Your data, weather,
+  assistant, administration, the map of courses) use the singular or the plural
+  instead of « workout(s) ».
 
 ### Security
 

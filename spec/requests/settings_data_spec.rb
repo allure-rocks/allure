@@ -58,11 +58,28 @@ RSpec.describe "Settings data" do
     it "enqueues a rebuild for the account" do
       with_original_file(create(:workout, user:, import_detection_version: 0))
 
+      get settings_data_path
+      expect(response.body).to include("1 activité sera relue")
+
       post settings_data_rebuild_path
 
       expect(response).to redirect_to(settings_data_path)
+      expect(flash[:notice]).to eq("Recalcul lancé pour 1 activité.")
       expect(Workouts::UserBackfillJob).to have_been_enqueued.with(user.id, "rebuild")
       expect(AdminEvent.count).to eq(0)
+    end
+
+    it "uses the plural rebuild confirmation and notice for two workouts" do
+      2.times { with_original_file(create(:workout, user:, import_detection_version: 0)) }
+
+      get settings_data_path
+      expect(response.body).to include("2 activités seront relues")
+
+      post settings_data_rebuild_path
+
+      expect(response).to redirect_to(settings_data_path)
+      expect(flash[:notice]).to eq("Recalcul lancé pour 2 activités.")
+      expect(Workouts::UserBackfillJob).to have_been_enqueued.with(user.id, "rebuild")
     end
 
     it "does not enqueue when nothing is pending" do

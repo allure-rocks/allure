@@ -380,7 +380,9 @@ es:
         current: Todas las actividades están al día.
         action: Reconstruir actividades
         confirm_title: ¿Reconstruir las actividades?
-        confirm_body: "%{count} actividad(es) se volverán a leer desde su archivo original: dispositivo, deporte aún detectado, análisis, lugares e imagen del recorrido. Los deportes elegidos a mano nunca se sobrescriben."
+        confirm_body:
+          one: "1 actividad se volverá a leer desde su archivo original: dispositivo, deporte aún detectado, análisis, lugares e imagen del recorrido. Los deportes elegidos a mano nunca se sobrescriben."
+          other: "%{count} actividades se volverán a leer desde su archivo original: dispositivo, deporte aún detectado, análisis, lugares e imagen del recorrido. Los deportes elegidos a mano nunca se sobrescriben."
       route_images:
         title: Imágenes de recorrido
         outdated:
@@ -389,7 +391,9 @@ es:
         current: Todas las imágenes de recorrido están al día.
         action: Volver a generar las imágenes
         confirm_title: ¿Volver a generar las imágenes de recorrido?
-        confirm_body: "%{count} imagen(es) se generarán en segundo plano en su cola dedicada. Las publicaciones existentes no cambian."
+        confirm_body:
+          one: 1 imagen se generará en segundo plano en su cola dedicada. Las publicaciones existentes no cambian.
+          other: "%{count} imágenes se generarán en segundo plano en su cola dedicada. Las publicaciones existentes no cambian."
       segment_route_images:
         title: Imágenes de segmentos
         outdated:
@@ -398,7 +402,9 @@ es:
         current: Todas las imágenes de segmentos están al día.
         action: Volver a generar las imágenes
         confirm_title: ¿Volver a generar las imágenes de segmentos?
-        confirm_body: "%{count} imagen(es) de segmentos, rutas y circuitos se generarán en segundo plano en su cola dedicada. Las publicaciones existentes no cambian."
+        confirm_body:
+          one: 1 imagen de segmento, ruta o circuito se generará en segundo plano en su cola dedicada. Las publicaciones existentes no cambian.
+          other: "%{count} imágenes de segmentos, rutas y circuitos se generarán en segundo plano en su cola dedicada. Las publicaciones existentes no cambian."
       weather:
         title: Meteorología
         budget: "Solicitudes a Open-Meteo en 24 h: %{used} / %{limit}."
@@ -408,7 +414,9 @@ es:
         current: Todas las actividades de las cuentas que lo han aceptado tienen su meteorología.
         action: Obtener la meteorología
         confirm_title: ¿Obtener la meteorología?
-        confirm_body: "La meteorología de %{count} actividad(es) se pedirá a Open-Meteo, a un ritmo limitado y dentro del presupuesto diario."
+        confirm_body:
+          one: La meteorología de 1 actividad se pedirá a Open-Meteo, a un ritmo limitado y dentro del presupuesto diario.
+          other: "La meteorología de %{count} actividades se pedirá a Open-Meteo, a un ritmo limitado y dentro del presupuesto diario."
       summaries:
         title: Resúmenes
         budget: "Llamadas al modelo en 24 h: %{used} / %{limit}."
@@ -418,7 +426,9 @@ es:
         current: Todas las actividades de las cuentas que han dado su consentimiento tienen su resumen.
         action: Redactar los resúmenes
         confirm_title: ¿Redactar los resúmenes?
-        confirm_body: "El resumen de %{count} actividad(es) se pedirá al modelo, una a la vez."
+        confirm_body:
+          one: El resumen de 1 actividad se pedirá al modelo.
+          other: "Los resúmenes de %{count} actividades se pedirán al modelo, uno a la vez."
       elevation:
         title: Altitud estimada
         outdated:
@@ -427,7 +437,9 @@ es:
         current: Ninguna actividad por completar.
         action: Completar altitudes
         confirm_title: ¿Completar las altitudes?
-        confirm_body: "%{count} actividad(es) se completarán en segundo plano con el servicio de altitud."
+        confirm_body:
+          one: 1 actividad se completará en segundo plano con el servicio de altitud.
+          other: "%{count} actividades se completarán en segundo plano con el servicio de altitud."
       places:
         title: Lugares de las actividades
         outdated:
@@ -436,7 +448,9 @@ es:
         current: Todos los lugares están al día.
         action: Recalcular los lugares
         confirm_title: ¿Recalcular los lugares?
-        confirm_body: "El lugar de %{count} actividad(es) se recalculará a partir de la toponimia guardada, sin ninguna nueva solicitud de geocodificación."
+        confirm_body:
+          one: El lugar de 1 actividad se recalculará a partir de la toponimia guardada, sin ninguna nueva solicitud de geocodificación.
+          other: "El lugar de %{count} actividades se recalculará a partir de la toponimia guardada, sin ninguna nueva solicitud de geocodificación."
       toponymy:
         title: Geocodificación de las actividades
         outdated:
@@ -445,7 +459,9 @@ es:
         current: Toda la toponimia está al día.
         action: Volver a geocodificar
         confirm_title: ¿Volver a geocodificar?
-        confirm_body: "%{count} actividad(es) se volverán a geocodificar, al ritmo del servicio de geocodificación."
+        confirm_body:
+          one: 1 actividad se volverá a geocodificar, al ritmo del servicio de geocodificación.
+          other: "%{count} actividades se volverán a geocodificar, al ritmo del servicio de geocodificación."
       loop_reuse:
         title: Circuitos detectados
         outdated:
@@ -454,7 +470,9 @@ es:
         current: La detección de circuitos está al día.
         action: Recalcular los circuitos
         confirm_title: ¿Recalcular los circuitos?
-        confirm_body: "Se volverán a leer %{count} actividad(es), incluso tras un tramo de aproximación: dos vueltas completas para descubrir un circuito, una para reconocer uno existente. Las publicaciones no cambian."
+        confirm_body:
+          one: "Se volverá a leer 1 actividad, incluso tras un tramo de aproximación: dos vueltas completas para descubrir un circuito, una para reconocer uno existente. Las publicaciones no cambian."
+          other: "Se volverán a leer %{count} actividades, incluso tras un tramo de aproximación: dos vueltas completas para descubrir un circuito, una para reconocer uno existente. Las publicaciones no cambian."
       elevation_profiles:
         title: Perfiles de altitud de los segmentos
         outdated:
@@ -463,7 +481,9 @@ es:
         current: Todos los perfiles de altitud están construidos.
         action: Construir los perfiles
         confirm_title: ¿Construir los perfiles de altitud de los segmentos?
-        confirm_body: "El perfil de %{count} segmento(s) se construirá a partir de la actividad de origen guardada, sin ninguna llamada de red. Un recorrido recibido de otra instancia no tiene perfil."
+        confirm_body:
+          one: El perfil de 1 segmento se construirá a partir de la actividad de origen guardada, sin ninguna llamada de red. Un recorrido recibido de otra instancia no tiene perfil.
+          other: "El perfil de %{count} segmentos se construirá a partir de la actividad de origen guardada, sin ninguna llamada de red. Un recorrido recibido de otra instancia no tiene perfil."
       segment_terrain_elevation:
         title: Altitud del servicio para los segmentos
         outdated:
@@ -472,7 +492,9 @@ es:
         current: Todos los segmentos aptos ya tienen la altitud del servicio.
         action: Aplicar la altitud del servicio
         confirm_title: ¿Aplicar la altitud del servicio a los segmentos?
-        confirm_body: "La línea de %{count} segmento(s) se muestreará y se enviará al servicio de altitud, al ritmo configurado. Su desnivel, pendiente y perfil se recalcularán; las publicaciones existentes no cambian."
+        confirm_body:
+          one: La línea de 1 segmento se muestreará y se enviará al servicio de altitud, al ritmo configurado. Su desnivel, pendiente y perfil se recalcularán; las publicaciones existentes no cambian.
+          other: "La línea de %{count} segmentos se muestreará y se enviará al servicio de altitud, al ritmo configurado. Su desnivel, pendiente y perfil se recalcularán; las publicaciones existentes no cambian."
       segment_places:
         title: Lugares de los segmentos
         outdated:
@@ -481,7 +503,9 @@ es:
         current: Todos los segmentos tienen su lugar.
         action: Geocodificar los segmentos
         confirm_title: ¿Geocodificar los lugares de los segmentos?
-        confirm_body: "%{count} segmento(s) recibirán el nombre del lugar situado en la mitad de su trazado: una solicitud al proveedor de geocodificación por segmento, al mismo ritmo que las actividades."
+        confirm_body:
+          one: "1 segmento recibirá el nombre del lugar situado en la mitad de su trazado: una solicitud al proveedor de geocodificación, al mismo ritmo que las actividades."
+          other: "%{count} segmentos recibirán el nombre del lugar situado en la mitad de su trazado: una solicitud al proveedor de geocodificación por segmento, al mismo ritmo que las actividades."
       together_detection:
         title: Salidas en compañía
         outdated:
@@ -490,7 +514,9 @@ es:
         current: Todas las actividades se han comparado.
         action: Detectar salidas en compañía
         confirm_title: ¿Detectar salidas en compañía?
-        confirm_body: "%{count} actividad(es) se compararán con las de cuentas que se siguen mutuamente y lo aceptan. Cada salida encontrada se sugiere una vez a ambas cuentas, aunque sea antigua; nada se vincula sin su confirmación."
+        confirm_body:
+          one: 1 actividad se comparará con las de cuentas que se siguen mutuamente y lo aceptan. Cada salida encontrada se sugiere una vez a ambas cuentas, aunque sea antigua; nada se vincula sin su confirmación.
+          other: "%{count} actividades se compararán con las de cuentas que se siguen mutuamente y lo aceptan. Cada salida encontrada se sugiere una vez a ambas cuentas, aunque sea antigua; nada se vincula sin su confirmación."
       heart_rate:
         title: Frecuencia cardíaca
         outdated:
@@ -499,7 +525,9 @@ es:
         current: Todas las actividades tienen su histograma de frecuencia cardíaca.
         action: Calcular la frecuencia cardíaca
         confirm_title: ¿Calcular la frecuencia cardíaca?
-        confirm_body: "%{count} actividad(es) se leerán desde sus puntos guardados para calcular el tiempo pasado en cada frecuencia cardíaca. No se publica nada."
+        confirm_body:
+          one: 1 actividad se leerá desde sus puntos guardados para calcular el tiempo pasado en cada frecuencia cardíaca. No se publica nada.
+          other: "%{count} actividades se leerán desde sus puntos guardados para calcular el tiempo pasado en cada frecuencia cardíaca. No se publica nada."
       power_efforts:
         title: Potencia
         outdated:
@@ -508,7 +536,9 @@ es:
         current: Todas las actividades que miden potencia tienen su curva.
         action: Calcular la potencia
         confirm_title: ¿Calcular la potencia?
-        confirm_body: "%{count} actividad(es) se leerán desde sus puntos guardados para calcular su mejor potencia en 5 s, 1 min, 5 min, 20 min y 60 min. No se publica nada."
+        confirm_body:
+          one: 1 actividad se leerá desde sus puntos guardados para calcular su mejor potencia en 5 s, 1 min, 5 min, 20 min y 60 min. No se publica nada.
+          other: "%{count} actividades se leerán desde sus puntos guardados para calcular su mejor potencia en 5 s, 1 min, 5 min, 20 min y 60 min. No se publica nada."
       route_suggestions:
         title: Rutas recurrentes
         outdated:
@@ -517,7 +547,9 @@ es:
         current: La búsqueda de rutas recurrentes está al día.
         action: Buscar rutas recurrentes
         confirm_title: ¿Buscar rutas recurrentes?
-        confirm_body: "Se compararán %{count} actividad(es), cuenta por cuenta, de la más reciente a la más antigua. No se crea nada: aparece una sugerencia en la actividad correspondiente."
+        confirm_body:
+          one: "Se comparará 1 actividad con las demás de su cuenta. No se crea nada: aparece una sugerencia en la actividad correspondiente."
+          other: "Se compararán %{count} actividades, cuenta por cuenta, de la más reciente a la más antigua. No se crea nada: aparece una sugerencia en la actividad correspondiente."
       scheduled:
         title: Próximas tareas programadas
         at: Programada para
@@ -532,7 +564,9 @@ es:
         retry_all: "Reintentar todas (%{count})"
         discard_all: "Descartar todas (%{count})"
         discard_all_confirm_title: ¿Descartar todas las tareas fallidas?
-        discard_all_confirm_body: "Se eliminan %{count} tareas fallidas y sus registros. No se ejecutarán; reintentar es la alternativa reversible."
+        discard_all_confirm_body:
+          one: Se elimina 1 tarea fallida y su registro. No se ejecutará; reintentar es la alternativa reversible.
+          other: "Se eliminan %{count} tareas fallidas y sus registros. No se ejecutarán; reintentar es la alternativa reversible."
         discard_all_verb: Descartar
         discard_confirm_title: ¿Descartar esta tarea fallida?
         discard_confirm_body: "%{job} se elimina y no se ejecutará. Reintentar es la alternativa reversible."
@@ -3726,7 +3760,9 @@ es:
         loading: Cargando recorridos…
         empty: No hay ningún recorrido compartido en esta zona.
         error: No se han podido cargar los recorridos.
-        count: "%{count} recorridos en el mapa"
+        count:
+          one: 1 recorrido en el mapa
+          other: "%{count} recorridos en el mapa"
       filters:
         sport: Deporte
         run: Ya hechos
@@ -4783,9 +4819,13 @@ es:
           other: "%{count} actividades tienen meteorología guardada."
         action: Eliminar la meteorología guardada
         confirm_title: ¿Eliminar la meteorología guardada?
-        confirm_body: "Se eliminará la meteorología de %{count} actividad(es). Tus publicaciones existentes no cambian."
+        confirm_body:
+          one: Se eliminará la meteorología de 1 actividad. Tus publicaciones existentes no cambian.
+          other: "Se eliminará la meteorología de %{count} actividades. Tus publicaciones existentes no cambian."
       destroy:
-        success: "Meteorología eliminada de %{count} actividad(es)."
+        success:
+          one: Meteorología eliminada de 1 actividad.
+          other: "Meteorología eliminada de %{count} actividades."
     assistant:
       title: Asistente
       summary_title: Resúmenes de mis actividades
@@ -4811,9 +4851,13 @@ es:
           other: "%{count} actividades tienen un resumen guardado."
         action: Eliminar los resúmenes guardados
         confirm_title: ¿Eliminar los resúmenes guardados?
-        confirm_body: "Se eliminará el resumen de %{count} actividad(es). Tus publicaciones existentes no cambian."
+        confirm_body:
+          one: Se eliminará el resumen de 1 actividad. Tus publicaciones existentes no cambian.
+          other: "Se eliminarán los resúmenes de %{count} actividades. Tus publicaciones existentes no cambian."
       destroy:
-        success: "Resúmenes eliminados para %{count} actividad(es)."
+        success:
+          one: Resumen eliminado para 1 actividad.
+          other: "Resúmenes eliminados para %{count} actividades."
     security:
       title: Seguridad
       pretitle: Cuenta
@@ -5032,90 +5076,134 @@ es:
         description: "Dispositivo de grabación, deporte aún detectado, análisis, mejores esfuerzos y lugares."
         action: Recalcular mis actividades
         confirm_title: ¿Recalcular tus actividades?
-        confirm_body: "Se volverán a leer %{count} actividad(es) desde su archivo original. Los deportes que cambiaste a mano nunca se sobrescriben."
+        confirm_body:
+          one: Se volverá a leer 1 actividad desde su archivo original. Los deportes que cambiaste a mano nunca se sobrescriben.
+          other: "Se volverán a leer %{count} actividades desde su archivo original. Los deportes que cambiaste a mano nunca se sobrescriben."
       route_images:
         title: Imágenes del recorrido
         description: "Imágenes que faltan o cuya geometría ha quedado desactualizada."
         action: Regenerar mis imágenes
         confirm_title: ¿Regenerar tus imágenes del recorrido?
-        confirm_body: "Se generarán %{count} imagen(es) en segundo plano. Tus publicaciones existentes no cambian."
+        confirm_body:
+          one: Se generará 1 imagen en segundo plano. Tus publicaciones existentes no cambian.
+          other: "Se generarán %{count} imágenes en segundo plano. Tus publicaciones existentes no cambian."
       segment_images:
         title: Imágenes de segmentos
         description: "Miniaturas de tus segmentos, rutas y circuitos que faltan o se generaron con una geometría desactualizada."
         action: Regenerar mis miniaturas
         confirm_title: ¿Regenerar tus imágenes de segmentos?
-        confirm_body: "Se generarán %{count} miniatura(s) en segundo plano. Tus publicaciones existentes no cambian."
+        confirm_body:
+          one: Se generará 1 miniatura en segundo plano. Tus publicaciones existentes no cambian.
+          other: "Se generarán %{count} miniaturas en segundo plano. Tus publicaciones existentes no cambian."
       places:
         title: Lugares
         description: "Listas de lugares que recomponer y geocodificaciones que reintentar cuando el servicio falló o su algoritmo cambió."
         action: Recalcular mis lugares
         confirm_title: ¿Recalcular tus lugares?
-        confirm_body: "Se recalcularán %{count} actividad(es); cada geocodificación respeta el ritmo del servicio."
+        confirm_body:
+          one: Se recalculará 1 actividad; cada geocodificación respeta el ritmo del servicio.
+          other: "Se recalcularán %{count} actividades; cada geocodificación respeta el ritmo del servicio."
       loops:
         title: Circuitos detectados
         description: "Dos vueltas completas para descubrir un circuito, una para reconocer uno existente, incluso tras un tramo de aproximación."
         action: Recalcular mis circuitos
         confirm_title: ¿Recalcular tus circuitos?
-        confirm_body: "Se volverán a leer %{count} actividad(es) para detectar sus circuitos. Las publicaciones no cambian."
+        confirm_body:
+          one: Se volverá a leer 1 actividad para detectar sus circuitos. Las publicaciones no cambian.
+          other: "Se volverán a leer %{count} actividades para detectar sus circuitos. Las publicaciones no cambian."
       elevation:
         title: Altitud
         description: "Actividades sin altitud, estimada a partir del terreno si activaste la opción."
         action: Estimar mi altitud
         confirm_title: ¿Estimar tu altitud?
-        confirm_body: "Se completarán %{count} actividad(es) con el servicio de altitud."
+        confirm_body:
+          one: Se completará 1 actividad con el servicio de altitud.
+          other: "Se completarán %{count} actividades con el servicio de altitud."
       weather:
         title: Meteorología
         description: Actividades al aire libre sin meteorología, o cuya meteorología se calculó con una versión anterior.
         action: Obtener la meteorología
         confirm_title: ¿Obtener la meteorología?
-        confirm_body: "Se completarán %{count} actividad(es) con Open-Meteo, a un ritmo limitado."
+        confirm_body:
+          one: Se completará 1 actividad con Open-Meteo, a un ritmo limitado.
+          other: "Se completarán %{count} actividades con Open-Meteo, a un ritmo limitado."
       summaries:
         title: Resúmenes
         description: "Actividades recientes sin resumen, o cuyo resumen viene de una versión anterior del asistente."
         action: Redactar mis resúmenes
         confirm_title: ¿Redactar tus resúmenes?
-        confirm_body: "El resumen de %{count} actividad(es) se enviará al modelo, una a la vez, dentro del presupuesto diario."
+        confirm_body:
+          one: 1 actividad se enviará al modelo, dentro del presupuesto diario.
+          other: "%{count} actividades se enviarán al modelo, una a la vez, dentro del presupuesto diario."
       heart_rate:
         title: Frecuencia cardíaca
         description: "Tiempo pasado en cada frecuencia cardíaca, del que se derivan tus zonas. Calculado a partir de los puntos grabados."
         action: Calcular mi frecuencia cardíaca
         confirm_title: ¿Calcular tu frecuencia cardíaca?
-        confirm_body: "Se leerán %{count} actividad(es) a partir de sus puntos grabados. No se publica nada."
+        confirm_body:
+          one: Se leerá 1 actividad a partir de sus puntos grabados. No se publica nada.
+          other: "Se leerán %{count} actividades a partir de sus puntos grabados. No se publica nada."
       power_efforts:
         title: Potencia
         description: "Mejor potencia en 5 s, 1 min, 5 min, 20 min y 60 min, calculada desde los puntos guardados de las actividades que miden potencia."
         action: Calcular mi potencia
         confirm_title: ¿Calcular tu potencia?
-        confirm_body: "%{count} actividad(es) se leerán desde sus puntos guardados. No se publica nada."
+        confirm_body:
+          one: 1 actividad se leerá desde sus puntos guardados. No se publica nada.
+          other: "%{count} actividades se leerán desde sus puntos guardados. No se publica nada."
       route_suggestions:
         title: Rutas recurrentes
         description: "Rutas completas que has hecho al menos tres veces y que aún no has guardado."
         action: Buscar mis rutas recurrentes
         confirm_title: ¿Buscar tus rutas recurrentes?
-        confirm_body: "Se compararán %{count} actividad(es) con tus otras salidas. No se crea nada: aparece una sugerencia en la actividad correspondiente."
+        confirm_body:
+          one: "Se comparará 1 actividad con tus otras salidas. No se crea nada: aparece una sugerencia en la actividad correspondiente."
+          other: "Se compararán %{count} actividades con tus otras salidas. No se crea nada: aparece una sugerencia en la actividad correspondiente."
       current: Nada que recalcular.
       flash:
-        rebuild: "Recálculo programado para %{count} actividad(es)."
+        rebuild:
+          one: Recálculo programado para 1 actividad.
+          other: "Recálculo programado para %{count} actividades."
         rebuild_current: Tus actividades ya están al día.
-        route_images: "Regeneración programada para %{count} imagen(es)."
+        route_images:
+          one: Regeneración programada para 1 imagen.
+          other: "Regeneración programada para %{count} imágenes."
         route_images_current: Tus imágenes del recorrido ya están al día.
-        segment_images: "Regeneración programada para %{count} miniatura(s)."
+        segment_images:
+          one: Regeneración programada para 1 miniatura.
+          other: "Regeneración programada para %{count} miniaturas."
         segment_images_current: Tus imágenes de segmentos ya están al día.
-        places: "Recálculo de lugares programado para %{count} actividad(es)."
+        places:
+          one: Recálculo de lugares programado para 1 actividad.
+          other: "Recálculo de lugares programado para %{count} actividades."
         places_current: Tus lugares ya están al día.
-        loops: "Recálculo de circuitos programado para %{count} actividad(es)."
+        loops:
+          one: Recálculo de circuitos programado para 1 actividad.
+          other: "Recálculo de circuitos programado para %{count} actividades."
         loops_current: Tus circuitos ya están reconciliados.
-        elevation: "Estimación programada para %{count} actividad(es)."
+        elevation:
+          one: Estimación programada para 1 actividad.
+          other: "Estimación programada para %{count} actividades."
         elevation_current: No hay altitud que estimar.
-        weather: "Obtención de la meteorología iniciada para %{count} actividad(es)."
+        weather:
+          one: Obtención de la meteorología iniciada para 1 actividad.
+          other: "Obtención de la meteorología iniciada para %{count} actividades."
         weather_current: No hay meteorología que obtener.
-        summaries: "Redacción de los resúmenes iniciada para %{count} actividad(es)."
+        summaries:
+          one: Redacción del resumen iniciada para 1 actividad.
+          other: "Redacción de los resúmenes iniciada para %{count} actividades."
         summaries_current: Todos tus resúmenes están al día.
-        heart_rate: "Cálculo de la frecuencia cardíaca iniciado para %{count} actividad(es)."
+        heart_rate:
+          one: Cálculo de la frecuencia cardíaca iniciado para 1 actividad.
+          other: "Cálculo de la frecuencia cardíaca iniciado para %{count} actividades."
         heart_rate_current: Tu frecuencia cardíaca ya está calculada.
-        power_efforts: "Cálculo de la potencia iniciado para %{count} actividad(es)."
+        power_efforts:
+          one: Cálculo de la potencia iniciado para 1 actividad.
+          other: "Cálculo de la potencia iniciado para %{count} actividades."
         power_efforts_current: Tu potencia ya está calculada.
-        route_suggestions: "Búsqueda de rutas recurrentes iniciada para %{count} actividad(es)."
+        route_suggestions:
+          one: Búsqueda de rutas recurrentes iniciada para 1 actividad.
+          other: "Búsqueda de rutas recurrentes iniciada para %{count} actividades."
         route_suggestions_current: No hay actividades que comparar.
     federation:
       activity:
