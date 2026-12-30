@@ -1,5 +1,5 @@
 <% metrics = profile_statistics_metrics(rows) %>
-<section class="card profile-statistics" aria-labelledby="profile-statistics-title"
+<section class="card profile-statistics paged-panels" aria-labelledby="profile-statistics-title"
          data-controller="paged-panels" data-action="turbo:before-cache@document->paged-panels#disconnect">
   <div class="card-header">
     <h2 class="card-title" id="profile-statistics-title"><%= t("profile.statistics.title") %></h2>

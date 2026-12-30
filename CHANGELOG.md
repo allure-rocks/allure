@@ -27,6 +27,8 @@ The developer contracts are published under `docs/dev/`; see
   thousands separator, as in « 1 220 activités » and « 15 081 » calories.
 - Metric tiles now follow their card's width; feed cards keep their screen-based
   columns.
+- Card sections keep one border between them, and table titles line up with the
+  first table cell.
 
 ## [0.11.3] - 2026-12-30
 

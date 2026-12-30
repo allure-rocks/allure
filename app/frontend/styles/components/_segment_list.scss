@@ -12,6 +12,11 @@
   }
 }
 
+// The phone leaderboard and the notice below it share one separator.
+.list-group:has(+ .border-top) {
+  border-bottom: 0;
+}
+
 // Segment index list (DESIGN.md §20.6): a dense table from md up, stacked
 // rows below. The whole row is the course link (`allure-linked-rows`, or the
 // positioned list item), and the badges lift above its stretched link. The

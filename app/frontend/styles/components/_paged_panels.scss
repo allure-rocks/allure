@@ -44,6 +44,18 @@
   }
 }
 
+// Tabler adds a top border to a following card body; the preceding body
+// already carries border-bottom, so keep that single line.
+.paged-panels .card-body.border-bottom + .card-body {
+  border-top: 0;
+}
+
+// Side-by-side panels do not need a vertical separator. Without the
+// interactive modifier, stacked panels keep Tabler's one-line separation.
+.paged-panels--interactive .paged-panels__panel.card-body {
+  border-top: 0;
+}
+
 // Native touch scrolling, one complete page at a time. A single grid row
 // keeps the tallest page's height, so selecting another never shifts what
 // follows. Without the controller, pages remain stacked and readable.

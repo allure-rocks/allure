@@ -505,6 +505,28 @@
   </div>
 </div>
 
+<div class="card mb-3 allure-fit" id="sg-responsive-border">
+  <div class="card-header"><h3 class="card-title"><%= t("styleguide.sections.tables") %></h3></div>
+  <div class="table-responsive allure-fit-table">
+    <table class="table table-sm table-vcenter card-table">
+      <caption class="visually-hidden"><%= t("styleguide.sections.tables") %></caption>
+      <thead><tr><th scope="col"><%= t("styleguide.tiles.distance") %></th></tr></thead>
+      <tbody><tr><td>42,2 km</td></tr></tbody>
+    </table>
+  </div>
+  <ul class="list-group list-group-flush allure-fit-list">
+    <li class="list-group-item">42,2 km</li>
+  </ul>
+</div>
+
+<div class="card mb-3" id="sg-border-top">
+  <div class="card-header"><h3 class="card-title"><%= t("styleguide.sections.tables") %></h3></div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">42,2 km</li>
+  </ul>
+  <div class="card-body border-top"><%= t("styleguide.alerts.info") %></div>
+</div>
+
 <div class="card mb-3" id="sg-filters">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.filters") %></h2></div>
   <div class="card-body d-flex flex-column gap-3">
@@ -680,7 +702,7 @@
 </div>
 
 <div class="card mb-3" id="sg-bottom-bar">
-  <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.bottom_bar") %></h2></div>
+  <div class="card-header border-bottom-0"><h2 class="card-title h3"><%= t("styleguide.sections.bottom_bar") %></h2></div>
   <%# The markup of `layouts/bottom_bar`, which renders for a signed-in member
       only, is fixed to the viewport and hidden from `lg`: here it stays in the
       card, at every width, with the second tab active. %>
