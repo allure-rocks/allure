@@ -10,6 +10,16 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Fixed
+
+- MyWhoosh rides whose original is a GPX are now imported and count on the
+  courses of the MyWhoosh catalog, when the instance enables it, like the FIT
+  ones ([REMOTE-IMPORTS.md](docs/dev/REMOTE-IMPORTS.md) §7). The hourly sync
+  only looks back one day, so fetch rides refused earlier from the connected
+  service's page, with « Retrieve activities » and a date range.
+- One unreadable file in a MyWhoosh sync no longer stops the rides listed after
+  it: it fails its own entry with the reason, and the batch goes on.
+
 ### Security
 
 - Nokogiri 1.19.8 replaces 1.19.7 and bounds the memory its HTML5 parser can

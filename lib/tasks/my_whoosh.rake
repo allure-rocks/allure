@@ -7,6 +7,7 @@ namespace :my_whoosh do
   #
   #   dip sh
   #   TOKEN_FILE=tmp/my-whoosh-probe.json DOWNLOAD=1 bin/rails my_whoosh:probe
+  #   ACTIVITY_ID=<id> DOWNLOAD=1 bin/rails my_whoosh:probe
   #
   # `dip rails` does not forward arbitrary host environment variables; set
   # them inside the container shell.
@@ -15,6 +16,14 @@ namespace :my_whoosh do
   # development only, delete it afterwards) and later runs skip the sign-in —
   # which also measures how long the token really lives. A dead stored token
   # falls back to the sign-in prompt.
+  #
+  # DOWNLOAD=1 downloads one activity's original file and reports what the
+  # parser made of it, reading by reading. ACTIVITY_ID chooses the activity:
+  # read the id from the listing, which prints every row of the first page, and
+  # the probe looks the id up in every page its pagination step walks. Without
+  # it the newest activity with a file is downloaded. An id the
+  # listing does not return, or that carries no file, stops the probe with a
+  # message instead of downloading another activity.
   desc "Sign in to MyWhoosh's web API and report each step (nothing stored)"
   task probe: :environment do
     require "io/console"
@@ -148,7 +157,7 @@ namespace :my_whoosh do
     step.call("Activity list (POST #{my_whoosh::Client::ACTIVITIES_PATH})")
     page = client.activities(page: 1)
     puts "  page 1: #{page.activities.size} rows; total pages #{page.total_pages.inspect}"
-    page.activities.first(5).each do |activity|
+    page.activities.each do |activity|
       puts format("  %-24s %-19s %-10s file %-8s %9s  %s",
                   activity.id, activity.started_at&.strftime("%F %T"), activity.sport_type.inspect,
                   activity.activity_file_id.present? ? "yes" : "no",
@@ -161,12 +170,14 @@ namespace :my_whoosh do
     total = 0
     oldest = nil
     in_progress = []
+    listed = []
     now = Time.current
     loop do
       current = page_number == 1 ? page : client.activities(page: page_number)
       rows = current.activities
       break if rows.empty?
 
+      listed.concat(rows)
       total += rows.size
       oldest = [ oldest, rows.filter_map(&:started_at).min ].compact.min
       in_progress.concat(rows.select { |row| row.activity_file_id.blank? })
@@ -182,23 +193,51 @@ namespace :my_whoosh do
     puts "  rows that look like a ride still running: #{in_progress.size}" \
          "#{in_progress.any? ? " (#{in_progress.first(3).map { |row| "#{row.id} at #{row.started_at&.utc&.iso8601}" }.join(', ')})" : ''}"
 
-    activity = page.activities.find { |row| row.activity_file_id.present? }
+    requested_id = ENV["ACTIVITY_ID"].presence
+    activity =
+      if requested_id && ENV["DOWNLOAD"].present?
+        found = listed.find { |row| row.id == requested_id }
+        if found.nil?
+          abort "ACTIVITY_ID #{requested_id.inspect} matches none of the #{listed.size} activities " \
+                "the listing returned; nothing was downloaded."
+        end
+        if found.activity_file_id.blank?
+          abort "ACTIVITY_ID #{requested_id.inspect} carries no file; nothing was downloaded."
+        end
+        found
+      elsif ENV["DOWNLOAD"].present?
+        page.activities.find { |row| row.activity_file_id.present? }
+      end
 
-    if activity && ENV["DOWNLOAD"].present?
-      step.call("FIT download of #{activity.id}")
-      Tempfile.create([ "my-whoosh-probe", ".fit" ], binmode: true) do |file|
+    if activity
+      step.call("Activity download of #{activity.id}")
+      Tempfile.create([ "my-whoosh-probe", ".bin" ], binmode: true) do |file|
         client.download_activity_file(activity.activity_file_id, io: file)
-        puts "  #{file.size} bytes; FIT header present"
-        track = Allure::Fit::Parser.new.parse(file)
+        detected_format = Allure::ImportFormat.detect(file)
+        if detected_format.nil?
+          puts "  #{file.size} bytes; the format is not recognised, so the file is not parsed. First bytes:"
+          file.rewind
+          puts "  #{file.read(200).inspect}"
+          next
+        end
+        puts "  #{file.size} bytes; format #{detected_format.key}"
+        track = detected_format.parser.parse(file)
         points = track.segments.flat_map(&:points)
         positioned = points.select(&:positioned?)
         started = points.filter_map(&:time).min
         puts "  creator: #{track.creator.inspect}; points: #{track.points_count}; " \
              "segments: #{track.segments.size}; laps: #{track.laps.size}"
-        puts "  FIT signal: #{track.activity_signals.map(&:value).join(', ').inspect}"
+        readings = {
+          "elevation" => :elevation, "heart rate" => :heart_rate, "cadence" => :cadence,
+          "power" => :power, "temperature" => :temperature
+        }.map do |label, attribute|
+          "#{label} #{points.count { |point| !point.public_send(attribute).nil? }}/#{points.size}"
+        end
+        puts "  readings: #{readings.join(', ')}"
+        puts "  signal: #{track.activity_signals.map(&:value).join(', ').inspect}"
         puts "  start: #{started&.utc&.iso8601}; listed: #{activity.started_at&.utc&.iso8601}"
         if started && activity.started_at
-          puts "  listed − FIT start: #{((activity.started_at - started) / 60).round} min"
+          puts "  listed − file start: #{((activity.started_at - started) / 60).round} min"
         end
         if positioned.any?
           longitudes = positioned.map(&:longitude)
@@ -211,7 +250,9 @@ namespace :my_whoosh do
         end
         detection = Allure::ActivityDetector.new.detect(track)
         puts "  detected sport: #{detection&.sport_slug.inspect} (#{detection&.source.inspect})"
-        puts "  platform: #{Allure::Virtual::Platforms.for_creator(track.creator)&.key.inspect}"
+        named_platform = Allure::Virtual::Platforms.for_creator(track.creator)
+        puts "  platform named by the file alone: #{named_platform&.key.inspect}" \
+             "#{' (none — expected for a GPX; the import connection names MyWhoosh itself)' if named_platform.nil?}"
         puts "  listed distance: #{activity.distance_m&.round} m; listed duration: #{activity.duration_s&.round} s"
         puts "  listed route: #{activity.route_name.inspect}; sport type: #{activity.sport_type.inspect}"
         drawn = track.segments.sum do |segment|
@@ -228,6 +269,8 @@ namespace :my_whoosh do
           puts "  no lap distance: the calibration stays fail-closed"
         end
       end
+    elsif requested_id
+      puts "\nACTIVITY_ID #{requested_id.inspect} is set but DOWNLOAD is not; no file was downloaded."
     end
 
     save.call(tokens, http.user_agent)

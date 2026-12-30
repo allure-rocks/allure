@@ -264,9 +264,10 @@ Constraints and defaults:
   `workouts_manual_shape` a manual entry and `workouts_credit_shape` a credit
   row; a row is exactly one of them.
 - `source` is the imported file's creator (GPX `<creator>`, FIT product or
-  manufacturer, TCX author). It is owner-only by default; a publishing
-  profile's `device` setting may include it, bounded to 120 characters, in the
-  sanitized representation.
+  manufacturer, TCX author); a remote provider's device name can stand in for
+  it ([REMOTE-IMPORTS.md](REMOTE-IMPORTS.md) §4). It is owner-only by default;
+  a publishing profile's `device` setting may include it, bounded to 120
+  characters, in the sanitized representation.
 - `records_excluded` defaults to `false` and its owner sets it. A credit row
   copies the flag from its source rather than deciding its own
   (`docs/dev/BEST-EFFORTS.md` §1.1, `docs/dev/SHARED-ACTIVITIES.md`).

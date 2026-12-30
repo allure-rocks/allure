@@ -34,7 +34,8 @@ module Workouts
     def initialize(user:, uploaded_file:, sport:, title: nil, description: nil, notes: nil,
                    filename: nil, source_digest: nil, equipment_ids: nil, commute: nil,
                    import_connection: nil, external_id: nil, bulk: false,
-                   declared_sport: nil, near_duplicate_window: nil, time_shift: nil)
+                   declared_sport: nil, near_duplicate_window: nil, time_shift: nil,
+                   device_name: nil)
       @user = user
       @uploaded_file = uploaded_file
       @sport = sport
@@ -64,6 +65,11 @@ module Workouts
       # near the present. Persisted on the workout so every re-analysis of the
       # original re-applies it. Every ordinary import leaves it unset.
       @time_shift = time_shift
+      # The platform's catalogue name (docs/dev/VIRTUAL-PLATFORMS.md). When
+      # given, it always replaces the creator the file names
+      # (docs/dev/REMOTE-IMPORTS.md): a provider needs this when the file's
+      # creator is a generic suffix no platform catalogue matches.
+      @device_name = device_name
       # Resolved from the file's own bytes by validate_upload!.
       @format = nil
     end
@@ -76,6 +82,10 @@ module Workouts
       # near-duplicate window all read the same shifted times
       # (docs/dev/DEMO.md).
       track = track.shifted(@time_shift) if @time_shift.to_i.nonzero?
+      # The platform's name replaces the file's creator before any derivation
+      # reads it, so the source, the practice place and the sport resolution
+      # all see the same creator (docs/dev/REMOTE-IMPORTS.md).
+      track = track.with(creator: @device_name) if @device_name.present?
       resolution = resolve_sport(track)
       metrics = analyze_track(track, resolution.sport)
       if (near = near_duplicate(metrics.started_at))

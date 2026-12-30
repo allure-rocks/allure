@@ -6,8 +6,8 @@ require "time"
 module Allure
   module MyWhoosh
     # Reads a MyWhoosh account with an access token (docs/dev/REMOTE-IMPORTS.md):
-    # the activity list page by page, and each activity's original FIT file
-    # through the pre-signed URL the API hands back. MyWhoosh documents no
+    # the activity list page by page, and each activity's original FIT or GPX
+    # file through the pre-signed URL the API hands back. MyWhoosh documents no
     # public API; these are the endpoints its own web client uses.
     #
     # The list is newest first and carries no date filter, so `#list` walks
@@ -17,8 +17,7 @@ module Allure
       ACTIVITIES_PATH = "/v2/rider/profile/activities"
       DOWNLOAD_PATH = "/v2/rider/profile/download-activity-file"
       MAX_PAGES = 50
-      MAX_FIT_BYTES = 32 * 1024 * 1024
-      FIT_SIGNATURE = ".FIT"
+      MAX_ACTIVITY_BYTES = 32 * 1024 * 1024
 
       # One activity as the list describes it. `started_at` prefers the
       # listing's `startDatetime`, which carries the wall clock, over the
@@ -88,9 +87,12 @@ module Allure
         collected
       end
 
-      # Downloads the original activity file into `io` and returns it. The API
-      # answer carries a pre-signed URL, which `Http` validates before it is
-      # fetched.
+      # Downloads the original activity file into `io`, rewinds it and returns
+      # it. The API answer carries a pre-signed URL, which `Http` validates
+      # before it is fetched. The client does not judge the content: `Allure::ImportFormat`
+      # and the importer are the authority on what Allure can read, so an
+      # unreadable file fails one entry at import time rather than reading as
+      # an outage that retries and blocks the rest of the batch.
       def download_activity_file(activity_file_id, io:)
         file_id = activity_file_id.to_s
         raise Error::NotFound, "the activity carries no file id" if file_id.empty?
@@ -99,15 +101,11 @@ module Allure
         url = download_url(body)
         raise Error::Unavailable, "the download answer carries no URL" unless url
 
-        response = @http.download(url, io:, max_bytes: MAX_FIT_BYTES)
+        response = @http.download(url, io:, max_bytes: MAX_ACTIVITY_BYTES)
         raise Error::NotFound, "activity file download: HTTP 404" if response.status == 404
         raise Error::Unavailable, "activity file download: HTTP #{response.status}" unless response.success?
 
         io.rewind
-        header = io.read(12).to_s
-        io.rewind
-        raise Error::Unavailable, "the download is not a FIT file" unless header.byteslice(8, 4) == FIT_SIGNATURE
-
         io
       rescue ArgumentError => error
         raise Error::NotFound, error.message

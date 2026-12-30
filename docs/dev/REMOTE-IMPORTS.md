@@ -12,8 +12,8 @@ apply; the operator documentation carries the warning and the variables.
 - **Connection** — one `ImportConnection` per account and provider, stable
   across re-links.
 - **Remote batch** — one listing of a date range, imported entry by entry.
-- **Original** — the provider's own file (FIT or TCX), stored like an uploaded
-  file.
+- **Original** — the provider's own file (FIT, GPX or TCX), stored like an
+  uploaded file.
 - **Capability** — what a provider can offer: equipment, MFA, a region, a
   declared sport, a date range.
 
@@ -96,9 +96,10 @@ answers:
 
 A `RemoteActivity` carries the external id, start time, name, sport, duration,
 distance, and whether it has a position. A `FetchedActivity` carries a tempfile
-holding the original, its filename, its content type, an optional declared
-sport and the provider metadata. The adapter never writes a workout; it only
-lists and fetches.
+holding the original, its filename, an optional device name, an optional
+declared sport and the provider metadata. When a provider gives a device name,
+it outranks the creator the file names and becomes `workouts.source`. The
+adapter never writes a workout; it only lists and fetches.
 
 `ImportConnections::Providers::CAPABILITIES` hides what a provider lacks: EXR
 has no equipment and no fallback sport, Withings declares a sport and imports
@@ -116,11 +117,12 @@ argument. The provider's own session or token is what persists.
 `Workouts::RemoteImportBatchJob` runs one batch per connection on the
 `remote_imports` queue. It lists the range once, then imports each entry
 through `Workouts::Importer` with the connection and external id. Deduplication
-is by external id, then by a start within ±120 s, then by digest. The quota
-pauses the batch (`paused_until`); a refused session expires the connection
-(`ImportConnections::Expiry`). An interrupted run can claim the workout it
-already committed (`Workouts::ImportResumption`) instead of reporting a
-duplicate of itself.
+is by external id, then by a start within ±120 s, then by digest. A file the
+importer refuses fails its own entry with the translated reason, and the batch
+goes on. The quota pauses the batch (`paused_until`); a refused session
+expires the connection (`ImportConnections::Expiry`). An interrupted run can
+claim the workout it already committed (`Workouts::ImportResumption`) instead
+of reporting a duplicate of itself.
 
 Every job that spends a connection's tokens shares the `ImportConnection`
 Solid Queue concurrency group, one at a time per connection.
@@ -154,7 +156,7 @@ upload.
 | EXR | FIT | no | no | — | no | a persistent session credential is kept |
 | Withings | TCX synthesized | no | no | — | yes | positioned sessions by default |
 | Zwift | FIT | no | no | — | yes | newest 250 activities; the one in progress is excluded |
-| MyWhoosh | FIT | no | device approval | — | yes | a fifteen-day access token, not refreshable; a new device is approved by e-mail |
+| MyWhoosh | FIT or GPX | no | device approval | — | yes | a fifteen-day access token, not refreshable; a new device is approved by e-mail |
 
 The capability set is catalogue data. Adding a provider is one adapter and one
 registry entry, not a new batch job.
@@ -172,9 +174,21 @@ with a message asking for the approval; the owner approves the device from the
 e-mail and submits the password again. The password is spent by each attempt
 and never kept. A listed activity without an `activityFileId` is one MyWhoosh
 is still writing, and the adapter leaves it until a later sync, as it leaves an
-activity whose declared end has not settled. The original FIT carries positions,
-and the platform is catalogued without worlds or map images
-(`VIRTUAL-PLATFORMS.md` §1).
+activity whose declared end has not settled.
+
+The original is a FIT or a GPX and carries positions, which is why the adapter
+lists every activity with a geometry. Its content, not the pre-signed URL or
+the temporary file name, determines the parser and the stored extension, and
+any format the importer reads is accepted: the client checks no format and
+leaves the refusal to the importer (§5). A GPX names « with barometer » as
+its creator, a generic suffix Strava documents for any application and not a
+MyWhoosh alias, so the adapter fills `FetchedActivity#device_name` with
+« MyWhoosh » (§4). A MyWhoosh GPX uploaded by hand keeps the creator of its
+file and is not recognised as MyWhoosh. The listing's sport type declares the
+virtual sport; when it names none that Allure knows, a FIT still names its
+own, and any other format is skipped as `unsupported_sport`, so a virtual ride
+is never imported as a real one. The platform is catalogued without worlds or
+map images (`VIRTUAL-PLATFORMS.md` §1).
 
 ## 8. UI and copy
 

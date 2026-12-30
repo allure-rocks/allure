@@ -129,6 +129,8 @@ module Workouts
       skip_entry(entry, "no_file")
     rescue Allure::RemoteImports::Error::NoGeometry
       skip_entry(entry, "no_geometry")
+    rescue Allure::RemoteImports::Error::UnsupportedSport
+      skip_entry(entry, "unsupported_sport")
     rescue Allure::RemoteImports::Error
       entry.update!(status: "queued") unless entry.terminal?
       raise
@@ -160,6 +162,7 @@ module Workouts
         equipment_ids: equipment_ids(connection, fetched),
         import_connection: connection,
         external_id: entry.external_id,
+        device_name: fetched.device_name,
         # A retrieval over a date range is history; the scheduled sync and the
         # webhooks bring new outings (docs/dev/AUTO-PUBLISHING.md).
         bulk: batch.trigger == "manual"

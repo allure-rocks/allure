@@ -220,6 +220,15 @@ RSpec.describe Workouts::RemoteImportBatchJob do
       expect(batch.entries.sole).to have_attributes(status: "skipped", skip_reason: "unsupported_sport")
     end
 
+    it "skips as unsupported_sport a fetch the adapter refuses for its sport signal" do
+      errors["1"] = Allure::RemoteImports::Error::UnsupportedSport.new("the listing named a sport Allure does not know")
+
+      batch = discovered_batch
+      described_class.perform_now(batch)
+
+      expect(batch.entries.sole).to have_attributes(status: "skipped", skip_reason: "unsupported_sport")
+    end
+
     it "pauses on the quota and continues at the announced time" do
       retry_at = 10.minutes.from_now.change(usec: 0)
       errors["1"] = Allure::RemoteImports::Error::RateLimited.new("429", retry_at:)
