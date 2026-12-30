@@ -6071,6 +6071,10 @@ es:
       title: ¿Eliminar este ejemplo?
       body: Este ejemplo de demostración se elimina definitivamente. Al confirmar, se recarga esta página.
       verb: Eliminar
+      primary_button: Recalcular
+      primary_title: ¿Recalcular las actividades?
+      primary_body: Las actividades se volverán a leer desde sus archivos originales. Las publicaciones existentes no cambiarán.
+      primary_verb: Recalcular
     unsaved_changes:
       hint: Salir de la página, recargarla o guardar otro formulario con cambios pendientes pide confirmación primero.
       dialog_button: Mostrar la confirmación

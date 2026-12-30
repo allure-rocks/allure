@@ -60,6 +60,7 @@ RSpec.describe "Settings data" do
 
       get settings_data_path
       expect(response.body).to include("1 activité sera relue")
+      expect(response.parsed_body.at_css("form[action='#{settings_data_rebuild_path}']")["data-confirm-tone"]).to eq("primary")
 
       post settings_data_rebuild_path
 

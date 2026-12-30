@@ -61,6 +61,9 @@
   }
 }
 
+// A hidden responsive table between the header and the list must not leave a second top border on phones.
+.card > .card-header + .d-none + .list-group { border-top: 0; }
+
 // List section separators (DESIGN.md §20.4, §8.3): the feed's day rules and
 // the workout list's month rules are one component — Tabler's `hr-text`, with
 // the section's own spacing and the small uppercase treatment.

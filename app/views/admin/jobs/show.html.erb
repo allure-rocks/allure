@@ -22,7 +22,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.rebuild.confirm_title"),
               confirm_body: t("admin.jobs.rebuild.confirm_body", count: @rebuild_count),
-              confirm_verb: t("admin.jobs.rebuild.action")
+              confirm_verb: t("admin.jobs.rebuild.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.rebuild.current") %></p>
@@ -43,7 +44,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.route_images.confirm_title"),
               confirm_body: t("admin.jobs.route_images.confirm_body", count: @route_images_backfill_count),
-              confirm_verb: t("admin.jobs.route_images.action")
+              confirm_verb: t("admin.jobs.route_images.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.route_images.current") %></p>
@@ -64,7 +66,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.segment_route_images.confirm_title"),
               confirm_body: t("admin.jobs.segment_route_images.confirm_body", count: @segment_route_images_backfill_count),
-              confirm_verb: t("admin.jobs.segment_route_images.action")
+              confirm_verb: t("admin.jobs.segment_route_images.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.segment_route_images.current") %></p>
@@ -85,7 +88,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.elevation_profiles.confirm_title"),
               confirm_body: t("admin.jobs.elevation_profiles.confirm_body", count: @elevation_profiles_backfill_count),
-              confirm_verb: t("admin.jobs.elevation_profiles.action")
+              confirm_verb: t("admin.jobs.elevation_profiles.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.elevation_profiles.current") %></p>
@@ -107,7 +111,8 @@
                 turbo_frame: "_top",
                 confirm_title: t("admin.jobs.segment_terrain_elevation.confirm_title"),
                 confirm_body: t("admin.jobs.segment_terrain_elevation.confirm_body", count: @segment_terrain_elevation_backfill_count),
-                confirm_verb: t("admin.jobs.segment_terrain_elevation.action")
+                confirm_verb: t("admin.jobs.segment_terrain_elevation.action"),
+                confirm_tone: "primary"
               } } %>
       <% else %>
         <p class="mb-0 text-secondary"><%= t("admin.jobs.segment_terrain_elevation.current") %></p>
@@ -129,7 +134,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.loop_reuse.confirm_title"),
               confirm_body: t("admin.jobs.loop_reuse.confirm_body", count: @loop_reuse_backfill_count),
-              confirm_verb: t("admin.jobs.loop_reuse.action")
+              confirm_verb: t("admin.jobs.loop_reuse.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.loop_reuse.current") %></p>
@@ -151,7 +157,8 @@
                 turbo_frame: "_top",
                 confirm_title: t("admin.jobs.elevation.confirm_title"),
                 confirm_body: t("admin.jobs.elevation.confirm_body", count: @elevation_backfill_count),
-                confirm_verb: t("admin.jobs.elevation.action")
+                confirm_verb: t("admin.jobs.elevation.action"),
+                confirm_tone: "primary"
               } } %>
       <% else %>
         <p class="mb-0 text-secondary"><%= t("admin.jobs.elevation.current") %></p>
@@ -175,7 +182,8 @@
                 turbo_frame: "_top",
                 confirm_title: t("admin.jobs.weather.confirm_title"),
                 confirm_body: t("admin.jobs.weather.confirm_body", count: @weather_backfill_count),
-                confirm_verb: t("admin.jobs.weather.action")
+                confirm_verb: t("admin.jobs.weather.action"),
+                confirm_tone: "primary"
               } } %>
       <% else %>
         <p class="mb-0 text-secondary"><%= t("admin.jobs.weather.current") %></p>
@@ -199,7 +207,8 @@
                 turbo_frame: "_top",
                 confirm_title: t("admin.jobs.summaries.confirm_title"),
                 confirm_body: t("admin.jobs.summaries.confirm_body", count: @summaries_backfill_count),
-                confirm_verb: t("admin.jobs.summaries.action")
+                confirm_verb: t("admin.jobs.summaries.action"),
+                confirm_tone: "primary"
               } } %>
       <% else %>
         <p class="mb-0 text-secondary"><%= t("admin.jobs.summaries.current") %></p>
@@ -222,7 +231,8 @@
                 turbo_frame: "_top",
                 confirm_title: t("admin.jobs.places.confirm_title"),
                 confirm_body: t("admin.jobs.places.confirm_body", count: @places_backfill_count),
-                confirm_verb: t("admin.jobs.places.action")
+                confirm_verb: t("admin.jobs.places.action"),
+                confirm_tone: "primary"
               } } %>
       <% else %>
         <p class="mb-0 text-secondary"><%= t("admin.jobs.places.current") %></p>
@@ -243,7 +253,8 @@
                 turbo_frame: "_top",
                 confirm_title: t("admin.jobs.toponymy.confirm_title"),
                 confirm_body: t("admin.jobs.toponymy.confirm_body", count: @toponymy_backfill_count),
-                confirm_verb: t("admin.jobs.toponymy.action")
+                confirm_verb: t("admin.jobs.toponymy.action"),
+                confirm_tone: "primary"
               } } %>
       <% else %>
         <p class="mb-0 text-secondary"><%= t("admin.jobs.toponymy.current") %></p>
@@ -264,7 +275,8 @@
                 turbo_frame: "_top",
                 confirm_title: t("admin.jobs.segment_places.confirm_title"),
                 confirm_body: t("admin.jobs.segment_places.confirm_body", count: @segment_places_backfill_count),
-                confirm_verb: t("admin.jobs.segment_places.action")
+                confirm_verb: t("admin.jobs.segment_places.action"),
+                confirm_tone: "primary"
               } } %>
       <% else %>
         <p class="mb-0 text-secondary"><%= t("admin.jobs.segment_places.current") %></p>
@@ -286,7 +298,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.together_detection.confirm_title"),
               confirm_body: t("admin.jobs.together_detection.confirm_body", count: @together_detection_backfill_count),
-              confirm_verb: t("admin.jobs.together_detection.action")
+              confirm_verb: t("admin.jobs.together_detection.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.together_detection.current") %></p>
@@ -307,7 +320,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.route_suggestions.confirm_title"),
               confirm_body: t("admin.jobs.route_suggestions.confirm_body", count: @route_suggestions_backfill_count),
-              confirm_verb: t("admin.jobs.route_suggestions.action")
+              confirm_verb: t("admin.jobs.route_suggestions.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.route_suggestions.current") %></p>
@@ -328,7 +342,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.power_efforts.confirm_title"),
               confirm_body: t("admin.jobs.power_efforts.confirm_body", count: @power_efforts_backfill_count),
-              confirm_verb: t("admin.jobs.power_efforts.action")
+              confirm_verb: t("admin.jobs.power_efforts.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.power_efforts.current") %></p>
@@ -349,7 +364,8 @@
               turbo_frame: "_top",
               confirm_title: t("admin.jobs.heart_rate.confirm_title"),
               confirm_body: t("admin.jobs.heart_rate.confirm_body", count: @heart_rate_backfill_count),
-              confirm_verb: t("admin.jobs.heart_rate.action")
+              confirm_verb: t("admin.jobs.heart_rate.action"),
+              confirm_tone: "primary"
             } } %>
     <% else %>
       <p class="mb-0 text-secondary"><%= t("admin.jobs.heart_rate.current") %></p>

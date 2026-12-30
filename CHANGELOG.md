@@ -20,6 +20,9 @@ The developer contracts are published under `docs/dev/`; see
 - Times are shown in your own time zone instead of UTC, in the notifications,
   your sessions and sign-in methods, the scheduled publications and the
   administration, and the dates of your records and segment efforts follow it too.
+- Recalculation and other non-destructive confirmations use the primary button,
+  active privacy zones use the success colour, and phone cards no longer show a
+  double line under their title.
 
 ## [0.11.3] - 2026-12-30
 

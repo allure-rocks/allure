@@ -1,14 +1,16 @@
 import { Controller } from "@hotwired/stimulus";
 import { confirmFocusTarget, restoreConfirmFocus } from "../lib/confirm_focus.js";
 
-// Destructive confirmation (DESIGN.md §10.10).
+// Confirmation (DESIGN.md §10.10).
 //
 // Replaces the browser-native `data-turbo-confirm` dialog, which cannot state
-// consequences, cannot be translated, and cannot be styled. Destructive forms
-// carry data-confirm-title / data-confirm-body / data-confirm-verb (on the
-// form or the button); a click anywhere inside such a form opens the shared
-// modal instead of submitting. The confirm button repeats the verb, cancel is
-// focused on open, and Escape/backdrop cancel via Bootstrap's own behaviour.
+// consequences, cannot be translated, and cannot be styled. Forms carry
+// data-confirm-title / data-confirm-body / data-confirm-verb (on the form or
+// the button); a click anywhere inside such a form opens the shared modal
+// instead of submitting. The confirm button repeats the verb and is red when
+// something is lost or withdrawn, or primary with data-confirm-tone="primary";
+// cancel is focused on open, and Escape/backdrop cancel via Bootstrap's own
+// behaviour.
 export default class extends Controller {
   static targets = ["title", "body", "submit", "cancel"];
 
@@ -66,6 +68,9 @@ export default class extends Controller {
     this.titleTarget.textContent = scope.dataset.confirmTitle ?? "";
     this.bodyTarget.textContent = scope.dataset.confirmBody ?? "";
     this.submitTarget.textContent = scope.dataset.confirmVerb ?? "";
+    const primary = scope.dataset.confirmTone === "primary";
+    this.submitTarget.classList.toggle("btn-primary", primary);
+    this.submitTarget.classList.toggle("btn-danger", !primary);
     this.modal.show();
   }
 

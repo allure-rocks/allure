@@ -6072,6 +6072,10 @@ fr:
       title: Supprimer cet exemple ?
       body: Cet exemple de démonstration est définitivement supprimé. Confirmer recharge cette page.
       verb: Supprimer
+      primary_button: Recalculer
+      primary_title: Recalculer les activités ?
+      primary_body: Les activités seront relues depuis leur fichier original. Les publications existantes ne changent pas.
+      primary_verb: Recalculer
     unsaved_changes:
       hint: Quitter une page, la recharger ou enregistrer un autre formulaire alors que des modifications attendent demande d'abord confirmation.
       dialog_button: Afficher la confirmation

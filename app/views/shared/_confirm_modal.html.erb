@@ -1,8 +1,9 @@
-<%# Destructive confirmation modal (DESIGN.md §10.10). Rendered once in the
-    application layout. Destructive buttons carry data-confirm-title,
-    data-confirm-body and data-confirm-verb; the confirm controller opens this
-    modal instead of the browser-native data-turbo-confirm dialog, which cannot
-    state consequences and cannot be translated. %>
+<%# Confirmation modal (DESIGN.md §10.10). Rendered once in the application
+    layout. Forms carry data-confirm-title, data-confirm-body and data-confirm-verb;
+    data-confirm-tone="primary" opts out of the red button for actions that lose
+    or withdraw nothing. The confirm controller opens this modal instead of the
+    browser-native data-turbo-confirm dialog, which cannot state consequences and
+    cannot be translated. %>
 <div class="modal fade" id="confirm-modal" tabindex="-1" aria-hidden="true"
      aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-body"
      data-controller="confirm modal-focus" data-action="click@window->confirm#maybeAsk">

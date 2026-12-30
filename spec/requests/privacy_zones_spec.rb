@@ -41,6 +41,8 @@ RSpec.describe "Privacy zones" do
     rows = page.css("table.card-table tbody tr")
     expect(rows.map { it.at_css("a.fw-medium").text.strip }).to eq(%w[Maison Bureau])
     expect(rows.first.text).to include("250 m")
+    expect(rows.first.at_css(".avatar")["class"]).to include("bg-success-lt")
+    expect(rows.last.at_css(".avatar")["class"]).to include("bg-secondary-lt")
     expect(rows.last["class"]).to include("text-secondary")
     expect(rows.last.text).to include("Inactive")
     expect(page.at_css('a[aria-label="Modifier : Maison"]')).to be_present
