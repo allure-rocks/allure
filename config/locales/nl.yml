@@ -1180,6 +1180,33 @@ nl:
         resting_heart_rate: Rusthartslag
         heart_rate_zone_basis: Zoneberekening
         heart_rate_zone_bounds: Zonegrenzen
+        username: Gebruikersnaam
+        email_address: E-mailadres
+        display_name: Weergavenaam
+        password: Wachtwoord
+        password_confirmation: Wachtwoordbevestiging
+        current_password: Huidig wachtwoord
+        bio: Biografie
+        avatar: Avatar
+        locale: Taal
+        track_smoothing_level: Sterkte van het afvlakken
+        week_start: Eerste dag van de week
+      publishing_profile:
+        name: Naam
+        audience: Publiek
+        description: Beschrijving
+        publish_delay_seconds: Vertraging vóór publicatie
+      course_catalog:
+        name: Naam
+        description: Beschrijving
+        attribution: Bronvermelding
+        platform: Plek van beoefening
+      equipment:
+        equipment_type: Type
+        label: Naam
+        description: Beschrijving
+      import_connection:
+        fallback_sport_id: Standaardsport
       sport:
         slug: Slug
         label: Canonieke naam
@@ -1209,17 +1236,21 @@ nl:
         calories: Calorieën
         average_power: Gemiddeld vermogen
         sport: Sport
+        sport_id: Sport
       workout_import_batch:
         source_files: Bestanden
         strava_archive: Het Strava-archief
         sport: Sport
         notes: Privénotities
+        title: Titel
+        sport_id: Standaardsport
       privacy_zone:
         name: Naam
         latitude: Breedtegraad
         longitude: Lengtegraad
         radius_meters: Straal
         active: Actief
+        center: Middelpunt
       track_segment:
         position: Positie
         started_at: Starttijd
@@ -1233,6 +1264,11 @@ nl:
         description: Beschrijving
         match_tolerance_meters: Matchtolerantie
         active: Actief
+        sport_id: Sport
+        visibility: Zichtbaarheid
+        source_start_index: Beginpunt
+        source_end_index: Eindpunt
+        kind: Soort
       segment_effort:
         started_at: Starttijd
         elapsed_time: Totale tijd
@@ -1246,6 +1282,10 @@ nl:
           has_one: "Het record kan niet worden verwijderd omdat er nog een afhankelijk record (%{record}) bestaat"
           has_many: "Het record kan niet worden verwijderd omdat er nog afhankelijke records (%{record}) bestaan"
       models:
+        equipment:
+          attributes:
+            equipment_type:
+              required: moet worden geselecteerd
         webhook_endpoint:
           attributes:
             url:

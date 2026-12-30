@@ -17,7 +17,7 @@ class Equipment < ApplicationRecord
   has_and_belongs_to_many :workouts, join_table: "workout_equipments"
 
   validates :uuid, uniqueness: true, allow_nil: true
-  validates :label, length: { in: 1..50 }, uniqueness: { scope: :user_id }
+  validates :label, presence: true, length: { maximum: 50 }, uniqueness: { scope: :user_id }
   validates :description, length: { maximum: 2_000 }, allow_nil: true
   validates :is_active, inclusion: { in: [ true, false ] }
   validates :total_distance, numericality: { greater_than_or_equal_to: 0 }

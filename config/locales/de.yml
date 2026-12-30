@@ -1180,6 +1180,33 @@ de:
         resting_heart_rate: Ruheherzfrequenz
         heart_rate_zone_basis: Zonenberechnung
         heart_rate_zone_bounds: Zonengrenzen
+        username: Benutzername
+        email_address: E-Mail-Adresse
+        display_name: Anzeigename
+        password: Passwort
+        password_confirmation: Passwortbestätigung
+        current_password: Aktuelles Passwort
+        bio: Biografie
+        avatar: Avatar
+        locale: Sprache
+        track_smoothing_level: Stärke der Glättung
+        week_start: Erster Wochentag
+      publishing_profile:
+        name: Name
+        audience: Publikum
+        description: Beschreibung
+        publish_delay_seconds: Verzögerung vor dem Veröffentlichen
+      course_catalog:
+        name: Name
+        description: Beschreibung
+        attribution: Quellenangabe
+        platform: Ort der Ausübung
+      equipment:
+        equipment_type: Typ
+        label: Bezeichnung
+        description: Beschreibung
+      import_connection:
+        fallback_sport_id: Ersatzsportart
       sport:
         slug: Slug
         label: Kanonische Bezeichnung
@@ -1209,17 +1236,21 @@ de:
         calories: Kalorien
         average_power: Durchschnittliche Leistung
         sport: Sportart
+        sport_id: Sportart
       workout_import_batch:
         source_files: Dateien
         strava_archive: Das Strava-Archiv
         sport: Sportart
         notes: Private Notizen
+        title: Titel
+        sport_id: Ersatz-Sportart
       privacy_zone:
         name: Name
         latitude: Breitengrad
         longitude: Längengrad
         radius_meters: Radius
         active: Aktiv
+        center: Mittelpunkt
       track_segment:
         position: Position
         started_at: Startzeit
@@ -1233,6 +1264,11 @@ de:
         description: Beschreibung
         match_tolerance_meters: Abgleichtoleranz
         active: Aktiv
+        sport_id: Sportart
+        visibility: Sichtbarkeit
+        source_start_index: Startpunkt
+        source_end_index: Endpunkt
+        kind: Art
       segment_effort:
         started_at: Startzeit
         elapsed_time: Gesamtzeit
@@ -1246,6 +1282,10 @@ de:
           has_one: "Der Datensatz kann nicht gelöscht werden, da noch ein abhängiger Datensatz (%{record}) vorhanden ist"
           has_many: "Der Datensatz kann nicht gelöscht werden, da noch abhängige Datensätze (%{record}) vorhanden sind"
       models:
+        equipment:
+          attributes:
+            equipment_type:
+              required: muss ausgewählt werden
         webhook_endpoint:
           attributes:
             url:

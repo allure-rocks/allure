@@ -513,7 +513,7 @@ RSpec.describe "Slice 1 authentication" do
       expect(field["class"]).to include("is-invalid")
       expect(field["aria-invalid"]).to eq("true")
       expect(field["aria-describedby"]).to include("user_current_password_error")
-      expect(response.parsed_body.at_css("#user_current_password_error")).to be_present
+      expect(response.parsed_body.at_css("#user_current_password_error").text).to include("Mot de passe actuel")
       expect(response.parsed_body.at_css(".alert-danger a[href='#user_current_password']")).to be_present
       expect(user.reload.authenticate("allure-test-password")).to be_truthy
     end

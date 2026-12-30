@@ -73,11 +73,11 @@ class Segment < ApplicationRecord
   }
 
   validates :uuid, uniqueness: true, allow_nil: true
-  validates :kind, :name, :geom, :start_point, :end_point, :bounds, :distance, :signature,
+  validates :kind, :geom, :start_point, :end_point, :bounds, :distance, :signature,
             :match_tolerance_meters, :visibility, :matcher_version,
             presence: true
   validates :kind, inclusion: { in: KINDS }
-  validates :name, length: { in: 1..120 }
+  validates :name, presence: true, length: { maximum: 120 }
   validates :description, length: { maximum: 2_000 }, allow_nil: true
   validates :distance, numericality: { greater_than: 0 }
   validates :ascent, :descent, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true

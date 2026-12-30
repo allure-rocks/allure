@@ -70,6 +70,45 @@ RSpec.describe "Validation messages" do # rubocop:disable RSpec/DescribeClass
     end
   end
 
+  {
+    "fr" => "Type doit être choisi",
+    "en" => "Type must be selected",
+    "de" => "Typ muss ausgewählt werden",
+    "es" => "Tipo debe seleccionarse",
+    "nl" => "Type moet worden geselecteerd"
+  }.each do |locale, expected|
+    it "uses the import's sport wording for a missing equipment type in #{locale}" do
+      I18n.with_locale(locale) do
+        equipment = build(:equipment, equipment_type: nil)
+
+        expect(equipment).not_to be_valid
+        expect(equipment.errors.full_messages_for(:equipment_type)).to eq([ expected ])
+        expect(expected).to end_with(I18n.t("workouts.import.errors.missing_sport", locale:))
+      end
+    end
+  end
+
+  it "uses one blank error for each empty member name" do
+    I18n.with_locale(:fr) do
+      records = [
+        build(:equipment, label: ""),
+        build(:segment, name: ""),
+        build(:publishing_profile, name: "")
+      ]
+
+      records.each do |record|
+        expect(record).not_to be_valid
+        expect(record.errors.full_messages_for(record.is_a?(Equipment) ? :label : :name)).to eq([ "Nom est obligatoire" ])
+      end
+    end
+  end
+
+  it "keeps the existing maximum lengths for member names" do
+    expect(build(:equipment, label: "x" * 50)).to be_valid
+    expect(build(:segment, name: "x" * 120)).to be_valid
+    expect(build(:publishing_profile, name: "x" * 120)).to be_valid
+  end
+
   it "formats both member-facing heart-rate ranges" do
     I18n.with_locale(:fr) do
       user = build(:user,
