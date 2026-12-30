@@ -12,16 +12,7 @@
    end %>
 <%= form_with model: manual, url: local_assigns.fetch(:url), method: local_assigns.fetch(:method, :post),
               class: "workout-form", data: { controller: "manual-entry" } do |form| %>
-  <% if manual.errors.any? %>
-    <div class="alert alert-danger" role="alert" data-unsaved-changes="forced">
-      <h4 class="alert-title"><%= t("errors.unprocessable_entity.title") %></h4>
-      <ul class="mb-0">
-        <% manual.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render "shared/form_errors", form: form %>
 
   <div class="card mb-3">
     <div class="card-header">

@@ -3,11 +3,7 @@
     its activities. Locals: `catalog`, `url`, `method`. %>
 <%= form_with model: catalog, url:, method:, scope: :course_catalog, class: "row g-3" do |form| %>
   <% if catalog.errors.any? %>
-    <div class="col-12">
-      <div class="alert alert-danger" role="alert" data-unsaved-changes="forced">
-        <%= catalog.errors.full_messages.to_sentence %>
-      </div>
-    </div>
+    <div class="col-12"><%= render "shared/form_errors", form: form %></div>
   <% end %>
   <div class="col-12">
     <%= form.label :name, t("admin.catalogs.form.name"), class: "form-label required" %>

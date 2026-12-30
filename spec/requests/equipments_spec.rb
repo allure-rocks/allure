@@ -107,6 +107,11 @@ RSpec.describe "Equipments" do
     expect(type["aria-describedby"]).to include("equipment_equipment_type_id_error")
     expect(page.at_css("#equipment_label_error")).to be_present
     expect(page.at_css("#equipment_equipment_type_id_error")).to be_present
+    summary = page.at_css("form .alert-danger")
+    expect(summary.key?("autofocus")).to be(true)
+    expect(summary.at_css("a[href='#equipment_label']")).to be_present
+    expect(summary.at_css("a[href='#equipment_equipment_type_id']")).to be_present
+    expect(summary.css("li").size).to eq(2)
   end
 
   it "updates owned items and 404s others" do

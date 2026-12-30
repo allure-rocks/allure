@@ -637,7 +637,11 @@
 <div class="card mb-3" id="sg-fields">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.fields") %></h2></div>
   <div class="card-body">
-    <div class="row g-3">
+    <% invalid_user = User.new %>
+    <% invalid_user.errors.add(:username, :blank) %>
+    <%= form_with model: invalid_user, url: styleguide_path, method: :get do |form| %>
+      <%= render "shared/form_errors", form: form, field_ids: { username: "sg-field-invalid" }, autofocus: false %>
+      <div class="row g-3">
       <div class="col-md-6">
         <label class="form-label" for="sg-field-text"><%= t("styleguide.fields.text") %></label>
         <input class="form-control" id="sg-field-text" type="text">
@@ -653,9 +657,8 @@
         <textarea class="form-control" id="sg-field-textarea" rows="3"></textarea>
       </div>
       <div class="col-md-6">
-        <label class="form-label" for="sg-field-invalid"><%= t("styleguide.fields.invalid") %></label>
-        <input class="form-control is-invalid" id="sg-field-invalid" type="text" aria-invalid="true" aria-describedby="sg-field-invalid-message">
-        <div class="invalid-feedback" id="sg-field-invalid-message"><%= t("styleguide.fields.invalid_message") %></div>
+        <%= form.label :username, t("styleguide.fields.invalid"), for: "sg-field-invalid", class: "form-label" %>
+        <%= form.text_field :username, id: "sg-field-invalid", class: "form-control" %>
       </div>
       <div class="col-md-4">
         <label class="form-check">
@@ -689,6 +692,7 @@
       </div>
     </div>
   </div>
+  <% end %>
 </div>
 
 <% if @sports.any? %>

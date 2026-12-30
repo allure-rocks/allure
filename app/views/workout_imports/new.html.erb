@@ -37,16 +37,7 @@
   <%= form_with model: @batch, url: workout_imports_path, multipart: true, class: "workout-form",
                 hidden: Allure::ImportSources.for(initial_source)&.manual?,
                 data: { import_source_target: "batch" } do |form| %>
-    <% if form.object.errors.any? %>
-      <div class="alert alert-danger" data-unsaved-changes="forced">
-        <h4 class="alert-title"><%= t("errors.unprocessable_entity.title") %></h4>
-        <ul class="mb-0">
-          <% form.object.errors.full_messages.each do |msg| %>
-            <li><%= msg %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+    <%= render "shared/form_errors", form: form %>
 
     <% sources.reject(&:manual?).each do |source| %>
       <div id="import-source-panel-<%= source.key %>" role="tabpanel"

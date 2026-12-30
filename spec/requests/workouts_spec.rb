@@ -1688,6 +1688,7 @@ RSpec.describe "Workouts" do
       expect(field["aria-invalid"]).to eq("true")
       expect(field["aria-describedby"]).to include("workout_title_error")
       expect(response.parsed_body.at_css("#workout_title_error").text).to include("Titre")
+      expect(response.parsed_body.at_css(".alert-danger a[href='#workout_title']")).to be_present
     end
 
     it "refuses a sport change without the original file" do

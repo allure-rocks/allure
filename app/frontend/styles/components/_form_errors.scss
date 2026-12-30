@@ -1,0 +1,5 @@
+// Validation summaries stay clear of the fixed phone navigation when Turbo
+// focuses them.
+.form-errors {
+  scroll-margin-block: 4rem 5rem;
+}

@@ -180,6 +180,18 @@ RSpec.describe "Styleguide" do
     expect(header.css("button.hub-touch-target").size).to eq(2)
   end
 
+  it "renders the invalid field example through the form builder with its summary" do
+    get styleguide_path
+
+    page = response.parsed_body
+    field = page.at_css("#sg-field-invalid")
+    expect(field["class"]).to include("is-invalid")
+    expect(field["aria-invalid"]).to eq("true")
+    expect(field["aria-describedby"]).to include("sg-field-invalid_error")
+    expect(page.at_css("#sg-field-invalid_error")).to be_present
+    expect(page.at_css(".alert-danger a[href='#sg-field-invalid']")).to be_present
+  end
+
   it "renders the real analysis card over ten synthetic tabs" do
     get styleguide_path(locale: "de")
 

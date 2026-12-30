@@ -128,6 +128,43 @@ describe("styleguide", () => {
   });
 });
 
+describe("validation summary", () => {
+  test("aligns an outside marker with a wrapped block link and keeps its touch area", async () => {
+    const view = await openStyleguide(browser, { language: "de", width: 375, touch: true });
+    const result = await view.page.evaluate(() => {
+      const item = document.querySelector("#sg-fields .form-errors-list li");
+      const link = item.querySelector("a");
+      link.textContent = "Benutzername muss ausgefüllt werden, weil es leer ist";
+      const itemBox = item.getBoundingClientRect();
+      const linkBox = link.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(link);
+
+      return {
+        markerPosition: getComputedStyle(item).listStylePosition,
+        display: getComputedStyle(link).display,
+        itemTop: itemBox.top,
+        linkTop: linkBox.top,
+        itemHeight: itemBox.height,
+        linkHeight: linkBox.height,
+        lines: range.getClientRects().length,
+      };
+    });
+
+    assert.ok(result.lines >= 2, `expected a wrapped message: ${JSON.stringify(result)}`);
+    assert.ok(
+      Math.abs(result.itemTop - result.linkTop) <= 2 && result.itemHeight <= result.linkHeight + 2,
+      `wrapped block geometry: ${JSON.stringify(result)}`
+    );
+    assert.equal(result.markerPosition, "outside");
+    assert.equal(result.display, "block");
+
+    const touch = await touchTargets(view.page, { within: "#sg-fields" });
+    assert.deepEqual(touch.filter((violation) => violation.selector.includes("alert-link")), []);
+    await view.close();
+  });
+});
+
 async function stackedHeaderMeasurements(page) {
   return page.evaluate(() => {
     const header = document.querySelector("#sg-stacked-card-header > .card-header");

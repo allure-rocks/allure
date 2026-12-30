@@ -1,16 +1,7 @@
 <%= render "shared/page_header", title: t("route_imports.preview.title"),
             parent: { label: t("segments.index.tabs.mine"), path: segments_path(tab: "mine") } %>
 
-<% if @errors.any? %>
-  <div class="alert alert-danger" role="alert" data-unsaved-changes="forced" id="route-import-errors">
-    <h2 class="alert-title h4"><%= t("errors.unprocessable_entity.title") %></h2>
-    <ul class="mb-0">
-      <% @errors.each do |message| %>
-        <li><%= link_to message, "#route-import-confirm" %></li>
-      <% end %>
-    </ul>
-  </div>
-<% end %>
+<%= render "shared/form_errors", errors: @errors, field_ids: { file: "route-import-confirm" } %>
 
 <%= render "rejections", rejections: @rejections %>
 <div class="alert alert-info" role="note"><%= t("route_imports.privacy") %></div>

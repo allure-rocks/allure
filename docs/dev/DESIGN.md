@@ -3005,13 +3005,21 @@ and the table headers (§10.5).
   and never the only barrier.
 - Errors render **both** inline (`is-invalid` + `invalid-feedback`, tied by
   `aria-describedby`) **and** as a summary alert at the top of the form listing
-  each error as a link to its field. A shared field rule uses the first full
-  message for the attribute and maps a `belongs_to` error to its foreign-key
-  field, so the inline message and summary link use the same field.
-- On submit failure focus moves to the summary alert, which is
-  `role="alert"`.
+  the first message per field as a link to its field. A shared field rule uses
+  the first full message for the attribute and maps a `belongs_to` error to its
+  foreign-key field, so the inline message and summary link use the same field.
+  An errors-only array lists every distinct message; one-per-field grouping does
+  not apply to fieldless messages. Base errors and controls without a single
+  field target stay plain text. A derived `center` error is omitted when either
+  coordinate has its own error, and otherwise remains plain text.
+- On submit failure focus moves to the summary alert, which is `role="alert"`;
+  no field keeps `autofocus` while that summary is present. After Turbo focuses
+  `[autofocus]`, the summary is scrolled into view with block margins that keep
+  it clear of the top and bottom bars.
 - Validation messages say what is wrong and what is acceptable: *"Le rayon doit
-  être compris entre 1 et 10 000 mètres."*
+  être compris entre 1 et 10 000 mètres."* Their attribute names use translated
+  nouns: the exact field label when it is a noun, with justified exceptions for
+  instruction labels.
 - Field-level validation on blur is permitted; validation on every keystroke is
   not.
 

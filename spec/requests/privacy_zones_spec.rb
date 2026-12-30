@@ -157,6 +157,10 @@ RSpec.describe "Privacy zones" do
     expect(field["aria-invalid"]).to eq("true")
     expect(field["aria-describedby"]).to include("privacy_zone_latitude_error")
     expect(response.parsed_body.at_css("#privacy_zone_latitude_error").text).to include("Latitude")
+    summary = response.parsed_body.at_css(".alert-danger")
+    expect(summary.text).not_to include("Centre")
+    expect(summary.css("li").size).to eq(1)
+    expect(summary.at_css("a[href='#privacy_zone_latitude']")).to be_present
   end
 
   it "hides activation when creating and labels it explicitly when editing" do

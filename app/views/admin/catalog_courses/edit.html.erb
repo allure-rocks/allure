@@ -8,11 +8,7 @@
         <%= form_with model: @course, url: admin_catalog_course_path(@catalog, @course), method: :patch, scope: :segment,
                       class: "row g-3" do |form| %>
           <% if @course.errors.any? %>
-            <div class="col-12">
-              <div class="alert alert-danger" role="alert" data-unsaved-changes="forced">
-                <%= @course.errors.full_messages.to_sentence %>
-              </div>
-            </div>
+            <div class="col-12"><%= render "shared/form_errors", form: form %></div>
           <% end %>
           <div class="col-12">
             <%= form.label :name, t("admin.catalogs.courses.name"), class: "form-label required" %>

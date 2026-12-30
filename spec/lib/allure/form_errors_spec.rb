@@ -76,4 +76,36 @@ RSpec.describe Allure::FormErrors::Field do
     expect(input["aria-invalid"]).to eq("true")
     expect(input["aria-describedby"]).to include("equipment_equipment_type_id_error")
   end
+
+  it "builds one linked summary entry per field and keeps distinct fieldless messages plain" do
+    record = equipment
+    record.errors.add(:base, "plain base")
+    record.errors.add(:base, "another base")
+    form = Struct.new(:object) do
+      def field_id(attribute) = "equipment_#{attribute}"
+    end.new(record)
+
+    entries = Allure::FormErrors::Summary.new(form:).entries
+
+    expect(entries.map(&:target_id)).to eq([ "equipment_label", "equipment_equipment_type_id", nil, nil ])
+    expect(entries.map(&:message)).to include(a_string_including("plain base"), a_string_including("another base"))
+  end
+
+  it "omits a derived center error when a coordinate has its own error" do
+    zone = PrivacyZone.new
+    zone.errors.add(:latitude, :invalid)
+    zone.errors.add(:center, :blank)
+
+    entries = Allure::FormErrors::Summary.new(errors: zone.errors).entries
+
+    expect(entries.size).to eq(1)
+    expect(entries.first.message).not_to include("Centre")
+  end
+
+  it "uses an explicit target for every distinct errors-only message" do
+    entries = Allure::FormErrors::Summary.new(errors: [ "first", "second", "first" ], field_ids: { file: "route-import-file" }).entries
+
+    expect(entries.map(&:message)).to eq([ "first", "second" ])
+    expect(entries.map(&:target_id)).to eq([ "route-import-file", "route-import-file" ])
+  end
 end

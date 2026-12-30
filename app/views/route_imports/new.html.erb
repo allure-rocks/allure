@@ -4,16 +4,7 @@
 <div class="row row-deck row-cards">
   <div class="col-lg-8">
     <%= form_with url: route_imports_path, multipart: true do |form| %>
-      <% if @errors.any? %>
-        <div class="alert alert-danger" role="alert" data-unsaved-changes="forced">
-          <h2 class="alert-title h4"><%= t("errors.unprocessable_entity.title") %></h2>
-          <ul class="mb-0">
-            <% @errors.each do |message| %>
-              <li><%= link_to message, "#route-import-file" %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
+      <%= render "shared/form_errors", errors: @errors, field_ids: { file: "route-import-file" } %>
 
       <%= render "rejections", rejections: @rejections %>
 

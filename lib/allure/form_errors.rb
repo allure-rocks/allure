@@ -43,6 +43,14 @@ module Allure
           form.field_id(field_attribute(form.object, attribute))
         end
 
+        def checkable?(object, attribute)
+          attribute = attribute.to_sym
+          return true if Summary::CHECKABLE_ATTRIBUTES.include?(attribute) || Summary::RADIO_ATTRIBUTES.include?(attribute)
+          return false unless object&.respond_to?(:class) && object.class.respond_to?(:columns_hash)
+
+          object.class.columns_hash[attribute.to_s]&.type == :boolean
+        end
+
         private
 
         def belongs_to_reflection(object, attribute)
@@ -127,6 +135,79 @@ module Allure
         node["id"] = id
         node.content = message
         node
+      end
+    end
+
+    class Summary
+      Entry = Data.define(:message, :target_id)
+
+      CHECKABLE_ATTRIBUTES = %i[
+        active is_active commute records_excluded game_distance auto_sync positioned_only
+        auto_publish auto_publish_exclude_commute auto_publish_acknowledged remove_avatar
+        gravatar_opt_in funding_badge_hidden count_game_distance smooth_tracks ai_enabled
+        ai_summary_with_description elevation_enrichment_enabled weather_enrichment_enabled
+        acknowledged discoverable events scopes settings auto_publish_excluded_sports
+        equipment_ids week_start
+      ].freeze
+      RADIO_ATTRIBUTES = %i[
+        mcp_geometry theme route_image_theme unit_system leaderboard_category
+        profile_statistics_metric profile_record_sport record_sport
+      ].freeze
+      NON_FIELD_ATTRIBUTES = %i[center].freeze
+      DERIVED_ATTRIBUTES = { center: %i[latitude longitude] }.freeze
+
+      def initialize(form: nil, errors: nil, field_ids: {})
+        @form = form
+        @errors = errors || form&.object&.errors
+        @object = form&.object || (@errors.objects.first&.base if @errors.respond_to?(:objects))
+        @field_ids = field_ids
+      end
+
+      def entries
+        return array_entries if @errors.is_a?(Array)
+        return [] unless @errors.respond_to?(:map)
+
+        seen = Set.new
+        @errors.filter_map do |error|
+          attribute = error.attribute.to_sym
+          next if suppressed_derived_error?(attribute)
+
+          key = if attribute == :base || NON_FIELD_ATTRIBUTES.include?(attribute)
+            [ attribute, error.full_message ]
+          else
+            Field.field_attribute(@object, attribute)
+          end
+          next if seen.include?(key)
+
+          seen << key
+          message = attribute == :base ? error.full_message : Field.full_message_for_error(@object, error)
+          Entry.new(message:, target_id: target_for(attribute))
+        end
+      end
+
+      private
+
+      def array_entries
+        @errors.uniq.map do |message|
+          Entry.new(message:, target_id: @field_ids[:file] || @field_ids[:base])
+        end
+      end
+
+      def suppressed_derived_error?(attribute)
+        return false unless DERIVED_ATTRIBUTES.key?(attribute) && @object&.respond_to?(:errors)
+
+        DERIVED_ATTRIBUTES.fetch(attribute).any? { |source| @object.errors[source].present? }
+      end
+
+      def target_for(attribute)
+        return if attribute == :base || NON_FIELD_ATTRIBUTES.include?(attribute)
+
+        field = Field.field_attribute(@object, attribute)
+        return @field_ids[attribute] if @field_ids.key?(attribute)
+        return @field_ids[field] if @field_ids.key?(field)
+        return if @form.nil? || Field.checkable?(@object, attribute)
+
+        Field.field_id(@form, field)
       end
     end
 
