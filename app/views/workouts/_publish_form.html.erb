@@ -12,7 +12,7 @@
                 **(replaced ? { confirm_title: t("workouts.publication.replace_confirm.title"), confirm_body: t("workouts.publication.replace_confirm.body"), confirm_verb: t("workouts.publication.replace_confirm.verb") } : {})
                } do %>
   <% if error %>
-    <div class="alert alert-danger" role="alert" tabindex="-1" autofocus data-unsaved-changes="forced"><%= error %></div>
+    <%= render "shared/alert", type: "danger", attributes: { role: "alert", tabindex: -1, autofocus: true, data: { "unsaved-changes": "forced" } } do %><%= error %><% end %>
   <% end %>
   <div class="row g-3">
     <div class="col-md">
@@ -107,10 +107,10 @@
     </p>
   <% end %>
 
-  <div class="alert alert-warning mt-3 mb-0<%= " visually-hidden" if Array(selected_status["warnings"]).empty? %>"
-       data-publication-preview-target="warnings" role="alert">
+  <%= render "shared/alert", type: "warning", class: class_names("mt-3 mb-0", "visually-hidden": Array(selected_status["warnings"]).empty?),
+             attributes: { data: { publication_preview_target: "warnings" }, role: "alert" } do %>
     <% Array(selected_status["warnings"]).each do |warning| %><p class="mb-1"><%= warning %></p><% end %>
-  </div>
+  <% end %>
   <% if replaced %>
     <p class="form-text mt-3 mb-0"><%= t("workouts.publication.replace_hint") %></p>
   <% elsif workout.live_audiences.any? %>

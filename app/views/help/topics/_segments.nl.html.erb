@@ -51,9 +51,9 @@
   route is privé en heeft geen bronactiviteit: Allure zoekt daarna je eerdere en
   toekomstige activiteiten die hem afleggen om je pogingen vast te leggen.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("route_imports.privacy") %>
-</div>
+<% end %>
 
 <h2>Wie een segment ziet</h2>
 <p>
@@ -68,18 +68,18 @@
   Op de pagina van een segment zie je alleen je eigen pogingen volledig. Het
   <strong>klassement</strong> is anders: het hangt af van wie het leest.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.listing.notice") %>
-</div>
+<% end %>
 <p>
   Twee mensen kunnen dus een verschillend klassement zien, en een niet
   gepubliceerde activiteit, of een die zonder route is gepubliceerd, zet je er
   nooit in. Op elk segment waar je een poging hebt, vertelt een regel je wie je
   daar ziet — of waarom niemand dat doet.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.leaderboard.residual_risk") %>
-</div>
+<% end %>
 
 <h2>Een klassement verlaten</h2>
 <ul>

@@ -4,7 +4,7 @@
 <%= render "shared/form_errors", errors: @errors, field_ids: { file: "route-import-confirm" } %>
 
 <%= render "rejections", rejections: @rejections %>
-<div class="alert alert-info" role="note"><%= t("route_imports.privacy") %></div>
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= t("route_imports.privacy") %><% end %>
 
 <%= form_with url: confirm_route_imports_path, method: :post do |form| %>
   <%= hidden_field_tag :blob, @blob_token, id: nil %>

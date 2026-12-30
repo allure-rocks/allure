@@ -3,11 +3,11 @@
 
 <% reference = @route_suggestion&.effective_reference_workout %>
 <% if reference %>
-  <div class="alert alert-info mb-3" role="note">
+  <%= render "shared/alert", type: "info", class: "mb-3", attributes: { role: "note" } do %>
     <%= t("routes.new.suggestion_note",
           date: format_started_at(reference.started_at),
           count: @route_suggestion.occurrences_count) %>
-  </div>
+  <% end %>
 <% end %>
 
 <div class="row row-deck row-cards">

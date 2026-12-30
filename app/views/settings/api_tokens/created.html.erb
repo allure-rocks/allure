@@ -3,7 +3,7 @@
   <div class="card">
     <div class="card-body">
       <p><%= t("settings.api_tokens.created.copy", name: @token.name) %></p>
-      <div class="alert alert-warning" role="note"><%= t("settings.api_tokens.created.once") %></div>
+      <%= render "shared/alert", type: "warning", attributes: { role: "note" } do %><%= t("settings.api_tokens.created.once") %><% end %>
       <div class="input-group mb-4" data-controller="clipboard"
            data-clipboard-copied-label-value="<%= t("settings.api_tokens.created.copied") %>">
         <input type="text" id="api_token_secret" class="form-control font-monospace" readonly

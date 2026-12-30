@@ -18,7 +18,7 @@
                                      selected_delay: @selected_delay, photo_choice: @photo_choice, error: @publication_error %>
         <% else %>
           <% if @publication_error %>
-            <div class="alert alert-danger" role="alert" tabindex="-1" autofocus><%= @publication_error %></div>
+            <%= render "shared/alert", type: "danger", attributes: { role: "alert", tabindex: -1, autofocus: true } do %><%= @publication_error %><% end %>
           <% end %>
           <p class="text-secondary mb-0"><%= t("workouts.publication.add_unavailable") %></p>
         <% end %>

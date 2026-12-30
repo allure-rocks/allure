@@ -1,6 +1,6 @@
 <% settings = form.object.settings.presence || PublishingProfile::DEFAULT_SETTINGS %>
 
-<div class="alert alert-info" role="note"><%= t("publishing_profiles.form.profile_changes") %> <%= help_link("publishing", class: "alert-link") %></div>
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= t("publishing_profiles.form.profile_changes") %> <%= help_link("publishing", class: "alert-link") %><% end %>
 
 <%= render "shared/form_errors", form: form %>
 
@@ -89,7 +89,7 @@
       <%= form.label :publish_delay_seconds, t("publishing_profiles.form.delay_label"), class: "form-label required" %>
       <%= form.select :publish_delay_seconds, publishing_delay_options, {}, class: "form-select" %>
     </div>
-    <div class="alert alert-info mb-0" role="note"><%= t("publishing_profiles.form.delay_hint") %></div>
+    <%= render "shared/alert", type: "info", class: "mb-0", attributes: { role: "note" } do %><%= t("publishing_profiles.form.delay_hint") %><% end %>
   </div>
 </div>
 
@@ -103,10 +103,10 @@
     <h2 class="card-title h3"><%= t("publishing_profiles.form.auto_title") %></h2>
   </div>
   <div class="card-body">
-    <div class="alert alert-warning" role="note">
+    <%= render "shared/alert", type: "warning", attributes: { role: "note" } do %>
       <p class="mb-2"><%= t("publishing_profiles.form.auto_notice", days: WorkoutAutoPublication::RECENT_WINDOW.in_days.to_i, files: WorkoutAutoPublication::BULK_FILE_ENTRIES) %></p>
       <p class="mb-0"><%= t("publishing_profiles.form.auto_irrevocable") %></p>
-    </div>
+    <% end %>
 
     <label class="form-check form-switch mb-1">
       <%= form.check_box :auto_publish, class: "form-check-input", role: "switch",

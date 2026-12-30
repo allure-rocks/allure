@@ -51,9 +51,9 @@
   origen: Allure busca después tus actividades pasadas y futuras que la
   recorren para registrar tus esfuerzos.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("route_imports.privacy") %>
-</div>
+<% end %>
 
 <h2>Quién ve un segmento</h2>
 <p>
@@ -68,18 +68,18 @@
   En la página de un segmento solo ves en detalle tus propios esfuerzos. La
   <strong>clasificación</strong> es distinta: se adapta a quien la lee.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.listing.notice") %>
-</div>
+<% end %>
 <p>
   Así que dos personas pueden ver clasificaciones distintas, y una actividad no
   publicada, o publicada sin su ruta, nunca te incluye en una. En cada segmento
   donde tienes un esfuerzo, una línea te dice quién te ve ahí, o por qué nadie
   te ve.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.leaderboard.residual_risk") %>
-</div>
+<% end %>
 
 <h2>Salir de una clasificación</h2>
 <ul>

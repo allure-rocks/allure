@@ -52,12 +52,12 @@
   Both averages start from zero at your first workout with heart rate: fitness
   only means something after about six weeks.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[4] %>
-</div>
-<div class="alert alert-info" role="note">
+<% end %>
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[5] %>
-</div>
+<% end %>
 
 <h2>Zones over time</h2>
 <p>
@@ -67,9 +67,9 @@
 </p>
 
 <h2>It stays private</h2>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.heart_rate.privacy") %>
-</div>
+<% end %>
 <p>
   A publishing profile can share a workout's average and maximum heart rate,
   only if you tick them.

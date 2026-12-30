@@ -4,36 +4,26 @@
     the option while it is off. Locals: `profiles` (the automatic profiles),
     `context` (:import or :profiles). %>
 <% if profiles.any? %>
-  <div class="alert alert-warning allure-auto-publish-notice" role="note">
-    <div class="d-flex gap-2">
-      <i class="ti ti-bolt mt-1" aria-hidden="true"></i>
-      <div>
-        <h2 class="alert-title h4" mb-1"><%= t("publishing_profiles.auto_notice.on_title") %></h2>
-        <ul class="mb-1 ps-3">
-          <% profiles.each do |profile| %>
-            <li><%= t("publishing_profiles.auto_notice.profile",
-                      name: profile.name,
-                      audience: t("publishing_profiles.audiences.#{profile.audience}"),
-                      delay: auto_publish_delay_phrase(profile)) %><% if profile.auto_publish_exclude_commute? %><%= t("publishing_profiles.auto_notice.commute_excluded") %><% end %><% if (sports = auto_publish_excluded_sports_names(profile)) %><%= t("publishing_profiles.auto_notice.sports_excluded", sports:) %><% end %></li>
-          <% end %>
-        </ul>
-        <div class="text-secondary small">
-          <%= t("publishing_profiles.auto_notice.rules", days: WorkoutAutoPublication::RECENT_WINDOW.in_days.to_i, files: WorkoutAutoPublication::BULK_FILE_ENTRIES) %>
-          <% if context == :import %>
-            <%= link_to t("publishing_profiles.auto_notice.manage"), publishing_profiles_path %>
-          <% end %>
-        </div>
-      </div>
+  <%= render "shared/alert", type: "warning", icon: "bolt", class: "allure-auto-publish-notice", attributes: { role: "note" } do %>
+    <h2 class="alert-title h4 mb-1"><%= t("publishing_profiles.auto_notice.on_title") %></h2>
+    <ul class="mb-1 ps-3">
+      <% profiles.each do |profile| %>
+        <li><%= t("publishing_profiles.auto_notice.profile",
+                  name: profile.name,
+                  audience: t("publishing_profiles.audiences.#{profile.audience}"),
+                  delay: auto_publish_delay_phrase(profile)) %><% if profile.auto_publish_exclude_commute? %><%= t("publishing_profiles.auto_notice.commute_excluded") %><% end %><% if (sports = auto_publish_excluded_sports_names(profile)) %><%= t("publishing_profiles.auto_notice.sports_excluded", sports:) %><% end %></li>
+      <% end %>
+    </ul>
+    <div class="text-secondary small">
+      <%= t("publishing_profiles.auto_notice.rules", days: WorkoutAutoPublication::RECENT_WINDOW.in_days.to_i, files: WorkoutAutoPublication::BULK_FILE_ENTRIES) %>
+      <% if context == :import %>
+        <%= link_to t("publishing_profiles.auto_notice.manage"), publishing_profiles_path, class: "alert-link allure-touch-area" %>
+      <% end %>
     </div>
-  </div>
+  <% end %>
 <% elsif context == :profiles %>
-  <div class="alert alert-info allure-auto-publish-notice" role="note">
-    <div class="d-flex gap-2">
-      <i class="ti ti-bolt mt-1" aria-hidden="true"></i>
-      <div>
-        <h2 class="alert-title h4" mb-1"><%= t("publishing_profiles.auto_notice.off_title") %></h2>
-        <div class="text-secondary"><%= t("publishing_profiles.auto_notice.off_body", days: WorkoutAutoPublication::RECENT_WINDOW.in_days.to_i) %></div>
-      </div>
-    </div>
-  </div>
+  <%= render "shared/alert", type: "info", icon: "bolt", class: "allure-auto-publish-notice", attributes: { role: "note" } do %>
+    <h2 class="alert-title h4 mb-1"><%= t("publishing_profiles.auto_notice.off_title") %></h2>
+    <div class="text-secondary"><%= t("publishing_profiles.auto_notice.off_body", days: WorkoutAutoPublication::RECENT_WINDOW.in_days.to_i) %></div>
+  <% end %>
 <% end %>

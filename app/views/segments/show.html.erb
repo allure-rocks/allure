@@ -165,7 +165,7 @@
 
       <% unless @owner_view %>
         <div class="card-body pb-0">
-          <div class="alert alert-info mb-0"><%= t("segments.leaderboard.residual_risk") %></div>
+          <%= render "shared/alert", type: "info", class: "mb-0" do %><%= t("segments.leaderboard.residual_risk") %><% end %>
         </div>
       <% end %>
 

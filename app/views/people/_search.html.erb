@@ -27,10 +27,10 @@
       </div>
     <% end %>
     <% unless current_user.discoverable? %>
-      <div class="alert alert-info mt-3 mb-0" role="note">
+      <%= render "shared/alert", type: "info", class: "mt-3 mb-0", attributes: { role: "note" } do %>
         <%= t("people.discoverability.hidden") %>
-        <%= link_to t("people.discoverability.action"), settings_profile_path %>
-      </div>
+        <%= link_to t("people.discoverability.action"), settings_profile_path, class: "alert-link allure-touch-area" %>
+      <% end %>
     <% end %>
   </div>
 </div>

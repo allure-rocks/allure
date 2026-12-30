@@ -58,12 +58,12 @@
   Beide Durchschnitte beginnen bei null mit deiner ersten Aktivität mit
   Herzfrequenz: Die Fitness ist erst nach etwa sechs Wochen aussagekräftig.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[4] %>
-</div>
-<div class="alert alert-info" role="note">
+<% end %>
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[5] %>
-</div>
+<% end %>
 
 <h2>Zonen im Zeitverlauf</h2>
 <p>
@@ -74,9 +74,9 @@
 </p>
 
 <h2>Es bleibt privat</h2>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.heart_rate.privacy") %>
-</div>
+<% end %>
 <p>
   Ein Veröffentlichungsprofil kann die durchschnittliche und die maximale
   Herzfrequenz einer Aktivität teilen, aber nur, wenn du sie ankreuzt.

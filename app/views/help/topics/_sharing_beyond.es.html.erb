@@ -68,9 +68,9 @@
   comportan correctamente eliminan su copia. Pero una copia que ya ha salido
   no se puede recuperar por la fuerza.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   Así que la regla es sencilla: publica lo que no te importaría ver
   conservado. El retraso de publicación y las zonas de privacidad están ahí

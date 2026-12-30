@@ -54,9 +54,9 @@
   zukünftigen Aktivitäten nach denen, die sie abdecken, um deine Durchgänge zu
   erfassen.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("route_imports.privacy") %>
-</div>
+<% end %>
 
 <h2>Wer ein Segment sieht</h2>
 <p>
@@ -72,18 +72,18 @@
   Detail. Die <strong>Bestenliste</strong> ist anders: Sie richtet sich nach
   ihrem Leser.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.listing.notice") %>
-</div>
+<% end %>
 <p>
   Zwei Personen können also unterschiedliche Bestenlisten sehen, und eine nicht
   veröffentlichte Aktivität oder eine ohne ihre Route veröffentlichte bringt
   dich nie in eine. Auf jedem Segment, auf dem du einen Durchgang hast, sagt dir
   eine Zeile, wer dich dort sieht — oder warum niemand.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("segments.leaderboard.residual_risk") %>
-</div>
+<% end %>
 
 <h2>Eine Bestenliste verlassen</h2>
 <ul>

@@ -71,9 +71,9 @@
   Kopie, die einmal hinausgegangen ist, lässt sich aber nicht erzwungen
   zurückholen.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   Die Regel ist also einfach: Veröffentliche nur, was du auch aufbewahrt sehen
   möchtest. Die Veröffentlichungsverzögerung und die Privatsphäre-Zonen helfen

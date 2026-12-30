@@ -25,7 +25,7 @@
 </div>
 
 <% unless @owner_view %>
-  <div class="alert alert-info"><%= t("segments.leaderboard.residual_risk") %></div>
+  <%= render "shared/alert", type: "info" do %><%= t("segments.leaderboard.residual_risk") %><% end %>
 <% end %>
 
 <% @sections.each do |sport, efforts| %>

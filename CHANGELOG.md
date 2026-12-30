@@ -37,6 +37,7 @@ The developer contracts are published under `docs/dev/`; see
   per field and every distinct fieldless message.
 - Validation messages now use noun field labels in every language.
 - Empty states now share one accessible component across member views, with consistent icons, spacing and actions.
+- Inline alerts now share one accessible component with consistent icons, layout, links and dismissal.
 
 ## [0.11.3] - 2026-12-30
 

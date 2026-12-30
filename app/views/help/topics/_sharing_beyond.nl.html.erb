@@ -66,9 +66,9 @@
   instanties die zich aan de regels houden verwijderen hun kopie. Maar een kopie
   die vertrokken is, kan niet met dwang worden teruggehaald.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   De regel is dus eenvoudig: publiceer wat je gerust bewaard zou zien worden. De
   publicatievertraging en de privacyzones helpen je daarbij.

@@ -33,7 +33,7 @@
           </div>
         </div>
         <p class="text-secondary mb-3"><%= t("developers.api.authentication_html", header: tag.code("Authorization: Bearer allure_pat_…")) %></p>
-        <div class="alert alert-warning mb-0" role="note"><%= t("settings.api_tokens.new.warning") %></div>
+        <%= render "shared/alert", type: "warning", class: "mb-0", attributes: { role: "note" } do %><%= t("settings.api_tokens.new.warning") %><% end %>
       </div>
     </div>
   </div>

@@ -68,9 +68,9 @@
   celles qui se comportent correctement suppriment leur copie. Mais une copie
   partie ne peut pas être reprise de force.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("workouts.publication.confirm.body") %>
-</div>
+<% end %>
 <p>
   La règle est donc simple : publiez ce que vous accepteriez de voir conservé.
   Le délai de publication et les zones de confidentialité sont là pour vous y

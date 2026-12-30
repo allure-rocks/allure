@@ -13,7 +13,7 @@
         </div>
         <div class="card-body">
           <% if @profile.audience == "followers" %>
-            <div class="alert alert-info" role="note"><%= followers_reach_notice %></div>
+            <%= render "shared/alert", type: "info", attributes: { role: "note" } do %><%= followers_reach_notice %><% end %>
           <% end %>
           <p class="text-secondary"><%= t("publishing_profiles.preview.intro") %></p>
           <dl class="row g-2 mb-0">

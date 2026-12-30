@@ -56,12 +56,12 @@
   Les deux moyennes partent de zéro à votre première activité avec fréquence
   cardiaque : la condition n'est représentative qu'après environ six semaines.
 </p>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[4] %>
-</div>
-<div class="alert alert-info" role="note">
+<% end %>
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("me.training_load.how")[5] %>
-</div>
+<% end %>
 
 <h2>Les zones dans le temps</h2>
 <p>
@@ -71,9 +71,9 @@
 </p>
 
 <h2>Cela reste privé</h2>
-<div class="alert alert-info" role="note">
+<%= render "shared/alert", type: "info", attributes: { role: "note" } do %>
   <%= t("settings.heart_rate.privacy") %>
-</div>
+<% end %>
 <p>
   Un profil de publication peut partager la fréquence cardiaque moyenne et
   maximale d'une activité, seulement si vous les cochez.

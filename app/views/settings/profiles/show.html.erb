@@ -96,7 +96,7 @@
           <%= form.check_box :gravatar_opt_in, class: "form-check-input" %>
           <span class="form-check-label"><%= t("settings.profile.gravatar_label") %></span>
         </label>
-        <div class="alert alert-info mt-3 mb-0" role="note"><%= t("settings.profile.gravatar_hint") %></div>
+        <%= render "shared/alert", type: "info", class: "mt-3 mb-0", attributes: { role: "note" } do %><%= t("settings.profile.gravatar_hint") %><% end %>
       </div>
     </div>
 

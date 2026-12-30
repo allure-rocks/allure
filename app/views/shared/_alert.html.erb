@@ -1,0 +1,13 @@
+<%# Shared inline alert (DESIGN.md §10.7). Locals: type, icon, title,
+    title_tag, title_class, title_attributes, tag, class, content_class, attributes,
+    dismissible. Content is a block; dismissible adds Tabler's close action. %>
+<% type = local_assigns.fetch(:type) %>
+<% default_icons = { "info" => "info-circle", "warning" => "alert-triangle", "danger" => "alert-circle", "success" => "check", "secondary" => "lock" } %>
+<% raise ArgumentError, "unknown alert type: #{type}" unless default_icons.key?(type) %>
+<% icon = local_assigns.fetch(:icon, default_icons.fetch(type)) %>
+<% tag_name = local_assigns.fetch(:tag, "div") %>
+<% raise ArgumentError, "unsupported alert tag: #{tag_name}" unless %w[div aside].include?(tag_name) %>
+<% title_tag = local_assigns.fetch(:title_tag, "div") %>
+<% attributes = local_assigns.fetch(:attributes, {}).dup %>
+<% attributes[:class] = class_names("alert", "alert-#{type}", local_assigns[:class], ("alert-dismissible" if local_assigns[:dismissible])) %>
+<%= content_tag(tag_name, **attributes) do %><%= content_tag(:i, "", class: class_names("ti", "ti-#{icon}", "alert-icon"), aria: { hidden: true }) %><% if local_assigns[:title] %><div class="<%= class_names("alert-content", local_assigns[:content_class]) %>"><%= content_tag(title_tag, local_assigns[:title], class: class_names("alert-title", local_assigns[:title_class]), **local_assigns.fetch(:title_attributes, {})) %><%= yield %></div><% else %><div class="<%= class_names("alert-content", local_assigns[:content_class]) %>"><%= yield %></div><% end %><% if local_assigns[:dismissible] %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="<%= t("close") %>"></button><% end %><% end %>

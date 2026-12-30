@@ -17,7 +17,7 @@
       </div>
     </div>
   </div>
-  <div class="alert alert-info mt-2 mb-2" role="note"><%= t("workouts.scheduled.notice") %></div>
+  <%= render "shared/alert", type: "info", class: "mt-2 mb-2", attributes: { role: "note" } do %><%= t("workouts.scheduled.notice") %><% end %>
   <div class="d-flex flex-wrap align-items-center gap-2">
     <%= form_with url: reschedule_publication_workout_path(workout), method: :patch,
                   class: "d-flex align-items-center gap-2 me-auto" do %>

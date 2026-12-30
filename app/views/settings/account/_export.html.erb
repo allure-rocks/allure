@@ -28,7 +28,7 @@
           <% end %>
         </p>
       <% elsif export&.status == "failed" %>
-        <div class="alert alert-danger" role="alert"><%= t("settings.account.export.states.failed") %></div>
+        <%= render "shared/alert", type: "danger", attributes: { role: "alert" } do %><%= t("settings.account.export.states.failed") %><% end %>
       <% elsif export&.status == "expired" || (export&.ready? && !export.downloadable?) %>
         <p class="text-secondary mb-3"><%= t("settings.account.export.states.expired") %></p>
       <% end %>
