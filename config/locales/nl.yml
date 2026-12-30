@@ -1961,6 +1961,11 @@ nl:
       greeting: Hoi %{name},
       not_you: Heb je deze wijziging niet zelf gedaan? Wijzig dan meteen je wachtwoord en controleer je beveiligingsmethoden.
       action: Mijn beveiligingsinstellingen openen
+      when: "Wanneer: %{date}"
+      device: "Apparaat: %{device}"
+      password_changed:
+        not_you: "Heb je deze wijziging niet zelf gedaan? Vraag dan meteen een nieuw wachtwoord aan en waarschuw de beheerder van de instantie."
+        action: "Een nieuw wachtwoord aanvragen"
       mcp_geometry:
         filtered: "AI-assistenten die dit token gebruiken, ontvangen je routes zonder je privacyzones. Wie het token heeft, bepaalt waar ze naartoe gaan: een commerciële assistent stuurt ze naar zijn aanbieder."
         raw: "AI-assistenten die dit token gebruiken, ontvangen je volledige routes, inclusief je privacyzones. Wie het token heeft, bepaalt waar ze naartoe gaan: een commerciële assistent stuurt ze naar zijn aanbieder."
@@ -1979,6 +1984,7 @@ nl:
         identity_linked: "%{provider} gekoppeld aan je Allure-account"
         identity_unlinked: "%{provider} ontkoppeld van je Allure-account"
         password_added: Wachtwoord toegevoegd aan je Allure-account
+        password_changed: Wachtwoord van je Allure-account gewijzigd
         api_token_created: "Nieuw API-token op je Allure-account: %{token}"
         api_token_revoked: "API-token ingetrokken op je Allure-account: %{token}"
       bodies:
@@ -1992,6 +1998,7 @@ nl:
         identity_linked: "%{provider} is zojuist aan je account gekoppeld: je kunt er nu mee inloggen."
         identity_unlinked: "%{provider} is zojuist van je account ontkoppeld."
         password_added: Er is zojuist een wachtwoord ingesteld voor je account.
+        password_changed: "Het wachtwoord van je account is zojuist gewijzigd. Andere open sessies zijn gesloten."
         api_token_created: "Er is zojuist een API-token met de naam ‘%{token}’ aangemaakt: een programma kan met de machtigingen ervan namens jou handelen."
         api_token_revoked: "Het API-token ‘%{token}’ is zojuist ingetrokken: het werkt niet meer."
   registrations:

@@ -34,7 +34,11 @@ RSpec.describe "Admin: API tokens and webhooks" do
   it "revokes a token, mails the account and audits it" do
     token, secret = token_pair
 
-    expect { post admin_account_api_token_revocation_path(member, token) }.to have_enqueued_mail(SecurityMailer, :notice)
+    expect {
+      post admin_account_api_token_revocation_path(member, token),
+           headers: { "User-Agent" => "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" }
+    }.to have_enqueued_mail(SecurityMailer, :notice)
+      .with(member, "api_token_revoked", at: anything, device: nil, token_name: "Dashboard")
 
     expect(token.reload.revoked_by).to eq("operator")
     expect(ApiToken.authenticate(secret)).to be_nil

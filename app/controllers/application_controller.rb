@@ -17,6 +17,7 @@ class ApplicationController < ActionController::Base
   VISITOR_LOCALE_COOKIE = :allure_locale
   VISITOR_FALLBACK_LOCALE = "en"
 
+  before_action { Current.user_agent = request.user_agent }
   before_action :clamp_page_parameter
   before_action :set_locale
   after_action :vary_signed_out_pages_by_language

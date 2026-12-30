@@ -453,8 +453,10 @@ RSpec.describe "Second factor" do
       sign_in_as(operator)
 
       expect do
-        post admin_account_reset_second_factor_path(enrolled)
+        post admin_account_reset_second_factor_path(enrolled),
+             headers: { "User-Agent" => "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" }
       end.to have_enqueued_mail(SecurityMailer, :notice)
+        .with(enrolled, "second_factor_reset", at: anything, device: nil)
 
       expect(enrolled.reload).to have_attributes(otp_secret: nil, sessions: [])
       expect(enrolled.webauthn_credentials.reload).to be_empty

@@ -57,7 +57,7 @@ module Settings
         @user.errors.add(:password, :blank)
         render :show, status: :unprocessable_content
       elsif @user.update(attributes)
-        SecurityMailer.notice(@user, "password_added").deliver_later if adding
+        Auth::SecurityNotice.deliver(@user, adding ? "password_added" : "password_changed")
         # Other sessions only: the current one stays alive so the user is not
         # kicked out mid-flow.
         @user.sessions.where.not(id: Current.session.id).destroy_all

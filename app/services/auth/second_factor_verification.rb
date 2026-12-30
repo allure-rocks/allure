@@ -13,7 +13,7 @@ module Auth
       elsif Totp.code?(code)
         Totp.verify!(user, code, now:) ? :totp : nil
       elsif code.present? && RecoveryCode.consume(user, code, now:)
-        SecurityMailer.notice(user, "recovery_code_used", remaining: user.recovery_codes.unused.count).deliver_later
+        Auth::SecurityNotice.deliver(user, "recovery_code_used", remaining: user.recovery_codes.unused.count)
         :recovery_code
       end
     end
