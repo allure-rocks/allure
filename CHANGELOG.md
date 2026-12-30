@@ -10,6 +10,15 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Security
+
+- Nokogiri 1.19.8 replaces 1.19.7 and bounds the memory its HTML5 parser can
+  use (GHSA-gqcm-cgjr-rj43). Allure cleans the texts received from other
+  instances with that parser, so a small crafted text could exhaust the memory
+  of a server: operators of a federated instance should update. The two other
+  advisories, GHSA-6hw9-9f4r-6qjx and GHSA-m2m9-x8hc-cr69, concern JRuby only,
+  which Allure does not use.
+
 ## [0.11.2] - 2026-12-27
 
 ### Added
