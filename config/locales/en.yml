@@ -3514,6 +3514,9 @@ en:
     cancel:
       success: Import cancelled.
   segments:
+    loop_name:
+      titled: "%{title} loop"
+      untitled: Loop
     favorite:
       add: Add to favorites
       add_label: "Add to favorites: %{name}"

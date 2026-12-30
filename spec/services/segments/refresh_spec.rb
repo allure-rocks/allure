@@ -76,6 +76,13 @@ RSpec.describe Segments::Refresh do
   end
 
   describe "after a workout deletion" do
+    def detected_loop_with_effort(**attributes)
+      loop = create(:segment, :loop, user: owner, sport:, **attributes)
+      workout = create(:workout, user: owner, sport:)
+      create(:segment_effort, workout:, segment: loop)
+      [ loop, workout ]
+    end
+
     it "refreshes the segments the deleted workout had efforts on" do
       kept = effort(user: owner, elapsed_time: 90)
       best = effort(user: owner, elapsed_time: 60, started_at: Time.zone.parse("2026-08-24 06:00:00"))
@@ -103,6 +110,52 @@ RSpec.describe Segments::Refresh do
 
       expect(segment.reload.efforts_count).to eq(1)
       expect(segment.athletes_count).to eq(1)
+    end
+
+    it "removes a detected loop when its only workout is deleted" do
+      loop, workout = detected_loop_with_effort
+
+      perform_enqueued_jobs(only: Segments::RefreshJob) do
+        Workouts::WorkoutDeletion.new(user: owner, workout:).call!
+      end
+
+      expect(Segment.exists?(loop.id)).to be(false)
+    end
+
+    it "keeps a renamed detected loop without efforts" do
+      loop, workout = detected_loop_with_effort(renamed_at: Time.current)
+
+      perform_enqueued_jobs(only: Segments::RefreshJob) do
+        Workouts::WorkoutDeletion.new(user: owner, workout:).call!
+      end
+
+      expect(Segment.exists?(loop.id)).to be(true)
+    end
+
+    it "keeps a detected loop another workout still ran" do
+      loop, workout = detected_loop_with_effort
+      other = create(:workout, user: owner, sport:)
+      create(:segment_effort, workout: other, segment: loop)
+
+      perform_enqueued_jobs(only: Segments::RefreshJob) do
+        Workouts::WorkoutDeletion.new(user: owner, workout:).call!
+      end
+
+      expect(Segment.exists?(loop.id)).to be(true)
+      expect(loop.reload.segment_efforts.where(workout: other)).to be_present
+    end
+
+    it "keeps an ordinary segment left without efforts" do
+      ordinary = create(:segment, user: owner, sport:)
+      workout = create(:workout, user: owner, sport:)
+      create(:segment_effort, workout:, segment: ordinary)
+
+      perform_enqueued_jobs(only: Segments::RefreshJob) do
+        Workouts::WorkoutDeletion.new(user: owner, workout:).call!
+      end
+
+      expect(Segment.exists?(ordinary.id)).to be(true)
+      expect(ordinary.reload.segment_efforts).to be_empty
     end
 
     it "enqueues nothing for a workout without efforts" do

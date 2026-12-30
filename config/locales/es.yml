@@ -3550,6 +3550,9 @@ es:
     cancel:
       success: Importación cancelada.
   segments:
+    loop_name:
+      titled: "%{title} (circuito)"
+      untitled: Circuito
     favorite:
       add: Añadir a favoritos
       add_label: "Añadir a favoritos: %{name}"
