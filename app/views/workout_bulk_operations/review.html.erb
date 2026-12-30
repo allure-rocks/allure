@@ -1,4 +1,6 @@
 <% count = @report.count %>
+<% publication_parts = counted_parts("workouts.bulk.review.publication_parts",
+     published: @report.published_count, scheduled: @report.scheduled_count) %>
 <%= render "shared/page_header", title: bulk_operation_title(@operation.operation, count),
             parent: { label: t("workouts.index.title"), path: workouts_path } %>
 
@@ -34,10 +36,11 @@
           </div>
         <% end %>
 
-        <div class="text-secondary small">
-          <%= t("workouts.bulk.review.publications",
-                published: @report.published_count, scheduled: @report.scheduled_count) %>
-        </div>
+        <% if publication_parts.present? %>
+          <div class="text-secondary small">
+            <%= t("workouts.bulk.review.publications", summary: publication_parts) %>
+          </div>
+        <% end %>
 
         <% if @operation.operation == "sport_change" && @report.without_original_count.positive? %>
           <div class="alert alert-warning mt-3 mb-0">

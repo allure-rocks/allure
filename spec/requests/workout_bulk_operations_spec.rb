@@ -250,6 +250,37 @@ RSpec.describe "Workout bulk operations" do
       expect(response.body).to include(%(name="sport_id"))
     end
 
+    it "omits the publications line for one unpublished workout" do
+      workout = create(:workout, user:, sport:)
+      operation = WorkoutBulkOperation.start_draft!(user:, operation: "delete", workout_ids: [ workout.id ])
+
+      get workout_bulk_operation_path(operation)
+
+      publications = response.parsed_body.css("div.text-secondary.small").map(&:text).grep(/Publications/)
+      expect(publications).to be_empty
+    end
+
+    it "names one published workout in the review" do
+      workout = create(:workout, user:, sport:)
+      create(:workout_publication, workout:)
+      operation = WorkoutBulkOperation.start_draft!(user:, operation: "delete", workout_ids: [ workout.id ])
+
+      get workout_bulk_operation_path(operation)
+
+      expected = I18n.t("workouts.bulk.review.publications",
+        summary: I18n.t("workouts.bulk.review.publication_parts.published.one"))
+      expect(response.body).to include(ERB::Util.html_escape(expected))
+    end
+
+    it "uses the mandatory singular texts in every locale" do
+      User::LOCALES.each do |locale|
+        expect(I18n.t("workouts.bulk.review.sport_hint.one", locale:))
+          .to eq(I18n.t("workouts.form.sport_change_hint", locale:))
+        expect(I18n.t("workouts.bulk.review.delete_notice.one", locale:))
+          .to eq(I18n.t("workouts.show.confirm.body", locale:))
+      end
+    end
+
     it "cancels the account's previous draft" do
       workout = create(:workout, user:, sport:)
       previous = WorkoutBulkOperation.start_draft!(user:, operation: "delete", workout_ids: [ workout.id ])
@@ -356,13 +387,11 @@ RSpec.describe "Workout bulk operations" do
       expect(parent["href"]).to eq(workouts_path)
       expect(parent.at_css("span").text).to eq(I18n.t("workouts.index.title"))
       expect(page.at_css(".progress-bar")["class"].split).to include("bg-info")
-      expect(response.body).to include(I18n.t("workouts.bulk.progress.summary",
-                                              modified_label: I18n.t("workouts.bulk.counters.delete.modified"),
-                                              modified: 1, skipped: 0, failed: 0, cancelled: 0))
+      expect(response.body).to include(I18n.t("workouts.bulk.progress.parts.delete.one"))
       expect(response.body).to include(I18n.t("workouts.bulk.progress.back"))
 
       get status_workout_bulk_operation_path(operation)
-      expect(response.body).to include(I18n.t("workouts.bulk.item_statuses.modified"))
+      expect(response.body).to include(I18n.t("workouts.bulk.item_statuses.deleted"))
     end
   end
 end

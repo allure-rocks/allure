@@ -2462,7 +2462,14 @@ nl:
           other: "%{count} activiteiten geselecteerd"
         period: "Van %{from} tot %{to}"
         period_single: "Op %{date}"
-        publications: "%{published} gepubliceerd · %{scheduled} gepland"
+        publications: "Publicaties: %{summary}"
+        publication_parts:
+          published:
+            one: 1 gepubliceerd
+            other: "%{count} gepubliceerd"
+          scheduled:
+            one: 1 gepland
+            other: "%{count} gepland"
         missing_original:
           one: 1 activiteit zonder origineel bestand wordt overgeslagen.
           other: "%{count} activiteiten zonder origineel bestand worden overgeslagen."
@@ -2476,16 +2483,38 @@ nl:
           delete:
             one: De activiteit verwijderen
             other: "De %{count} activiteiten verwijderen"
-        sport_hint: "Als je de sport van %{count} activiteiten wijzigt, worden ze opnieuw geanalyseerd (bewegingstijd, hoogtemeters, voor helling gecorrigeerd tempo) en worden hun beste prestaties, records en segmenten opnieuw berekend. Bestaande publicaties veranderen niet. Activiteiten zonder origineel bestand worden overgeslagen."
-        delete_notice: "De %{count} activiteiten, hun originele bestanden, hun opnamedelen en hun pogingen op segmenten worden definitief verwijderd. Verwijderde publicaties kunnen op andere servers niet worden teruggehaald."
+        sport_hint:
+          one: "Als je de sport wijzigt, wordt de activiteit opnieuw geanalyseerd (bewegingstijd, hoogte, hellingsgecorrigeerd tempo) en worden beste prestaties, records en segmenten opnieuw berekend. Bestaande publicaties veranderen niet."
+          other: "Als je de sport van %{count} activiteiten wijzigt, worden ze opnieuw geanalyseerd (bewegingstijd, hoogtemeters, voor helling gecorrigeerd tempo) en worden hun beste prestaties, records en segmenten opnieuw berekend. Bestaande publicaties veranderen niet. Activiteiten zonder origineel bestand worden overgeslagen."
+        delete_notice:
+          one: "De activiteit, het originele bestand, de opnamedelen en de segmentpogingen worden definitief verwijderd. Als ze gepubliceerd is, wordt de publicatie verwijderd; kopieën die andere servers al hebben opgehaald, kunnen niet worden teruggehaald."
+          other: "De %{count} activiteiten, hun originele bestanden, hun opnamedelen en hun pogingen op segmenten worden definitief verwijderd. Verwijderde publicaties kunnen op andere servers niet worden teruggehaald."
       progress:
         title: Voortgang
         status_title: Voortgang
-        progress: "%{processed} / %{total} verwerkt"
+        progress: "Verwerkte activiteiten: %{processed} van %{total}"
         waiting:
           one: 1 wachtend
           other: "%{count} wachtend"
-        summary: "%{modified_label}: %{modified} · Overgeslagen: %{skipped} · Mislukt: %{failed} · Geannuleerd: %{cancelled}"
+        nothing:
+          sport_change: Geen activiteit gewijzigd
+          delete: Geen activiteit verwijderd
+        parts:
+          sport_change:
+            one: 1 activiteit gewijzigd
+            other: "%{count} activiteiten gewijzigd"
+          delete:
+            one: 1 activiteit verwijderd
+            other: "%{count} activiteiten verwijderd"
+          skipped:
+            one: 1 overgeslagen
+            other: "%{count} overgeslagen"
+          failed:
+            one: 1 mislukt
+            other: "%{count} mislukt"
+          cancelled:
+            one: 1 geannuleerd
+            other: "%{count} geannuleerd"
         cancel: De bewerking annuleren
         cancel_pending: Annulering bezig; nog niet verwerkte activiteiten worden niet gewijzigd.
         back: Terug naar de activiteiten
@@ -2506,6 +2535,7 @@ nl:
       item_statuses:
         queued: Wachtend
         modified: Gewijzigd
+        deleted: Verwijderd
         skipped: Overgeslagen
         failed: Mislukt
         cancelled: Geannuleerd
@@ -2514,15 +2544,10 @@ nl:
         reanalysis_failed: De nieuwe analyse is mislukt.
         workout_missing: De activiteit bestaat niet meer.
         unknown: Er is een onverwachte fout opgetreden.
-      counters:
-        sport_change:
-          modified: Gewijzigd
-        delete:
-          modified: Verwijderd
       notices_terminal:
         completed:
           title: Bewerking voltooid
-          body: "%{modified_label}: %{modified} · Overgeslagen: %{skipped} · Mislukt: %{failed} · Geannuleerd: %{cancelled}."
+          body: "%{summary}."
         failed:
           title: De bewerking is mislukt
           body: Bekijk de details van de activiteiten hierboven en start de bewerking zo nodig opnieuw.
@@ -2938,7 +2963,7 @@ nl:
       sport_fallback: Standaardsport
       sport_prompt: Kies een sport
       sport_fallback_hint: Allure gebruikt de metadata van de activiteit als die herkend worden, en anders deze sport.
-      sport_change_hint: Als je de sport wijzigt, wordt de activiteit opnieuw geanalyseerd (bewegingstijd, hoogte, hellingsgecorrigeerd tempo) en worden beste prestaties, records en segmenten opnieuw berekend. Bestaande publicaties veranderen niet. Activiteiten zonder origineel bestand worden overgeslagen.
+      sport_change_hint: Als je de sport wijzigt, wordt de activiteit opnieuw geanalyseerd (bewegingstijd, hoogte, hellingsgecorrigeerd tempo) en worden beste prestaties, records en segmenten opnieuw berekend. Bestaande publicaties veranderen niet.
       title: Titel
       title_hint: Laat leeg om de tracknaam uit het bestand te gebruiken als die er is, anders sport + datum
       description: Beschrijving

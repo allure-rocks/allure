@@ -2462,7 +2462,14 @@ es:
           other: "%{count} actividades seleccionadas"
         period: "Del %{from} al %{to}"
         period_single: "El %{date}"
-        publications: "%{published} publicadas · %{scheduled} programadas"
+        publications: "Publicaciones: %{summary}"
+        publication_parts:
+          published:
+            one: 1 publicada
+            other: "%{count} publicadas"
+          scheduled:
+            one: 1 programada
+            other: "%{count} programadas"
         missing_original:
           one: Se omitirá 1 actividad sin archivo original.
           other: "Se omitirán %{count} actividades sin archivo original."
@@ -2476,16 +2483,38 @@ es:
           delete:
             one: Eliminar la actividad
             other: "Eliminar las %{count} actividades"
-        sport_hint: "Cambiar el deporte de %{count} actividades las vuelve a analizar (tiempo en movimiento, desnivel, ritmo ajustado a la pendiente) y recalcula sus mejores esfuerzos, récords y segmentos. Las publicaciones existentes no cambian. Las actividades sin archivo original se omitirán."
-        delete_notice: "Las %{count} actividades, sus archivos originales, sus tramos de grabación y sus esfuerzos en segmentos se eliminan de forma definitiva. Las publicaciones eliminadas no se pueden recuperar en otros servidores."
+        sport_hint:
+          one: "Cambiar el deporte vuelve a analizar la actividad (tiempo en movimiento, altitud, ritmo ajustado a la pendiente) y recalcula los mejores esfuerzos, los récords y los segmentos. Las publicaciones existentes no cambian."
+          other: "Cambiar el deporte de %{count} actividades las vuelve a analizar (tiempo en movimiento, desnivel, ritmo ajustado a la pendiente) y recalcula sus mejores esfuerzos, récords y segmentos. Las publicaciones existentes no cambian. Las actividades sin archivo original se omitirán."
+        delete_notice:
+          one: "La actividad, su archivo original, sus tramos de grabación y sus esfuerzos en segmentos se eliminan de forma definitiva. Si está publicada, la publicación se elimina; las copias que otros servidores ya hayan obtenido no se pueden recuperar."
+          other: "Las %{count} actividades, sus archivos originales, sus tramos de grabación y sus esfuerzos en segmentos se eliminan de forma definitiva. Las publicaciones eliminadas no se pueden recuperar en otros servidores."
       progress:
         title: Progreso
         status_title: Progreso
-        progress: "%{processed} / %{total} procesadas"
+        progress: "Actividades procesadas: %{processed} de %{total}"
         waiting:
           one: 1 en espera
           other: "%{count} en espera"
-        summary: "%{modified_label}: %{modified} · Omitidas: %{skipped} · Con error: %{failed} · Canceladas: %{cancelled}"
+        nothing:
+          sport_change: Ninguna actividad modificada
+          delete: Ninguna actividad eliminada
+        parts:
+          sport_change:
+            one: 1 actividad modificada
+            other: "%{count} actividades modificadas"
+          delete:
+            one: 1 actividad eliminada
+            other: "%{count} actividades eliminadas"
+          skipped:
+            one: 1 omitida
+            other: "%{count} omitidas"
+          failed:
+            one: 1 con error
+            other: "%{count} con error"
+          cancelled:
+            one: 1 cancelada
+            other: "%{count} canceladas"
         cancel: Cancelar la operación
         cancel_pending: Cancelación en curso; las actividades aún no tratadas no se modificarán.
         back: Volver a las actividades
@@ -2506,6 +2535,7 @@ es:
       item_statuses:
         queued: En espera
         modified: Modificada
+        deleted: Eliminada
         skipped: Omitida
         failed: Con error
         cancelled: Cancelada
@@ -2514,15 +2544,10 @@ es:
         reanalysis_failed: El nuevo análisis ha fallado.
         workout_missing: La actividad ya no existe.
         unknown: Se produjo un error inesperado.
-      counters:
-        sport_change:
-          modified: Modificadas
-        delete:
-          modified: Eliminadas
       notices_terminal:
         completed:
           title: Operación completada
-          body: "%{modified_label}: %{modified} · Omitidas: %{skipped} · Con error: %{failed} · Canceladas: %{cancelled}."
+          body: "%{summary}."
         failed:
           title: La operación ha fallado
           body: Revisa los detalles de las actividades arriba y, si hace falta, vuelve a iniciar la operación.
