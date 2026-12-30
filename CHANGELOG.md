@@ -25,6 +25,8 @@ The developer contracts are published under `docs/dev/`; see
   double line under their title.
 - Large counts in translated messages and the statistics tables use the locale's
   thousands separator, as in « 1 220 activités » and « 15 081 » calories.
+- Metric tiles now follow their card's width; feed cards keep their screen-based
+  columns.
 
 ## [0.11.3] - 2026-12-30
 

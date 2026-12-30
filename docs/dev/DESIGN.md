@@ -1687,6 +1687,12 @@ beneath.
   `0.5rem` below `sm`. The grid compensates the final external margin itself,
   independently of Bootstrap utility classes, so feed loading skeletons keep
   the same bottom spacing as real tiles.
+- Primary and secondary grids follow the width of their card body: two columns
+  by default, secondary three from `30rem` and four from `44rem`, and primary
+  four from `34rem`. The feed (`.allure-feed-metrics`) is the exception: its
+  card body is not a container, because layout containment would trap the
+  stretched link. It keeps four columns above `991.98px` and two at or below
+  that screen width.
 - A tile or chart label that needs framing may carry a compact ⓘ hint
   directly after it (`.hub-tile-hint`, `ti-info-circle`): a real button whose
   tooltip explains the value or the chart, keyboard-reachable, with its
