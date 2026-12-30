@@ -104,27 +104,21 @@
   <% elsif source_place.present? %>
     <div class="card">
       <div class="card-body">
-        <div class="empty">
-          <div class="empty-icon"><i class="ti ti-filter fs-1 text-secondary"></i></div>
-          <p class="empty-title"><%= t("segment_sources.new.filtered_empty", place: source_place) %></p>
-          <div class="empty-action">
-            <%= link_to t("segments.index.filtered_empty.action"),
-                  new_segment_path(kind: (source_kind if source_kind != "segment")),
-                  class: "btn btn-outline-primary" %>
-          </div>
-        </div>
+        <%= render "shared/empty", icon: "filter", title: t("segment_sources.new.filtered_empty", place: source_place), kind: "filtered" do %>
+          <%= link_to t("segments.index.filtered_empty.action"),
+                new_segment_path(kind: (source_kind if source_kind != "segment")),
+                class: "btn btn-outline-primary" %>
+        <% end %>
       </div>
     </div>
   <% end %>
 <% else %>
   <div class="card">
     <div class="card-body">
-      <div class="empty">
-        <div class="empty-icon"><i class="ti ti-map-off fs-1 text-primary"></i></div>
-        <p class="empty-title"><%= t("segment_sources.new.empty.title") %></p>
-        <p class="empty-subtitle text-secondary"><%= t("segment_sources.new.empty.subtitle") %></p>
-        <div class="empty-action"><%= link_to t("segment_sources.new.empty.action"), new_workout_import_path, class: "btn btn-primary" %></div>
-      </div>
+      <%= render "shared/empty", icon: "map-off", title: t("segment_sources.new.empty.title"),
+                 subtitle: t("segment_sources.new.empty.subtitle"), kind: "new" do %>
+        <%= link_to t("segment_sources.new.empty.action"), new_workout_import_path, class: "btn btn-primary" %>
+      <% end %>
     </div>
   </div>
 <% end %>

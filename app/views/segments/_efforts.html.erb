@@ -59,10 +59,7 @@
   </ul>
 <% else %>
   <div class="card-body">
-    <div class="empty">
-      <div class="empty-icon"><i class="ti ti-route fs-1 text-primary"></i></div>
-      <p class="empty-title"><%= t("segments.efforts.empty_title") %></p>
-      <p class="empty-subtitle text-secondary"><%= t("segments.efforts.empty_subtitle") %></p>
-    </div>
+    <%= render "shared/empty", icon: "route", title: t("segments.efforts.empty_title"),
+               subtitle: t("segments.efforts.empty_subtitle"), kind: "new" %>
   </div>
 <% end %>

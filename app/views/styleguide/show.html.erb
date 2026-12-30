@@ -142,6 +142,20 @@
   <div class="card-body"><%= t("styleguide.alerts.info") %></div>
 </div>
 
+<div class="card mb-3" id="sg-empty-states">
+  <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.states") %></h2></div>
+  <div class="card-body d-flex flex-column gap-3">
+    <%= render "shared/empty", icon: "route", title: t("equipments.index.empty_title"),
+               subtitle: t("styleguide.states.empty_new"), kind: "new" do %>
+      <button type="button" class="btn btn-primary"><%= t("styleguide.states.empty_new_action") %></button>
+    <% end %>
+    <%= render "shared/empty", icon: "filter", title: t("segments.index.filtered_empty.title"),
+               subtitle: t("styleguide.states.empty_filtered"), kind: "filtered" do %>
+      <button type="button" class="btn btn-outline-primary"><%= t("styleguide.states.empty_filtered_action") %></button>
+    <% end %>
+  </div>
+</div>
+
 <div class="card mb-3" id="sg-actions-right-card-header">
   <div class="card-header allure-card-header--actions-right">
     <h3 class="card-title">

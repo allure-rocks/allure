@@ -171,11 +171,9 @@
 
       <% if @board_sections.empty? %>
         <div class="card-body">
-          <div class="empty">
-            <div class="empty-icon"><i class="ti ti-users fs-1 text-primary" aria-hidden="true"></i></div>
-            <p class="empty-title"><%= @board_scope == "following" ? t("segments.leaderboard.following_empty_title") : t("segments.leaderboard.empty_title") %></p>
-            <p class="empty-subtitle text-secondary"><%= t("segments.leaderboard.empty_subtitle") %></p>
-          </div>
+          <%= render "shared/empty", icon: "users",
+                     title: (@board_scope == "following" ? t("segments.leaderboard.following_empty_title") : t("segments.leaderboard.empty_title")),
+                     subtitle: t("segments.leaderboard.empty_subtitle"), kind: "new" %>
         </div>
       <% else %>
         <% @board_sections.each do |sport, efforts| %>

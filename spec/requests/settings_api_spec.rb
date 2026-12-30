@@ -141,7 +141,7 @@ RSpec.describe "Settings: API tokens (docs/dev/API.md, DESIGN.md §20.18)", type
     expect(ids).to eq(ids.uniq)
   end
 
-  it "puts token creation in the tokens card header, not the page header" do
+  it "keeps token creation only in the empty state, not in either header" do
     get settings_api_path
 
     page = response.parsed_body
@@ -152,11 +152,23 @@ RSpec.describe "Settings: API tokens (docs/dev/API.md, DESIGN.md §20.18)", type
     expect(page.at_css(".settings-content > .card-body > h2")).to be_nil
 
     tokens_card = page.css(".settings-content .card").first
+    expect(tokens_card.at_css(".card-header .card-actions > a[href='#{new_settings_api_token_path}']")).to be_nil
+    action = tokens_card.at_css(".empty-action > a[href='#{new_settings_api_token_path}']")
+    expect(action["class"]).to include("btn", "btn-primary")
+    expect(tokens_card.at_css(".empty .ti-key.fs-1.text-primary[aria-hidden='true']")).to be_present
+    expect(page.css(".settings-content h3, .settings-content h4")).to be_empty
+  end
+
+  it "restores token creation in the card header once a token exists" do
+    ApiToken.issue!(user:, name: "Dashboard", scopes: %w[read])
+
+    get settings_api_path
+
+    tokens_card = response.parsed_body.css(".settings-content .card").first
     action = tokens_card.at_css(".card-header .card-actions > a[href='#{new_settings_api_token_path}']")
     expect(action["class"]).to include("btn", "btn-sm", "btn-primary")
     expect(action.at_css("i[aria-hidden='true']")).to be_present
-    expect(tokens_card.at_css(".empty-action > a[href='#{new_settings_api_token_path}']")).to be_present
-    expect(page.css(".settings-content h3, .settings-content h4")).to be_empty
+    expect(tokens_card.at_css(".empty-action > a[href='#{new_settings_api_token_path}']")).to be_nil
   end
 
   it "keeps the page out of the iOS companion's settings navigation" do

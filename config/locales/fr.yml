@@ -2389,10 +2389,12 @@ fr:
       action: Choisir d'être visible
     following:
       title: Abonnements
-      empty: Vous ne suivez encore personne.
+      empty: Vous ne suivez encore personne
+      empty_subtitle: "Cherchez un compte ci-dessus pour suivre ses activités."
     followers:
       title: Abonnés
-      empty: Personne ne vous suit encore.
+      empty: Personne ne vous suit encore
+      empty_subtitle: "Les personnes qui vous suivent apparaîtront ici."
       remove: Retirer
       remove_title: "Retirer %{name} de vos abonnés ?"
       remove_body: "Cette personne ne verra plus vos publications réservées à vos abonnés. Elle pourra vous renvoyer une demande."
@@ -2410,7 +2412,8 @@ fr:
         leaderboard: Sur les mêmes parcours que vous
     incoming:
       title: Demandes d'abonnement
-      empty: Aucune demande en attente.
+      empty: "Aucune demande en attente."
+      combined_empty: "Aucune demande en attente"
     outgoing:
       title: Demandes envoyées
       empty: Aucune demande en attente.
@@ -2822,7 +2825,7 @@ fr:
         open: Ouvrir
         sort_by: Trier par %{column}
       filtered_empty:
-        title: Aucune activité ne correspond à ces filtres.
+        title: Aucune activité ne correspond à ces filtres
         action: Effacer les filtres
       pagination:
         previous: Précédent
@@ -4292,7 +4295,7 @@ fr:
     webhooks:
       title: Webhooks
       new_button: Ajouter un webhook
-      empty: Aucun webhook.
+      empty: Aucun webhook
       empty_hint: Un webhook prévient l'un de vos services, à une adresse à vous, quand quelque chose se passe sur votre compte.
       all_events: Tous les événements
       event_count:
@@ -4389,7 +4392,7 @@ fr:
       show:
         title: Webhook
         deliveries: Envois des 30 derniers jours
-        no_deliveries: Rien d'envoyé pour l'instant.
+        no_deliveries: Rien d'envoyé pour l'instant
         no_deliveries_hint: Envoyez un test depuis le menu ⋯ pour vérifier que votre service reçoit les appels.
         newer: Plus récents
         older: Plus anciens
@@ -4418,7 +4421,7 @@ fr:
       tokens:
         title: Jetons d'API
         new_button: Créer un jeton
-        empty: Aucun jeton.
+        empty: Aucun jeton
         empty_hint: Créez-en un pour utiliser l'API depuis un script ou un service à vous.
         used_ago: "il y a %{time}"
         never_used: Jamais utilisé

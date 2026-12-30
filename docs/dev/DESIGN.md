@@ -1988,7 +1988,13 @@ Rules:
 
 ### 10.11 Empty state
 
-Tabler `.empty`: icon, heading, one sentence, one action. Detailed in §11.
+`shared/_empty` is the only member-view implementation of Tabler `.empty`:
+required decorative icon (`aria-hidden`, `fs-1`), required title without a final
+full stop, optional subtitle and second hint, and at most one action passed as a
+block. `kind: new` is for a state that has never been populated and uses a
+`text-primary` icon; `kind: filtered` is for no match or nothing left to do and
+uses `text-secondary`. `compact: true` adds the card's `py-4` spacing. Detailed
+in §11.
 
 ### 10.12 Map card
 
@@ -2806,6 +2812,10 @@ Examples:
 
 An empty state names exactly **one** next action. Two actions means the design
 has not decided what the user should do.
+
+One-line texts inside a small card stay plain text rather than becoming the
+§10.11 partial: « Aucun tour détecté… », comments, photos, participants, and
+records on `/me` keep their compact wording and layout.
 
 ---
 

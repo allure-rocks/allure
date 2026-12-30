@@ -33,12 +33,10 @@
   <% else %>
     <div class="card">
       <div class="card-body">
-        <div class="empty">
-          <div class="empty-icon"><i class="ti ti-compass fs-1 text-primary"></i></div>
-          <p class="empty-title"><%= t("segments.index.discover_empty_title") %></p>
-          <p class="empty-subtitle text-secondary"><%= t("segments.index.discover_empty_subtitle") %></p>
-          <div class="empty-action"><%= link_to t("segments.index.discover_empty_action"), people_path, class: "btn btn-primary" %></div>
-        </div>
+        <%= render "shared/empty", icon: "compass", title: t("segments.index.discover_empty_title"),
+                   subtitle: t("segments.index.discover_empty_subtitle"), kind: "new" do %>
+          <%= link_to t("segments.index.discover_empty_action"), people_path, class: "btn btn-primary" %>
+        <% end %>
       </div>
     </div>
   <% end %>
@@ -50,18 +48,17 @@
   <% empty = { "mine" => "mine_empty", "favorites" => "favorites_empty" }.fetch(@tab) %>
   <div class="card">
     <div class="card-body">
-      <div class="empty">
-        <div class="empty-icon"><i class="ti ti-<%= mine_page ? "route" : "star" %> fs-1 text-primary"></i></div>
-        <p class="empty-title"><%= t("segments.index.#{empty}.title") %></p>
-        <p class="empty-subtitle text-secondary"><%= t("segments.index.#{empty}.subtitle") %></p>
-        <% if mine_page %>
-          <div class="empty-action">
-            <%= link_to new_segment_path, class: "btn btn-primary" do %>
-              <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("segments.index.new_button") %>
-            <% end %>
-          </div>
+      <% if mine_page %>
+        <%= render "shared/empty", icon: "route", title: t("segments.index.#{empty}.title"),
+                   subtitle: t("segments.index.#{empty}.subtitle"), kind: "new" do %>
+          <%= link_to new_segment_path, class: "btn btn-primary" do %>
+            <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("segments.index.new_button") %>
+          <% end %>
         <% end %>
-      </div>
+      <% else %>
+        <%= render "shared/empty", icon: "star", title: t("segments.index.#{empty}.title"),
+                   subtitle: t("segments.index.#{empty}.subtitle"), kind: "new" %>
+      <% end %>
     </div>
   </div>
 <% end %>

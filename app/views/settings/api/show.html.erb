@@ -7,21 +7,20 @@
   <div class="card">
     <div class="card-header">
       <h2 class="card-title h3"><%= t("settings.api.tokens.title") %></h2>
-      <div class="card-actions">
-        <%= link_to new_settings_api_token_path, class: "btn btn-sm btn-primary" do %>
-          <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("settings.api.tokens.new_button") %>
-        <% end %>
-      </div>
+      <% if @tokens.any? %>
+        <div class="card-actions">
+          <%= link_to new_settings_api_token_path, class: "btn btn-sm btn-primary" do %>
+            <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("settings.api.tokens.new_button") %>
+          <% end %>
+        </div>
+      <% end %>
     </div>
     <% if @tokens.empty? %>
       <div class="card-body">
-        <div class="empty py-4">
-          <p class="empty-title"><%= t("settings.api.tokens.empty") %></p>
-          <p class="empty-subtitle text-secondary"><%= t("settings.api.tokens.empty_hint") %></p>
-          <div class="empty-action">
-            <%= link_to t("settings.api.tokens.new_button"), new_settings_api_token_path, class: "btn btn-primary" %>
-          </div>
-        </div>
+        <%= render "shared/empty", icon: "key", title: t("settings.api.tokens.empty"),
+                   subtitle: t("settings.api.tokens.empty_hint"), kind: "new", compact: true do %>
+          <%= link_to t("settings.api.tokens.new_button"), new_settings_api_token_path, class: "btn btn-primary" %>
+        <% end %>
       </div>
     <% else %>
       <div class="allure-fit allure-fit--wide">

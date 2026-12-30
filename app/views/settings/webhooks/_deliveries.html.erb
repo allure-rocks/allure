@@ -4,10 +4,8 @@
 </div>
 <% if deliveries.empty? %>
   <div class="card-body">
-    <div class="empty py-4">
-      <p class="empty-title"><%= t("settings.webhooks.show.no_deliveries") %></p>
-      <p class="empty-subtitle text-secondary"><%= t("settings.webhooks.show.no_deliveries_hint") %></p>
-    </div>
+    <%= render "shared/empty", icon: "send", title: t("settings.webhooks.show.no_deliveries"),
+               subtitle: t("settings.webhooks.show.no_deliveries_hint"), kind: "new", compact: true %>
   </div>
 <% else %>
   <div class="allure-fit allure-fit--wide">

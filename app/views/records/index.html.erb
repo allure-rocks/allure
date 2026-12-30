@@ -140,12 +140,10 @@
 <% else %>
   <div class="card">
     <div class="card-body">
-      <div class="empty">
-        <div class="empty-icon"><i class="ti ti-trophy fs-1 text-secondary" aria-hidden="true"></i></div>
-        <p class="empty-title"><%= t("records.index.empty_title") %></p>
-        <p class="empty-subtitle text-secondary"><%= t("records.index.empty_subtitle") %></p>
-        <div class="empty-action"><%= link_to t("records.index.empty_action"), new_workout_import_path, class: "btn btn-primary" %></div>
-      </div>
+      <%= render "shared/empty", icon: "trophy", title: t("records.index.empty_title"),
+                 subtitle: t("records.index.empty_subtitle"), kind: "new" do %>
+        <%= link_to t("records.index.empty_action"), new_workout_import_path, class: "btn btn-primary" %>
+      <% end %>
     </div>
   </div>
 <% end %>

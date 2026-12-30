@@ -2388,10 +2388,12 @@ de:
       action: Sichtbarkeit wählen
     following:
       title: Folge ich
-      empty: Du folgst noch niemandem.
+      empty: Du folgst noch niemandem
+      empty_subtitle: "Suche oben nach einem Konto, um seinen Aktivitäten zu folgen."
     followers:
       title: Follower
-      empty: Noch folgt dir niemand.
+      empty: Noch folgt dir niemand
+      empty_subtitle: "Personen, die dir folgen, erscheinen hier."
       remove: Entfernen
       remove_title: "%{name} aus deinen Followern entfernen?"
       remove_body: "Diese Person sieht deine nur für Follower bestimmten Veröffentlichungen nicht mehr. Sie kann dir eine neue Anfrage senden."
@@ -2409,7 +2411,8 @@ de:
         leaderboard: Fährt dieselben Strecken wie du
     incoming:
       title: Folgeanfragen
-      empty: Keine ausstehenden Anfragen.
+      empty: "Keine ausstehenden Anfragen."
+      combined_empty: "Keine ausstehenden Anfragen"
     outgoing:
       title: Gesendete Anfragen
       empty: Keine ausstehenden Anfragen.
@@ -2821,7 +2824,7 @@ de:
         open: Öffnen
         sort_by: Nach %{column} sortieren
       filtered_empty:
-        title: Keine Aktivität passt zu diesen Filtern.
+        title: Keine Aktivität passt zu diesen Filtern
         action: Filter löschen
       pagination:
         previous: Zurück
@@ -4291,7 +4294,7 @@ de:
     webhooks:
       title: Webhooks
       new_button: Webhook hinzufügen
-      empty: Keine Webhooks.
+      empty: Keine Webhooks
       empty_hint: Ein Webhook benachrichtigt einen deiner eigenen Dienste unter einer Adresse, die dir gehört, wenn etwas in deinem Konto passiert.
       all_events: Alle Ereignisse
       event_count:
@@ -4388,7 +4391,7 @@ de:
       show:
         title: Webhook
         deliveries: Zustellungen der letzten 30 Tage
-        no_deliveries: Noch nichts gesendet.
+        no_deliveries: Noch nichts gesendet
         no_deliveries_hint: Sende über das Menü ⋯ einen Test, um zu prüfen, ob dein Dienst die Aufrufe empfängt.
         newer: Neuere
         older: Ältere
@@ -4417,7 +4420,7 @@ de:
       tokens:
         title: API-Tokens
         new_button: Token erstellen
-        empty: Keine Tokens.
+        empty: Keine Tokens
         empty_hint: Erstelle eines, um die API aus einem Skript oder einem eigenen Dienst zu nutzen.
         used_ago: "vor %{time}"
         never_used: Nie verwendet

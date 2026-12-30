@@ -69,12 +69,10 @@
 <% else %>
   <div class="card">
     <div class="card-body">
-      <div class="empty">
-        <div class="empty-icon"><i class="ti ti-chart-bar fs-1 text-primary"></i></div>
-        <p class="empty-title"><%= t("stats.empty.title") %></p>
-        <p class="empty-subtitle text-secondary"><%= t("stats.empty.subtitle") %></p>
-        <div class="empty-action"><%= link_to t("stats.empty.action"), new_workout_import_path, class: "btn btn-primary" %></div>
-      </div>
+      <%= render "shared/empty", icon: "chart-bar", title: t("stats.empty.title"),
+                 subtitle: t("stats.empty.subtitle"), kind: "new" do %>
+        <%= link_to t("stats.empty.action"), new_workout_import_path, class: "btn btn-primary" %>
+      <% end %>
     </div>
   </div>
 <% end %>

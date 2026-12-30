@@ -14,6 +14,10 @@ RSpec.describe "Settings: webhooks (DESIGN.md §20.18)", type: :request do
                                                                events: } }
   end
 
+  def webhooks_card(page)
+    page.css(".settings-content .card").find { |card| card.at_css("h2")&.text == I18n.t("settings.webhooks.title") }
+  end
+
   it "adds a webhook, shows its secret once, then lists it" do
     get new_settings_webhook_path
     expect(response.body).to include(ERB::Util.html_escape(I18n.t("settings.webhooks.form.warning", locale: :fr)))
@@ -32,6 +36,32 @@ RSpec.describe "Settings: webhooks (DESIGN.md §20.18)", type: :request do
     get settings_api_path
     expect(response.body).to include("hooks.example.com/allure", I18n.t("settings.webhooks.states.active", locale: :fr))
     expect(response.body).not_to include(endpoint.secret)
+  end
+
+  it "keeps webhook creation in the empty card and restores it in the header with a webhook" do
+    get settings_api_path
+
+    card = webhooks_card(response.parsed_body)
+    expect(card.at_css(".card-header .card-actions > a[href='#{new_settings_webhook_path}']")).to be_nil
+    expect(card.at_css(".empty-action > a[href='#{new_settings_webhook_path}']")).to be_present
+    expect(card.at_css(".empty .ti-webhook.fs-1.text-primary[aria-hidden='true']")).to be_present
+
+    create_webhook
+    get settings_api_path
+
+    card = webhooks_card(response.parsed_body)
+    expect(card.at_css(".card-header .card-actions > a[href='#{new_settings_webhook_path}']")).to be_present
+    expect(card.at_css(".empty-action > a[href='#{new_settings_webhook_path}']")).to be_nil
+  end
+
+  it "uses the send icon for an empty delivery list" do
+    create_webhook
+    endpoint = user.webhook_endpoints.sole
+
+    get settings_webhook_path(endpoint)
+
+    expect(response.parsed_body.at_css(".empty .ti-send.fs-1.text-primary[aria-hidden='true']")).to be_present
+    expect(response.parsed_body.at_css(".empty-title").text).to eq(I18n.t("settings.webhooks.show.no_deliveries"))
   end
 
   it "re-renders the form with the refusal of an unsafe address" do

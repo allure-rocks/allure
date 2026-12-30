@@ -27,14 +27,10 @@
 <% else %>
   <div class="card">
     <div class="card-body">
-      <div class="empty">
-        <div class="empty-icon"><i class="ti ti-filter fs-1 text-secondary"></i></div>
-        <p class="empty-title"><%= t("segments.index.filtered_empty.title") %></p>
-        <div class="empty-action">
-          <%= link_to t("segments.index.filtered_empty.action"), segment_clear_filters_path,
-                class: "btn btn-outline-primary" %>
-        </div>
-      </div>
+      <%= render "shared/empty", icon: "filter", title: t("segments.index.filtered_empty.title"), kind: "filtered" do %>
+        <%= link_to t("segments.index.filtered_empty.action"), segment_clear_filters_path,
+              class: "btn btn-outline-primary" %>
+      <% end %>
     </div>
   </div>
 <% end %>

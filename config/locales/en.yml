@@ -2352,10 +2352,12 @@ en:
       action: Choose to be visible
     following:
       title: Following
-      empty: You are not following anyone yet.
+      empty: You are not following anyone yet
+      empty_subtitle: "Search for an account above to follow its activities."
     followers:
       title: Followers
-      empty: Nobody follows you yet.
+      empty: Nobody follows you yet
+      empty_subtitle: "People who follow you will appear here."
       remove: Remove
       remove_title: "Remove %{name} from your followers?"
       remove_body: "They will no longer see your followers-only publications. They can send you a new request."
@@ -2373,7 +2375,8 @@ en:
         leaderboard: Rides the same courses as you
     incoming:
       title: Follow requests
-      empty: No pending requests.
+      empty: "No pending requests."
+      combined_empty: "No pending requests"
     outgoing:
       title: Sent requests
       empty: No pending requests.
@@ -2785,7 +2788,7 @@ en:
         open: Open
         sort_by: Sort by %{column}
       filtered_empty:
-        title: No workouts match these filters.
+        title: No workouts match these filters
         action: Clear filters
       pagination:
         previous: Previous
@@ -4255,7 +4258,7 @@ en:
     webhooks:
       title: Webhooks
       new_button: Add a webhook
-      empty: No webhooks.
+      empty: No webhooks
       empty_hint: A webhook tells one of your own services, at an address of yours, when something happens on your account.
       all_events: All events
       event_count:
@@ -4352,7 +4355,7 @@ en:
       show:
         title: Webhook
         deliveries: Deliveries in the last 30 days
-        no_deliveries: Nothing sent yet.
+        no_deliveries: Nothing sent yet
         no_deliveries_hint: Send a test from the ⋯ menu to check your service receives the calls.
         newer: Newer
         older: Older
@@ -4381,7 +4384,7 @@ en:
       tokens:
         title: API tokens
         new_button: Create a token
-        empty: No tokens.
+        empty: No tokens
         empty_hint: Create one to use the API from a script or a service of your own.
         used_ago: "%{time} ago"
         never_used: Never used

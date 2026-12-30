@@ -13,10 +13,7 @@
 <% else %>
   <div class="card">
     <div class="card-body">
-      <div class="empty">
-        <div class="empty-icon"><i class="ti ti-books fs-1 text-primary"></i></div>
-        <p class="empty-title"><%= t("segments.catalogs.course_list_empty_title") %></p>
-      </div>
+      <%= render "shared/empty", icon: "books", title: t("segments.catalogs.course_list_empty_title"), kind: "new" %>
     </div>
   </div>
 <% end %>
