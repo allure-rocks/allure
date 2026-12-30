@@ -19,7 +19,7 @@
         <dt class="col-sm-3"><%= t("settings.api_tokens.new.mcp_geometry.legend") %></dt>
         <dd class="col-sm-9"><%= t("settings.api.mcp_geometry.#{@token.mcp_geometry}.label") %></dd>
         <dt class="col-sm-3"><%= t("settings.api.tokens.table.expires") %></dt>
-        <dd class="col-sm-9"><%= l(@token.expires_at.to_date, format: :day_month_year) %></dd>
+        <dd class="col-sm-9"><%= l(reader_date(@token.expires_at), format: :day_month_year) %></dd>
       </dl>
       <% if @token.scope?("read") %>
         <h2 class="h4"><%= t("settings.api.mcp.title") %></h2>

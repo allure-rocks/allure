@@ -14,8 +14,8 @@
         <p class="mb-2">
           <strong><%= t("workouts.bulk.review.selection", count: count) %></strong>
           <% if @report.started_at_range %>
-            <% first_day = @report.started_at_range.first.to_date %>
-            <% last_day = @report.started_at_range.last.to_date %>
+            <% first_day = reader_date(@report.started_at_range.first) %>
+            <% last_day = reader_date(@report.started_at_range.last) %>
             <span class="text-secondary">
               · <% if first_day == last_day %>
                   <%= t("workouts.bulk.review.period_single", date: l(first_day, format: :day_month_year)) %>

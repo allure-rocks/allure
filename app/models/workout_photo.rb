@@ -3,6 +3,9 @@
 class WorkoutPhoto < ApplicationRecord
   include HasShortId
 
+  # The camera's wall clock is not an instant and must never be converted.
+  self.skip_time_zone_conversion_for_attributes = [ :taken_at_local ]
+
   STATUSES = %w[processing ready failed].freeze
   FAILURE_REASONS = %w[unreadable too_large_dimensions processing_error quota_exceeded].freeze
   CONTENT_TYPES = %w[image/jpeg image/png image/webp image/heic].freeze

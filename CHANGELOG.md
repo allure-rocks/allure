@@ -15,6 +15,12 @@ The developer contracts are published under `docs/dev/`; see
 - Changing your password, from the settings or a reset link, now sends a security
   email; every security email says when the change was made and from which browser.
 
+### Fixed
+
+- Times are shown in your own time zone instead of UTC, in the notifications,
+  your sessions and sign-in methods, the scheduled publications and the
+  administration, and the dates of your records and segment efforts follow it too.
+
 ## [0.11.3] - 2026-12-30
 
 ### Fixed

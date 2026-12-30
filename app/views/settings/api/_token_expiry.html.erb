@@ -3,5 +3,5 @@
 <% elsif token.expired? %>
   <span class="badge bg-secondary-lt"><%= t("settings.api.tokens.status.expired") %></span>
 <% else %>
-  <time datetime="<%= token.expires_at.iso8601 %>"><%= l(token.expires_at.to_date, format: :day_month_year) %></time>
+  <time datetime="<%= token.expires_at.iso8601 %>"><%= l(reader_date(token.expires_at), format: :day_month_year) %></time>
 <% end %>

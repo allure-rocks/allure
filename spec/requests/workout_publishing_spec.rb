@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Workout publishing" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:owner) { create(:user) }
   let(:other) { create(:user) }
   let(:workout) { create(:workout, user: owner, title: "Shareable ride", notes: "Private note") }
@@ -80,7 +82,27 @@ RSpec.describe "Workout publishing" do
     expect(workout.active_publications.first).to be_nil
     expect(FederationOutboxEvent.where(workout_publication_id: publication.id)).to be_empty
     expect(Workouts::ActivateScheduledPublicationJob).to have_been_enqueued.with(publication)
-    expect(flash[:notice]).to include(I18n.l(publication.scheduled_for, format: :long))
+    expect(flash[:notice]).to include(I18n.l(publication.scheduled_for.in_time_zone(owner.time_zone || Time.zone), format: :long))
+  end
+
+  it "shows the scheduled hour in the reader's zone on the workout and in the notice" do
+    owner.update!(time_zone: "Europe/Brussels")
+    profile = create(:publishing_profile, :without_endpoint_masks, user: owner)
+    sign_in_as(owner)
+    now = Time.utc(2026, 12, 30, 10, 43)
+
+    travel_to(now) do
+      post publish_workout_path(workout), params: scheduled_params(profile)
+      notice = flash[:notice]
+
+      get workout_path(workout, anchor: "section-sharing")
+
+      element = response.parsed_body.at_css("li.allure-scheduled-publication .fw-semibold")
+      expect(element.text).to include("11:43")
+      expect(element.text).not_to include("10:43")
+      expect(notice).to include("11:43")
+      expect(notice).not_to include("10:43")
+    end
   end
 
   it "accepts a per-publish delay override" do
@@ -142,7 +164,7 @@ RSpec.describe "Workout publishing" do
     expect(response).to have_http_status(:ok)
     expect(response.parsed_body.at_css("#section-sharing .allure-publication-list .allure-scheduled-publication")).to be_present
     expect(response.body).to include(ERB::Util.html_escape(I18n.t("workouts.scheduled.notice")))
-    expect(response.body).to include(I18n.l(workout.reload.scheduled_publications.first.scheduled_for, format: :long))
+    expect(response.body).to include(I18n.l(workout.reload.scheduled_publications.first.scheduled_for.in_time_zone(owner.time_zone || Time.zone), format: :long))
     expect(response.body).to include(activate_publication_workout_path(workout))
     expect(response.body).to include(reschedule_publication_workout_path(workout))
     expect(response.body).to include(scheduled_publication_workout_path(workout))

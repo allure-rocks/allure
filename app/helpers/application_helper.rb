@@ -16,6 +16,23 @@ module ApplicationHelper
 
   def flash_css_class(type) = FLASH_CSS.fetch(type.to_s, "info")
 
+  # The database is read in UTC; wire and snapshots stay in UTC. Only print converts.
+  def localize(object, **options)
+    if object.is_a?(ActiveSupport::TimeWithZone) && object.time_zone == Time.zone && respond_to?(:viewer_time_zone, true)
+      object = object.in_time_zone(viewer_time_zone)
+    end
+    super(object, **options)
+  end
+
+  def l(object, **options)
+    localize(object, **options)
+  end
+
+  def reader_date(time)
+    zone = respond_to?(:viewer_time_zone, true) ? viewer_time_zone : Time.zone
+    time.in_time_zone(zone).to_date
+  end
+
   # Avatar component (DESIGN.md §9.5), sizes xs–xl. A person's avatar is a
   # circle: Tabler's default `.avatar` already carries the pill radius, so no
   # shape class is added — `avatar-square` is reserved for non-person marks.

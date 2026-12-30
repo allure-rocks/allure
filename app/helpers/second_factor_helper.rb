@@ -32,7 +32,7 @@ module SecondFactorHelper
       methods.any? ? t("admin.accounts.second_factor_states.enrolled", methods: methods.to_sentence) :
         t("admin.accounts.second_factor_states.not_owed")
     when :grace
-      t("admin.accounts.second_factor_states.grace", date: l(policy.deadline.to_date, format: :day_month_year))
+      t("admin.accounts.second_factor_states.grace", date: l(reader_date(policy.deadline), format: :day_month_year))
     else
       t("admin.accounts.second_factor_states.required")
     end

@@ -119,7 +119,8 @@ RSpec.describe "Workout photos" do
     create(:track_segment, workout:)
     Workouts::PhotoProcessJob.perform_now(photo)
     Workouts::PhotoPlacement.new(workout:).place(photo, longitude: 6.40835, latitude: 45.07185)
-    photo.reload.update!(taken_at_local: Time.zone.local(2026, 10, 12, 14, 32))
+    user.update!(time_zone: "Europe/Brussels")
+    photo.reload.update!(taken_at_local: Time.utc(2026, 10, 12, 14, 32))
 
     get workout_path(workout)
 
@@ -130,6 +131,7 @@ RSpec.describe "Workout photos" do
     expect(dialog.at_css("[data-photo-lightbox-target='map']")).to be_present
     preview = page.at_css(".allure-photo-preview")
     expect(preview["data-meta"]).to include("14:32")
+    expect(preview["data-meta"]).not_to include("15:32")
     expect(preview["data-map"]).to eq("1")
   end
 

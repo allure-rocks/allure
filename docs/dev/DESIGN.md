@@ -221,6 +221,9 @@ only for emphasis.
   `Intl.NumberFormat` on the page's `lang` (`lib/number_format.js`). Never
   interpolate a raw Float into copy. Machine values — GPX, JSON payloads,
   coordinates in form fields — keep the decimal point.
+- **Times and dates belong to the reader.** `l` converts an instant to the
+  account's time zone, `reader_date` gives its day, and a photo's capture time
+  stays the camera's clock.
 - **Never leak internals.** No user-facing string contains "ActivityPub",
   "Solid Queue", "ShortUUID", "jsonb", "inbox", "actor", "serializer", "HTTP
   signature" or an exception class. §24 defines the plain-language equivalents.

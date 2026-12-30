@@ -67,6 +67,18 @@ RSpec.describe "Records" do
     expect(page.at_css(".page-pretitle")).to be_nil
   end
 
+  it "shows the record date in the reader's zone across midnight" do
+    user.update!(time_zone: "Europe/Brussels")
+    workout = create(:workout, user:, sport: catalog_sport("running"), started_at: Time.utc(2026, 12, 30, 23, 30))
+    sign_in_as
+
+    get records_path
+
+    link = response.parsed_body.at_css("a.allure-row-link[href='#{workout_path(workout)}']")
+    expect(link.text).to eq(I18n.l(Date.new(2026, 12, 31)))
+    expect(link.text).not_to eq(I18n.l(Date.new(2026, 12, 30)))
+  end
+
   it "shows pace records and hides speed records for pace sports" do
     create(:workout, user:, sport: catalog_sport("running"))
     sign_in_as
