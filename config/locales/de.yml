@@ -2462,7 +2462,14 @@ de:
           other: "%{count} Aktivitäten ausgewählt"
         period: "Vom %{from} bis %{to}"
         period_single: "Am %{date}"
-        publications: "%{published} veröffentlicht · %{scheduled} geplant"
+        publications: "Veröffentlichungen: %{summary}"
+        publication_parts:
+          published:
+            one: 1 veröffentlicht
+            other: "%{count} veröffentlicht"
+          scheduled:
+            one: 1 geplant
+            other: "%{count} geplant"
         missing_original:
           one: 1 Aktivität ohne Originaldatei wird übersprungen.
           other: "%{count} Aktivitäten ohne Originaldatei werden übersprungen."
@@ -2476,16 +2483,38 @@ de:
           delete:
             one: Aktivität löschen
             other: "Die %{count} Aktivitäten löschen"
-        sport_hint: "Wenn du die Sportart von %{count} Aktivitäten änderst, werden sie neu analysiert (Bewegungszeit, Höhenmeter, steigungsbereinigte Pace) und ihre Bestzeiten, Rekorde und Segmente neu berechnet. Bestehende Veröffentlichungen ändern sich nicht. Aktivitäten ohne Originaldatei werden übersprungen."
-        delete_notice: "Die %{count} Aktivitäten, ihre Originaldateien, ihre Aufzeichnungsabschnitte und ihre Segment-Durchgänge werden endgültig gelöscht. Gelöschte Veröffentlichungen können auf anderen Servern nicht zurückgeholt werden."
+        sport_hint:
+          one: "Wenn du die Sportart änderst, wird die Aktivität neu analysiert (Bewegungszeit, Höhe, steigungsbereinigte Pace), und Bestzeiten, Rekorde und Segmente werden neu berechnet. Bestehende Veröffentlichungen ändern sich nicht."
+          other: "Wenn du die Sportart von %{count} Aktivitäten änderst, werden sie neu analysiert (Bewegungszeit, Höhenmeter, steigungsbereinigte Pace) und ihre Bestzeiten, Rekorde und Segmente neu berechnet. Bestehende Veröffentlichungen ändern sich nicht. Aktivitäten ohne Originaldatei werden übersprungen."
+        delete_notice:
+          one: "Die Aktivität, ihre Originaldatei, ihre Aufzeichnungsabschnitte und ihre Segment-Durchgänge werden endgültig gelöscht. Ist sie veröffentlicht, wird die Veröffentlichung gelöscht; Kopien, die andere Server bereits abgerufen haben, lassen sich nicht zurückholen."
+          other: "Die %{count} Aktivitäten, ihre Originaldateien, ihre Aufzeichnungsabschnitte und ihre Segment-Durchgänge werden endgültig gelöscht. Gelöschte Veröffentlichungen können auf anderen Servern nicht zurückgeholt werden."
       progress:
         title: Fortschritt
         status_title: Fortschritt
-        progress: "%{processed} / %{total} bearbeitet"
+        progress: "Verarbeitete Aktivitäten: %{processed} von %{total}"
         waiting:
           one: 1 wartend
           other: "%{count} wartend"
-        summary: "%{modified_label}: %{modified} · Übersprungen: %{skipped} · Fehlgeschlagen: %{failed} · Abgebrochen: %{cancelled}"
+        nothing:
+          sport_change: Keine Aktivität geändert
+          delete: Keine Aktivität gelöscht
+        parts:
+          sport_change:
+            one: 1 Aktivität geändert
+            other: "%{count} Aktivitäten geändert"
+          delete:
+            one: 1 Aktivität gelöscht
+            other: "%{count} Aktivitäten gelöscht"
+          skipped:
+            one: 1 übersprungen
+            other: "%{count} übersprungen"
+          failed:
+            one: 1 fehlgeschlagen
+            other: "%{count} fehlgeschlagen"
+          cancelled:
+            one: 1 abgebrochen
+            other: "%{count} abgebrochen"
         cancel: Vorgang abbrechen
         cancel_pending: Abbruch läuft; noch nicht bearbeitete Aktivitäten werden nicht geändert.
         back: Zurück zu den Aktivitäten
@@ -2506,6 +2535,7 @@ de:
       item_statuses:
         queued: Wartend
         modified: Geändert
+        deleted: Gelöscht
         skipped: Übersprungen
         failed: Fehlgeschlagen
         cancelled: Abgebrochen
@@ -2514,15 +2544,10 @@ de:
         reanalysis_failed: Die erneute Analyse ist fehlgeschlagen.
         workout_missing: Die Aktivität existiert nicht mehr.
         unknown: Ein unerwarteter Fehler ist aufgetreten.
-      counters:
-        sport_change:
-          modified: Geändert
-        delete:
-          modified: Gelöscht
       notices_terminal:
         completed:
           title: Vorgang abgeschlossen
-          body: "%{modified_label}: %{modified} · Übersprungen: %{skipped} · Fehlgeschlagen: %{failed} · Abgebrochen: %{cancelled}."
+          body: "%{summary}."
         failed:
           title: Der Vorgang ist fehlgeschlagen
           body: Prüf die Details der Aktivitäten oben und starte den Vorgang bei Bedarf erneut.

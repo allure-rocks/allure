@@ -2426,7 +2426,14 @@ en:
           other: "%{count} activities selected"
         period: "From %{from} to %{to}"
         period_single: "On %{date}"
-        publications: "%{published} published · %{scheduled} scheduled"
+        publications: "Publications: %{summary}"
+        publication_parts:
+          published:
+            one: 1 published
+            other: "%{count} published"
+          scheduled:
+            one: 1 scheduled
+            other: "%{count} scheduled"
         missing_original:
           one: 1 activity without an original file will be skipped.
           other: "%{count} activities without an original file will be skipped."
@@ -2440,16 +2447,38 @@ en:
           delete:
             one: Delete the activity
             other: "Delete the %{count} activities"
-        sport_hint: "Changing the sport of %{count} workouts re-analyses them (moving time, elevation, grade-adjusted pace) and rebuilds their best efforts, records, and segments. Existing publications do not change. Workouts without an original file will be skipped."
-        delete_notice: "The %{count} workouts, their original files, their recording segments and their segment efforts are permanently deleted. Withdrawn publications cannot be recalled on other servers."
+        sport_hint:
+          one: "Changing the sport re-analyses the workout (moving time, elevation, grade-adjusted pace) and rebuilds best efforts, records, and segments. Existing publications do not change."
+          other: "Changing the sport of %{count} workouts re-analyses them (moving time, elevation, grade-adjusted pace) and rebuilds their best efforts, records, and segments. Existing publications do not change. Workouts without an original file will be skipped."
+        delete_notice:
+          one: "The workout, its original file, its recording segments and its segment efforts are permanently deleted. If it is published, the publication is withdrawn; copies already fetched by other servers cannot be recalled."
+          other: "The %{count} workouts, their original files, their recording segments and their segment efforts are permanently deleted. Withdrawn publications cannot be recalled on other servers."
       progress:
         title: Progress
         status_title: Progress
-        progress: "%{processed} / %{total} processed"
+        progress: "Activities processed: %{processed} of %{total}"
         waiting:
           one: 1 waiting
           other: "%{count} waiting"
-        summary: "%{modified_label}: %{modified} · Skipped: %{skipped} · Failed: %{failed} · Cancelled: %{cancelled}"
+        nothing:
+          sport_change: No activity changed
+          delete: No activity deleted
+        parts:
+          sport_change:
+            one: 1 activity changed
+            other: "%{count} activities changed"
+          delete:
+            one: 1 activity deleted
+            other: "%{count} activities deleted"
+          skipped:
+            one: 1 skipped
+            other: "%{count} skipped"
+          failed:
+            one: 1 failed
+            other: "%{count} failed"
+          cancelled:
+            one: 1 cancelled
+            other: "%{count} cancelled"
         cancel: Cancel the operation
         cancel_pending: Cancellation pending; untreated activities will not be changed.
         back: Back to activities
@@ -2470,6 +2499,7 @@ en:
       item_statuses:
         queued: Waiting
         modified: Modified
+        deleted: Deleted
         skipped: Skipped
         failed: Failed
         cancelled: Cancelled
@@ -2478,15 +2508,10 @@ en:
         reanalysis_failed: The re-analysis failed.
         workout_missing: The activity no longer exists.
         unknown: An unexpected error occurred.
-      counters:
-        sport_change:
-          modified: Modified
-        delete:
-          modified: Deleted
       notices_terminal:
         completed:
           title: Operation completed
-          body: "%{modified_label}: %{modified} · Skipped: %{skipped} · Failed: %{failed} · Cancelled: %{cancelled}."
+          body: "%{summary}."
         failed:
           title: The operation failed
           body: Review the activity details above, then start the operation again if needed.

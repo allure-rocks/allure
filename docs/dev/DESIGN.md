@@ -2285,8 +2285,8 @@ rule — every action delegates to the service the workout page already uses.
   shared confirmation modal: the decision needs numbers, exclusions and the
   irreversible §19.9 sentence in front of it.
 - **Progress.** A confirmed operation has its own page (§20.4): progress bar,
-  the four counters (modifiées / ignorées / échouées / annulées, named per
-  operation), the per-activity outcome table, cancellation while it runs, and a
+  one line saying what the operation did, in the operation's own verb and without
+  zeros (§3.5), the per-activity outcome table, cancellation while it runs, and a
   toast on the transition to the terminal state, like the batch import. A
   skipped row always names its reason in plain language (missing original file,
   already deleted…), never an error class.
@@ -3942,6 +3942,8 @@ form, with the exclusion it already knows:
 > segments. Existing publications do not change. Workouts without an original
 > file will be skipped."
 
+When a single workout is selected, the page shows the singular text above.
+
 > **FR** — « Le fichier d'origine de cette activité n'est plus disponible ; son
 > sport ne peut pas être modifié. »
 >
@@ -4072,6 +4074,8 @@ selection:
 > **EN** — "The {N} workouts, their original files, their recording segments
 > and their segment efforts are permanently deleted. Withdrawn publications
 > cannot be recalled on other servers."
+
+When a single workout is selected, the page shows the singular text above.
 
 ### 19.10 Gravatar opt-in — on the profile setting
 
@@ -5419,7 +5423,7 @@ screens are ordinary pages, never modals:
 │ h1: Changer le sport de 137 activités                     │
 │ 137 activités · du 3 mai au 28 septembre                   │
 │ Sports : Course à pied × 120 · Vélo × 17                   │
-│ Publications : 94 publiées · 2 programmées                 │
+│ Publications : 94 publiées, 2 programmées                  │
 │ ⚠ 3 activités sans fichier d'origine seront ignorées.      │
 │ Sport [ Choisir ▾ ]                                        │
 │ hint §19.4 · [ Annuler ] [ Changer le sport ]              │
@@ -5427,7 +5431,7 @@ screens are ordinary pages, never modals:
 ┌ /workouts/bulk/:id — page header (progress) ───────────────┐
 │ ‹ Mes activités                                            │
 │ h1: Changer le sport de 137 activités                     │
-│ barre · 45 modifiées · 3 ignorées · 0 échouée · 0 annulée  │
+│ barre · 45 activités modifiées, 3 ignorées                 │
 │ [ Annuler l'opération ]                                    │
 │ table des activités : titre · état · raison                │
 │ à la fin : [ Retour aux activités ] (+ toast)              │
@@ -5516,8 +5520,8 @@ every imported workout, and each hint says so.
 While running, the batch's progress page has `h1: Progression de l'import` and
 a `‹ Importer` parent (§7.4). For a non-file source, the header badge row carries
 the source and, unless the trigger is manual, the trigger. The body carries the
-overall progress bar, counts
-(importées / échouées / doublons / annulées), per-entry table (§12.2) and cancel.
+overall progress bar, a line saying what the import did (« 3 activités importées,
+1 doublon », §3.5), per-entry table (§12.2) and cancel.
 Polling drives an `aria-live` region announcing transitions only. On completion
 a toast fires (§10.8) and the summary offers "Voir les activités".
 

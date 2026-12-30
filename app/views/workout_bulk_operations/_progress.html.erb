@@ -26,12 +26,7 @@
 
       <% if processed.positive? || operation.terminal? %>
         <p class="text-secondary small mt-2 mb-0" data-status-text>
-          <%= t("workouts.bulk.progress.summary",
-                modified: counts.fetch("modified", 0),
-                modified_label: bulk_modified_label(operation.operation),
-                skipped: counts.fetch("skipped", 0),
-                failed: counts.fetch("failed", 0),
-                cancelled: counts.fetch("cancelled", 0)) %>
+          <%= bulk_operation_summary(operation.operation, counts) %>
         </p>
       <% end %>
 
@@ -74,7 +69,7 @@
                     <span class="text-secondary"><%= t("workouts.bulk.progress.deleted_activity") %></span>
                   <% end %>
                 </td>
-                <td><%= bulk_item_status_badge(item.status) %></td>
+                <td><%= bulk_item_status_badge(item.status, operation.operation) %></td>
                 <td class="text-secondary small">
                   <%= bulk_item_failure_label(item.failure_code) if item.failure_code.present? %>
                 </td>
@@ -94,7 +89,7 @@
                   <%= t("workouts.bulk.progress.deleted_activity") %>
                 <% end %>
               </span>
-              <span class="text-nowrap"><%= bulk_item_status_badge(item.status) %></span>
+              <span class="text-nowrap"><%= bulk_item_status_badge(item.status, operation.operation) %></span>
             </div>
             <% if item.failure_code.present? %>
               <div class="text-secondary small"><%= bulk_item_failure_label(item.failure_code) %></div>
@@ -112,11 +107,7 @@
           data-bulk-operation-notice
           data-notice-title="<%= t("workouts.bulk.notices_terminal.#{operation.status}.title") %>"
           data-notice-body="<%= t("workouts.bulk.notices_terminal.#{operation.status}.body",
-                                  modified: counts.fetch("modified", 0),
-                                  modified_label: bulk_modified_label(operation.operation),
-                                  skipped: counts.fetch("skipped", 0),
-                                  failed: counts.fetch("failed", 0),
-                                  cancelled: counts.fetch("cancelled", 0)) %>"
+                                  summary: bulk_operation_summary(operation.operation, counts)) %>"
           data-notice-level="<%= bulk_operation_notice_level(operation.status) %>"></span>
   <% end %>
 </div>

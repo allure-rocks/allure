@@ -31,6 +31,8 @@ The developer contracts are published under `docs/dev/`; see
 - The result of an import, on its page, in its notice and in the Strava archive
   e-mail, counts in plain words and leaves out the zeros (« 3 workouts imported,
   1 duplicate »), and so do the connected services.
+- The bulk operation pages use the singular for one activity, say what was done
+  without the zeros, and call a deleted activity « Deleted » instead of « Modified ».
 
 ### Security
 

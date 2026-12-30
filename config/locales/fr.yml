@@ -2463,7 +2463,14 @@ fr:
           other: "%{count} activités sélectionnées"
         period: "Du %{from} au %{to}"
         period_single: "Le %{date}"
-        publications: "%{published} publiées · %{scheduled} programmées"
+        publications: "Publications : %{summary}"
+        publication_parts:
+          published:
+            one: 1 publiée
+            other: "%{count} publiées"
+          scheduled:
+            one: 1 programmée
+            other: "%{count} programmées"
         missing_original:
           one: 1 activité sans fichier d'origine sera ignorée.
           other: "%{count} activités sans fichier d'origine seront ignorées."
@@ -2477,16 +2484,38 @@ fr:
           delete:
             one: Supprimer l'activité
             other: "Supprimer les %{count} activités"
-        sport_hint: "Changer le sport de %{count} activités les réanalyse (temps de mouvement, dénivelé, allure ajustée) et recalcule leurs meilleurs efforts, leurs records et leurs segments. Les publications existantes ne changent pas. Les activités sans fichier d'origine seront ignorées."
-        delete_notice: "Les %{count} activités, leurs fichiers d'origine, leurs tronçons et leurs passages de segment sont supprimés définitivement. Les publications retirées ne peuvent pas être rappelées sur les autres serveurs."
+        sport_hint:
+          one: "Changer le sport réanalyse l'activité (temps de mouvement, dénivelé, allure ajustée) et recalcule les meilleurs efforts, les records et les segments. Les publications existantes ne changent pas."
+          other: "Changer le sport de %{count} activités les réanalyse (temps de mouvement, dénivelé, allure ajustée) et recalcule leurs meilleurs efforts, leurs records et leurs segments. Les publications existantes ne changent pas. Les activités sans fichier d'origine seront ignorées."
+        delete_notice:
+          one: "L'activité, son fichier d'origine, ses tronçons et ses passages de segment sont supprimés définitivement. Si elle est publiée, la publication est retirée ; les copies déjà récupérées par d'autres serveurs ne peuvent pas être rappelées."
+          other: "Les %{count} activités, leurs fichiers d'origine, leurs tronçons et leurs passages de segment sont supprimés définitivement. Les publications retirées ne peuvent pas être rappelées sur les autres serveurs."
       progress:
         title: Progression
         status_title: Avancement
-        progress: "%{processed} / %{total} traitées"
+        progress: "Activités traitées : %{processed} sur %{total}"
         waiting:
           one: 1 en attente
           other: "%{count} en attente"
-        summary: "%{modified_label} : %{modified} · Ignorées : %{skipped} · Échouées : %{failed} · Annulées : %{cancelled}"
+        nothing:
+          sport_change: Aucune activité modifiée
+          delete: Aucune activité supprimée
+        parts:
+          sport_change:
+            one: 1 activité modifiée
+            other: "%{count} activités modifiées"
+          delete:
+            one: 1 activité supprimée
+            other: "%{count} activités supprimées"
+          skipped:
+            one: 1 ignorée
+            other: "%{count} ignorées"
+          failed:
+            one: 1 échouée
+            other: "%{count} échouées"
+          cancelled:
+            one: 1 annulée
+            other: "%{count} annulées"
         cancel: Annuler l'opération
         cancel_pending: Annulation en attente ; les activités non traitées ne seront pas modifiées.
         back: Retour aux activités
@@ -2507,6 +2536,7 @@ fr:
       item_statuses:
         queued: En attente
         modified: Modifiée
+        deleted: Supprimée
         skipped: Ignorée
         failed: Échouée
         cancelled: Annulée
@@ -2515,15 +2545,10 @@ fr:
         reanalysis_failed: La réanalyse a échoué.
         workout_missing: L'activité n'existe plus.
         unknown: Une erreur inattendue est survenue.
-      counters:
-        sport_change:
-          modified: Modifiées
-        delete:
-          modified: Supprimées
       notices_terminal:
         completed:
           title: Opération terminée
-          body: "%{modified_label} : %{modified} · Ignorées : %{skipped} · Échouées : %{failed} · Annulées : %{cancelled}."
+          body: "%{summary}."
         failed:
           title: L'opération a échoué
           body: Consultez le détail des activités ci-dessus, puis relancez l'opération si nécessaire.
