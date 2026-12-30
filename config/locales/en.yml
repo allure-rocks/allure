@@ -1835,8 +1835,7 @@ en:
       action: View the import
       completed:
         subject: Your Strava archive is imported
-        body: "Your Strava archive has been imported: %{imported} activities imported, %{duplicates} duplicates, %{skipped} skipped, %{failed} failed."
-        photos: "Photos: %{attached} attached, %{missing} missing from the archive, %{refused} refused."
+        body: "Your Strava archive has been imported: %{summary}."
         enrichment: Maps, places and segments of these activities keep filling in over the coming hours. They stay private until you publish them.
       failed:
         subject: Your Strava archive import failed
@@ -3205,7 +3204,9 @@ en:
             handoff_failed: This browser cannot prepare the import.
             unknown_size: Unknown size
             empty: No recorded activities on the device.
-            summary: "%{count} recorded activity(ies)"
+            summary:
+              one: 1 recorded activity
+              other: "%{count} recorded activities"
       remote:
         untitled: "Activity %{id}"
         not_linked: "Connect your %{provider} account from “Connected services” to retrieve your activities."
@@ -3229,18 +3230,31 @@ en:
         created_equipment:
           one: "Gear created: %{labels}"
           other: "Gear created: %{labels}"
-        skipped:
-          one: "%{count} skipped"
-          other: "%{count} skipped"
+        nothing_imported: No workout imported
+        parts:
+          imported:
+            one: 1 workout imported
+            other: "%{count} workouts imported"
+          duplicates:
+            one: 1 duplicate
+            other: "%{count} duplicates"
+          skipped:
+            one: 1 skipped
+            other: "%{count} skipped"
+          failed:
+            one: 1 failed
+            other: "%{count} failed"
+          cancelled:
+            one: 1 cancelled
+            other: "%{count} cancelled"
         paused: "Waiting for the %{provider} quota, resuming at %{time}."
         session_ended: "The %{provider} session has expired."
         reconnect: Reconnect and resume
-        progress: "%{processed} of %{total} files processed"
+        progress: "Files processed: %{processed} of %{total}"
         waiting:
           one: "%{count} file waiting"
           other: "%{count} files waiting"
         current: "Importing: %{name}"
-        summary: "%{imported} imported, %{failed} failed, %{duplicates} duplicates, %{cancelled} cancelled"
         view_workouts: View activities
         labels:
           queued: Waiting
@@ -3251,13 +3265,13 @@ en:
       notices:
         completed:
           title: Import finished
-          body: "%{imported} imported, %{failed} failed, %{duplicates} duplicates, %{cancelled} cancelled"
+          body: "%{summary}."
         failed:
           title: Import failed
           body: See the file details below.
         cancelled:
           title: Import cancelled
-          body: "%{imported} imported before cancellation."
+          body: "%{summary}."
       cancel:
         button: Cancel import
         requested: Cancellation requested
@@ -4505,7 +4519,13 @@ en:
       last_synced_at: Last sync
       never: Never
       imported: Imported
-      imported_counts: "%{workouts} workout(s), %{equipments} equipment item(s)"
+      imported_parts:
+        workouts:
+          one: 1 workout
+          other: "%{count} workouts"
+        equipments:
+          one: 1 equipment item
+          other: "%{count} equipment items"
       imported_workouts:
         one: "%{count} workout"
         other: "%{count} workouts"
@@ -4537,7 +4557,7 @@ en:
         in_progress: Disconnecting…
         confirm_title: "Disconnect %{provider}?"
         confirm_body: "Disconnecting %{provider} revokes this instance's access. The publications of deleted workouts are withdrawn; what was already received elsewhere cannot be recalled."
-        delete_data: "Also delete the %{workouts} workout(s) and %{equipments} equipment item(s) imported from %{provider}."
+        delete_data: "Also delete what was imported from %{provider}: %{summary}."
         delete_data_hint: "Their publications are withdrawn; what was already received elsewhere cannot be recalled. Kept workouts become ordinary workouts and will not be imported again."
         delete_workouts:
           one: "Also delete the workout imported from %{provider}."

@@ -6,9 +6,7 @@
 <div class="card mb-3">
   <div class="card-body">
     <div class="text-secondary small mb-1">
-      <%= t("workouts.batch_import.status.summary",
-            imported: @batch.imported_entries, failed: @batch.failed_entries,
-            duplicates: @batch.duplicate_entries, cancelled: @batch.cancelled_entries) %>
+      <%= import_batch_summary(@batch) %>
     </div>
     <div class="text-secondary small">
       <%= t("workouts.batch_import.sources.#{@batch.source}.label") %> · <%= t("admin.imports.triggers.#{@batch.trigger}") %>

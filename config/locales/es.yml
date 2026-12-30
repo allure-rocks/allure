@@ -1871,8 +1871,7 @@ es:
       action: Ver la importación
       completed:
         subject: Tu archivo de Strava está importado
-        body: "Tu archivo de Strava se ha importado: %{imported} actividades importadas, %{duplicates} duplicadas, %{skipped} omitidas, %{failed} fallidas."
-        photos: "Fotos: %{attached} adjuntadas, %{missing} ausentes del archivo, %{refused} rechazadas."
+        body: "Tu archivo de Strava se ha importado: %{summary}."
         enrichment: Los mapas, lugares y segmentos de estas actividades se seguirán completando en las próximas horas. Siguen sin publicar hasta que las publiques.
       failed:
         subject: La importación de tu archivo de Strava ha fallado
@@ -3241,7 +3240,9 @@ es:
             handoff_failed: Este navegador no puede preparar la importación.
             unknown_size: Tamaño desconocido
             empty: No hay actividades grabadas en el dispositivo.
-            summary: "%{count} actividad(es) grabada(s)"
+            summary:
+              one: 1 actividad grabada
+              other: "%{count} actividades grabadas"
       remote:
         untitled: "Actividad %{id}"
         not_linked: "Conecta tu cuenta de %{provider} desde «Servicios conectados» para recuperar tus actividades."
@@ -3265,18 +3266,31 @@ es:
         created_equipment:
           one: "Equipo creado: %{labels}"
           other: "Equipos creados: %{labels}"
-        skipped:
-          one: "%{count} omitida"
-          other: "%{count} omitidas"
+        nothing_imported: Ninguna actividad importada
+        parts:
+          imported:
+            one: 1 actividad importada
+            other: "%{count} actividades importadas"
+          duplicates:
+            one: 1 duplicada
+            other: "%{count} duplicadas"
+          skipped:
+            one: 1 omitida
+            other: "%{count} omitidas"
+          failed:
+            one: 1 fallida
+            other: "%{count} fallidas"
+          cancelled:
+            one: 1 cancelada
+            other: "%{count} canceladas"
         paused: "Esperando la cuota de %{provider}, se reanuda a las %{time}."
         session_ended: "La sesión de %{provider} ha caducado."
         reconnect: Reconectar y continuar
-        progress: "%{processed} de %{total} archivos procesados"
+        progress: "Archivos procesados: %{processed} de %{total}"
         waiting:
           one: "%{count} archivo en espera"
           other: "%{count} archivos en espera"
         current: "Importando: %{name}"
-        summary: "%{imported} importados, %{failed} fallidos, %{duplicates} duplicados, %{cancelled} cancelados"
         view_workouts: Ver las actividades
         labels:
           queued: En espera
@@ -3287,13 +3301,13 @@ es:
       notices:
         completed:
           title: Importación terminada
-          body: "%{imported} importados, %{failed} fallidos, %{duplicates} duplicados, %{cancelled} cancelados"
+          body: "%{summary}."
         failed:
           title: La importación ha fallado
           body: Consulta los detalles de los archivos más abajo.
         cancelled:
           title: Importación cancelada
-          body: "%{imported} importados antes de la cancelación."
+          body: "%{summary}."
       cancel:
         button: Cancelar la importación
         requested: Cancelación solicitada
@@ -4541,7 +4555,13 @@ es:
       last_synced_at: Última sincronización
       never: Nunca
       imported: Importado
-      imported_counts: "%{workouts} actividad(es), %{equipments} elemento(s) de equipo"
+      imported_parts:
+        workouts:
+          one: 1 actividad
+          other: "%{count} actividades"
+        equipments:
+          one: 1 elemento de equipo
+          other: "%{count} elementos de equipo"
       imported_workouts:
         one: "%{count} actividad"
         other: "%{count} actividades"
@@ -4573,7 +4593,7 @@ es:
         in_progress: Desconectando…
         confirm_title: "¿Desconectar %{provider}?"
         confirm_body: "Al desconectar %{provider} se revoca el acceso de esta instancia. Las publicaciones de las actividades eliminadas se eliminan; lo que ya se haya recibido en otros lugares no se puede recuperar."
-        delete_data: "Eliminar también las %{workouts} actividad(es) y los %{equipments} elemento(s) de equipo importados de %{provider}."
+        delete_data: "Eliminar también lo importado de %{provider}: %{summary}."
         delete_data_hint: "Sus publicaciones se eliminan; lo que ya se haya recibido en otros lugares no se puede recuperar. Las actividades conservadas pasan a ser actividades normales y no se volverán a importar."
         delete_workouts:
           one: "Eliminar también la actividad importada de %{provider}."

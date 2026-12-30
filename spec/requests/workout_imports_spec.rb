@@ -305,7 +305,7 @@ RSpec.describe "Workout batch imports" do
     expect(response).to have_http_status(:ok)
     expect(response.body).to include('aria-valuenow="25"')
     expect(response.parsed_body.at_css(".progress-bar")["class"].split).to include("bg-info")
-    expect(response.body).to include("1 fichier(s) traité(s) sur 4")
+    expect(response.body).to include(I18n.t("workouts.batch_import.status.progress", processed: 1, total: 4))
     expect(response.body).to include("3 fichiers en attente")
     expect(response.body).to include("Import en cours : ride.gpx")
     expect(response.body).to include("En attente")
@@ -330,6 +330,9 @@ RSpec.describe "Workout batch imports" do
     expect(response.body).to include("data-batch-import-notice")
     expect(response.body).to include('data-notice-title="Import terminé"')
     expect(response.body).to include('data-notice-level="success"')
+    summary = I18n.t("workouts.batch_import.status.parts.imported.other", count: 2)
+    expect(response.body).to include(summary)
+    expect(response.body).to include(ERB::Util.html_escape(I18n.t("workouts.batch_import.notices.completed.body", summary:)))
   end
 
   describe "admission (docs/dev/IMPORT-SOURCES.md)" do

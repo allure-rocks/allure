@@ -43,7 +43,7 @@
           <dt class="col-sm-5 text-secondary fw-normal"><%= t("settings.connections.imported") %></dt>
           <dd class="col-sm-7 mb-0">
             <% if equipment %>
-              <%= t("settings.connections.imported_counts", workouts: connection.workouts.count, equipments: connection.equipments.count) %>
+              <%= connection_imported_counts(connection) %>
             <% else %>
               <%= t("settings.connections.imported_workouts", count: connection.workouts.count) %>
             <% end %>

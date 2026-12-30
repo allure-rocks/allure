@@ -1871,8 +1871,7 @@ de:
       action: Import ansehen
       completed:
         subject: Dein Strava-Archiv ist importiert
-        body: "Dein Strava-Archiv wurde importiert: %{imported} Aktivitäten importiert, %{duplicates} Duplikate, %{skipped} übersprungen, %{failed} fehlgeschlagen."
-        photos: "Fotos: %{attached} angehängt, %{missing} fehlen im Archiv, %{refused} abgelehnt."
+        body: "Dein Strava-Archiv wurde importiert: %{summary}."
         enrichment: Karten, Orte und Segmente dieser Aktivitäten werden in den nächsten Stunden weiter ergänzt. Sie bleiben nicht veröffentlicht, bis du sie veröffentlichst.
       failed:
         subject: Der Import deines Strava-Archivs ist fehlgeschlagen
@@ -3241,7 +3240,9 @@ de:
             handoff_failed: Dieser Browser kann den Import nicht vorbereiten.
             unknown_size: Unbekannte Größe
             empty: Keine aufgezeichneten Aktivitäten auf dem Gerät.
-            summary: "%{count} aufgezeichnete Aktivität(en)"
+            summary:
+              one: 1 aufgezeichnete Aktivität
+              other: "%{count} aufgezeichnete Aktivitäten"
       remote:
         untitled: "Aktivität %{id}"
         not_linked: "Verbinde dein %{provider}-Konto unter „Verbundene Dienste“, um deine Aktivitäten abzurufen."
@@ -3265,18 +3266,31 @@ de:
         created_equipment:
           one: "Ausrüstung angelegt: %{labels}"
           other: "Ausrüstung angelegt: %{labels}"
-        skipped:
-          one: "%{count} übersprungen"
-          other: "%{count} übersprungen"
+        nothing_imported: Keine Aktivität importiert
+        parts:
+          imported:
+            one: 1 Aktivität importiert
+            other: "%{count} Aktivitäten importiert"
+          duplicates:
+            one: 1 Duplikat
+            other: "%{count} Duplikate"
+          skipped:
+            one: 1 übersprungen
+            other: "%{count} übersprungen"
+          failed:
+            one: 1 fehlgeschlagen
+            other: "%{count} fehlgeschlagen"
+          cancelled:
+            one: 1 abgebrochen
+            other: "%{count} abgebrochen"
         paused: "Warten auf das %{provider}-Kontingent, weiter um %{time}."
         session_ended: "Die %{provider}-Sitzung ist abgelaufen."
         reconnect: Neu verbinden und fortfahren
-        progress: "%{processed} von %{total} Dateien verarbeitet"
+        progress: "Verarbeitete Dateien: %{processed} von %{total}"
         waiting:
           one: "%{count} Datei wartet"
           other: "%{count} Dateien warten"
         current: "Wird importiert: %{name}"
-        summary: "%{imported} importiert, %{failed} fehlgeschlagen, %{duplicates} Duplikate, %{cancelled} abgebrochen"
         view_workouts: Aktivitäten ansehen
         labels:
           queued: Wartet
@@ -3287,13 +3301,13 @@ de:
       notices:
         completed:
           title: Import abgeschlossen
-          body: "%{imported} importiert, %{failed} fehlgeschlagen, %{duplicates} Duplikate, %{cancelled} abgebrochen"
+          body: "%{summary}."
         failed:
           title: Import fehlgeschlagen
           body: Details zu den Dateien findest du unten.
         cancelled:
           title: Import abgebrochen
-          body: "%{imported} vor dem Abbruch importiert."
+          body: "%{summary}."
       cancel:
         button: Import abbrechen
         requested: Abbruch angefordert
@@ -4541,7 +4555,13 @@ de:
       last_synced_at: Letzte Synchronisierung
       never: Nie
       imported: Importiert
-      imported_counts: "%{workouts} Aktivität(en), %{equipments} Ausrüstungsgegenstand/-gegenstände"
+      imported_parts:
+        workouts:
+          one: 1 Aktivität
+          other: "%{count} Aktivitäten"
+        equipments:
+          one: 1 Ausrüstungsgegenstand
+          other: "%{count} Ausrüstungsgegenstände"
       imported_workouts:
         one: "%{count} Aktivität"
         other: "%{count} Aktivitäten"
@@ -4573,7 +4593,7 @@ de:
         in_progress: Verbindung wird getrennt…
         confirm_title: "%{provider} trennen?"
         confirm_body: "Wenn du %{provider} trennst, wird der Zugriff dieser Instanz widerrufen. Die Veröffentlichungen gelöschter Aktivitäten werden gelöscht; was anderswo bereits empfangen wurde, kann nicht zurückgeholt werden."
-        delete_data: "Auch die %{workouts} Aktivität(en) und %{equipments} Ausrüstungsgegenstand/-gegenstände löschen, die aus %{provider} importiert wurden."
+        delete_data: "Auch löschen, was aus %{provider} importiert wurde: %{summary}."
         delete_data_hint: "Ihre Veröffentlichungen werden gelöscht; was anderswo bereits empfangen wurde, kann nicht zurückgeholt werden. Behaltene Aktivitäten werden zu normalen Aktivitäten und nicht erneut importiert."
         delete_workouts:
           one: "Auch die aus %{provider} importierte Aktivität löschen."

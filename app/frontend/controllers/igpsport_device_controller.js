@@ -202,7 +202,9 @@ export default class extends Controller {
   renderActivities() {
     this.listTarget.replaceChildren();
     this.activitiesTarget.hidden = this.activities.length === 0;
-    this.summaryTarget.textContent = this.format(this.message("summary"), { count: this.activities.length });
+    const count = this.activities.length;
+    const { one, other } = this.message("summary");
+    this.summaryTarget.textContent = this.format(count === 1 ? one : other, { count });
 
     if (!this.activities.length) {
       const empty = document.createElement("li");

@@ -35,7 +35,7 @@ RSpec.describe "Remote import sources on the import pages" do
 
     expect(response.body).to include("Garmin Connect")
     expect(response.body).to include(I18n.t("workouts.batch_import.entries.skip_reasons.no_geometry"))
-    expect(response.body).to include(I18n.t("workouts.batch_import.status.skipped", count: 1))
+    expect(response.body).to include(I18n.t("workouts.batch_import.status.parts.skipped.one"))
     expect(response.body).to include(I18n.t("workouts.batch_import.entries.labels.skipped"))
     expect(response.body).to include("ti-hourglass")
   end

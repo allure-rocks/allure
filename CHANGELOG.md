@@ -28,6 +28,9 @@ The developer contracts are published under `docs/dev/`; see
 - Deleting the only workout that ran a detected loop now removes that loop at
   once, unless you renamed it; it used to stay until the next import.
 - A new loop is named in your language, and existing loops keep their name.
+- The result of an import, on its page, in its notice and in the Strava archive
+  e-mail, counts in plain words and leaves out the zeros (« 3 workouts imported,
+  1 duplicate »), and so do the connected services.
 
 ### Security
 

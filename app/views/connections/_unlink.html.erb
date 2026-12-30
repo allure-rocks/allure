@@ -17,7 +17,7 @@
         <%= check_box_tag :delete_data, "1", true, class: "form-check-input", id: "delete-data-#{source.key}" %>
         <span class="form-check-label">
           <% if equipment %>
-            <%= t("settings.connections.unlink.delete_data", provider:, workouts: connection.workouts.count, equipments: connection.equipments.count) %>
+            <%= t("settings.connections.unlink.delete_data", provider:, summary: connection_imported_counts(connection)) %>
           <% else %>
             <%= t("settings.connections.unlink.delete_workouts", provider:, count: connection.workouts.count) %>
           <% end %>

@@ -34,7 +34,7 @@
 
       <% if batch.processed_entries.positive? || batch.terminal? %>
         <p class="text-secondary small mt-2 mb-0" data-status-text>
-          <%= t("workouts.batch_import.status.summary", imported: batch.imported_entries, failed: batch.failed_entries, duplicates: batch.duplicate_entries, cancelled: batch.cancelled_entries) %><% if batch.skipped_entries.positive? %>, <%= t("workouts.batch_import.status.skipped", count: batch.skipped_entries) %><% end %>
+          <%= import_batch_summary(batch) %>
         </p>
       <% end %>
 
@@ -170,7 +170,7 @@
     <span class="visually-hidden"
           data-batch-import-notice
           data-notice-title="<%= t("workouts.batch_import.notices.#{batch.status}.title") %>"
-          data-notice-body="<%= t("workouts.batch_import.notices.#{batch.status}.body", imported: batch.imported_entries, failed: batch.failed_entries, duplicates: batch.duplicate_entries, cancelled: batch.cancelled_entries) %>"
+          data-notice-body="<%= t("workouts.batch_import.notices.#{batch.status}.body", summary: import_batch_summary(batch)) %>"
           data-notice-level="<%= import_batch_notice_level(batch.status) %>"></span>
   <% end %>
 </div>
