@@ -23,6 +23,8 @@ The developer contracts are published under `docs/dev/`; see
 - Recalculation and other non-destructive confirmations use the primary button,
   active privacy zones use the success colour, and phone cards no longer show a
   double line under their title.
+- Large counts in translated messages and the statistics tables use the locale's
+  thousands separator, as in « 1 220 activités » and « 15 081 » calories.
 
 ## [0.11.3] - 2026-12-30
 

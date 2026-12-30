@@ -5,7 +5,7 @@ module StatsHelper
   # Nil-safe: a missing average (all-NULL inputs) renders as an em dash.
   def format_stat_value(key, value, sport: nil)
     case key.to_sym
-    when :total_workouts, :total_calories then value&.to_i
+    when :total_workouts, :total_calories then format_decimal(value&.to_i)
     when :total_distance, :average_distance then format_distance(value)
     when :total_duration, :average_duration then format_duration(value)
     when :total_ascent, :average_ascent, :total_descent, :average_descent then format_elevation(value)
