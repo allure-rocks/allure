@@ -146,6 +146,19 @@ RSpec.describe "Privacy zones" do
     expect(zone).to be_active
   end
 
+  it "ties an invalid latitude message to its field" do
+    post privacy_zones_path, params: {
+      privacy_zone: { name: "Office", latitude: "91", longitude: "6.42", radius_meters: "250" }
+    }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    field = response.parsed_body.at_css("#privacy_zone_latitude")
+    expect(field["class"]).to include("is-invalid")
+    expect(field["aria-invalid"]).to eq("true")
+    expect(field["aria-describedby"]).to include("privacy_zone_latitude_error")
+    expect(response.parsed_body.at_css("#privacy_zone_latitude_error").text).to include("Latitude")
+  end
+
   it "hides activation when creating and labels it explicitly when editing" do
     get new_privacy_zone_path
     expect(response.body).not_to include("privacy_zone_active")

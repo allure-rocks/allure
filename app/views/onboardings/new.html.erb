@@ -19,19 +19,15 @@
            data-availability-available-value="<%= t("registrations.new.username_available") %>"
            data-availability-taken-value="<%= t("registrations.new.username_taken") %>">
         <%= form.label :username, t("registrations.new.username"), class: "form-label" %>
-        <%= form.text_field :username, required: true, autofocus: true, autocomplete: "username", size: nil,
-              class: class_names("form-control", "is-invalid": @user.errors[:username].any?),
+        <%= form.text_field :username, required: true, autofocus: @user.errors.empty?, autocomplete: "username", size: nil,
+              class: "form-control",
               data: { availability_target: "input", action: "input->availability#check" } %>
-        <% if @user.errors[:username].any? %>
-          <div class="invalid-feedback"><%= @user.errors.full_messages_for(:username).to_sentence %></div>
-        <% end %>
         <small class="form-text"><%= t("onboardings.new.username_hint") %></small>
         <div class="small mt-1" data-availability-target="status" role="status"></div>
       </div>
       <div class="mb-3">
         <%= form.label :display_name, t("onboardings.new.display_name"), class: "form-label" %>
-        <%= form.text_field :display_name, maxlength: 60, autocomplete: "name", size: nil,
-              class: class_names("form-control", "is-invalid": @user.errors[:display_name].any?) %>
+        <%= form.text_field :display_name, maxlength: 60, autocomplete: "name", size: nil, class: "form-control" %>
       </div>
       <div class="form-footer">
         <%= form.submit t("onboardings.new.submit"), class: "btn btn-primary w-100" %>

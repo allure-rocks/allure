@@ -14,34 +14,23 @@
            data-availability-available-value="<%= t("registrations.new.username_available") %>"
            data-availability-taken-value="<%= t("registrations.new.username_taken") %>">
         <%= form.label :username, t("registrations.new.username"), class: "form-label" %>
-        <%= form.text_field :username, required: true, autofocus: true, autocomplete: "username",
-              class: class_names("form-control", "is-invalid": @user.errors[:username].any?),
+        <%= form.text_field :username, required: true, autofocus: @user.errors.empty?, autocomplete: "username",
+              class: "form-control",
               data: { availability_target: "input", action: "input->availability#check" } %>
-        <% if @user.errors[:username].any? %>
-          <div class="invalid-feedback"><%= @user.errors.full_messages_for(:username).to_sentence %></div>
-        <% end %>
         <small class="form-text"><%= t("registrations.new.username_hint") %></small>
         <div class="small mt-1" data-availability-target="status" role="status"></div>
       </div>
       <div class="mb-3">
         <%= form.label :email_address, t("registrations.new.email"), class: "form-label" %>
         <%= form.email_field :email_address, required: true, autocomplete: "email",
-              readonly: @invitation.present?,
-              class: class_names("form-control", "is-invalid": @user.errors[:email_address].any?) %>
-        <% if @user.errors[:email_address].any? %>
-          <div class="invalid-feedback"><%= @user.errors.full_messages_for(:email_address).to_sentence %></div>
-        <% end %>
+              readonly: @invitation.present?, class: "form-control" %>
         <% if @invitation.present? %>
           <small class="form-text"><%= t("registrations.new.invitation_email_hint") %></small>
         <% end %>
       </div>
       <div class="mb-3">
         <%= form.label :display_name, t("registrations.new.display_name"), class: "form-label" %>
-        <%= form.text_field :display_name, maxlength: 60, autocomplete: "name", size: nil,
-              class: class_names("form-control", "is-invalid": @user.errors[:display_name].any?) %>
-        <% if @user.errors[:display_name].any? %>
-          <div class="invalid-feedback"><%= @user.errors.full_messages_for(:display_name).to_sentence %></div>
-        <% end %>
+        <%= form.text_field :display_name, maxlength: 60, autocomplete: "name", size: nil, class: "form-control" %>
         <small class="form-text"><%= t("registrations.new.display_name_hint") %></small>
       </div>
       <div class="mb-3"
@@ -49,10 +38,10 @@
            data-password-visibility-show-label-value="<%= t("forms.password.show") %>"
            data-password-visibility-hide-label-value="<%= t("forms.password.hide") %>">
         <%= form.label :password, t("registrations.new.password"), class: "form-label" %>
-        <div class="input-group">
+        <div class="input-group<%= " has-validation" if @user.errors[:password].any? %>">
           <%= form.password_field :password, required: true, autocomplete: "new-password",
                 minlength: User::MINIMUM_PASSWORD_LENGTH, maxlength: 72, size: nil,
-                class: class_names("form-control", "is-invalid": @user.errors[:password].any?),
+                class: "form-control",
                 data: { password_visibility_target: "input" } %>
           <button class="btn btn-outline-secondary" type="button"
                   data-action="password-visibility#toggle"
@@ -64,9 +53,6 @@
             <i class="ti ti-eye" data-password-visibility-target="icon" aria-hidden="true"></i>
           </button>
         </div>
-        <% if @user.errors[:password].any? %>
-          <div class="invalid-feedback d-block"><%= @user.errors.full_messages_for(:password).to_sentence %></div>
-        <% end %>
         <small class="form-text"><%= t("forms.password.minimum_hint", count: User::MINIMUM_PASSWORD_LENGTH) %></small>
       </div>
       <div class="mb-3"
@@ -74,7 +60,7 @@
            data-password-visibility-show-label-value="<%= t("forms.password.show") %>"
            data-password-visibility-hide-label-value="<%= t("forms.password.hide") %>">
         <%= form.label :password_confirmation, t("registrations.new.password_confirmation"), class: "form-label" %>
-        <div class="input-group">
+        <div class="input-group<%= " has-validation" if @user.errors[:password_confirmation].any? %>">
           <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password",
                 maxlength: 72, size: nil, class: "form-control",
                 data: { password_visibility_target: "input" } %>

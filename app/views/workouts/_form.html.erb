@@ -15,12 +15,9 @@
       <div class="mb-3">
         <%= form.label :sport_id, t("workouts.form.sport"), class: "form-label required" %>
         <%= form.select :sport_id, sport_options_for_select, {},
-                        class: "form-select#{' is-invalid' if form.object.errors[:sport].present?}",
+                        class: "form-select",
                         data: { workout_form_target: "sport", action: "change->workout-form#toggle" } %>
         <small class="form-text"><%= t("workouts.form.sport_change_hint") %></small>
-        <% if form.object.errors[:sport].present? %>
-          <div class="invalid-feedback d-block"><%= form.object.errors[:sport].join(", ") %></div>
-        <% end %>
       </div>
 
       <div class="mb-3">

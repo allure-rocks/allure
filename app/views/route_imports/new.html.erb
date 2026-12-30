@@ -26,7 +26,7 @@
             </small>
             <%= form.file_field :file, id: "route-import-file", class: "form-control#{' is-invalid' if @errors.any?}",
                   accept: ".gpx,application/gpx+xml", required: true, direct_upload: false,
-                  aria: { describedby: ("route-import-file-error" if @errors.any?) } %>
+                  aria: { describedby: ("route-import-file-error" if @errors.any?), invalid: (@errors.any? ? "true" : nil) } %>
             <% if @errors.any? %>
               <div class="invalid-feedback d-block" id="route-import-file-error"><%= @errors.join(" ") %></div>
             <% end %>

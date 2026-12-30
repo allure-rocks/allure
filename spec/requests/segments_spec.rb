@@ -268,6 +268,22 @@ RSpec.describe "Segments" do
       expect(response.body).to include('value="0" name="segment[source_end_index]"')
     end
 
+    it "ties a missing name message to the name field" do
+      add_source_points
+      sign_in_user
+
+      post workout_segments_path(workout), params: {
+        segment: { name: "", source_start_index: 0, source_end_index: 2 }
+      }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      field = response.parsed_body.at_css("#segment_name")
+      expect(field["class"]).to include("is-invalid")
+      expect(field["aria-invalid"]).to eq("true")
+      expect(field["aria-describedby"]).to include("segment_name_error")
+      expect(response.parsed_body.at_css("#segment_name_error").text).to include("Nom")
+    end
+
     it "cannot select another user's workout" do
       other_workout = create(:workout)
       sign_in_user

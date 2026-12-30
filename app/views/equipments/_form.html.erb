@@ -13,7 +13,7 @@
   <div class="card-body">
     <div class="mb-3">
       <%= form.label :label, t("equipments.form.label"), class: "form-label required" %>
-      <%= form.text_field :label, class: "form-control", maxlength: 50, size: nil, required: true, autofocus: true %>
+      <%= form.text_field :label, class: "form-control", maxlength: 50, size: nil, required: true, autofocus: form.object.errors.empty? %>
     </div>
 
     <div class="mb-3">

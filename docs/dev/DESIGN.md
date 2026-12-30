@@ -3005,7 +3005,9 @@ and the table headers (§10.5).
   and never the only barrier.
 - Errors render **both** inline (`is-invalid` + `invalid-feedback`, tied by
   `aria-describedby`) **and** as a summary alert at the top of the form listing
-  each error as a link to its field.
+  each error as a link to its field. A shared field rule uses the first full
+  message for the attribute and maps a `belongs_to` error to its foreign-key
+  field, so the inline message and summary link use the same field.
 - On submit failure focus moves to the summary alert, which is
   `role="alert"`.
 - Validation messages say what is wrong and what is acceptable: *"Le rayon doit

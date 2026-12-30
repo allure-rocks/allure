@@ -509,6 +509,11 @@ RSpec.describe "Slice 1 authentication" do
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.body).to include('role="alert"')
+      field = response.parsed_body.at_css("input[name='user[current_password]']")
+      expect(field["class"]).to include("is-invalid")
+      expect(field["aria-invalid"]).to eq("true")
+      expect(field["aria-describedby"]).to include("user_current_password_error")
+      expect(response.parsed_body.at_css("#user_current_password_error")).to be_present
       expect(user.reload.authenticate("allure-test-password")).to be_truthy
     end
 

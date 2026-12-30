@@ -69,11 +69,8 @@
 
         <div class="mb-3">
           <%= form.label :sport_id, t("workouts.form.sport_fallback"), class: "form-label required" %>
-          <%= form.select :sport_id, sport_options_for_select, { prompt: t("workouts.form.sport_prompt") }, class: "form-select#{' is-invalid' if form.object.errors[:sport].present?}" %>
+          <%= form.select :sport_id, sport_options_for_select, { prompt: t("workouts.form.sport_prompt") }, class: "form-select" %>
           <small class="form-text"><%= t("workouts.form.sport_fallback_hint") %></small>
-          <% if form.object.errors[:sport].present? %>
-            <div class="invalid-feedback d-block"><%= form.object.errors[:sport].join(", ") %></div>
-          <% end %>
         </div>
 
         <% if @equipments.any? %>

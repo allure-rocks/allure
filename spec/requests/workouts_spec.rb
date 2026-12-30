@@ -1676,6 +1676,20 @@ RSpec.describe "Workouts" do
       expect(response.body).to include(I18n.t("workouts.import.errors.missing_sport"))
     end
 
+    it "ties a too-long title message to the title field" do
+      w = create(:workout, user: user, sport: sport)
+      sign_in_user
+
+      patch workout_path(w), params: { workout: { title: "x" * 256 } }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      field = response.parsed_body.at_css("#workout_title")
+      expect(field["class"]).to include("is-invalid")
+      expect(field["aria-invalid"]).to eq("true")
+      expect(field["aria-describedby"]).to include("workout_title_error")
+      expect(response.parsed_body.at_css("#workout_title_error").text).to include("Titre")
+    end
+
     it "refuses a sport change without the original file" do
       w = create(:workout, user: user, sport: sport)
       sign_in_user

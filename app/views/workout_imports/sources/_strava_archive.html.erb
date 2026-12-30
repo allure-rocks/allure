@@ -20,12 +20,13 @@
       <%= file_field_tag "workout_import_batch[strava_archive]", id: "workout_import_batch_strava_archive",
                          accept: ".zip,application/zip",
                          class: "form-control#{' is-invalid' if errors.present?}",
-                         aria: { describedby: "workout_import_batch_strava_archive_hint" },
+                         aria: { describedby: [ "workout_import_batch_strava_archive_hint", ("workout_import_batch_strava_archive_error" if errors.present?) ].compact.join(" "),
+                                 invalid: (errors.present? ? "true" : nil) },
                          data: { action: "change->upload-size#changed", upload_size_target: "input" } %>
       <div class="invalid-feedback" data-upload-size-target="message" aria-live="polite"></div>
       <small class="form-text" id="workout_import_batch_strava_archive_hint"><%= t("workouts.batch_import.sources.strava_archive.file_hint", max: Allure::StravaArchive::MAX_SIZE_LABEL) %></small>
       <% if errors.present? %>
-        <div class="invalid-feedback d-block"><%= errors.join(", ") %></div>
+        <div class="invalid-feedback d-block" id="workout_import_batch_strava_archive_error"><%= errors.join(", ") %></div>
       <% end %>
     <% end %>
 
