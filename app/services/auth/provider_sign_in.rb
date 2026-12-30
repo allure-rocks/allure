@@ -107,7 +107,7 @@ module Auth
 
       current_user.identities.create!(provider: @provider.name, issuer:, subject:, email:, email_verified: true,
                                       linked_at: @now, last_used_at: @now)
-      SecurityMailer.notice(current_user, "identity_linked", provider: @provider.label).deliver_later
+      Auth::SecurityNotice.deliver(current_user, "identity_linked", provider: @provider.label)
       result(:linked, user: current_user)
     rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
       result(:linked_elsewhere)

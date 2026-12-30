@@ -1962,6 +1962,11 @@ fr:
       greeting: Bonjour %{name},
       not_you: Si vous n'êtes pas à l'origine de ce changement, changez votre mot de passe et vérifiez vos facteurs de sécurité sans attendre.
       action: Ouvrir mes paramètres de sécurité
+      when: "Quand : %{date}"
+      device: "Appareil : %{device}"
+      password_changed:
+        not_you: "Si vous n'êtes pas à l'origine de ce changement, demandez tout de suite un nouveau mot de passe et prévenez l'administrateur de l'instance."
+        action: "Demander un nouveau mot de passe"
       mcp_geometry:
         filtered: "Les assistants IA qui utilisent ce jeton reçoivent vos tracés, sans vos zones de confidentialité. C'est le détenteur du jeton qui décide où ils partent : un assistant commercial les envoie à son fournisseur."
         raw: "Les assistants IA qui utilisent ce jeton reçoivent vos tracés complets, zones de confidentialité comprises. C'est le détenteur du jeton qui décide où ils partent : un assistant commercial les envoie à son fournisseur."
@@ -1980,6 +1985,7 @@ fr:
         identity_linked: "%{provider} associé à votre compte Allure"
         identity_unlinked: "%{provider} dissocié de votre compte Allure"
         password_added: Mot de passe ajouté à votre compte Allure
+        password_changed: Mot de passe changé sur votre compte Allure
         api_token_created: "Nouveau jeton d'API sur votre compte Allure : %{token}"
         api_token_revoked: "Jeton d'API révoqué sur votre compte Allure : %{token}"
       bodies:
@@ -1993,6 +1999,7 @@ fr:
         identity_linked: "%{provider} vient d'être associé à votre compte : il permet désormais de vous connecter."
         identity_unlinked: "%{provider} vient d'être dissocié de votre compte."
         password_added: Un mot de passe vient d'être défini sur votre compte.
+        password_changed: "Le mot de passe de votre compte vient d'être changé. Les autres sessions ouvertes ont été fermées."
         api_token_created: "Un jeton d'API nommé « %{token} » vient d'être créé : un programme peut agir en votre nom avec ses permissions."
         api_token_revoked: "Le jeton d'API « %{token} » vient d'être révoqué : il ne fonctionne plus."
   registrations:

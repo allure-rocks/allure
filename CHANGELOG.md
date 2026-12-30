@@ -10,6 +10,11 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- Changing your password, from the settings or a reset link, now sends a security
+  email; every security email says when the change was made and from which browser.
+
 ## [0.11.3] - 2026-12-30
 
 ### Fixed

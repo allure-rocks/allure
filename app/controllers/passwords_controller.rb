@@ -22,10 +22,11 @@ class PasswordsController < ApplicationController
   end
 
   def update
+    adding = !@user.password?
     # A password-less account reaches this page only through the operator's
     # setup link; its new password owes a second factor at once
     # (docs/dev/AUTH.md), so the next password sign-in leads to enrolment.
-    unless @user.password?
+    if adding
       @user.second_factor_required_since ||= Time.current - Allure::Auth::Config.second_factor_grace
     end
     attributes = password_params
@@ -35,6 +36,7 @@ class PasswordsController < ApplicationController
       @user.errors.add(:password, :blank)
       render :edit, status: :unprocessable_content
     elsif @user.update(attributes)
+      Auth::SecurityNotice.deliver(@user, adding ? "password_added" : "password_changed")
       @user.sessions.destroy_all
       redirect_to new_session_path, notice: t("passwords.update.success")
     else

@@ -430,8 +430,12 @@ RSpec.describe "Identity providers" do
     it "sets a password that owes a second factor at once" do
       user = passwordless_user
 
-      put password_path(user.password_reset_token),
-          params: { user: { password: "first-password-123", password_confirmation: "first-password-123" } }
+      expect {
+        put password_path(user.password_reset_token),
+            params: { user: { password: "first-password-123", password_confirmation: "first-password-123" } },
+            headers: { "User-Agent" => "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" }
+      }.to have_enqueued_mail(SecurityMailer, :notice)
+        .with(user, "password_added", at: anything, device: "Firefox · Linux")
 
       expect(response).to redirect_to(new_session_path)
       expect(user.reload.authenticate("first-password-123")).to be_truthy

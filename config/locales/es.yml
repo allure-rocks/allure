@@ -1961,6 +1961,11 @@ es:
       greeting: "Hola, %{name}:"
       not_you: Si no has hecho este cambio, cambia tu contraseña y revisa tus métodos de seguridad de inmediato.
       action: Abrir mis ajustes de seguridad
+      when: "Cuándo: %{date}"
+      device: "Dispositivo: %{device}"
+      password_changed:
+        not_you: "Si no has hecho este cambio, solicita enseguida una nueva contraseña y avisa al operador de la instancia."
+        action: "Solicitar una nueva contraseña"
       mcp_geometry:
         filtered: "Los asistentes de IA que usan este token reciben tus recorridos sin tus zonas de privacidad. Quien tiene el token decide adónde van: un asistente comercial los envía a su proveedor."
         raw: "Los asistentes de IA que usan este token reciben tus recorridos completos, zonas de privacidad incluidas. Quien tiene el token decide adónde van: un asistente comercial los envía a su proveedor."
@@ -1979,6 +1984,7 @@ es:
         identity_linked: "%{provider} vinculado a tu cuenta de Allure"
         identity_unlinked: "%{provider} desvinculado de tu cuenta de Allure"
         password_added: Contraseña añadida a tu cuenta de Allure
+        password_changed: Contraseña cambiada en tu cuenta de Allure
         api_token_created: "Nuevo token de API en tu cuenta de Allure: %{token}"
         api_token_revoked: "Token de API revocado en tu cuenta de Allure: %{token}"
       bodies:
@@ -1992,6 +1998,7 @@ es:
         identity_linked: "%{provider} se acaba de vincular a tu cuenta: ahora puedes iniciar sesión con él."
         identity_unlinked: "%{provider} se acaba de desvincular de tu cuenta."
         password_added: Se acaba de establecer una contraseña en tu cuenta.
+        password_changed: "La contraseña de tu cuenta se acaba de cambiar. Las demás sesiones abiertas se han cerrado."
         api_token_created: "Se acaba de crear un token de API llamado «%{token}»: un programa puede actuar en tu nombre con sus permisos."
         api_token_revoked: "El token de API «%{token}» se acaba de revocar: ya no funciona."
   registrations:

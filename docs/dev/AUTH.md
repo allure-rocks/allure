@@ -452,11 +452,15 @@ survives.
 
 ## 7. Notifications
 
-Emails (Action Mailer, both locales, `DESIGN.md` voice) are sent for:
+Emails (Action Mailer, in the account's language, `DESIGN.md` voice) are sent for:
 second factor enrolled or removed, recovery code used, recovery codes
-regenerated, passkey added, identity linked or unlinked, password added or
-changed, factors reset by the operator. They name the device's user agent and
-time, never the IP address in full. No in-app notification kind is added.
+regenerated, passkey added or removed, an identity linked or unlinked, a password
+added or changed (from the settings or a reset link), the factors reset by the
+operator, an API token created or revoked. They give the time in the account's
+time zone and the browser and system (`Allure::UserAgent`), never the raw user
+agent nor the IP address. An action of the operator names no device: it would be
+the operator's. `Auth::SecurityNotice` is their only sender. No in-app
+notification kind is added.
 
 ## 8. Sessions
 

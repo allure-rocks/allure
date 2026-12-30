@@ -9,8 +9,8 @@ module ApiTokens
     # Returns [token, secret]; the secret is never stored.
     def issue!(user:, name:, scopes:, expires_in_days:, mcp_geometry: "none")
       token, secret = ApiToken.issue!(user:, name:, scopes:, expires_in_days:, mcp_geometry:)
-      SecurityMailer.notice(user, "api_token_created", token_name: token.name,
-                                                       mcp_geometry: token.mcp_geometry).deliver_later
+      Auth::SecurityNotice.deliver(user, "api_token_created", token_name: token.name,
+                                                          mcp_geometry: token.mcp_geometry)
       [ token, secret ]
     end
 
@@ -18,7 +18,10 @@ module ApiTokens
       return if token.revoked?
 
       token.revoke!(by:)
-      SecurityMailer.notice(token.user, "api_token_revoked", token_name: token.name).deliver_later
+      details = { token_name: token.name }
+      # The browser is the operator's, not the member's.
+      details[:user_agent] = nil if by == "operator"
+      Auth::SecurityNotice.deliver(token.user, "api_token_revoked", **details)
     end
   end
 end

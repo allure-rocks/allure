@@ -16,7 +16,7 @@ module Settings
       end
 
       identity.destroy!
-      SecurityMailer.notice(current_user, "identity_unlinked", provider: identity.label).deliver_later
+      Auth::SecurityNotice.deliver(current_user, "identity_unlinked", provider: identity.label)
       redirect_to settings_security_path, notice: t(".success", provider: identity.label), status: :see_other
     end
   end

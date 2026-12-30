@@ -1925,6 +1925,11 @@ en:
       greeting: Hello %{name},
       not_you: If you did not make this change, change your password and review your security methods right away.
       action: Open my security settings
+      when: "When: %{date}"
+      device: "Device: %{device}"
+      password_changed:
+        not_you: "If you did not make this change, request a new password right away and tell the instance administrator."
+        action: "Request a new password"
       mcp_geometry:
         filtered: "AI assistants using this token receive your tracks with your privacy zones removed. Whoever holds the token decides where they go: a commercial assistant sends them to its provider."
         raw: "AI assistants using this token receive your complete tracks, privacy zones included. Whoever holds the token decides where they go: a commercial assistant sends them to its provider."
@@ -1943,6 +1948,7 @@ en:
         identity_linked: "%{provider} linked to your Allure account"
         identity_unlinked: "%{provider} unlinked from your Allure account"
         password_added: Password added to your Allure account
+        password_changed: Password changed on your Allure account
         api_token_created: "New API token on your Allure account: %{token}"
         api_token_revoked: "API token revoked on your Allure account: %{token}"
       bodies:
@@ -1956,6 +1962,7 @@ en:
         identity_linked: "%{provider} was just linked to your account: it can now sign you in."
         identity_unlinked: "%{provider} was just unlinked from your account."
         password_added: A password was just set on your account.
+        password_changed: "The password of your account was just changed. Other open sessions were closed."
         api_token_created: "An API token named “%{token}” was just created: a program can act on your behalf with its permissions."
         api_token_revoked: "The API token “%{token}” was just revoked: it no longer works."
   registrations:

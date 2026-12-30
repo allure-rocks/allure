@@ -331,9 +331,12 @@ RSpec.describe "Slice 1 authentication" do
       sign_in_as
       expect(user.sessions.count).to eq(1)
 
-      put password_path(user.password_reset_token), params: {
-        user: { password: "brand-new-password-1", password_confirmation: "brand-new-password-1" }
-      }
+      expect {
+        put password_path(user.password_reset_token), params: {
+          user: { password: "brand-new-password-1", password_confirmation: "brand-new-password-1" }
+        }, headers: { "User-Agent" => "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" }
+      }.to have_enqueued_mail(SecurityMailer, :notice)
+        .with(user, "password_changed", at: anything, device: "Firefox · Linux")
 
       expect(response).to redirect_to(new_session_path)
       expect(user.sessions.count).to eq(0)
@@ -468,10 +471,13 @@ RSpec.describe "Slice 1 authentication" do
       sign_in_as
       post session_path, params: { email_address: user.email_address, password: "allure-test-password" }
 
-      patch settings_security_password_path, params: {
-        user: { current_password: "allure-test-password",
-                password: "rotated-password-1", password_confirmation: "rotated-password-1" }
-      }
+      expect {
+        patch settings_security_password_path, params: {
+          user: { current_password: "allure-test-password",
+                  password: "rotated-password-1", password_confirmation: "rotated-password-1" }
+        }, headers: { "User-Agent" => "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0" }
+      }.to have_enqueued_mail(SecurityMailer, :notice)
+        .with(user, "password_changed", at: anything, device: "Firefox · Linux")
 
       expect(response).to redirect_to(settings_security_path)
       expect(user.sessions.count).to eq(1)

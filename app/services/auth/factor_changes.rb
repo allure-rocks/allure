@@ -20,17 +20,17 @@ module Auth
         others.destroy_all
         session&.complete_enrolment!(now, method:)
       end
-      SecurityMailer.notice(user, event).deliver_later
+      Auth::SecurityNotice.deliver(user, event)
       codes
     end
 
     def removed!(user, event:)
-      SecurityMailer.notice(user, event).deliver_later
+      Auth::SecurityNotice.deliver(user, event)
     end
 
     def recovery_codes_regenerated!(user)
       codes = RecoveryCode.generate_for!(user)
-      SecurityMailer.notice(user, "recovery_codes_regenerated").deliver_later
+      Auth::SecurityNotice.deliver(user, "recovery_codes_regenerated")
       codes
     end
 
@@ -44,7 +44,8 @@ module Auth
         user.update!(otp_secret: nil, otp_enrolled_at: nil, otp_last_used_step: nil,
                      second_factor_required_since: now - Allure::Auth::Config.second_factor_grace)
       end
-      SecurityMailer.notice(user, "second_factor_reset").deliver_later
+      # The browser is the operator's, not the member's.
+      Auth::SecurityNotice.deliver(user, "second_factor_reset", user_agent: nil)
     end
 
     # A password account may not remove its last factor (docs/dev/AUTH.md).

@@ -1961,6 +1961,11 @@ de:
       greeting: Hallo %{name},
       not_you: Wenn du diese Änderung nicht vorgenommen hast, ändere sofort dein Passwort und überprüfe deine Sicherheitsmethoden.
       action: Meine Sicherheitseinstellungen öffnen
+      when: "Wann: %{date}"
+      device: "Gerät: %{device}"
+      password_changed:
+        not_you: "Wenn du diese Änderung nicht vorgenommen hast, fordere sofort ein neues Passwort an und informiere den Betreiber der Instanz."
+        action: "Neues Passwort anfordern"
       mcp_geometry:
         filtered: "KI-Assistenten, die dieses Token nutzen, erhalten deine Strecken ohne deine Privatsphäre-Zonen. Wer das Token besitzt, entscheidet, wohin sie gehen: Ein kommerzieller Assistent sendet sie an seinen Anbieter."
         raw: "KI-Assistenten, die dieses Token nutzen, erhalten deine vollständigen Strecken, Privatsphäre-Zonen eingeschlossen. Wer das Token besitzt, entscheidet, wohin sie gehen: Ein kommerzieller Assistent sendet sie an seinen Anbieter."
@@ -1979,6 +1984,7 @@ de:
         identity_linked: "%{provider} mit deinem Allure-Konto verknüpft"
         identity_unlinked: "%{provider} von deinem Allure-Konto getrennt"
         password_added: Passwort zu deinem Allure-Konto hinzugefügt
+        password_changed: Passwort deines Allure-Kontos geändert
         api_token_created: "Neues API-Token in deinem Allure-Konto: %{token}"
         api_token_revoked: "API-Token in deinem Allure-Konto widerrufen: %{token}"
       bodies:
@@ -1992,6 +1998,7 @@ de:
         identity_linked: "%{provider} wurde soeben mit deinem Konto verknüpft: Darüber kannst du dich jetzt anmelden."
         identity_unlinked: "%{provider} wurde soeben von deinem Konto getrennt."
         password_added: Für dein Konto wurde soeben ein Passwort festgelegt.
+        password_changed: "Das Passwort deines Kontos wurde soeben geändert. Andere offene Sitzungen wurden beendet."
         api_token_created: "Soeben wurde ein API-Token namens „%{token}“ erstellt: Ein Programm kann mit dessen Berechtigungen in deinem Namen handeln."
         api_token_revoked: "Das API-Token „%{token}“ wurde soeben widerrufen: Es funktioniert nicht mehr."
   registrations:

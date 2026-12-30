@@ -10,6 +10,19 @@
 <%= t("security_mailer.notice.remaining", count: @remaining) %>
 <% end %>
 
+<%= t("security_mailer.notice.when", date: @date) %>
+<% if @device %>
+
+<%= t("security_mailer.notice.device", device: @device) %>
+<% end %>
+<% if @event == "password_changed" -%>
+
+<%= t("security_mailer.notice.password_changed.not_you") %>
+
+<%= new_password_url %>
+<% else -%>
+
 <%= t("security_mailer.notice.not_you") %>
 
 <%= settings_security_url %>
+<% end -%>
