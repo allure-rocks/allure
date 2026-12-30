@@ -48,7 +48,8 @@ export default class extends Controller {
     locale: Object,
     regionLabel: String,
     center: Array,
-    countLabel: String,
+    countOne: String,
+    countOther: String,
     unitSystem: { type: String, default: "metric" },
     // The account's basemap preference (DESIGN.md §15.2).
     basemapTheme: { type: String, default: "auto" },
@@ -377,8 +378,9 @@ export default class extends Controller {
   }
 
   #updateCount(count) {
-    if (!this.hasCountTarget || !this.countLabelValue) return;
-    this.countTarget.textContent = this.countLabelValue.replace("%{count}", String(count));
+    if (!this.hasCountTarget) return;
+    const label = count === 1 ? this.countOneValue : this.countOtherValue;
+    this.countTarget.textContent = label.replace("%{count}", String(count));
   }
 
   // The distinct courses under the pointer, topmost first.

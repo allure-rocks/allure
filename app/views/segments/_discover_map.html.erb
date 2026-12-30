@@ -13,7 +13,8 @@
      data-segments-map-region-label-value="<%= t("segments.discover.map.title") %>"
      data-segments-map-unit-system-value="<%= current_user&.unit_system || "metric" %>"
      data-segments-map-basemap-theme-value="<%= basemap_theme_preference %>"
-     data-segments-map-count-label-value="<%= t("segments.discover.map.count", count: "%{count}") %>"
+     data-segments-map-count-one-value="<%= t("segments.discover.map.count.one") %>"
+     data-segments-map-count-other-value="<%= t("segments.discover.map.count.other", count: "%{count}") %>"
      <% if @discover_map_center %>data-segments-map-center-value="<%= @discover_map_center.to_json %>"<% end %>>
   <div class="card-header">
     <h2 class="card-title"><%= t("segments.discover.map.title") %></h2>

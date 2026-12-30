@@ -380,7 +380,9 @@ nl:
         current: Alle activiteiten zijn actueel.
         action: Activiteiten opnieuw opbouwen
         confirm_title: Activiteiten opnieuw opbouwen?
-        confirm_body: "%{count} activiteit(en) worden opnieuw uit hun originele bestand gelezen: apparaat, nog gedetecteerde sport, analyse, plaatsen en routeafbeelding. Met de hand gekozen sporten worden nooit overschreven."
+        confirm_body:
+          one: "1 activiteit wordt opnieuw uit het originele bestand gelezen: apparaat, nog gedetecteerde sport, analyse, plaatsen en routeafbeelding. Met de hand gekozen sporten worden nooit overschreven."
+          other: "%{count} activiteiten worden opnieuw uit hun originele bestand gelezen: apparaat, nog gedetecteerde sport, analyse, plaatsen en routeafbeelding. Met de hand gekozen sporten worden nooit overschreven."
       route_images:
         title: Routeafbeeldingen
         outdated:
@@ -389,7 +391,9 @@ nl:
         current: Alle routeafbeeldingen zijn actueel.
         action: Afbeeldingen opnieuw renderen
         confirm_title: Routeafbeeldingen opnieuw renderen?
-        confirm_body: "%{count} afbeelding(en) worden op de achtergrond gerenderd in de eigen wachtrij. Bestaande publicaties veranderen niet."
+        confirm_body:
+          one: 1 afbeelding wordt op de achtergrond gerenderd in de eigen wachtrij. Bestaande publicaties veranderen niet.
+          other: "%{count} afbeeldingen worden op de achtergrond gerenderd in de eigen wachtrij. Bestaande publicaties veranderen niet."
       segment_route_images:
         title: Segmentafbeeldingen
         outdated:
@@ -398,7 +402,9 @@ nl:
         current: Alle segmentafbeeldingen zijn actueel.
         action: Afbeeldingen opnieuw renderen
         confirm_title: Segmentafbeeldingen opnieuw renderen?
-        confirm_body: "%{count} afbeelding(en) van segmenten, routes en lussen worden op de achtergrond gerenderd in de eigen wachtrij. Bestaande publicaties veranderen niet."
+        confirm_body:
+          one: 1 afbeelding van een segment, route of lus wordt op de achtergrond gerenderd in de eigen wachtrij. Bestaande publicaties veranderen niet.
+          other: "%{count} afbeeldingen van segmenten, routes en lussen worden op de achtergrond gerenderd in de eigen wachtrij. Bestaande publicaties veranderen niet."
       weather:
         title: Weer
         budget: "Open-Meteo-verzoeken in 24 h: %{used} / %{limit}."
@@ -408,7 +414,9 @@ nl:
         current: Alle activiteiten van accounts die toestemming gaven hebben hun weer.
         action: Weer ophalen
         confirm_title: Weer ophalen?
-        confirm_body: "Het weer van %{count} activiteit(en) wordt opgevraagd bij Open-Meteo, in een beperkt tempo en binnen het dagbudget."
+        confirm_body:
+          one: Het weer van 1 activiteit wordt opgevraagd bij Open-Meteo, in een beperkt tempo en binnen het dagbudget.
+          other: "Het weer van %{count} activiteiten wordt opgevraagd bij Open-Meteo, in een beperkt tempo en binnen het dagbudget."
       summaries:
         title: Samenvattingen
         budget: "Modelaanroepen over 24 u: %{used} / %{limit}."
@@ -418,7 +426,9 @@ nl:
         current: Alle activiteiten van accounts die toestemming gaven hebben hun samenvatting.
         action: Samenvattingen schrijven
         confirm_title: Samenvattingen schrijven?
-        confirm_body: "De samenvatting van %{count} activiteit(en) wordt één voor één aan het model gevraagd."
+        confirm_body:
+          one: De samenvatting van 1 activiteit wordt aan het model gevraagd.
+          other: "De samenvattingen van %{count} activiteiten worden één voor één aan het model gevraagd."
       elevation:
         title: Geschatte hoogte
         outdated:
@@ -427,7 +437,9 @@ nl:
         current: Geen activiteit om aan te vullen.
         action: Hoogtes aanvullen
         confirm_title: Hoogtes aanvullen?
-        confirm_body: "%{count} activiteit(en) worden op de achtergrond aangevuld via de hoogtedienst."
+        confirm_body:
+          one: 1 activiteit wordt op de achtergrond aangevuld via de hoogtedienst.
+          other: "%{count} activiteiten worden op de achtergrond aangevuld via de hoogtedienst."
       places:
         title: Plaatsen van activiteiten
         outdated:
@@ -436,7 +448,9 @@ nl:
         current: Alle plaatsen zijn actueel.
         action: Plaatsen opnieuw berekenen
         confirm_title: Plaatsen opnieuw berekenen?
-        confirm_body: "Bij %{count} activiteit(en) wordt de plaats opnieuw berekend uit de opgeslagen plaatsnamen, zonder nieuw geocoderingsverzoek."
+        confirm_body:
+          one: Bij 1 activiteit wordt de plaats opnieuw berekend uit de opgeslagen plaatsnamen, zonder nieuw geocoderingsverzoek.
+          other: "Bij %{count} activiteiten wordt de plaats opnieuw berekend uit de opgeslagen plaatsnamen, zonder nieuw geocoderingsverzoek."
       toponymy:
         title: Geocodering van activiteiten
         outdated:
@@ -445,7 +459,9 @@ nl:
         current: Alle plaatsnamen zijn actueel.
         action: Opnieuw geocoderen
         confirm_title: Opnieuw geocoderen?
-        confirm_body: "%{count} activiteit(en) worden opnieuw gegeocodeerd, in het tempo van de geocoderingsdienst."
+        confirm_body:
+          one: 1 activiteit wordt opnieuw gegeocodeerd, in het tempo van de geocoderingsdienst.
+          other: "%{count} activiteiten worden opnieuw gegeocodeerd, in het tempo van de geocoderingsdienst."
       loop_reuse:
         title: Gedetecteerde lussen
         outdated:
@@ -454,7 +470,9 @@ nl:
         current: De lusdetectie is bijgewerkt.
         action: Lussen opnieuw berekenen
         confirm_title: Lussen opnieuw berekenen?
-        confirm_body: "%{count} activiteit(en) worden opnieuw gelezen, ook na een aanloop: twee volledige rondes om een lus te ontdekken, één om een bestaande lus te herkennen. Publicaties veranderen niet."
+        confirm_body:
+          one: "1 activiteit wordt opnieuw gelezen, ook na een aanloop: twee volledige rondes om een lus te ontdekken, één om een bestaande lus te herkennen. Publicaties veranderen niet."
+          other: "%{count} activiteiten worden opnieuw gelezen, ook na een aanloop: twee volledige rondes om een lus te ontdekken, één om een bestaande lus te herkennen. Publicaties veranderen niet."
       elevation_profiles:
         title: Hoogteprofielen van segmenten
         outdated:
@@ -463,7 +481,9 @@ nl:
         current: Alle hoogteprofielen zijn opgebouwd.
         action: Profielen opbouwen
         confirm_title: Hoogteprofielen van segmenten opbouwen?
-        confirm_body: "Voor %{count} segment(en) wordt het profiel opgebouwd uit de opgeslagen oorspronkelijke activiteit, zonder netwerkverzoek. Een parcours dat van een andere instantie is ontvangen heeft geen profiel."
+        confirm_body:
+          one: Voor 1 segment wordt het profiel opgebouwd uit de opgeslagen oorspronkelijke activiteit, zonder netwerkverzoek. Een parcours dat van een andere instantie is ontvangen heeft geen profiel.
+          other: "Voor %{count} segmenten wordt het profiel opgebouwd uit de opgeslagen oorspronkelijke activiteit, zonder netwerkverzoek. Een parcours dat van een andere instantie is ontvangen heeft geen profiel."
       segment_terrain_elevation:
         title: Segmenthoogte uit de dienst
         outdated:
@@ -472,7 +492,9 @@ nl:
         current: Alle geschikte segmenten hebben al de hoogte van de dienst.
         action: Hoogte van de dienst toepassen
         confirm_title: Hoogte van de dienst op segmenten toepassen?
-        confirm_body: "De lijn van %{count} segment(en) wordt bemonsterd en in het ingestelde tempo naar de hoogtedienst gestuurd. Hoogtemeters, helling en profiel worden opnieuw berekend; bestaande publicaties veranderen niet."
+        confirm_body:
+          one: De lijn van 1 segment wordt bemonsterd en in het ingestelde tempo naar de hoogtedienst gestuurd. Hoogtemeters, helling en profiel worden opnieuw berekend; bestaande publicaties veranderen niet.
+          other: "De lijn van %{count} segmenten wordt bemonsterd en in het ingestelde tempo naar de hoogtedienst gestuurd. Hoogtemeters, helling en profiel worden opnieuw berekend; bestaande publicaties veranderen niet."
       segment_places:
         title: Plaatsen van segmenten
         outdated:
@@ -481,7 +503,9 @@ nl:
         current: Alle segmenten hebben hun plaats.
         action: Segmenten geocoderen
         confirm_title: Plaatsen van segmenten geocoderen?
-        confirm_body: "%{count} segment(en) krijgen de naam van de plaats halverwege hun track: één verzoek aan de geocoderingsaanbieder per segment, in hetzelfde tempo als activiteiten."
+        confirm_body:
+          one: "1 segment krijgt de naam van de plaats halverwege de track: één verzoek aan de geocoderingsaanbieder, in hetzelfde tempo als activiteiten."
+          other: "%{count} segmenten krijgen de naam van de plaats halverwege hun track: één verzoek aan de geocoderingsaanbieder per segment, in hetzelfde tempo als activiteiten."
       together_detection:
         title: Samen gedane tochten
         outdated:
@@ -490,7 +514,9 @@ nl:
         current: Alle activiteiten zijn vergeleken.
         action: Samen gedane tochten detecteren
         confirm_title: Samen gedane tochten detecteren?
-        confirm_body: "%{count} activiteit(en) worden vergeleken met die van accounts die elkaar volgen en dit toestaan. Elke gevonden tocht wordt één keer aan beide accounts voorgesteld, ook een oude; niets wordt gekoppeld zonder hun bevestiging."
+        confirm_body:
+          one: 1 activiteit wordt vergeleken met die van accounts die elkaar volgen en dit toestaan. Elke gevonden tocht wordt één keer aan beide accounts voorgesteld, ook een oude; niets wordt gekoppeld zonder hun bevestiging.
+          other: "%{count} activiteiten worden vergeleken met die van accounts die elkaar volgen en dit toestaan. Elke gevonden tocht wordt één keer aan beide accounts voorgesteld, ook een oude; niets wordt gekoppeld zonder hun bevestiging."
       heart_rate:
         title: Hartslag
         outdated:
@@ -499,7 +525,9 @@ nl:
         current: Alle activiteiten hebben hun hartslaghistogram.
         action: Hartslag berekenen
         confirm_title: Hartslag berekenen?
-        confirm_body: "%{count} activiteit(en) worden uit hun opgeslagen punten gelezen om de tijd per hartslag te berekenen. Er wordt niets gepubliceerd."
+        confirm_body:
+          one: 1 activiteit wordt uit de opgeslagen punten gelezen om de tijd per hartslag te berekenen. Er wordt niets gepubliceerd.
+          other: "%{count} activiteiten worden uit hun opgeslagen punten gelezen om de tijd per hartslag te berekenen. Er wordt niets gepubliceerd."
       power_efforts:
         title: Vermogen
         outdated:
@@ -508,7 +536,9 @@ nl:
         current: Elke activiteit die vermogen meet, heeft haar curve.
         action: Vermogen berekenen
         confirm_title: Vermogen berekenen?
-        confirm_body: "%{count} activiteit(en) worden opnieuw gelezen uit hun opgeslagen punten om hun beste vermogen over 5 s, 1 min, 5 min, 20 min en 60 min te berekenen. Niets wordt gepubliceerd."
+        confirm_body:
+          one: 1 activiteit wordt opnieuw gelezen uit de opgeslagen punten om het beste vermogen over 5 s, 1 min, 5 min, 20 min en 60 min te berekenen. Niets wordt gepubliceerd.
+          other: "%{count} activiteiten worden opnieuw gelezen uit hun opgeslagen punten om hun beste vermogen over 5 s, 1 min, 5 min, 20 min en 60 min te berekenen. Niets wordt gepubliceerd."
       route_suggestions:
         title: Terugkerende routes
         outdated:
@@ -517,7 +547,9 @@ nl:
         current: De zoektocht naar terugkerende routes is bijgewerkt.
         action: Terugkerende routes zoeken
         confirm_title: Terugkerende routes zoeken?
-        confirm_body: "%{count} activiteit(en) worden account per account vergeleken, van de nieuwste naar de oudste. Er wordt niets aangemaakt: een suggestie verschijnt bij de betreffende activiteit."
+        confirm_body:
+          one: "1 activiteit wordt vergeleken met de andere van hetzelfde account. Er wordt niets aangemaakt: een suggestie verschijnt bij de betreffende activiteit."
+          other: "%{count} activiteiten worden account per account vergeleken, van de nieuwste naar de oudste. Er wordt niets aangemaakt: een suggestie verschijnt bij de betreffende activiteit."
       scheduled:
         title: Volgende geplande taken
         at: Gepland voor
@@ -532,7 +564,9 @@ nl:
         retry_all: "Alles opnieuw proberen (%{count})"
         discard_all: "Alles verwerpen (%{count})"
         discard_all_confirm_title: Alle mislukte taken verwerpen?
-        discard_all_confirm_body: "%{count} mislukte taken en hun gegevens worden verwijderd. Ze worden niet uitgevoerd; opnieuw proberen is het omkeerbare alternatief."
+        discard_all_confirm_body:
+          one: 1 mislukte taak en de bijbehorende gegevens worden verwijderd. De taak wordt niet uitgevoerd; opnieuw proberen is het omkeerbare alternatief.
+          other: "%{count} mislukte taken en hun gegevens worden verwijderd. Ze worden niet uitgevoerd; opnieuw proberen is het omkeerbare alternatief."
         discard_all_verb: Verwerpen
         discard_confirm_title: Deze mislukte taak verwerpen?
         discard_confirm_body: "%{job} wordt verwijderd en niet uitgevoerd. Opnieuw proberen is het omkeerbare alternatief."
@@ -3726,7 +3760,9 @@ nl:
         loading: Parcoursen laden…
         empty: Geen gedeeld parcours in dit gebied.
         error: De parcoursen konden niet worden geladen.
-        count: "%{count} parcoursen op de kaart"
+        count:
+          one: 1 parcours op de kaart
+          other: "%{count} parcoursen op de kaart"
       filters:
         sport: Sport
         run: Al gedaan
@@ -4783,9 +4819,13 @@ nl:
           other: "%{count} activiteiten hebben opgeslagen weer."
         action: Opgeslagen weer verwijderen
         confirm_title: Opgeslagen weer verwijderen?
-        confirm_body: "Het weer van %{count} activiteit(en) wordt verwijderd. Je bestaande publicaties veranderen niet."
+        confirm_body:
+          one: Het weer van 1 activiteit wordt verwijderd. Je bestaande publicaties veranderen niet.
+          other: "Het weer van %{count} activiteiten wordt verwijderd. Je bestaande publicaties veranderen niet."
       destroy:
-        success: "Weer verwijderd voor %{count} activiteit(en)."
+        success:
+          one: Weer verwijderd voor 1 activiteit.
+          other: "Weer verwijderd voor %{count} activiteiten."
     assistant:
       title: Assistent
       summary_title: Samenvattingen van mijn activiteiten
@@ -4811,9 +4851,13 @@ nl:
           other: "%{count} activiteiten hebben een opgeslagen samenvatting."
         action: Opgeslagen samenvattingen verwijderen
         confirm_title: Opgeslagen samenvattingen verwijderen?
-        confirm_body: "De samenvatting van %{count} activiteit(en) wordt verwijderd. Je bestaande publicaties veranderen niet."
+        confirm_body:
+          one: De samenvatting van 1 activiteit wordt verwijderd. Je bestaande publicaties veranderen niet.
+          other: "De samenvattingen van %{count} activiteiten worden verwijderd. Je bestaande publicaties veranderen niet."
       destroy:
-        success: "Samenvattingen verwijderd voor %{count} activiteit(en)."
+        success:
+          one: Samenvatting verwijderd voor 1 activiteit.
+          other: "Samenvattingen verwijderd voor %{count} activiteiten."
     security:
       title: Beveiliging
       pretitle: Account
@@ -5032,90 +5076,134 @@ nl:
         description: "Opnameapparaat, nog gedetecteerde sport, analyse, beste prestaties en plaatsen."
         action: Mijn activiteiten herberekenen
         confirm_title: Je activiteiten herberekenen?
-        confirm_body: "%{count} activiteit(en) worden opnieuw ingelezen uit hun originele bestand. Sporten die je met de hand hebt gewijzigd, worden nooit overschreven."
+        confirm_body:
+          one: 1 activiteit wordt opnieuw ingelezen uit het originele bestand. Sporten die je met de hand hebt gewijzigd, worden nooit overschreven.
+          other: "%{count} activiteiten worden opnieuw ingelezen uit hun originele bestand. Sporten die je met de hand hebt gewijzigd, worden nooit overschreven."
       route_images:
         title: Routeafbeeldingen
         description: "Ontbrekende afbeeldingen, of afbeeldingen waarvan de geometrie verouderd is."
         action: Mijn afbeeldingen opnieuw maken
         confirm_title: Je routeafbeeldingen opnieuw maken?
-        confirm_body: "%{count} afbeelding(en) worden op de achtergrond gemaakt. Je bestaande publicaties veranderen niet."
+        confirm_body:
+          one: 1 afbeelding wordt op de achtergrond gemaakt. Je bestaande publicaties veranderen niet.
+          other: "%{count} afbeeldingen worden op de achtergrond gemaakt. Je bestaande publicaties veranderen niet."
       segment_images:
         title: Segmentafbeeldingen
         description: "Miniaturen van je segmenten, routes en lussen die ontbreken of met verouderde geometrie zijn gemaakt."
         action: Mijn miniaturen opnieuw maken
         confirm_title: Je segmentafbeeldingen opnieuw maken?
-        confirm_body: "%{count} miniatuur/miniaturen worden op de achtergrond gemaakt. Je bestaande publicaties veranderen niet."
+        confirm_body:
+          one: 1 miniatuur wordt op de achtergrond gemaakt. Je bestaande publicaties veranderen niet.
+          other: "%{count} miniaturen worden op de achtergrond gemaakt. Je bestaande publicaties veranderen niet."
       places:
         title: Plaatsen
         description: "Plaatslijsten om opnieuw samen te stellen, en geocodering om opnieuw te proberen als de dienst faalde of het algoritme veranderde."
         action: Mijn plaatsen herberekenen
         confirm_title: Je plaatsen herberekenen?
-        confirm_body: "%{count} activiteit(en) worden herberekend; elke geocodering houdt zich aan het tempo van de dienst."
+        confirm_body:
+          one: 1 activiteit wordt herberekend; elke geocodering houdt zich aan het tempo van de dienst.
+          other: "%{count} activiteiten worden herberekend; elke geocodering houdt zich aan het tempo van de dienst."
       loops:
         title: Gedetecteerde lussen
         description: "Twee volledige rondes om een lus te ontdekken, één om een bestaande lus te herkennen, ook na een aanloop."
         action: Mijn lussen opnieuw berekenen
         confirm_title: Je lussen opnieuw berekenen?
-        confirm_body: "%{count} activiteit(en) worden opnieuw gelezen om hun lussen te detecteren. Publicaties veranderen niet."
+        confirm_body:
+          one: 1 activiteit wordt opnieuw gelezen om de lussen te detecteren. Publicaties veranderen niet.
+          other: "%{count} activiteiten worden opnieuw gelezen om hun lussen te detecteren. Publicaties veranderen niet."
       elevation:
         title: Hoogte
         description: "Activiteiten zonder hoogte, geschat op basis van het terrein als je de optie hebt ingeschakeld."
         action: Mijn hoogte schatten
         confirm_title: Je hoogte schatten?
-        confirm_body: "%{count} activiteit(en) worden aangevuld via de hoogtedienst."
+        confirm_body:
+          one: 1 activiteit wordt aangevuld via de hoogtedienst.
+          other: "%{count} activiteiten worden aangevuld via de hoogtedienst."
       weather:
         title: Weer
         description: Buitenactiviteiten zonder weer, of waarvan het weer door een oudere versie is berekend.
         action: Weer ophalen
         confirm_title: Weer ophalen?
-        confirm_body: "%{count} activiteit(en) worden aangevuld via Open-Meteo, in een beperkt tempo."
+        confirm_body:
+          one: 1 activiteit wordt aangevuld via Open-Meteo, in een beperkt tempo.
+          other: "%{count} activiteiten worden aangevuld via Open-Meteo, in een beperkt tempo."
       summaries:
         title: Samenvattingen
         description: "Recente activiteiten zonder samenvatting, of waarvan de samenvatting uit een oudere versie van de assistent komt."
         action: Mijn samenvattingen schrijven
         confirm_title: Je samenvattingen schrijven?
-        confirm_body: "De samenvatting van %{count} activiteit(en) wordt één voor één binnen het dagbudget naar het model gestuurd."
+        confirm_body:
+          one: 1 activiteit wordt binnen het dagbudget naar het model gestuurd.
+          other: "%{count} activiteiten worden één voor één binnen het dagbudget naar het model gestuurd."
       heart_rate:
         title: Hartslag
         description: "De tijd bij elke hartslag, waaruit je zones volgen. Berekend uit de opgenomen punten."
         action: Mijn hartslag berekenen
         confirm_title: Je hartslag berekenen?
-        confirm_body: "%{count} activiteit(en) worden gelezen uit hun opgenomen punten. Er wordt niets gepubliceerd."
+        confirm_body:
+          one: 1 activiteit wordt gelezen uit de opgenomen punten. Er wordt niets gepubliceerd.
+          other: "%{count} activiteiten worden gelezen uit hun opgenomen punten. Er wordt niets gepubliceerd."
       power_efforts:
         title: Vermogen
         description: "Beste vermogen over 5 s, 1 min, 5 min, 20 min en 60 min, berekend uit de opgeslagen punten van de activiteiten die vermogen meten."
         action: Mijn vermogen berekenen
         confirm_title: Je vermogen berekenen?
-        confirm_body: "%{count} activiteit(en) worden opnieuw gelezen uit hun opgeslagen punten. Niets wordt gepubliceerd."
+        confirm_body:
+          one: 1 activiteit wordt opnieuw gelezen uit de opgeslagen punten. Niets wordt gepubliceerd.
+          other: "%{count} activiteiten worden opnieuw gelezen uit hun opgeslagen punten. Niets wordt gepubliceerd."
       route_suggestions:
         title: Terugkerende routes
         description: "Complete routes die je minstens drie keer hebt gedaan en nog niet hebt opgeslagen."
         action: Mijn terugkerende routes zoeken
         confirm_title: Je terugkerende routes zoeken?
-        confirm_body: "%{count} activiteit(en) worden vergeleken met je andere tochten. Er wordt niets aangemaakt: een suggestie verschijnt bij de betreffende activiteit."
+        confirm_body:
+          one: "1 activiteit wordt vergeleken met je andere tochten. Er wordt niets aangemaakt: een suggestie verschijnt bij de betreffende activiteit."
+          other: "%{count} activiteiten worden vergeleken met je andere tochten. Er wordt niets aangemaakt: een suggestie verschijnt bij de betreffende activiteit."
       current: Niets te herberekenen.
       flash:
-        rebuild: "Herberekening ingepland voor %{count} activiteit(en)."
+        rebuild:
+          one: Herberekening ingepland voor 1 activiteit.
+          other: "Herberekening ingepland voor %{count} activiteiten."
         rebuild_current: Je activiteiten zijn al bijgewerkt.
-        route_images: "Opnieuw maken ingepland voor %{count} afbeelding(en)."
+        route_images:
+          one: Opnieuw maken ingepland voor 1 afbeelding.
+          other: "Opnieuw maken ingepland voor %{count} afbeeldingen."
         route_images_current: Je routeafbeeldingen zijn al bijgewerkt.
-        segment_images: "Opnieuw maken ingepland voor %{count} miniatuur/miniaturen."
+        segment_images:
+          one: Opnieuw maken ingepland voor 1 miniatuur.
+          other: "Opnieuw maken ingepland voor %{count} miniaturen."
         segment_images_current: Je segmentafbeeldingen zijn al bijgewerkt.
-        places: "Herberekening van plaatsen ingepland voor %{count} activiteit(en)."
+        places:
+          one: Herberekening van plaatsen ingepland voor 1 activiteit.
+          other: "Herberekening van plaatsen ingepland voor %{count} activiteiten."
         places_current: Je plaatsen zijn al bijgewerkt.
-        loops: "Herberekening van lussen ingepland voor %{count} activiteit(en)."
+        loops:
+          one: Herberekening van lussen ingepland voor 1 activiteit.
+          other: "Herberekening van lussen ingepland voor %{count} activiteiten."
         loops_current: Je lussen zijn al samengevoegd.
-        elevation: "Schatting ingepland voor %{count} activiteit(en)."
+        elevation:
+          one: Schatting ingepland voor 1 activiteit.
+          other: "Schatting ingepland voor %{count} activiteiten."
         elevation_current: Geen hoogte te schatten.
-        weather: "Weer ophalen gestart voor %{count} activiteit(en)."
+        weather:
+          one: Weer ophalen gestart voor 1 activiteit.
+          other: "Weer ophalen gestart voor %{count} activiteiten."
         weather_current: Geen weer op te halen.
-        summaries: "Samenvattingen schrijven gestart voor %{count} activiteit(en)."
+        summaries:
+          one: Samenvatting schrijven gestart voor 1 activiteit.
+          other: "Samenvattingen schrijven gestart voor %{count} activiteiten."
         summaries_current: Al je samenvattingen zijn up-to-date.
-        heart_rate: "Hartslagberekening gestart voor %{count} activiteit(en)."
+        heart_rate:
+          one: Hartslagberekening gestart voor 1 activiteit.
+          other: "Hartslagberekening gestart voor %{count} activiteiten."
         heart_rate_current: Je hartslag is al berekend.
-        power_efforts: "Vermogensberekening gestart voor %{count} activiteit(en)."
+        power_efforts:
+          one: Vermogensberekening gestart voor 1 activiteit.
+          other: "Vermogensberekening gestart voor %{count} activiteiten."
         power_efforts_current: Je vermogen is al berekend.
-        route_suggestions: "Zoektocht naar terugkerende routes gestart voor %{count} activiteit(en)."
+        route_suggestions:
+          one: Zoektocht naar terugkerende routes gestart voor 1 activiteit.
+          other: "Zoektocht naar terugkerende routes gestart voor %{count} activiteiten."
         route_suggestions_current: Geen activiteiten om te vergelijken.
     federation:
       activity:

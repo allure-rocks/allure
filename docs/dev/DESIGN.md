@@ -210,7 +210,7 @@ only for emphasis.
 - **Numbers before nouns**: "12 activités", not "activités (12)".
 - **Counts are written in the singular or the plural** (`one` / `other`), never
   « (s) ». A message that counts several things names only those that are not
-  zero (`CountsHelper#counted_parts`).
+  zero (`CountsHelper#counted_parts`). `spec/i18n/plural_forms_spec.rb` refuses « (s) ».
 - **Numbers follow the locale.** French prints a decimal comma and a narrow
   no-break space between thousands (« 345,3 km », « 4 381 m », « 12,5 % »);
   English prints a decimal point and comma thousands ("345.3 km", "4,381 m");
