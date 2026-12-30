@@ -22,6 +22,9 @@ The developer contracts are published under `docs/dev/`; see
 - On a phone, tapping the badges on your own feed card now names them instead of
   opening the workout; unread dots stay round and « Mark all as read » looks like
   a button. On a computer, a badge no longer repeats its own text in a tooltip.
+- After importing routes, the message says « 1 route imported » instead of
+  « 1 created, 0 already present »; the administration's catalog import says so
+  too.
 
 ### Security
 

@@ -862,7 +862,18 @@ nl:
           too_many_courses: Dit bestand bevat te veel parcoursen.
           expired: Dit voorbeeld is verlopen. Importeer het bestand opnieuw.
         flash:
-          applied: "Import voltooid: %{created} nieuw, %{updated} bijgewerkt, %{replaced} vervangen."
+          applied: "Import voltooid: %{summary}."
+          nothing_new: "Import voltooid: er is niets veranderd."
+          parts:
+            created:
+              one: 1 parcours toegevoegd
+              other: "%{count} parcoursen toegevoegd"
+            updated:
+              one: 1 parcours bijgewerkt
+              other: "%{count} parcoursen bijgewerkt"
+            replaced:
+              one: 1 parcours vervangen
+              other: "%{count} parcoursen vervangen"
       courses:
         title:
           one: Eén parcours
@@ -3525,7 +3536,17 @@ nl:
       confirm: Routes importeren
       cancel: Import annuleren
     confirm:
-      success: "Import voltooid: %{created} aangemaakt, %{unchanged} al aanwezig."
+      success: "Import voltooid: %{summary}."
+      parts:
+        created:
+          one: 1 route geïmporteerd
+          other: "%{count} routes geïmporteerd"
+        unchanged:
+          one: 1 al aanwezig
+          other: "%{count} al aanwezig"
+      nothing_new:
+        one: "Deze route was al geïmporteerd: er is niets veranderd."
+        other: "Deze %{count} routes waren al geïmporteerd: er is niets veranderd."
     cancel:
       success: Import geannuleerd.
   segments:

@@ -57,9 +57,7 @@ module Admin
       Audit.record(actor: current_user, action: :catalog_imported, subject: @catalog,
                    metadata: { "key" => @catalog.key, "created" => applied.created, "updated" => applied.updated,
                                "replaced" => applied.replaced, "unchanged" => applied.unchanged })
-      redirect_to admin_catalog_path(@catalog),
-                  notice: t("admin.catalogs.import.flash.applied", created: applied.created, updated: applied.updated,
-                                                                   replaced: applied.replaced)
+      redirect_to admin_catalog_path(@catalog), notice: import_notice(applied)
     rescue ActiveSupport::MessageVerifier::InvalidSignature, ActiveRecord::RecordNotFound
       redirect_to admin_catalog_path(@catalog), alert: t("admin.catalogs.import.errors.expired")
     rescue Allure::Courses::FileReader::InvalidFileError => error
@@ -67,6 +65,16 @@ module Admin
     end
 
     private
+
+    def import_notice(applied)
+      created = applied.created
+      updated = applied.updated
+      replaced = applied.replaced
+      return t("admin.catalogs.import.flash.nothing_new") if [ created, updated, replaced ].all?(&:zero?)
+
+      t("admin.catalogs.import.flash.applied",
+        summary: helpers.counted_parts("admin.catalogs.import.flash.parts", created:, updated:, replaced:))
+    end
 
     def set_catalog
       @catalog = CourseCatalog.find_by!(key: params[:catalog_key])
