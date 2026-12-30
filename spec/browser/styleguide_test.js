@@ -128,6 +128,77 @@ describe("styleguide", () => {
   });
 });
 
+async function stackedHeaderMeasurements(page) {
+  return page.evaluate(() => {
+    const header = document.querySelector("#sg-stacked-card-header > .card-header");
+    const title = header.querySelector(":scope > :first-child");
+    const actions = header.querySelector(":scope > .card-actions");
+    const select = actions.querySelector("select.form-select");
+    const arrows = [...actions.querySelectorAll("button.hub-touch-target")];
+    const box = (element) => {
+      const rect = element.getBoundingClientRect();
+      return {
+        left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+        width: rect.width, height: rect.height, centerY: rect.top + rect.height / 2,
+      };
+    };
+    const headerBox = header.getBoundingClientRect();
+    const headerStyle = getComputedStyle(header);
+    const innerLeft = headerBox.left + Number.parseFloat(headerStyle.borderLeftWidth) + Number.parseFloat(headerStyle.paddingLeft);
+    const innerRight = headerBox.right - Number.parseFloat(headerStyle.borderRightWidth) - Number.parseFloat(headerStyle.paddingRight);
+    const titleBox = box(title);
+    const actionsBox = box(actions);
+    const selectBox = box(select);
+    const arrowBoxes = arrows.map(box);
+    const lastArrow = arrowBoxes.at(-1);
+    const round = (value) => Math.round(value * 100) / 100;
+
+    return {
+      controlsLeftDelta: round(Math.abs(actionsBox.left - titleBox.left)),
+      titleControlsGap: round(actionsBox.top - titleBox.bottom),
+      selectArrowsSameLine: arrowBoxes.every((arrow) => Math.abs(arrow.centerY - selectBox.centerY) <= 1),
+      lastArrowRightDelta: round(Math.abs(innerRight - lastArrow.right)),
+      titleControlsCenterDelta: round(Math.abs(titleBox.centerY - actionsBox.centerY)),
+      titleControlsOverlap: titleBox.top < actionsBox.bottom && actionsBox.top < titleBox.bottom,
+      title: titleBox,
+      actions: actionsBox,
+      select: selectBox,
+      arrows: arrowBoxes,
+      innerLeft,
+      innerRight,
+    };
+  });
+}
+
+describe("stacked card headers", () => {
+  for (const language of ["fr", "de"]) {
+    test(`phone controls align and share a line in ${language}`, async (context) => {
+      const view = await openStyleguide(browser, { language, width: 375 });
+      try {
+        const measure = await stackedHeaderMeasurements(view.page);
+        assert.ok(measure.controlsLeftDelta <= 1, JSON.stringify(measure));
+        assert.ok(measure.titleControlsGap >= 8, JSON.stringify(measure));
+        assert.ok(measure.selectArrowsSameLine, JSON.stringify(measure));
+        assert.ok(measure.lastArrowRightDelta <= 1, JSON.stringify(measure));
+        context.diagnostic(JSON.stringify(measure));
+      } finally {
+        await view.close();
+      }
+    });
+
+    test(`desktop title and controls share a line in ${language}`, async (context) => {
+      const view = await openStyleguide(browser, { language, width: 1440 });
+      try {
+        const measure = await stackedHeaderMeasurements(view.page);
+        assert.ok(measure.titleControlsCenterDelta <= 1, JSON.stringify(measure));
+        context.diagnostic(JSON.stringify(measure));
+      } finally {
+        await view.close();
+      }
+    });
+  }
+});
+
 // Each rule must be able to fail: break the loaded page and expect that very
 // rule to report it.
 describe("a broken page is reported", () => {

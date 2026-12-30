@@ -171,6 +171,15 @@ RSpec.describe "Styleguide" do
     expect(page.at_css("#sg-bottom-bar > .card-header")["class"]).to include("border-bottom-0")
   end
 
+  it "renders the stacked card header with a select and two arrow controls" do
+    get styleguide_path
+
+    header = response.parsed_body.at_css("#sg-stacked-card-header > .card-header")
+    expect(header["class"]).to include("allure-card-header--stacked")
+    expect(header.at_css("select")).to be_present
+    expect(header.css("button.hub-touch-target").size).to eq(2)
+  end
+
   it "renders the real analysis card over ten synthetic tabs" do
     get styleguide_path(locale: "de")
 

@@ -29,6 +29,7 @@ The developer contracts are published under `docs/dev/`; see
   columns.
 - Card sections keep one border between them, and table titles line up with the
   first table cell.
+- Calendar and leaderboard controls line up below their card titles on phones.
 
 ## [0.11.3] - 2026-12-30
 

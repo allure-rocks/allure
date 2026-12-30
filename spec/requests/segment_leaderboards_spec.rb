@@ -484,6 +484,7 @@ RSpec.describe "Segment leaderboards" do
       page = response.parsed_body
       expect(page.text).to include(I18n.t("segments.leaderboard.container_title"))
       expect(page.css("#classements table tbody tr").length).to eq(10)
+      expect(page.at_css("#classements > .card-header")["class"]).to include("allure-card-header--stacked")
       expect(page.at_css("#classements .card-header a[href='#{segment_leaderboard_path(segment)}']")&.text)
         .to eq(I18n.t("segments.leaderboard.view_all"))
     end
