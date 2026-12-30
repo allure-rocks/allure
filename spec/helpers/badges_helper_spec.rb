@@ -26,6 +26,7 @@ RSpec.describe BadgesHelper do
     node = badge(helper.mine_badge(label: "Vous", fit: :icon))
 
     expect(node["class"]).to include("allure-badge-icon")
+    expect(node.at_css(".ti")["class"]).to eq("ti ti-user-circle")
     expect(node.at_css(".visually-hidden").text).to eq("Vous")
     expect(node["data-bs-title"]).to eq("Vous")
     expect(node["tabindex"]).to eq("0")

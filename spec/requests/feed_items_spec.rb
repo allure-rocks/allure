@@ -112,7 +112,11 @@ RSpec.describe "Feed items" do
       mine = cards.find { |card| card.text.include?("Mine") }
       theirs = cards.find { |card| card.text.include?("Theirs") }
       expect(mine.at_css(".feed-item__author").text).to include(I18n.t("feed.you"), I18n.t("workouts.publication.audience.public"))
-      you = mine.at_css(".feed-item__author [data-badge='mine']")
+      lift = mine.at_css(".feed-item__author .feed-item__lift")
+      expect(lift).to be_present
+      expect(lift.css(".badge").size).to eq(2)
+      expect(lift.at_css("[data-audience-state='public']")).to be_present
+      you = lift.at_css("[data-badge='mine']")
       expect(you["class"]).to include("bg-primary-lt")
       expect(you.at_css(".ti-user-circle")).to be_present
       expect(theirs.at_css(".feed-item__author").text).not_to include(I18n.t("feed.you"))
@@ -164,8 +168,11 @@ RSpec.describe "Feed items" do
       get feed_path(public: 1)
 
       card = cards.first
-      expect(card.at_css(".allure-metric-tile .card-stamp .ti-trophy")).to be_present
-      expect(card.at_css(".allure-metric-tile .visually-hidden").text).to include(I18n.t("records.types.fd"))
+      tile = card.at_css(".allure-metric-tile")
+      expect(tile["data-bs-toggle"]).to be_nil
+      expect(tile["tabindex"]).to be_nil
+      expect(tile.at_css(".card-stamp .ti-trophy")).to be_present
+      expect(tile.at_css(".visually-hidden").text).to include(I18n.t("records.types.fd"))
       expect(card.at_css(".feed-item__lift .allure-record-badge")["aria-label"]).to include(I18n.t("records.types.fd"))
     end
 

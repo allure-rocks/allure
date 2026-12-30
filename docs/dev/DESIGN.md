@@ -1230,6 +1230,11 @@ top to bottom:
 - the reaction bar (§10.17) at the foot of the card: toggle buttons for a
   signed-in reader who may react, the non-zero counts only for the owner.
 
+The header badges are lifted above the stretched link, so on a phone a tap names
+them instead of opening the workout. Feed metric tiles carry no tooltip there:
+the card link covers them, and a record badge already names every record; a
+record's stamp and visually hidden sentence remain.
+
 **Day separators.** The stream is sectioned by *publication day* in the
 viewer's time zone — `Aujourd'hui`, `Hier`, `Avant-hier`, then the weekday
 date — as `h2.hr-text` rules, so an old activity published today is read as
@@ -2053,7 +2058,8 @@ full, paginated list is `/notifications`.
 - Opening a row reads it and opens the account or decision it belongs to.
   "Mark all as read" is explicit and never happens by opening the dropdown. On
   the full page it is the header's outline-secondary action while unread
-  notifications exist (§7.4).
+  notifications exist (§7.4). In the menu it is also an outline-secondary
+  button, and the unread dot never shrinks.
 - The full page's All/Unread choice is a segmented control in the card header
   (§10.15), with `aria-current` on the selected link.
 - Copy obeys §24: a follow event is "wants to follow you" / "accepted your

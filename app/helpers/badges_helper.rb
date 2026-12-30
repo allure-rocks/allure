@@ -44,7 +44,7 @@ module BadgesHelper
     # for the widths where the label is hidden, unless the label is shortened.
     always = icon_only || full != label
     tooltip_attributes = always ? tooltip_data(full) : tooltip_data(label, media: ICON_ONLY_MEDIA)
-    content = tag.i(class: "ti #{icon} me-1", aria: { hidden: true }) +
+    content = tag.i(class: class_names("ti", icon, "me-1" => !icon_only), aria: { hidden: true }) +
               (icon_only ? tag.span(full, class: "visually-hidden") : tag.span(label, class: "allure-badge-responsive__label"))
     attributes = { class: classes, data: data.merge(tooltip_attributes) }
     return link_to(content, href, **attributes) if href
