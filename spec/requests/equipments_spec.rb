@@ -105,9 +105,11 @@ RSpec.describe "Equipments" do
     expect(type["aria-invalid"]).to eq("true")
     expect(label["aria-describedby"]).to include("equipment_label_error")
     expect(type["aria-describedby"]).to include("equipment_equipment_type_id_error")
-    expect(page.at_css("#equipment_label_error")).to be_present
-    expect(page.at_css("#equipment_equipment_type_id_error")).to be_present
+    expect(page.at_css("#equipment_label_error").text).to eq("Nom est obligatoire")
+    expect(page.at_css("#equipment_equipment_type_id_error").text).to eq("Type doit être choisi")
     summary = page.at_css("form .alert-danger")
+    expect(summary.text).to include("Nom est obligatoire", "Type doit être choisi")
+    expect(summary.text).not_to include("au moins 1 caractère")
     expect(summary.key?("autofocus")).to be(true)
     expect(summary.at_css("a[href='#equipment_label']")).to be_present
     expect(summary.at_css("a[href='#equipment_equipment_type_id']")).to be_present

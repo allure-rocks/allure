@@ -281,7 +281,9 @@ RSpec.describe "Segments" do
       expect(field["class"]).to include("is-invalid")
       expect(field["aria-invalid"]).to eq("true")
       expect(field["aria-describedby"]).to include("segment_name_error")
-      expect(response.parsed_body.at_css("#segment_name_error").text).to include("Nom")
+      expect(response.parsed_body.at_css("#segment_name_error").text).to eq("Nom est obligatoire")
+      expect(response.parsed_body.at_css(".alert-danger").text).to include("Nom est obligatoire")
+      expect(response.parsed_body.at_css(".alert-danger").text).not_to include("au moins 1 caractère")
       expect(response.parsed_body.at_css(".alert-danger a[href='#segment_name']")).to be_present
     end
 

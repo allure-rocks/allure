@@ -1181,6 +1181,33 @@ fr:
         resting_heart_rate: Fréquence cardiaque de repos
         heart_rate_zone_basis: Calcul des zones
         heart_rate_zone_bounds: Seuils des zones
+        username: Nom d'utilisateur
+        email_address: Adresse e-mail
+        display_name: Nom affiché
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        current_password: Mot de passe actuel
+        bio: Biographie
+        avatar: Avatar
+        locale: Langue
+        track_smoothing_level: Intensité du lissage
+        week_start: Premier jour de la semaine
+      publishing_profile:
+        name: Nom
+        audience: Audience
+        description: Description
+        publish_delay_seconds: Délai avant publication
+      course_catalog:
+        name: Nom
+        description: Description
+        attribution: Attribution
+        platform: Lieu de pratique
+      equipment:
+        equipment_type: Type
+        label: Nom
+        description: Description
+      import_connection:
+        fallback_sport_id: Sport de secours
       sport:
         slug: Identifiant
         label: Libellé canonique
@@ -1210,17 +1237,21 @@ fr:
         calories: Calories
         average_power: Puissance moyenne
         sport: Sport
+        sport_id: Sport
       workout_import_batch:
         source_files: Fichiers source
         strava_archive: L’archive Strava
         sport: Sport
         notes: Notes privées
+        title: Titre
+        sport_id: Sport de secours
       privacy_zone:
         name: Nom
         latitude: Latitude
         longitude: Longitude
         radius_meters: Rayon
         active: Active
+        center: Centre
       track_segment:
         position: Position
         started_at: Heure de départ
@@ -1234,6 +1265,11 @@ fr:
         description: Description
         match_tolerance_meters: Tolérance de correspondance
         active: Actif
+        sport_id: Sport
+        visibility: Visibilité
+        source_start_index: Point de départ
+        source_end_index: Point d'arrivée
+        kind: Type
       segment_effort:
         started_at: Heure de départ
         elapsed_time: Temps écoulé
@@ -1247,6 +1283,10 @@ fr:
           has_one: "Suppression impossible : l'enregistrement dépendant (%{record}) existe encore"
           has_many: "Suppression impossible : les enregistrements dépendants (%{record}) existent encore"
       models:
+        equipment:
+          attributes:
+            equipment_type:
+              required: doit être choisi
         webhook_endpoint:
           attributes:
             url:

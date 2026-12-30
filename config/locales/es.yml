@@ -1180,6 +1180,33 @@ es:
         resting_heart_rate: Frecuencia cardíaca en reposo
         heart_rate_zone_basis: Cálculo de zonas
         heart_rate_zone_bounds: Umbrales de zona
+        username: Nombre de usuario
+        email_address: Correo electrónico
+        display_name: Nombre visible
+        password: Contraseña
+        password_confirmation: Confirmación de la contraseña
+        current_password: Contraseña actual
+        bio: Biografía
+        avatar: Avatar
+        locale: Idioma
+        track_smoothing_level: Intensidad del suavizado
+        week_start: Primer día de la semana
+      publishing_profile:
+        name: Nombre
+        audience: Audiencia
+        description: Descripción
+        publish_delay_seconds: Retraso antes de publicar
+      course_catalog:
+        name: Nombre
+        description: Descripción
+        attribution: Atribución
+        platform: Lugar de práctica
+      equipment:
+        equipment_type: Tipo
+        label: Nombre
+        description: Descripción
+      import_connection:
+        fallback_sport_id: Deporte por defecto
       sport:
         slug: Slug
         label: Nombre canónico
@@ -1209,17 +1236,21 @@ es:
         calories: Calorías
         average_power: Potencia media
         sport: Deporte
+        sport_id: Deporte
       workout_import_batch:
         source_files: Archivos
         strava_archive: El archivo de Strava
         sport: Deporte
         notes: Notas privadas
+        title: Título
+        sport_id: Deporte por defecto
       privacy_zone:
         name: Nombre
         latitude: Latitud
         longitude: Longitud
         radius_meters: Radio
         active: Activa
+        center: Centro
       track_segment:
         position: Posición
         started_at: Hora de inicio
@@ -1233,6 +1264,11 @@ es:
         description: Descripción
         match_tolerance_meters: Tolerancia de coincidencia
         active: Activo
+        sport_id: Deporte
+        visibility: Visibilidad
+        source_start_index: Punto inicial
+        source_end_index: Punto final
+        kind: Tipo
       segment_effort:
         started_at: Hora de inicio
         elapsed_time: Tiempo total
@@ -1246,6 +1282,10 @@ es:
           has_one: "No se puede eliminar el registro porque todavía existe un registro dependiente (%{record})"
           has_many: "No se puede eliminar el registro porque todavía existen registros dependientes (%{record})"
       models:
+        equipment:
+          attributes:
+            equipment_type:
+              required: debe seleccionarse
         webhook_endpoint:
           attributes:
             url:

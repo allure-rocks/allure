@@ -1144,6 +1144,33 @@ en:
         resting_heart_rate: Resting heart rate
         heart_rate_zone_basis: Zone calculation
         heart_rate_zone_bounds: Zone thresholds
+        username: Username
+        email_address: Email address
+        display_name: Display name
+        password: Password
+        password_confirmation: Password confirmation
+        current_password: Current password
+        bio: Biography
+        avatar: Avatar
+        locale: Language
+        track_smoothing_level: Smoothing intensity
+        week_start: Week start day
+      publishing_profile:
+        name: Name
+        audience: Audience
+        description: Description
+        publish_delay_seconds: Delay before publishing
+      course_catalog:
+        name: Name
+        description: Description
+        attribution: Attribution
+        platform: Practice place
+      equipment:
+        equipment_type: Type
+        label: Label
+        description: Description
+      import_connection:
+        fallback_sport_id: Fallback sport
       sport:
         slug: Slug
         label: Canonical label
@@ -1173,17 +1200,21 @@ en:
         calories: Calories
         average_power: Average power
         sport: Sport
+        sport_id: Sport
       workout_import_batch:
         source_files: Source files
         strava_archive: The Strava archive
         sport: Sport
         notes: Private notes
+        title: Title
+        sport_id: Sport fallback
       privacy_zone:
         name: Name
         latitude: Latitude
         longitude: Longitude
         radius_meters: Radius
         active: Active
+        center: Centre
       track_segment:
         position: Position
         started_at: Start time
@@ -1197,6 +1228,11 @@ en:
         description: Description
         match_tolerance_meters: Match tolerance
         active: Active
+        sport_id: Sport
+        visibility: Visibility
+        source_start_index: Start point
+        source_end_index: End point
+        kind: Kind
       segment_effort:
         started_at: Start time
         elapsed_time: Elapsed time
@@ -1210,6 +1246,10 @@ en:
           has_one: "Cannot delete record because a dependent %{record} exists"
           has_many: "Cannot delete record because dependent %{record} exist"
       models:
+        equipment:
+          attributes:
+            equipment_type:
+              required: must be selected
         webhook_endpoint:
           attributes:
             url:

@@ -81,7 +81,7 @@ class PublishingProfile < ApplicationRecord
 
   before_validation :apply_default_settings, on: :create
 
-  validates :name, presence: true, length: { in: 1..120 }
+  validates :name, presence: true, length: { maximum: 120 }
   validates :audience, inclusion: { in: AUDIENCES }
   validates :built_in_key, inclusion: { in: BUILT_IN_KEYS }, allow_nil: true
   validates :built_in_key, uniqueness: { scope: :user_id }, allow_nil: true
