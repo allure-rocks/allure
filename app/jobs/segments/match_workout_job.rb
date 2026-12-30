@@ -189,14 +189,14 @@ module Segments
       detection = Segments::LoopDetection.new(workout:, points:).call
       if detection.nil?
         release_loop_efforts(workout)
-        destroy_orphan_loops(workout)
+        OrphanLoops.sweep(workout.user)
         return
       end
 
       loop_segment = detection.segment || create_loop_segment(workout, detection.candidate)
       if loop_segment.nil?
         release_loop_efforts(workout)
-        destroy_orphan_loops(workout)
+        OrphanLoops.sweep(workout.user)
         return
       end
 
@@ -204,7 +204,7 @@ module Segments
       release_loop_efforts(workout, keep: loop_segment)
       persist_matches(workout, loop_segment, points)
       drop_under_lapped_workout(workout, loop_segment, minimum: detection.segment ? 1 : MIN_LOOP_OCCURRENCES)
-      destroy_orphan_loops(workout)
+      OrphanLoops.sweep(workout.user)
     end
 
     def create_loop_segment(workout, candidate)
@@ -252,27 +252,14 @@ module Segments
       refresh_segment(segment)
     end
 
-    # A loop without a single effort carries no information: it was created and
-    # never matched, or every workout that used it has released it. A loop the
-    # owner renamed is not derived data any more — it is kept until the owner
-    # removes it (docs/dev/SEGMENTS.md). Rows are locked and re-read before the
-    # delete: a rename committed while this job waited is never destroyed. The
-    # owner lock makes the sweep safe while another of the account's match jobs
-    # runs.
-    def destroy_orphan_loops(workout)
-      orphan_ids = Segment.where(user_id: workout.user_id, kind: "loop")
-        .where.missing(:segment_efforts)
-        .ids
-      Segment.where(id: orphan_ids).lock("FOR UPDATE").find_each do |segment|
-        next if segment.renamed?
-
-        segment.destroy! if segment.segment_efforts.empty?
-      end
-    end
-
+    # In the owner's language; the title is cut so that the whole name fits.
     def loop_name(workout)
-      name = workout.title.presence ? "#{workout.title} loop" : "Loop"
-      name.truncate(120)
+      I18n.with_locale(workout.user.locale) do
+        title = workout.title.presence
+        next I18n.t("segments.loop_name.untitled") unless title
+
+        I18n.t("segments.loop_name.titled", title: title.truncate(100))
+      end
     end
   end
 end

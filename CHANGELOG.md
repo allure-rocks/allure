@@ -25,6 +25,9 @@ The developer contracts are published under `docs/dev/`; see
 - After importing routes, the message says « 1 route imported » instead of
   « 1 created, 0 already present »; the administration's catalog import says so
   too.
+- Deleting the only workout that ran a detected loop now removes that loop at
+  once, unless you renamed it; it used to stay until the next import.
+- A new loop is named in your language, and existing loops keep their name.
 
 ### Security
 

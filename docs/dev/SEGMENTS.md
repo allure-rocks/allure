@@ -436,10 +436,13 @@ keeps one name, one owner image and one effort history; the sport widens to
 recording whose detection/reuse generation is old, including recordings with
 no detected loop, so new discovery also reaches previously missed circuits and
 legacy duplicates converge onto the renamed loop when one exists, otherwise
-onto the oldest segment ([DERIVATIONS.md](DERIVATIONS.md)). A loop the owner renamed is
-never a disposable derived row: the sweep never removes it, and only the owner
-deletes it. The rename mark is only ever set by an explicit rename; a stored
-name cannot tell an auto-generated "<title> loop" from an owner's choice.
+onto the oldest segment ([DERIVATIONS.md](DERIVATIONS.md)). A detected loop without any
+effort is removed after a match and after the deletion of a workout that ran it
+(`Segments::OrphanLoops`), unless the owner renamed it; a renamed loop is kept
+until the owner removes it. A new loop takes the workout's title in its owner's
+language, and existing loops keep their name. The rename mark is only ever set
+by an explicit rename; a stored name cannot tell an auto-generated localized
+name from an owner's choice.
 
 A geometric `loop` is distinct from a **file-recorded lap** (a FIT `lap`
 message or a GPX `<lap>` element). Recorded laps are persisted as a separate

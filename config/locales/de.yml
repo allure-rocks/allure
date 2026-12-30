@@ -3550,6 +3550,9 @@ de:
     cancel:
       success: Import abgebrochen.
   segments:
+    loop_name:
+      titled: "%{title} (Rundkurs)"
+      untitled: Rundkurs
     favorite:
       add: Zu den Favoriten hinzufügen
       add_label: "Zu den Favoriten hinzufügen: %{name}"

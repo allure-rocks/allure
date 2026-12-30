@@ -3550,6 +3550,9 @@ nl:
     cancel:
       success: Import geannuleerd.
   segments:
+    loop_name:
+      titled: "%{title} (lus)"
+      untitled: Lus
     favorite:
       add: Aan favorieten toevoegen
       add_label: "Aan favorieten toevoegen: %{name}"

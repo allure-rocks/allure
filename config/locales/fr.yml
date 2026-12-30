@@ -3551,6 +3551,9 @@ fr:
     cancel:
       success: Import annulé.
   segments:
+    loop_name:
+      titled: "%{title} (boucle)"
+      untitled: Boucle
     favorite:
       add: Ajouter aux favoris
       add_label: "Ajouter aux favoris : %{name}"

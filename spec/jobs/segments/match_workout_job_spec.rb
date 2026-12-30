@@ -269,6 +269,13 @@ RSpec.describe Segments::MatchWorkoutJob do
       import_fixture(user, sport, "three_laps_recorded.gpx")
     end
 
+    def import_loop_with_title(user, title)
+      workout = import_three_laps(user, create(:sport))
+      workout.update!(title:)
+      described_class.perform_now(workout)
+      Segment.find_by!(source_workout: workout, kind: "loop")
+    end
+
     it "persists a private loop segment with three efforts for a three-lap workout" do
       user = create(:user)
       sport = create(:sport)
@@ -283,6 +290,31 @@ RSpec.describe Segments::MatchWorkoutJob do
       expect(loop_segment.segment_efforts.order(:occurrence_index).pluck(:occurrence_index)).to eq([ 0, 1, 2 ])
       expect(loop_segment.reload).to have_attributes(efforts_count: 3, athletes_count: 1)
       expect(workout.reload.loop_reuse_version).to eq(Segments::LoopReuse::VERSION)
+    end
+
+    {
+      "fr" => [ "Sortie du matin", "Sortie du matin (boucle)" ],
+      "en" => [ "Morning ride", "Morning ride loop" ],
+      "de" => [ "Morgenfahrt", "Morgenfahrt (Rundkurs)" ]
+    }.each do |locale, (title, expected)|
+      it "names a new loop for a #{locale} owner" do
+        loop = import_loop_with_title(create(:user, locale:), title)
+
+        expect(loop.name).to eq(expected)
+      end
+    end
+
+    it "names an untitled new loop in the owner's language" do
+      loop = import_loop_with_title(create(:user, locale: "fr"), nil)
+
+      expect(loop.name).to eq("Boucle")
+    end
+
+    it "keeps a long new loop name within the segment limit" do
+      loop = import_loop_with_title(create(:user, locale: "fr"), "A" * 200)
+
+      expect(loop.name.length).to be <= 120
+      expect(loop.name).to end_with(" (boucle)")
     end
 
     def add_approach_and_return(workout)
