@@ -7,6 +7,14 @@
 # One locale root, one exact Allure::VERSION key per release, a list of short
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
+  "0.11.4":
+    - "Quand votre mot de passe change, vous recevez un e-mail qui indique l'heure et le navigateur utilisé."
+    - "Les heures s'affichent dans votre fuseau horaire partout : notifications, sessions, publications programmées et e-mails."
+    - "Quand une saisie est incorrecte, le message s'affiche sous le champ concerné, dans votre langue, et le résumé en haut de la page y mène."
+    - "Sur téléphone, les boutons des photos et des publications restent à droite, et les commandes des cartes s'alignent mieux."
+    - "Les pages encore vides et les messages d'information ont partout la même présentation, avec une icône."
+    - "Les grands nombres sont plus faciles à lire : « 1 220 activités »."
+    - "Les boutons de confirmation ne sont rouges que lorsque quelque chose est supprimé ou retiré."
   "0.11.3":
     - "Si vous avez connecté MyWhoosh, vos sorties enregistrées en GPX sont maintenant importées comme les autres. Pour récupérer celles qui manquent, ouvrez MyWhoosh dans Paramètres › Services connectés et utilisez « Récupérer des activités » avec une période."
     - "Après un import, ou un changement fait sur plusieurs activités à la fois, le résultat se lit en clair : « 3 activités importées, 1 doublon »."
@@ -318,6 +326,14 @@ fr:
     - "Le badge de record de l'en-tête couvre désormais tous les records détenus par l'activité : types classiques, meilleurs efforts et plus grande ascension. Les tuiles de résumé portent le même trophée."
     - "Un nouveau réglage « records » des profils de publication, désactivé par défaut, partage ces marqueurs avec vos abonnés. Aucun chiffre n'est publié, et les marqueurs ne se mettent à jour qu'à la republication."
 en:
+  "0.11.4":
+    - "When your password changes, you receive an email that says when it happened and which browser was used."
+    - "Times are shown in your own time zone everywhere: notifications, sessions, scheduled publications and emails."
+    - "When an entry is wrong, the message appears under the field, in your language, and the summary at the top of the page links to it."
+    - "On a phone, the photo and publication buttons stay on the right, and the controls of the cards line up better."
+    - "Pages that are still empty and information messages look the same everywhere, with an icon."
+    - "Large numbers are easier to read: “1,220 workouts”."
+    - "Confirmation buttons are red only when something is deleted or withdrawn."
   "0.11.3":
     - "If you connected MyWhoosh, your rides recorded as GPX are now imported like the others. To get the missing ones, open MyWhoosh under Settings › Connected services and use ‘Retrieve activities’ with a date range."
     - "After an import, or a change made to several workouts at once, the result reads plainly: ‘3 workouts imported, 1 duplicate’."
@@ -631,6 +647,14 @@ en:
 # Release 0.9.4 adds native notes for the remaining supported locales; older
 # releases continue to use the English fallback when no translation exists.
 de:
+  "0.11.4":
+    - "Wenn sich dein Passwort ändert, erhältst du eine E-Mail mit der Uhrzeit und dem verwendeten Browser."
+    - "Uhrzeiten erscheinen überall in deiner Zeitzone: in Benachrichtigungen, Sitzungen, geplanten Veröffentlichungen und E-Mails."
+    - "Bei einer falschen Eingabe steht die Meldung in deiner Sprache unter dem betroffenen Feld, und die Zusammenfassung oben auf der Seite führt dorthin."
+    - "Auf dem Smartphone bleiben die Schaltflächen für Fotos und Veröffentlichungen rechts, und die Bedienelemente der Karten sind besser ausgerichtet."
+    - "Noch leere Seiten und Hinweise sehen überall gleich aus und haben ein Symbol."
+    - "Große Zahlen sind leichter zu lesen: „1.220 Aktivitäten“."
+    - "Bestätigungsschaltflächen sind nur noch rot, wenn etwas gelöscht oder zurückgezogen wird."
   "0.11.3":
     - "Wenn du MyWhoosh verbunden hast, werden deine als GPX aufgezeichneten Fahrten jetzt wie die anderen importiert. Um fehlende zu holen, öffne MyWhoosh unter Einstellungen › Verbundene Dienste und nutze „Aktivitäten abrufen“ mit einem Zeitraum."
     - "Nach einem Import oder einer Änderung an mehreren Aktivitäten auf einmal liest sich das Ergebnis klar: „3 Aktivitäten importiert, 1 Duplikat“."
@@ -739,6 +763,14 @@ de:
     - "Eine vollständige Runde reicht jetzt aus, um einen bekannten Rundkurs wiederzuerkennen, auch nach einem Anlaufweg. Für einen neuen Rundkurs sind weiterhin zwei Runden nötig."
     - "Ältere Aktivitäten werden im Hintergrund neu berechnet: Doppelte Rundkurse werden zusammengeführt, ihr Name und ihr Verlauf bleiben erhalten. Deine Veröffentlichungen ändern sich nicht."
 es:
+  "0.11.4":
+    - "Cuando cambia tu contraseña, recibes un correo que indica la hora y el navegador utilizado."
+    - "Las horas se muestran en tu zona horaria en todas partes: notificaciones, sesiones, publicaciones programadas y correos."
+    - "Cuando un dato es incorrecto, el mensaje aparece debajo del campo, en tu idioma, y el resumen de la parte superior de la página lleva hasta él."
+    - "En el teléfono, los botones de las fotos y de las publicaciones se quedan a la derecha, y los controles de las tarjetas se alinean mejor."
+    - "Las páginas todavía vacías y los mensajes informativos tienen la misma presentación en todas partes, con un icono."
+    - "Los números grandes se leen mejor: «1.220 actividades»."
+    - "Los botones de confirmación solo son rojos cuando se elimina o se retira algo."
   "0.11.3":
     - "Si conectaste MyWhoosh, tus salidas grabadas en GPX se importan ahora como las demás. Para recuperar las que faltan, abre MyWhoosh en Ajustes › Servicios conectados y usa «Recuperar actividades» con un periodo."
     - "Después de una importación, o de un cambio en varias actividades a la vez, el resultado se lee con claridad: «3 actividades importadas, 1 duplicada»."
@@ -847,6 +879,14 @@ es:
     - "Una vuelta completa ya basta para reconocer un circuito conocido, incluso tras un tramo de aproximación. Para descubrir un circuito nuevo siguen haciendo falta dos vueltas."
     - "Las actividades antiguas se recalculan en segundo plano: los circuitos duplicados se agrupan conservando su nombre y su historial. Tus publicaciones no cambian."
 nl:
+  "0.11.4":
+    - "Als je wachtwoord verandert, krijg je een e-mail met het tijdstip en de gebruikte browser."
+    - "Tijden staan overal in je eigen tijdzone: in meldingen, sessies, geplande publicaties en e-mails."
+    - "Bij een onjuiste invoer staat de melding onder het betreffende veld, in je eigen taal, en de samenvatting bovenaan de pagina brengt je erheen."
+    - "Op een telefoon blijven de knoppen voor foto's en publicaties rechts staan, en de bediening van de kaarten is beter uitgelijnd."
+    - "Pagina's die nog leeg zijn en informatieve berichten zien er overal hetzelfde uit, met een pictogram."
+    - "Grote getallen zijn makkelijker te lezen: ‘1.220 activiteiten’."
+    - "Bevestigingsknoppen zijn alleen nog rood als er iets wordt verwijderd of ingetrokken."
   "0.11.3":
     - "Als je MyWhoosh hebt gekoppeld, worden je ritten die als GPX zijn opgenomen nu net als de andere geïmporteerd. Om de ontbrekende op te halen, open je MyWhoosh via Instellingen › Gekoppelde diensten en gebruik je ‘Activiteiten ophalen’ met een periode."
     - "Na een import, of een wijziging van meerdere activiteiten tegelijk, lees je duidelijk wat er is gebeurd: ‘3 activiteiten geïmporteerd, 1 duplicaat’."

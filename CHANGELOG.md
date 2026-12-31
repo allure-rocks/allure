@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.11.4] - 2026-12-31
+
 ### Added
 
 - Changing your password, from the settings or a reset link, now sends a security
@@ -36,9 +38,12 @@ The developer contracts are published under `docs/dev/`; see
 - Validation summaries now take focus and link to their fields, with one message
   per field and every distinct fieldless message.
 - Validation messages now use noun field labels in every language.
-- Empty states now share one accessible component across member views, with consistent icons, spacing and actions.
-- Inline alerts now share one accessible component with consistent icons, layout, links and dismissal.
-- French copy keeps punctuation and guillemets attached to the adjacent word with non-breaking spaces on narrow screens.
+- Empty states now share one accessible component across member views, with
+  consistent icons, spacing and actions.
+- Inline alerts now share one accessible component with consistent icons, layout,
+  links and dismissal.
+- French copy keeps punctuation and guillemets attached to the adjacent word
+  with non-breaking spaces on narrow screens.
 
 ## [0.11.3] - 2026-12-30
 
