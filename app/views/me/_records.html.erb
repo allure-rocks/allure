@@ -1,6 +1,6 @@
 <div class="card h-100">
   <div class="card-header">
-    <h3 class="card-title"><%= t("me.records.latest_title") %></h3>
+    <h2 class="card-title h3"><%= t("me.records.latest_title") %></h2>
     <% records_href = @filter_sport ? records_path(sport_id: @filter_sport.id) : records_path %>
     <div class="card-actions"><%= link_to records_href, class: "btn btn-sm btn-ghost-primary" do %><%= t("me.records.action") %><i class="ti ti-chevron-right ms-1" aria-hidden="true"></i><% end %></div>
   </div>

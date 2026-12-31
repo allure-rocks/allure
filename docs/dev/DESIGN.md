@@ -589,6 +589,9 @@ Tabler's 4px-based scale. Vertical rhythm:
 
 - page header → first card: `mb-3`;
 - card → card: `row-deck row-cards` gutters, unchanged;
+- on member pages below `md`, the vertical `row-cards` gutter is `1rem`, matching
+  `mb-3`; the horizontal gutter and wider screens stay unchanged. The admin
+  console keeps its current gutters;
 - inside a card: `card-header` / `card-body` / `card-footer`, no ad-hoc padding;
 - label → value inside a metric tile: `0`, the label is a `small` above the
   value.
@@ -1644,7 +1647,9 @@ The default container. `card` / `card-header` (title + optional actions) /
 `card-body` / `card-footer` (optional). Its edge, radius and shadow are those of
 §5.5.
 
-- A card has a title unless it contains a single self-describing visual.
+- A card has a title unless it contains a single self-describing visual. Card
+  titles are `h2`; the `h3` utility class may keep their compact typography
+  without skipping a level after the page's `h1`.
 - Card actions are secondary or ghost buttons. Two documented exceptions on
   the workout page: the participants card's « Ajouter un participant » is a
   small primary button, and the comments card's close/reopen switch is a

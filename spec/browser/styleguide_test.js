@@ -348,6 +348,33 @@ async function sectionShellMetrics(page) {
   });
 }
 
+describe("card rhythm", () => {
+  for (const width of [360, 768]) {
+    test(`${width}px keeps the phone card gap without changing the desktop gutter`, async (context) => {
+      const view = await openStyleguide(browser, { language: "fr", width, touch: width < 768 });
+      try {
+        const result = await view.page.evaluate(() => {
+          const first = document.querySelector("#sg-rhythm-first").getBoundingClientRect();
+          const second = document.querySelector("#sg-rhythm-second").getBoundingClientRect();
+          const row = document.querySelector("#sg-card-rhythm");
+          return {
+            gap: second.top - first.bottom,
+            gutterY: getComputedStyle(row).getPropertyValue("--gutter-y").trim(),
+            pageScrollWidth: document.documentElement.scrollWidth,
+            innerWidth,
+          };
+        });
+        context.diagnostic(`${width}px: ${JSON.stringify(result)}`);
+        assert.ok(result.pageScrollWidth <= result.innerWidth, JSON.stringify(result));
+        if (width < 768) assert.ok(Math.abs(result.gap - 16) <= 1, JSON.stringify(result));
+        else assert.ok(Math.abs(result.gap - 8) <= 1, JSON.stringify(result));
+      } finally {
+        await view.close();
+      }
+    });
+  }
+});
+
 describe("section shell", () => {
   for (const width of [360, 768]) {
     test(`${width}px keeps the shell frame and footer in their breakpoints`, async (context) => {

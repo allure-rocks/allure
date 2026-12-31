@@ -1,0 +1,8 @@
+// Member card rhythm (DESIGN.md §5.6): phones use the same 16px vertical
+// rhythm as `mb-3`. The horizontal gutter and the wider-screen value stay
+// Tabler's own. The admin menu identifies the console, which keeps its current layout.
+@include media-breakpoint-down(md) {
+  body:not(:has(#admin-menu)) .row-cards {
+    --gutter-y: 1rem;
+  }
+}

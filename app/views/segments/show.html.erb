@@ -99,7 +99,7 @@
                                       standing: @standing, signed_in: current_user.present?,
                                       participants_count: @participants_count) %>
       <div class="card mb-3">
-        <div class="card-header"><h3 class="card-title"><%= t("segments.details.title") %></h3></div>
+        <div class="card-header"><h2 class="card-title h3"><%= t("segments.details.title") %></h2></div>
         <div class="card-body">
           <dl class="allure-primary-metrics mb-0">
             <% tiles[:primary].each do |tile| %>
@@ -147,7 +147,7 @@
   <% if @segment.ranked? %>
     <div class="card mb-3" id="classements">
       <div class="card-header allure-card-header--stacked">
-        <h3 class="card-title"><%= t("segments.leaderboard.container_title") %></h3>
+        <h2 class="card-title h3"><%= t("segments.leaderboard.container_title") %></h2>
         <div class="card-actions d-flex flex-wrap align-items-center gap-2">
           <%= segment_board_scope_nav(@board_scope) { |board| segment_path(@segment, board:, anchor: "classements") } %>
           <% if @board_sections.any? { |_sport, efforts| efforts.size > 10 } %>
@@ -203,7 +203,7 @@
   <% if current_user %>
     <div class="card mb-3">
       <div class="card-header">
-        <h3 class="card-title"><%= t("segments.efforts.title") %></h3>
+        <h2 class="card-title h3"><%= t("segments.efforts.title") %></h2>
         <% if @efforts.any? %>
           <div class="card-actions"><%= link_to t("segments.efforts.view_all"), segment_efforts_path(@segment), class: "btn btn-sm btn-outline-secondary" %></div>
         <% end %>

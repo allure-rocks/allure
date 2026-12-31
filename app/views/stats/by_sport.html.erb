@@ -3,7 +3,7 @@
 
 <div class="card mb-3">
   <div class="card-header">
-    <h3 class="card-title"><%= t("stats.chart.distance_title") %></h3>
+    <h2 class="card-title h3"><%= t("stats.chart.distance_title") %></h2>
   </div>
   <div class="card-body">
     <div data-controller="stats-chart"
@@ -30,7 +30,7 @@
     <% metric_keys = row.keys %>
     <div class="card mb-3">
       <div class="card-header">
-        <h3 class="card-title d-flex align-items-center gap-2"><%= sport_tile_tag(sport, size: :xs) %><%= sport_display_name(sport) %></h3>
+        <h2 class="card-title h3 d-flex align-items-center gap-2"><%= sport_tile_tag(sport, size: :xs) %><%= sport_display_name(sport) %></h2>
       </div>
       <div class="table-responsive d-none d-md-block">
         <table class="table table-sm table-vcenter card-table allure-table-nums">

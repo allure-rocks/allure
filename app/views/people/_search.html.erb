@@ -5,7 +5,7 @@
      data-people-search-url-value="<%= search_people_path %>"
      data-people-search-min-length-value="<%= People::Search::MIN_QUERY_LENGTH %>">
   <div class="card-header">
-    <h3 class="card-title"><%= t("people.search.title") %></h3>
+    <h2 class="card-title h3"><%= t("people.search.title") %></h2>
   </div>
   <div class="card-body">
     <%= form_with url: resolve_people_path, method: :post do |form| %>
