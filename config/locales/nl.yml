@@ -5914,6 +5914,7 @@ nl:
     previous: Vorige
     next: Volgende
     position: Pagina %{page} van %{last}
+    page: Pagina %{page}
   errors:
     format: "%{attribute} %{message}"
     messages:

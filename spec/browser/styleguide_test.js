@@ -128,6 +128,194 @@ describe("styleguide", () => {
   });
 });
 
+async function compactPaginationMetrics(page, selector) {
+  return page.evaluate((selector) => {
+    const nav = document.querySelector(selector);
+    const position = nav.querySelector(".allure-pagination-position");
+    const link = position.closest(".page-link");
+    const style = getComputedStyle(position);
+    const linkStyle = getComputedStyle(link);
+    const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const paint = (layers) => {
+      context.clearRect(0, 0, 1, 1);
+      for (const color of ["#fff", ...layers]) {
+        context.fillStyle = color;
+        context.fillRect(0, 0, 1, 1);
+      }
+      return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    const backgroundsFor = (element) => {
+      const layers = [];
+      for (let node = element; node; node = node.parentElement) layers.unshift(getComputedStyle(node).backgroundColor);
+      return layers;
+    };
+    const luminance = (colour) => colour
+      .map((channel) => channel / 255)
+      .map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+    const contrast = (first, second) => {
+      const [low, high] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+      return (high + 0.05) / (low + 0.05);
+    };
+    const backgrounds = backgroundsFor(link);
+    const background = paint(backgrounds);
+    const foreground = paint([...backgrounds, style.color]);
+    const range = document.createRange();
+    range.selectNodeContents(position);
+    const textBox = range.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    const arrows = [...nav.querySelectorAll(".allure-pagination-arrow > .page-link")].map((arrow) => {
+      const arrowStyle = getComputedStyle(arrow);
+      const arrowBox = arrow.getBoundingClientRect();
+      const arrowBackgrounds = backgroundsFor(arrow);
+      const borderColor = arrowStyle.borderTopColor;
+      return {
+        active: !arrow.closest(".disabled"),
+        centerY: arrowBox.top + arrowBox.height / 2,
+        width: arrowBox.width,
+        height: arrowBox.height,
+        left: arrowBox.left,
+        right: arrowBox.right,
+        borderWidth: Number.parseFloat(arrowStyle.borderTopWidth),
+        borderColor,
+        borderContrast: contrast(paint(arrowBackgrounds), paint([...arrowBackgrounds, borderColor])),
+        backgroundColor: arrowStyle.backgroundColor,
+        radius: arrowStyle.borderTopLeftRadius,
+        color: arrowStyle.color,
+        glyphHeight: arrow.querySelector(".ti")?.getBoundingClientRect().height ?? null,
+      };
+    });
+    const reference = document.querySelector(".filter-toggle.btn-outline-secondary");
+    const referenceStyle = reference ? getComputedStyle(reference) : null;
+    return {
+      backgroundColor: linkStyle.backgroundColor,
+      borderWidths: ["Top", "Right", "Bottom", "Left"].map((side) => Number.parseFloat(linkStyle[`border${side}Width`])),
+      fontVariantNumeric: style.fontVariantNumeric,
+      contrast: contrast(background, foreground),
+      arrows,
+      textCenterY: textBox.top + textBox.height / 2,
+      textHeight: textBox.height,
+      gaps: arrows.length === 2 ? [linkBox.left - arrows[0].right, arrows[1].left - linkBox.right] : [],
+      reference: referenceStyle ? {
+        borderColor: referenceStyle.borderTopColor,
+        radius: referenceStyle.borderTopLeftRadius,
+        backgroundColor: referenceStyle.backgroundColor,
+      } : null,
+      positionDisplay: style.display,
+      numberDisplay: getComputedStyle(nav.querySelector(".allure-pagination-number")).display,
+    };
+  }, selector);
+}
+
+describe("pagination", () => {
+  for (const language of ["fr", "de"]) {
+    for (const width of [360, 412, 576, 768, 992, 1280]) {
+      test(`${language} ${width}px keeps the full nav inside its card`, async (context) => {
+        const view = await openStyleguide(browser, { language, width, touch: width < 768 });
+        try {
+          const result = await view.page.evaluate(() => {
+            const nav = document.querySelector("#sg-pagination .settings-content nav");
+            const content = nav.closest(".card-footer") || nav.parentElement;
+            const card = nav.closest(".card");
+            const box = (element) => {
+              const rect = element.getBoundingClientRect();
+              return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
+            };
+            const items = [...nav.querySelectorAll(".page-item")].filter((item) => getComputedStyle(item).display !== "none");
+            const position = nav.querySelector(".allure-pagination-position");
+            const number = nav.querySelector(".allure-pagination-number");
+            return {
+              nav: box(nav),
+              content: box(content),
+              card: box(card),
+              current: nav.querySelectorAll('[aria-current="page"]').length,
+              currentOnLink: nav.querySelectorAll('span.page-link[aria-current="page"]').length,
+              currentOnItem: nav.querySelectorAll('li[aria-current="page"]').length,
+              exposedText: [position, number].filter((element) => getComputedStyle(element).display !== "none").length,
+              numberDisplay: getComputedStyle(number).display,
+              numberBackground: getComputedStyle(number.closest(".page-link")).backgroundColor,
+              rows: new Set(items.map((item) => Math.round(item.getBoundingClientRect().top))).size,
+              items: items.map((item) => ({ class: item.className, text: item.textContent, display: getComputedStyle(item).display })),
+              pageScrollWidth: document.documentElement.scrollWidth,
+              innerWidth,
+            };
+          });
+          const where = `${language} ${width}px`;
+          context.diagnostic(`${where}: ${JSON.stringify(result)}`);
+          assert.ok(result.nav.left >= result.content.left - 1 && result.nav.right <= result.content.right + 1,
+            `${where}: navigation escapes its card: ${JSON.stringify(result)}`);
+          assert.equal(result.current, 1, `${where}: expected one current page: ${JSON.stringify(result)}`);
+          assert.equal(result.currentOnLink, 1, `${where}: aria-current belongs on the page link: ${JSON.stringify(result)}`);
+          assert.equal(result.currentOnItem, 0, `${where}: aria-current must not be on the li: ${JSON.stringify(result)}`);
+          assert.equal(result.exposedText, 1, `${where}: exactly one position text is exposed: ${JSON.stringify(result)}`);
+          if (result.numberDisplay !== "none") {
+            assert.ok(!["transparent", "rgba(0, 0, 0, 0)"].includes(result.numberBackground),
+              `${where}: full-series current number lost its filled style: ${JSON.stringify(result)}`);
+          }
+          assert.equal(result.rows, 1, `${where}: navigation wraps: ${JSON.stringify(result)}`);
+          assert.ok(result.pageScrollWidth <= result.innerWidth, `${where}: sideways scroll: ${JSON.stringify(result)}`);
+        } finally {
+          await view.close();
+        }
+      });
+    }
+  }
+
+  for (const language of ["fr", "de"]) {
+    for (const theme of ["light", "dark"]) {
+      test(`${language} compact position is plain readable text in ${theme}`, async (context) => {
+        const view = await openStyleguide(browser, { language, width: 412, touch: true });
+        try {
+          await setTheme(view.page, theme);
+          for (const selector of ["#sg-pagination .settings-content nav", "#sg-pagination-compact nav"]) {
+            const result = await compactPaginationMetrics(view.page, selector);
+            const where = `${language} ${theme} ${selector}`;
+            context.diagnostic(`${where}: ${JSON.stringify(result)}`);
+            assert.ok(["transparent", "rgba(0, 0, 0, 0)"].includes(result.backgroundColor), `${where}: ${JSON.stringify(result)}`);
+            assert.ok(result.borderWidths.every((width) => width === 0), `${where}: ${JSON.stringify(result)}`);
+            assert.ok(result.fontVariantNumeric.includes("tabular-nums"), `${where}: ${JSON.stringify(result)}`);
+            assert.ok(result.contrast >= 4.5, `${where}: contrast ${result.contrast}: ${JSON.stringify(result)}`);
+            assert.ok(result.arrows.every((arrow) => arrow.width >= 43.5 && arrow.height >= 43.5), `${where}: ${JSON.stringify(result)}`);
+            assert.notEqual(result.positionDisplay, result.numberDisplay, `${where}: both texts are exposed`);
+          }
+        } finally {
+          await view.close();
+        }
+      });
+    }
+  }
+
+  for (const width of [360, 412]) {
+    for (const theme of ["light", "dark"]) {
+      test(`compact controls align and have visible outlines at ${width}px in ${theme}`, async (context) => {
+        const view = await openStyleguide(browser, { language: "fr", width, touch: true });
+        try {
+          await setTheme(view.page, theme);
+          const result = await compactPaginationMetrics(view.page, "#sg-pagination .settings-content nav");
+          context.diagnostic(`${width}px ${theme}: ${JSON.stringify(result)}`);
+          assert.equal(result.arrows.length, 2, JSON.stringify(result));
+          for (const arrow of result.arrows) {
+            assert.ok(Math.abs(result.textCenterY - arrow.centerY) <= 1,
+              `${width}px ${theme}: text and arrow centres differ: ${JSON.stringify(result)}`);
+            assert.ok(arrow.width >= 43.5 && arrow.height >= 43.5, `${width}px ${theme}: ${JSON.stringify(result)}`);
+            if (arrow.active) {
+              assert.ok(arrow.borderWidth >= 1, `${width}px ${theme}: missing arrow outline: ${JSON.stringify(result)}`);
+              assert.ok(arrow.borderContrast >= 3, `${width}px ${theme}: weak arrow outline: ${JSON.stringify(result)}`);
+              assert.equal(arrow.borderColor, result.reference?.borderColor, `${width}px ${theme}: wrong border colour`);
+              assert.equal(arrow.radius, result.reference?.radius, `${width}px ${theme}: wrong radius`);
+              assert.equal(arrow.backgroundColor, result.reference?.backgroundColor, `${width}px ${theme}: wrong background`);
+            }
+          }
+          assert.ok(result.gaps.every((gap) => Math.abs(gap - 8) <= 1),
+            `${width}px ${theme}: expected 8px arrow/text gaps: ${JSON.stringify(result)}`);
+        } finally {
+          await view.close();
+        }
+      });
+    }
+  }
+});
+
 describe("validation summary", () => {
   test("aligns an outside marker with a wrapped block link and keeps its touch area", async () => {
     const view = await openStyleguide(browser, { language: "de", width: 375, touch: true });

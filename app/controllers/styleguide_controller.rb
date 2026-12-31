@@ -11,6 +11,7 @@ class StyleguideController < ApplicationController
 
   def show
     @sports = Sport.catalog_order.to_a
+    @pagination_pagy = Pagy::Offset.new(count: 360, page: 5, limit: 20)
     # Server-side white ratios (spec-backed via Allure::Contrast); surface
     # ratios render live through contrast_controller.js, which recomputes on
     # theme change. DESIGN.md §22 requires both printed.

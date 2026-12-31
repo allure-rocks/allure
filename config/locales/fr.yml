@@ -5915,6 +5915,7 @@ fr:
     previous: Précédent
     next: Suivant
     position: Page %{page} sur %{last}
+    page: Page %{page}
   errors:
     format: "%{attribute} %{message}"
     messages:

@@ -534,6 +534,39 @@ RSpec.describe WorkoutsHelper do
     end
   end
 
+  describe "pagination navigation" do
+    let(:pagy) { Pagy::Offset.new(count: 360, page: 5, limit: 20) }
+
+    it "uses Pagy's series and exposes one current page with real text" do
+      allow(pagy).to receive(:series).and_return([ 1, :gap, 4, "5", 6, :gap, 18 ])
+
+      page = Nokogiri::HTML.fragment(helper.pagy_bootstrap_nav(pagy))
+      current = page.at_css('span.page-link[aria-current="page"]')
+
+      expect(page.css("nav").size).to eq(1)
+      expect(current).to be_present
+      expect(page.at_css("li[aria-current]")).to be_nil
+      expect(current.at_css(".allure-pagination-number").text).to eq(I18n.t("pagy.page", page: 5))
+      expect(current.at_css(".allure-pagination-number .visually-hidden").text)
+        .to eq(I18n.t("pagy.page", page: ""))
+      expect(page.css("a.page-link").map(&:text)).to include(I18n.t("pagy.page", page: 4))
+      expect(page.css(".allure-pagination-series a.page-link").none? { |link| link.key?("aria-label") }).to be(true)
+      expect(page.css(".allure-pagination-series").size).to be > 1
+      expect(pagy).to have_received(:series)
+    end
+
+    it "keeps the compact helper to previous, position and next" do
+      page = Nokogiri::HTML.fragment(helper.pagy_bootstrap_compact_nav(pagy))
+
+      expect(page.css("nav").size).to eq(1)
+      expect(page.css(".allure-pagination-series")).to be_empty
+      expect(page.at_css(".allure-pagination-position").text)
+        .to eq(I18n.t("pagy.position", page: 5, last: 18))
+      expect(page.css('span.page-link[aria-current="page"]').size).to eq(1)
+      expect(page.at_css("li[aria-current]")).to be_nil
+    end
+  end
+
   describe "#pagy_url_for" do
     let(:pagy) { double("pagy", page: 2, last: 3, options: { page_key: "page" }) }
 

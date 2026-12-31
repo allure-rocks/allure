@@ -1021,64 +1021,13 @@ module WorkoutsHelper
   end
 
   def pagy_bootstrap_nav(pagy)
-    return "" if pagy.nil? || pagy.last <= 1
-
-    html = +""
-    html << %(<nav aria-label="#{t('pagy.label')}"><ul class="pagination mb-0">)
-
-    # previous
-    if pagy.page > 1
-      html << %(<li class="page-item"><a class="page-link" href="#{pagy_url_for(pagy, pagy.page - 1)}" aria-label="#{t('pagy.previous')}">&#8249;</a></li>)
-    else
-      html << %(<li class="page-item disabled"><span class="page-link">&#8249;</span></li>)
-    end
-
-    series = begin
-      pagy.send(:series)
-    rescue StandardError
-      (1..pagy.last).to_a
-    end
-    series.each do |item|
-      case item
-      when Integer
-        html << %(<li class="page-item"><a class="page-link" href="#{pagy_url_for(pagy, item)}">#{item}</a></li>)
-      when String
-        html << %(<li class="page-item active"><span class="page-link">#{item}</span></li>)
-      when :gap
-        html << %(<li class="page-item disabled"><span class="page-link">&hellip;</span></li>)
-      end
-    end
-
-    if pagy.page < pagy.last
-      html << %(<li class="page-item"><a class="page-link" href="#{pagy_url_for(pagy, pagy.page + 1)}" aria-label="#{t('pagy.next')}">&#8250;</a></li>)
-    else
-      html << %(<li class="page-item disabled"><span class="page-link">&#8250;</span></li>)
-    end
-
-    html << "</ul></nav>"
-    html.html_safe
+    pagy_bootstrap_pagination(pagy, compact: false)
   end
 
   # Compact top pagination: previous / position / next only. The bottom nav
   # carries the full page series.
   def pagy_bootstrap_compact_nav(pagy)
-    return "" if pagy.nil? || pagy.last <= 1
-
-    html = +""
-    html << %(<nav aria-label="#{t('pagy.label')}"><ul class="pagination pagination-sm mb-0">)
-    if pagy.page > 1
-      html << %(<li class="page-item"><a class="page-link" href="#{pagy_url_for(pagy, pagy.page - 1)}" aria-label="#{t('pagy.previous')}">&#8249;</a></li>)
-    else
-      html << %(<li class="page-item disabled"><span class="page-link">&#8249;</span></li>)
-    end
-    html << %(<li class="page-item disabled"><span class="page-link">#{t('pagy.position', page: pagy.page, last: pagy.last)}</span></li>)
-    if pagy.page < pagy.last
-      html << %(<li class="page-item"><a class="page-link" href="#{pagy_url_for(pagy, pagy.page + 1)}" aria-label="#{t('pagy.next')}">&#8250;</a></li>)
-    else
-      html << %(<li class="page-item disabled"><span class="page-link">&#8250;</span></li>)
-    end
-    html << "</ul></nav>"
-    html.html_safe
+    pagy_bootstrap_pagination(pagy, compact: true)
   end
 
   # Filter-bar state (§13). Only allowlisted URL params round-trip; anything
@@ -1323,5 +1272,83 @@ module WorkoutsHelper
     page_key = pagy.options[:page_key]
     query = request.query_parameters.to_h.except(page_key).merge(page_key => page)
     ERB::Util.html_escape("#{request.path}?#{query.to_query}")
+  end
+
+  def pagy_bootstrap_pagination(pagy, compact:)
+    return "" if pagy.nil? || pagy.last <= 1
+
+    items = [ pagy_arrow(pagy, :previous) ]
+    items << pagy_current_item(pagy) if compact
+    items.concat(pagy_series_items(pagy)) unless compact
+    items << pagy_arrow(pagy, :next)
+
+    tag.div(class: "allure-pagination") do
+      tag.nav(class: class_names("allure-pagination-nav", "allure-pagination-compact-nav": compact),
+              aria: { label: t("pagy.label") }) do
+        tag.ul(class: class_names("pagination mb-0", "pagination-sm": compact)) { safe_join(items) }
+      end
+    end
+  end
+
+  def pagy_arrow(pagy, direction)
+    previous = direction == :previous
+    enabled = previous ? pagy.page > 1 : pagy.page < pagy.last
+
+    if enabled
+      target = previous ? pagy.page - 1 : pagy.page + 1
+      tag.li(class: "page-item allure-pagination-arrow") do
+        tag.a(href: pagy_url_for(pagy, target), class: "page-link", aria: { label: t("pagy.#{direction}") }) do
+          pagy_arrow_glyph(direction)
+        end
+      end
+    else
+      tag.li(class: "page-item disabled allure-pagination-arrow") do
+        tag.span(class: "page-link", aria: { hidden: true }) { pagy_arrow_glyph(direction) }
+      end
+    end
+  end
+
+  def pagy_arrow_glyph(direction)
+    previous = direction == :previous
+    safe_join([
+      tag.span(previous ? "‹" : "›", class: "allure-pagination-arrow-text", aria: { hidden: true }),
+      tag.i(class: class_names("ti", "ti-chevron-#{previous ? 'left' : 'right'}", "allure-pagination-arrow-icon"),
+            aria: { hidden: true })
+    ])
+  end
+
+  def pagy_series_items(pagy)
+    pagy.send(:series).map do |item|
+      case item
+      when Integer
+        tag.li(class: "page-item allure-pagination-series") do
+          tag.a(href: pagy_url_for(pagy, item), class: "page-link") { pagy_page_text(item) }
+        end
+      when String
+        pagy_current_item(pagy)
+      when :gap
+        tag.li(class: "page-item disabled allure-pagination-series") do
+          tag.span("…", class: "page-link", aria: { hidden: true })
+        end
+      end
+    end
+  end
+
+  def pagy_current_item(pagy)
+    tag.li(class: "page-item active allure-pagination-current") do
+      tag.span(class: "page-link", aria: { current: "page" }) do
+        safe_join([
+          tag.span(t("pagy.position", page: pagy.page, last: pagy.last), class: "allure-pagination-position"),
+          tag.span(class: "allure-pagination-number") { pagy_page_text(pagy.page) }
+        ])
+      end
+    end
+  end
+
+  def pagy_page_text(page)
+    safe_join([
+      tag.span(t("pagy.page", page: ""), class: "visually-hidden"),
+      page
+    ])
   end
 end
