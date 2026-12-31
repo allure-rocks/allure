@@ -5878,6 +5878,7 @@ en:
     previous: Previous
     next: Next
     position: Page %{page} of %{last}
+    page: Page %{page}
   errors:
     format: "%{attribute} %{message}"
     messages:

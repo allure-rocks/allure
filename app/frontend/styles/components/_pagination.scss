@@ -1,0 +1,172 @@
+// Pagination keeps one current-page item in both presentations. The full
+// series yields to the compact position when the viewport or the nav's own
+// box cannot hold it (DESIGN.md §10.14).
+.allure-pagination {
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+
+  .pagination {
+    flex-wrap: nowrap;
+  }
+}
+
+.allure-pagination-arrow-icon {
+  display: none;
+}
+
+// The position is text, not a button. Override Tabler's active pagination
+// variables as well as the normal rule so hover and focus stay plain too.
+@mixin pagination-compact-position {
+  --pagination-active-color: var(--body-color);
+  --pagination-active-bg: transparent;
+  --pagination-active-border-color: transparent;
+  --pagination-hover-color: var(--body-color);
+  --pagination-hover-bg: transparent;
+  --pagination-hover-border-color: transparent;
+  --pagination-focus-color: var(--body-color);
+  --pagination-focus-bg: transparent;
+
+  > .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    color: var(--body-color);
+    background-color: transparent;
+    border: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@mixin pagination-compact-arrows {
+  .allure-pagination-arrow {
+    > .page-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary-text, var(--secondary));
+      background-color: transparent;
+      border: var(--border-width) solid var(--secondary);
+      border-radius: var(--border-radius-sm);
+      --pagination-color: var(--secondary-text, var(--secondary));
+      --pagination-bg: transparent;
+      --pagination-border-color: var(--secondary);
+      --pagination-hover-color: var(--secondary-fg);
+      --pagination-hover-bg: var(--secondary);
+      --pagination-hover-border-color: transparent;
+      --pagination-focus-color: var(--secondary-fg);
+      --pagination-focus-bg: var(--secondary);
+    }
+
+    &.disabled > .page-link {
+      color: var(--disabled-color);
+      background-color: transparent;
+      border-color: var(--disabled-color);
+      --pagination-color: var(--disabled-color);
+      --pagination-bg: transparent;
+      --pagination-border-color: var(--disabled-color);
+    }
+  }
+
+  .allure-pagination-arrow-text {
+    display: none;
+  }
+
+  .allure-pagination-arrow-icon {
+    display: inline;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+}
+
+@mixin pagination-compact-controls {
+  .pagination {
+    gap: 0.5rem;
+
+    .page-item:not(:first-child) .page-link {
+      margin-inline-start: 0;
+    }
+  }
+
+  .allure-pagination-current {
+    display: flex;
+    align-items: center;
+    @include pagination-compact-position;
+  }
+
+  @include pagination-compact-arrows;
+}
+
+.allure-pagination-current {
+  .allure-pagination-position {
+    display: none;
+  }
+
+  .allure-pagination-number {
+    display: inline;
+  }
+}
+
+.allure-pagination-compact-nav {
+  @include pagination-compact-controls;
+
+  .allure-pagination-current {
+    .allure-pagination-position {
+      display: inline;
+    }
+
+    .allure-pagination-number {
+      display: none;
+    }
+  }
+}
+
+@include media-breakpoint-down(sm) {
+  .allure-pagination-series {
+    display: none;
+  }
+
+  .allure-pagination-nav {
+    @include pagination-compact-controls;
+  }
+
+  .allure-pagination-current {
+    .allure-pagination-position {
+      display: inline;
+    }
+
+    .allure-pagination-number {
+      display: none;
+    }
+  }
+}
+
+@container (max-width: 27rem) {
+  .allure-pagination-series {
+    display: none;
+  }
+
+  .allure-pagination-nav {
+    @include pagination-compact-controls;
+  }
+
+  .allure-pagination-current {
+    .allure-pagination-position {
+      display: inline;
+    }
+
+    .allure-pagination-number {
+      display: none;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .allure-pagination-arrow > .page-link {
+    min-width: $touch-target;
+    min-height: $touch-target;
+  }
+}

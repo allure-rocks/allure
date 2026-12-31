@@ -5914,6 +5914,7 @@ es:
     previous: Anterior
     next: Siguiente
     position: Página %{page} de %{last}
+    page: Página %{page}
   errors:
     format: "%{attribute} %{message}"
     messages:

@@ -2032,6 +2032,13 @@ Pagy with the existing hand-rolled Bootstrap nav, rendered **both above and
 below** long lists. The top nav is compact (prev / position / next); the bottom
 nav is the full page series.
 
+Below `sm`, and whenever the nav's own inline box is too narrow for the series,
+the full nav shows only previous, the existing position text and next. Other
+series items use `display: none`, so they are not duplicated for screen readers
+or keyboard users. The current item carries `aria-current="page"`; page numbers
+use the `pagy.page` accessible name. Inactive previous/next arrows and the
+ellipsis are `aria-hidden="true"`.
+
 Page navigation preserves all active filters, and page state is a URL parameter
 so back/forward work.
 

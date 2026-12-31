@@ -10,6 +10,11 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Fixed
+
+- Pagination keeps its links inside narrow cards on phones and in the settings
+  column, with a compact phone presentation and an accessible current page.
+
 ## [0.11.4] - 2026-12-31
 
 ### Added

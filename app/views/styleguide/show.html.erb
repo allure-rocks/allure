@@ -15,6 +15,24 @@
 
 <%= render "styleguide/page_headers" %>
 
+<div class="card mb-3" id="sg-pagination">
+  <div class="row g-0">
+    <div class="col-12 col-md-3 settings-nav"><div class="card-body"></div></div>
+    <div class="col-12 col-md-9 d-flex flex-column settings-content">
+      <div class="card-footer d-flex justify-content-center">
+        <h2 class="card-title h3"><%= t("pagy.label") %></h2>
+        <%== pagy_bootstrap_nav(@pagination_pagy) %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-3" id="sg-pagination-compact">
+  <div class="card-body d-flex justify-content-center">
+    <%== pagy_bootstrap_compact_nav(@pagination_pagy) %>
+  </div>
+</div>
+
 <div class="card mb-3" id="sg-setup-progress">
   <div class="card-header"><h2 class="card-title h3"><%= t("setup.progress.label") %></h2></div>
   <div class="card-body">
