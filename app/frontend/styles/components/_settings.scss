@@ -11,6 +11,18 @@
   }
 }
 
+.allure-section-shell {
+  @include media-breakpoint-down(md) {
+    // The phone shell is only a layout wrapper: its frame and content padding
+    // would otherwise squeeze every inner card away from the page margins.
+    display: contents;
+
+    .settings-content > .card-body {
+      display: contents;
+    }
+  }
+}
+
 .settings-nav {
   @include media-breakpoint-down(md) {
     display: none;

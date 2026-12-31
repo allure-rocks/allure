@@ -42,7 +42,9 @@ RSpec.describe "Connected services" do
         expect(response.body).to include(%(href="#{connection_path("garmin_connect")}"))
         header = response.parsed_body.at_css(".page-header .allure-page-header")
         expect(header.at_css("h1.page-title").text).to eq(I18n.t("settings.connections.title"))
-        expect(header.at_css(".page-pretitle, .allure-page-header__context")).to be_nil
+        parent = header.at_css(".allure-page-header__parent")
+        expect(parent["href"]).to eq(settings_path)
+        expect(parent.at_css("span").text).to eq(I18n.t("settings.hub.title"))
       end
     end
 
@@ -127,6 +129,7 @@ RSpec.describe "Connected services" do
         expect(parent["href"]).to eq(connections_path)
         expect(parent.at_css("span").text).to eq(I18n.t("settings.connections.title"))
         expect(page.at_css("a.settings-back, .settings-content > .card-body > h2")).to be_nil
+        expect(page.at_css(".allure-section-shell")).to be_present
         expect(page.css(".settings-content h3, .settings-content h4")).to be_empty
       end
     end

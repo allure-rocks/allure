@@ -424,6 +424,32 @@
   </div>
 </section>
 
+<div class="card allure-section-shell mb-3" id="sg-section-shell">
+  <div class="row g-0">
+    <div class="col-12 col-md-3 settings-nav">
+      <div class="card-body">
+        <nav class="settings-nav-menu" aria-label="<%= t("settings.hub.title") %>">
+          <div class="list-group list-group-transparent">
+            <%= link_to t("settings.hub.profile.title"), styleguide_path(anchor: "sg-section-shell"), class: "list-group-item list-group-item-action active", aria: { current: "page" } %>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="col-12 col-md-9 d-flex flex-column settings-content">
+      <div class="card-body">
+        <p class="text-secondary" id="sg-shell-intro"><%= t("settings.hub.intro") %></p>
+        <div class="card mb-3" id="sg-shell-inner-card">
+          <div class="card-body"><%= t("settings.assistant.summary_title") %></div>
+        </div>
+        <div class="card-footer allure-actions" id="sg-shell-card-footer">
+          <button type="button" class="btn btn-primary" id="sg-shell-primary"><%= t("settings.assistant.save") %></button>
+          <a href="<%= styleguide_path(anchor: "sg-section-shell") %>" class="btn btn-link" id="sg-shell-cancel"><%= t("settings.api_tokens.new.cancel") %></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="card mb-3" id="sg-tables">
   <div class="card-header"><h2 class="card-title h3"><%= t("styleguide.sections.tables") %></h2></div>
   <div class="table-responsive d-none d-md-block">

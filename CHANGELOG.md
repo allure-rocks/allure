@@ -20,6 +20,8 @@ The developer contracts are published under `docs/dev/`; see
 - Workout and course lists no longer print unmeasured zero distances, stacked
   courses keep their sport on the second line, profile actions stay side by
   side on phones, and the heart-rate preview table has a caption.
+- Settings shells use the whole phone width, card actions keep the shared
+  right-aligned phone rule, and connected services link back to Settings.
 
 ## [0.11.4] - 2026-12-31
 

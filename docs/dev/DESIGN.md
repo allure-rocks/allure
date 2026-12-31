@@ -1375,7 +1375,10 @@ not a repeated content `h2` or phone-only return button. Card headings are `h2`;
 navigation group labels are non-heading text. Each page keeps its cards nested
 in the shell and its per-card saves; footers follow §10.3 (left from `md`, right
 on phones). From `md`, the active entry has Tabler's active state and
-`aria-current="page"`; below `md`, the navigation column is hidden. The groups
+`aria-current="page"`; below `md`, the navigation column is hidden. Below `md`,
+the outer shell frame and its content padding are removed as well, so direct
+shell content and inner cards sit at the page margins on the page background;
+from `md`, the frame and padding stay unchanged. The groups
 are **Compte** (Profil, Apparence, Unités, Sports par défaut),
 **Publication** (Profils de publication, Zones de confidentialité) and
 **Système** (Notifications, Données et recalculs, Altitudes when the instance
@@ -1445,9 +1448,9 @@ so the two read as the same kind of page.
 
 `/connections` is the hub: one full-width row per service the account may see,
 with the service's mark, its name, its state badge (§10.4) and, once linked,
-the external account and when it last synced. Its header is title-only. Each
-row opens `/connections/:provider`: §7.4 names the service beside its mark, with
-`‹ Services connectés` as parent. The shell follows §8.5 without a repeated
+the external account and when it last synced. Its header has `‹ Paramètres` as
+its parent. Each row opens `/connections/:provider`: §7.4 names the service beside
+its mark, with `‹ Services connectés` as parent. The shell follows §8.5 without a repeated
 service `h2`; card headings are `h2` and navigation group labels are non-heading
 text. The content is four cards, each with its own save —
 **Connexion** (the state badge, the link form or the linked account's facts,
@@ -1772,7 +1775,9 @@ order, so the tab order, the screen-reader order and the implicit Enter submit
 stay the same at every width.
 Outside the guided-setup exception below, never add `justify-content-end`,
 `ms-auto` or a reversed markup order to an action group. Page-header actions,
-toolbars, filter bars and pagination are not action groups.
+toolbars, filter bars and pagination are not action groups. Settings card
+footers use the same `allure-actions` class; no per-page alignment override is
+needed.
 
 **Guided-setup exception (§10.29).** The wizard footer and the welcome actions
 are right-aligned **on every platform and at every width**. Their visual order
