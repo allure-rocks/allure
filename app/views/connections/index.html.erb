@@ -2,6 +2,7 @@
     see, with its state, so a service's own page is one click away. %>
 <%= render partial: "shared/section_hub", locals: {
       title: t("settings.connections.title"),
+      parent: { label: t("settings.hub.title"), path: settings_path },
       intro: t("settings.connections.intro"),
       groups: connections_hub_groups(@cards),
       id_prefix: "connections-hub",

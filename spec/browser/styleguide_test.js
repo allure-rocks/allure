@@ -316,6 +316,64 @@ describe("pagination", () => {
   }
 });
 
+async function sectionShellMetrics(page) {
+  return page.evaluate(() => {
+    const frame = document.querySelector("#sg-section-shell");
+    const body = frame.querySelector(".settings-content > .card-body");
+    const inner = document.querySelector("#sg-shell-inner-card");
+    const footer = document.querySelector("#sg-shell-card-footer");
+    const primary = document.querySelector("#sg-shell-primary");
+    const cancel = document.querySelector("#sg-shell-cancel");
+    const frameStyle = getComputedStyle(frame);
+    const bodyStyle = getComputedStyle(body);
+    const footerStyle = getComputedStyle(footer);
+    const box = (element) => {
+      const rect = element.getBoundingClientRect();
+      return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height };
+    };
+    return {
+      frameDisplay: frameStyle.display,
+      frameBorder: frameStyle.borderTopWidth,
+      frameBackground: frameStyle.backgroundColor,
+      frameShadow: frameStyle.boxShadow,
+      bodyDisplay: bodyStyle.display,
+      bodyPadding: bodyStyle.paddingLeft,
+      inner: box(inner),
+      page: box(document.querySelector("#sg-section-hub")),
+      footerDisplay: footerStyle.display,
+      footerDirection: footerStyle.flexDirection,
+      primary: box(primary),
+      cancel: box(cancel),
+    };
+  });
+}
+
+describe("section shell", () => {
+  for (const width of [360, 768]) {
+    test(`${width}px keeps the shell frame and footer in their breakpoints`, async (context) => {
+      const view = await openStyleguide(browser, { language: "fr", width, touch: width < 768 });
+      try {
+        const result = await sectionShellMetrics(view.page);
+        context.diagnostic(`${width}px: ${JSON.stringify(result)}`);
+        if (width < 768) {
+          assert.equal(result.frameDisplay, "contents", JSON.stringify(result));
+          assert.equal(result.bodyDisplay, "contents", JSON.stringify(result));
+          assert.ok(Math.abs(result.inner.left - result.page.left) <= 1, JSON.stringify(result));
+          assert.equal(result.footerDisplay, "flex", JSON.stringify(result));
+          assert.equal(result.footerDirection, "row-reverse", JSON.stringify(result));
+        } else {
+          assert.equal(result.frameDisplay, "flex", JSON.stringify(result));
+          assert.ok(Number.parseFloat(result.bodyPadding) > 0, JSON.stringify(result));
+          assert.equal(result.footerDirection, "row", JSON.stringify(result));
+          assert.ok(result.primary.left <= result.cancel.left, JSON.stringify(result));
+        }
+      } finally {
+        await view.close();
+      }
+    });
+  }
+});
+
 describe("validation summary", () => {
   test("aligns an outside marker with a wrapped block link and keeps its touch area", async () => {
     const view = await openStyleguide(browser, { language: "de", width: 375, touch: true });
