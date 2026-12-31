@@ -7,7 +7,7 @@
 # lists local accounts only and refuses a remote target before any discovery
 # request.
 class PeopleController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
   prompts_guided_setup only: :index
 
   TABS = %w[following followers requests].freeze
@@ -35,12 +35,12 @@ class PeopleController < ApplicationController
 
     case @tab
     when "followers"
-      @pagy, @people = pagy(@followers_scope.includes(:follower_actor).order(:id), limit: PEOPLE_PER_PAGE)
+      @pagy, @people = member_pagy(@followers_scope.includes(:follower_actor).order(:id), limit: PEOPLE_PER_PAGE)
     when "requests"
-      @pagy, @incoming_requests = pagy(@incoming_scope.includes(:follower_actor).order(:id), limit: PEOPLE_PER_PAGE)
+      @pagy, @incoming_requests = member_pagy(@incoming_scope.includes(:follower_actor).order(:id), limit: PEOPLE_PER_PAGE)
       @outgoing_requests = @outgoing_scope.includes(:followed_actor).order(:id).limit(PEOPLE_PER_PAGE)
     else
-      @pagy, @people = pagy(@following_scope.includes(followed_actor: :user).order(:id), limit: PEOPLE_PER_PAGE)
+      @pagy, @people = member_pagy(@following_scope.includes(followed_actor: :user).order(:id), limit: PEOPLE_PER_PAGE)
       @suggestions = People::Suggestions.new(viewer: current_user).call
     end
   end

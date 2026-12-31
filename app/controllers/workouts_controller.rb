@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class WorkoutsController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
   prompts_guided_setup only: :index
 
   before_action :set_workout_for_show, only: :show
@@ -31,7 +31,7 @@ class WorkoutsController < ApplicationController
                 :credited_by, :credited_from, participant_links: { workout: :user },
                 workout_participations: { participant_actor: :user },
                 route_image_attachment: :blob)
-    @pagy, @workouts = pagy(list_query.resolve(scope:), limit: 20)
+    @pagy, @workouts = member_pagy(list_query.resolve(scope:), limit: 20)
     @view = params[:view] == "table" ? "table" : "card"
     @bulk_equipments = bulk_equipments
   end

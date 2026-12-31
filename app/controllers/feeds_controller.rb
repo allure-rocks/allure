@@ -6,7 +6,7 @@
 # plus remote notes they hold an entitlement for, with the instance's public
 # publications joining through the URL-driven Public switch.
 class FeedsController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
   prompts_guided_setup only: :show
 
   def show
@@ -14,7 +14,7 @@ class FeedsController < ApplicationController
     @follows_anyone = Following.accepted_following_of(@actor).exists?
     @include_public = include_public?(@follows_anyone)
     feed = Federation::FollowingFeed.new(actor: @actor, include_public: @include_public)
-    @pagy, rows = pagy(feed.relation, limit: 12)
+    @pagy, rows = member_pagy(feed.relation, limit: 12)
     @items = feed.items_for(rows)
     @reaction_targets = @items.map(&:record)
     @comment_targets = @reaction_targets

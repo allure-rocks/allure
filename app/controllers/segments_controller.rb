@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class SegmentsController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
   prompts_guided_setup only: :index
 
   before_action :set_viewable_segment, only: :show
@@ -221,7 +221,7 @@ class SegmentsController < ApplicationController
     @unfiltered_count = scope.count
     @type_counts = scope.group(:kind).count
     @practiced_sports = list_query.practiced_sports(scope)
-    @pagy, @segments = pagy(list_query.resolve(scope.includes(:sport, :user, :catalog)), limit: 20)
+    @pagy, @segments = member_pagy(list_query.resolve(scope.includes(:sport, :user, :catalog)), limit: 20)
   end
 
   def board_scope = Segments::Listing::SCOPES.include?(params[:board]) ? params[:board] : "everyone"
@@ -321,7 +321,7 @@ class SegmentsController < ApplicationController
     scope = base.where(kind: @catalog_type)
     @unfiltered_count = scope.count
     @practiced_sports = list_query.practiced_sports(scope)
-    @pagy, @segments = pagy(list_query.resolve(scope.includes(:sport, :user, :catalog)), limit: 20)
+    @pagy, @segments = member_pagy(list_query.resolve(scope.includes(:sport, :user, :catalog)), limit: 20)
   end
 
   # The course itself is readable at its own `visibility` level; the board is

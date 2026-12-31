@@ -14,6 +14,9 @@ The developer contracts are published under `docs/dev/`; see
 
 - Pagination keeps its links inside narrow cards on phones and in the settings
   column, with a compact phone presentation and an accessible current page.
+- A page requested beyond the end returns to the last available page without
+  losing filters, view state, or the list's own page key; endless scroll and
+  Turbo Frame requests keep their empty-page behavior.
 
 ## [0.11.4] - 2026-12-31
 
