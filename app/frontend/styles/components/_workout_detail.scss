@@ -134,6 +134,10 @@
     }
   }
 
+  .allure-detail-layout--segment {
+    grid-template-rows: auto 1fr;
+  }
+
   .allure-detail-before-map {
     grid-area: before;
   }

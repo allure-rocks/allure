@@ -24,6 +24,9 @@ The developer contracts are published under `docs/dev/`; see
   right-aligned phone rule, and connected services link back to Settings.
 - Phone card grids keep a 16 px rhythm, and member card headings stay in
   `h1` → `h2` order without changing their compact typography.
+- Segment headers keep the favorite star and overflow menu on one phone row,
+  course cards keep their normal gap beside a tall map, equipment screens gain
+  a plus and type tiles, and records sport strips fade only while scrollable.
 
 ## [0.11.4] - 2026-12-31
 

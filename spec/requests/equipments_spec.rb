@@ -49,6 +49,36 @@ RSpec.describe "Equipments" do
     expect(response.body).not_to include("Hidden bike")
   end
 
+  it "adds a plus and a brand-tinted type tile to equipment screens" do
+    type = EquipmentType.find_by!(slug: "bike")
+    equipment = create(:equipment, user:, equipment_type: type, label: "Road bike")
+    sign_in_as
+
+    get equipments_path
+    page = response.parsed_body
+    expect(page.at_css(".allure-page-header__actions .ti-plus")).to be_present
+    expect(page.at_css(".equipment-type-tile")).to be_present
+    card_body = page.at_css(".card-body.allure-touch-row")
+    expect(card_body.at_css(".d-flex > .equipment-type-tile")).to be_present
+    expect(card_body.at_css(".flex-fill.min-w-0 > h2.text-truncate")).to be_present
+    expect(card_body.at_css(".flex-fill.min-w-0").text).to include(
+      "Road bike", I18n.t("equipment_types.#{type.slug}", default: type.label)
+    )
+
+    get equipment_path(equipment)
+    expect(response.parsed_body.at_css(".allure-page-header__title .equipment-type-tile")).to be_present
+  end
+
+  it "uses the default tile for an unknown equipment type" do
+    type = create(:equipment_type, slug: "unknown", label: "Unknown")
+    equipment = create(:equipment, user:, equipment_type: type)
+    sign_in_as
+
+    get equipment_path(equipment)
+
+    expect(response.parsed_body.at_css(".allure-page-header__title .equipment-type-tile .ti-package")).to be_present
+  end
+
   it "shows the empty state with no equipment" do
     sign_in_as
 
@@ -179,7 +209,7 @@ RSpec.describe "Equipments" do
 
         header = expect_equipment_header(get_equipment_page(equipments_path),
                                          subject: I18n.t("equipments.index.title", locale:), locale:)
-        expect(header.at_css(".allure-page-header__actions > a.btn-primary").text).to eq(
+        expect(header.at_css(".allure-page-header__actions > a.btn-primary").text.squish).to eq(
           I18n.t("equipments.index.new_button", locale:)
         )
 

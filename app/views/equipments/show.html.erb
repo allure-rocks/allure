@@ -14,6 +14,7 @@
                 class: "dropdown-item text-danger" %>
 <% end %>
 <%= render "shared/page_header", title: @equipment.label,
+            mark: equipment_type_tile_tag(@equipment.equipment_type, size: :md),
             context: equipment_type_name(@equipment.equipment_type),
             metadata: metadata,
             badges: badges,

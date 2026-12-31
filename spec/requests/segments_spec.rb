@@ -413,17 +413,23 @@ RSpec.describe "Segments" do
       expect(header.at_css(".allure-page-header__badges")).to be_nil
       expect(header.css(".btn-sm")).to be_empty
 
+      layout = page.at_css(".allure-detail-layout--segment")
+      expect(layout.element_children.map { |child| child["class"] }).to eq(
+        %w[allure-detail-before-map allure-detail-map allure-detail-after-map]
+      )
+      expect(layout.at_css(".allure-detail-content")).to be_nil
+
       actions = header.at_css(".allure-page-header__actions")
+      expect(actions.element_children.size).to eq(3)
       expect(actions.element_children[0]["href"]).to eq(edit_segment_path(segment))
-      expect(actions.element_children[0]["class"]).to include("btn-outline-secondary")
-      expect(actions.element_children[1]["class"]).to include("d-none", "d-md-inline-flex")
-      expect(actions.element_children[1].at_css("button")["class"]).to include("btn-outline-secondary")
+      expect(actions.element_children[0]["class"]).to include("btn-outline-secondary", "d-none", "d-md-inline-flex")
+      expect(actions.element_children[1].at_css("button.allure-favorite-button")["class"]).to include("btn-outline-secondary")
       expect(actions.element_children[2]["class"]).to include("allure-page-header__overflow")
+      expect(header.css("button.allure-favorite-button").size).to eq(1)
 
       menu = header.at_css(".allure-page-header__overflow .dropdown-menu")
-      favorite = menu.element_children.first
-      expect(favorite.at_css("form[action='#{segment_favorite_path(segment)}']")).to be_present
-      expect(favorite.at_css("button")["class"]).to include("dropdown-item", "d-md-none")
+      expect(menu.element_children.first["href"]).to eq(edit_segment_path(segment))
+      expect(menu.css("form[action='#{segment_favorite_path(segment)}']")).to be_empty
       deletion = menu.element_children.last
       expect(menu.at_css("form[action='#{segment_path(segment)}']")).to be_present
       expect(deletion["action"]).to eq(segment_path(segment))

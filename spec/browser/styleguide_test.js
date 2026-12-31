@@ -401,6 +401,238 @@ describe("section shell", () => {
   }
 });
 
+describe("segment header", () => {
+  test("360px keeps the icon star and overflow menu on the title row", async (context) => {
+    const view = await openStyleguide(browser, { language: "fr", width: 360, touch: true });
+    try {
+      const result = await view.page.evaluate(() => {
+        const header = document.querySelector('[data-styleguide-header-case="segment"] .allure-page-header');
+        const box = (element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height, centerY: rect.top + rect.height / 2 };
+        };
+        const favorites = [...header.querySelectorAll(".allure-favorite-button")].filter((element) => element.getClientRects().length > 0);
+        const menu = header.querySelector(".allure-page-header__overflow > button");
+        const title = header.querySelector(".page-title");
+        const range = document.createRange();
+        range.selectNodeContents(title);
+        return {
+          favoriteCount: header.querySelectorAll(".allure-favorite-button").length,
+          menuFavoriteCount: header.querySelectorAll(".allure-page-header__overflow .allure-favorite-button").length,
+          favorite: favorites[0] ? { ...box(favorites[0]), label: favorites[0].getAttribute("aria-label"), pressed: favorites[0].getAttribute("aria-pressed") } : null,
+          menu: box(menu),
+          title: box(title),
+          titleLines: range.getClientRects().length,
+          pageScrollWidth: document.documentElement.scrollWidth,
+          innerWidth,
+        };
+      });
+      context.diagnostic(JSON.stringify(result));
+      assert.equal(result.favoriteCount, 1, JSON.stringify(result));
+      assert.equal(result.menuFavoriteCount, 0, JSON.stringify(result));
+      assert.ok(result.favorite.width >= 43.5 && result.favorite.height >= 43.5, JSON.stringify(result));
+      assert.ok(result.favorite.label.includes("Un très long nom de segment"), JSON.stringify(result));
+      assert.ok(result.favorite.pressed === "false" || result.favorite.pressed === "true", JSON.stringify(result));
+      assert.ok(Math.abs(result.favorite.centerY - result.menu.centerY) <= 1, JSON.stringify(result));
+      assert.ok(Math.abs((result.menu.left - result.favorite.right) - 8) <= 1, JSON.stringify(result));
+      assert.ok(result.titleLines > 1, JSON.stringify(result));
+      assert.ok(result.pageScrollWidth <= result.innerWidth, JSON.stringify(result));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
+describe("detail layout", () => {
+  test("1280px keeps cards at the normal gap beside a tall map", async (context) => {
+    const view = await openStyleguide(browser, { language: "fr", width: 1280 });
+    try {
+      const result = await view.page.evaluate(() => {
+        const measure = (prefix) => {
+          const before = document.querySelector(`#${prefix}-before`).getBoundingClientRect();
+          const after = document.querySelector(`#${prefix}-after`).getBoundingClientRect();
+          return { gap: after.top - before.bottom, beforeBottom: before.bottom, afterTop: after.top };
+        };
+        const layout = document.querySelector("#sg-detail-segment");
+        const layoutStyle = getComputedStyle(layout);
+        return {
+          segment: measure("sg-detail"),
+          workout: measure("sg-workout"),
+          gridRows: layoutStyle.gridTemplateRows,
+          gridHeight: layout.getBoundingClientRect().height,
+          mapHeight: document.querySelector("#sg-detail-segment .allure-detail-map-panel").getBoundingClientRect().height,
+        };
+      });
+      context.diagnostic(JSON.stringify(result));
+      assert.ok(Math.abs(result.segment.gap - 16) <= 1, JSON.stringify(result));
+      assert.ok(Math.abs(result.workout.gap - 368.015625) <= 1, JSON.stringify(result));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
+describe("equipment header", () => {
+  test("360px shows the plus and the equipment type tile", async (context) => {
+    const view = await openStyleguide(browser, { language: "fr", width: 360, touch: true });
+    try {
+      const result = await view.page.evaluate(() => {
+        const header = document.querySelector('[data-styleguide-header-case="plain"] .allure-page-header');
+        return {
+          plus: header.querySelectorAll(".allure-page-header__actions .ti-plus").length,
+          tiles: header.querySelectorAll(".equipment-type-tile").length,
+          pageScrollWidth: document.documentElement.scrollWidth,
+          innerWidth,
+        };
+      });
+      context.diagnostic(JSON.stringify(result));
+      assert.equal(result.plus, 1, JSON.stringify(result));
+      assert.equal(result.tiles, 1, JSON.stringify(result));
+      assert.ok(result.pageScrollWidth <= result.innerWidth, JSON.stringify(result));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
+describe("records sport strip", () => {
+  test("360px fades only while more sports remain off-screen", async (context) => {
+    const view = await openStyleguide(browser, { language: "fr", width: 360, touch: true });
+    try {
+      const strip = view.page.locator("#sg-records-sports");
+      await strip.evaluate((element) => { element.scrollLeft = 0; });
+      const initial = await strip.evaluate((element) => ({
+        controller: element.getAttribute("data-controller"),
+        end: element.classList.contains("is-scrollable-end"),
+        mask: getComputedStyle(element).maskImage,
+        scrollWidth: element.scrollWidth,
+        clientWidth: element.clientWidth,
+      }));
+      context.diagnostic(`initial: ${JSON.stringify(initial)}`);
+      assert.ok(initial.controller.includes("scroll-fade"), JSON.stringify(initial));
+      assert.ok(initial.scrollWidth > initial.clientWidth, JSON.stringify(initial));
+      assert.ok(initial.end, JSON.stringify(initial));
+      assert.ok(initial.mask !== "none", JSON.stringify(initial));
+
+      await strip.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
+      await view.page.waitForFunction(() => document.querySelector("#sg-records-sports").classList.contains("is-scrollable-start"));
+      const end = await strip.evaluate((element) => ({
+        start: element.classList.contains("is-scrollable-start"),
+        end: element.classList.contains("is-scrollable-end"),
+        mask: getComputedStyle(element).maskImage,
+      }));
+      context.diagnostic(`end: ${JSON.stringify(end)}`);
+      assert.ok(end.start, JSON.stringify(end));
+      assert.ok(!end.end, JSON.stringify(end));
+      assert.ok(end.mask !== initial.mask, JSON.stringify({ initial, end }));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
+describe("detail document order and sticky map", () => {
+  test("phone and desktop keep details, map and profile in DOM order", async (context) => {
+    for (const width of [412, 1280]) {
+      const view = await openStyleguide(browser, { language: "fr", width, touch: width < 768 });
+      try {
+        const order = await view.page.evaluate(() => [...document.querySelector("#sg-detail-segment").children].map((element) => element.className));
+        context.diagnostic(`${width}px: ${JSON.stringify(order)}`);
+        assert.deepEqual(order, ["allure-detail-before-map", "allure-detail-map", "allure-detail-after-map"]);
+      } finally {
+        await view.close();
+      }
+    }
+  });
+
+  test("1280px keeps the map panel at the top after scrolling 600px", async (context) => {
+    const view = await openStyleguide(browser, { language: "fr", width: 1280 });
+    try {
+      await view.page.evaluate(() => {
+        const panel = document.querySelector("#sg-detail-segment .allure-detail-map-panel");
+        window.scrollTo(0, panel.getBoundingClientRect().top + window.scrollY);
+      });
+      const before = await view.page.evaluate(() => ({
+        scrollY,
+        mapTop: document.querySelector("#sg-detail-segment .allure-detail-map-panel").getBoundingClientRect().top,
+      }));
+      await view.page.evaluate(() => window.scrollBy(0, 600));
+      const after = await view.page.evaluate(() => {
+        const panel = document.querySelector("#sg-detail-segment .allure-detail-map-panel");
+        return {
+          scrollY,
+          mapTop: panel.getBoundingClientRect().top,
+          panelPosition: getComputedStyle(panel).position,
+          panelTop: getComputedStyle(panel).top,
+        };
+      });
+      context.diagnostic(JSON.stringify({ before, after }));
+      assert.ok(Math.abs(after.scrollY - before.scrollY - 600) <= 1, JSON.stringify({ before, after }));
+      assert.equal(after.panelPosition, "sticky", JSON.stringify(after));
+      assert.ok(Math.abs(after.mapTop - 16) <= 1, JSON.stringify(after));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
+describe("segment header with context", () => {
+  test("412px keeps the icon actions on the title row and metadata below", async (context) => {
+    const view = await openStyleguide(browser, { language: "fr", width: 412, touch: true });
+    try {
+      const result = await view.page.evaluate(() => {
+        const header = document.querySelector('[data-styleguide-header-case="segment"] .allure-page-header');
+        const box = (element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height, centerY: rect.top + rect.height / 2 };
+        };
+        const favorite = [...header.querySelectorAll(".allure-favorite-button")].find((element) => element.getClientRects().length > 0);
+        const menu = header.querySelector(".allure-page-header__overflow > button");
+        const metadata = header.querySelector(".allure-page-header__metadata");
+        const title = header.querySelector(".allure-page-header__title");
+        return {
+          favoriteCount: header.querySelectorAll(".allure-favorite-button").length,
+          favorite: { ...box(favorite), pressed: favorite.getAttribute("aria-pressed") },
+          menu: box(menu),
+          title: box(title),
+          metadata: box(metadata),
+          header: box(header),
+          actionsClass: header.querySelector(".allure-page-header__actions").className,
+          pageScrollWidth: document.documentElement.scrollWidth,
+          innerWidth,
+        };
+      });
+      context.diagnostic(JSON.stringify(result));
+      assert.equal(result.favoriteCount, 1, JSON.stringify(result));
+      assert.ok(Math.abs(result.favorite.centerY - result.menu.centerY) <= 1, JSON.stringify(result));
+      assert.ok(Math.abs((result.menu.left - result.favorite.right) - 8) <= 1, JSON.stringify(result));
+      assert.ok(Math.abs(result.favorite.top - result.title.top) <= 1, JSON.stringify(result));
+      assert.ok(Math.abs(result.menu.right - result.header.right) <= 1, JSON.stringify(result));
+      assert.ok(result.metadata.top >= result.title.bottom - 1, JSON.stringify(result));
+      assert.ok(result.metadata.width >= result.header.width - 1, JSON.stringify(result));
+      assert.ok(result.pageScrollWidth <= result.innerWidth, JSON.stringify(result));
+
+      await view.page.setViewportSize({ width: 800, height: 900 });
+      const tablet = await view.page.evaluate(() => {
+        const favorites = [...document.querySelectorAll('[data-styleguide-header-case="segment"] .allure-favorite-button')];
+        return {
+          count: favorites.length,
+          visible: favorites.filter((element) => element.getClientRects().length > 0).length,
+          labelDisplay: getComputedStyle(favorites[0].querySelector(".allure-favorite-label")).display,
+          pressed: favorites[0].getAttribute("aria-pressed"),
+        };
+      });
+      context.diagnostic(`tablet: ${JSON.stringify(tablet)}`);
+      assert.equal(tablet.count, 1, JSON.stringify(tablet));
+      assert.equal(tablet.visible, 1, JSON.stringify(tablet));
+      assert.notEqual(tablet.labelDisplay, "none", JSON.stringify(tablet));
+      assert.equal(tablet.pressed, result.favorite.pressed, JSON.stringify({ result, tablet }));
+    } finally {
+      await view.close();
+    }
+  });
+});
+
 describe("validation summary", () => {
   test("aligns an outside marker with a wrapped block link and keeps its touch area", async () => {
     const view = await openStyleguide(browser, { language: "de", width: 375, touch: true });

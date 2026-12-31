@@ -10,7 +10,7 @@
     <div class="card-body border-bottom" data-paged-panels-target="navigation" hidden>
       <fieldset class="allure-sport-filter mb-0">
         <legend class="visually-hidden"><%= t("profile.records.sport_label") %></legend>
-        <div class="form-selectgroup paged-panels__choices" data-paged-panels-target="selector">
+        <div class="form-selectgroup paged-panels__choices" data-controller="scroll-fade" data-paged-panels-target="selector">
           <% groups.each_with_index do |group, index| %>
             <label class="form-selectgroup-item">
               <%= radio_button_tag :profile_record_sport, group.sport.slug, index.zero?,

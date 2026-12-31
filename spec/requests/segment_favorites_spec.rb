@@ -84,7 +84,9 @@ RSpec.describe SegmentFavorite do
       expect(header.css(".btn-sm")).to be_empty
       expect(header.at_css(".allure-page-header__actions button.allure-favorite-button")["class"])
         .to include("btn-outline-secondary")
-      expect(header.at_css(".allure-page-header__overflow button.dropdown-item.d-md-none")).to be_present
+      expect(header.css("button.allure-favorite-button").size).to eq(1)
+      expect(header.at_css(".allure-page-header__overflow a.dropdown-item.d-md-none")).to be_present
+      expect(header.at_css(".allure-page-header__overflow form[action='#{segment_favorite_path(segment)}']")).to be_nil
 
       get segments_path(tab: "mine")
       expect(Nokogiri::HTML(response.body).css("form[action='#{segment_favorite_path(segment)}']").size).to eq(2)

@@ -227,10 +227,70 @@
     // The visible action and ⋯ stack at the right beside the rows under the
     // title. A header with nothing under its title has no such height to
     // spare: its controls stay on the title's row, one control high.
-    &__main:has(> .allure-page-header__title ~ *) + &__actions:not(&__actions--display) {
+    &__main:has(> .allure-page-header__title ~ *) + &__actions:not(&__actions--display):not(&__actions--icon) {
       flex-direction: column;
       flex-wrap: nowrap;
       align-items: flex-end;
+    }
+
+    // A course with an icon-only favorite keeps its two controls on the title
+    // row. Its metadata moves to a full-width row below, without changing the
+    // stacking used by other headers with details under the title.
+    &:has(> .allure-page-header__actions--icon) {
+      > .allure-page-header__context {
+        order: 0;
+      }
+
+      > .allure-page-header__main {
+        display: contents;
+      }
+
+      > .allure-page-header__main > .allure-page-header__title {
+        order: 1;
+        flex: 1 1 8rem;
+      }
+
+      > .allure-page-header__actions--icon {
+        order: 2;
+        flex: 0 0 auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        align-self: flex-start;
+        gap: 0.5rem;
+      }
+
+      > .allure-page-header__main > .allure-page-header__metadata {
+        order: 3;
+        flex: 0 0 100%;
+        margin-top: 0;
+      }
+
+      > .allure-page-header__main > .allure-page-header__places {
+        order: 4;
+        flex: 0 0 100%;
+        margin-top: 0;
+      }
+
+      > .allure-page-header__details {
+        order: 5;
+      }
+    }
+
+    &__actions--icon .allure-favorite-button {
+      width: 2.75rem;
+      min-width: 2.75rem;
+      height: 2.75rem;
+      min-height: 2.75rem;
+      padding-inline: 0;
+
+      .allure-favorite-label {
+        display: none;
+      }
+
+      .ti-star {
+        margin-inline-end: 0 !important;
+      }
     }
   }
 }
