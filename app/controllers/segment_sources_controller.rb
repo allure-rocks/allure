@@ -6,7 +6,7 @@
 # page. The most recent activity leads as a shortcut and is left out of the
 # list below while no place filter is set.
 class SegmentSourcesController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
 
   KINDS = %w[segment route].freeze
 
@@ -21,7 +21,7 @@ class SegmentSourcesController < ApplicationController
       .resolve(scope: scope.with_attached_route_image.includes(:sport))
       .reorder(started_at: :desc, id: :desc)
     listed = listed.where.not(id: @latest.id) if @latest
-    @pagy, @workouts = pagy(listed, limit: 20)
+    @pagy, @workouts = member_pagy(listed, limit: 20)
   end
 
   private

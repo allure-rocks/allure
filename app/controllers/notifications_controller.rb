@@ -4,13 +4,13 @@
 # and dropdown, the paginated list, and read state. Every lookup is scoped to
 # the current account, so another account's notification is a 404.
 class NotificationsController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
 
   def index
     @filter = params[:filter] == "unread" ? "unread" : "all"
     scope = current_user.notifications.recent_first.includes(:actor)
     scope = scope.unread if @filter == "unread"
-    @pagy, @notifications = pagy(scope, limit: 20)
+    @pagy, @notifications = member_pagy(scope, limit: 20)
     @unread_count = current_user.notifications.unread.count
   end
 

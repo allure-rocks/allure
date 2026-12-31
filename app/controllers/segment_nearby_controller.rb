@@ -7,7 +7,7 @@
 # bbox is never stored or logged: it is a read parameter, nothing more.
 class SegmentNearbyController < ApplicationController
   include BboxParam
-  include Pagy::Method
+  include MemberPagination
 
   def index
     bbox = parse_bbox
@@ -18,7 +18,7 @@ class SegmentNearbyController < ApplicationController
     nearby = Segments::NearbyQuery.new(viewer: current_user, bbox:).call
     # The rows carry a raw aliased select the count cannot wrap; the total is
     # read without it.
-    @pagy, @segments = pagy(nearby, limit: 20, count: nearby.unscope(:select).count)
+    @pagy, @segments = member_pagy(nearby, limit: 20, count: nearby.unscope(:select).count)
     @anchored = Segments::NearbyQuery.new(viewer: current_user).anchors.any?
     @favorite_ids = Set.new(current_user.segment_favorites.where(segment_id: @segments.map(&:id)).pluck(:segment_id))
 

@@ -7,7 +7,7 @@ module Settings
   # of identity (docs/dev/AUTH.md), so a stolen cookie cannot sign its owner
   # out of their other devices.
   class SecurityController < ApplicationController
-    include Pagy::Method
+    include MemberPagination
 
     allow_enrolment_only_access only: :show
     before_action :require_recent_authentication, only: %i[destroy_session destroy_all_sessions]
@@ -95,7 +95,7 @@ module Settings
       linked = @identities.map(&:provider)
       @linkable_providers = Allure::Auth::Providers.enabled.reject { |provider| linked.include?(provider.name) }
       @session_sort = SESSION_SORTS.key?(params[:sort].to_s) ? params[:sort].to_s : DEFAULT_SESSION_SORT
-      @pagy, @sessions = pagy(
+      @pagy, @sessions = member_pagy(
         current_user.sessions.order(SESSION_SORTS.fetch(@session_sort)).order(id: :desc),
         limit: SESSIONS_PER_PAGE
       )

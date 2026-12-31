@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ProfilesController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
 
   # The account's portrait and publication journal, shown to members only
   # (docs/dev/ACCESS.md). The listing follows Workouts::PublicationPolicy:
@@ -29,7 +29,7 @@ class ProfilesController < ApplicationController
     @shared_records = Profiles::SharedRecords.new(user: @user, viewer: current_user).call
     @journal = Profiles::Journal.new(scope: publications, viewer: current_user, sport: params[:sport], period: params[:period])
     scope = @journal.relation.includes({ route_image_attachment: :blob }, workout: [ :sport, :user, :active_publications ])
-    @pagy, publications = pagy(scope, limit: 12)
+    @pagy, publications = member_pagy(scope, limit: 12)
     @items = @journal.items_for(publications)
     @reaction_targets = @items.map(&:record)
     @comment_targets = @reaction_targets

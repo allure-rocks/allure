@@ -4,7 +4,7 @@
 # /people search, so this page never performs an outbound fetch; an unknown
 # handle is a 404.
 class RemoteProfilesController < ApplicationController
-  include Pagy::Method
+  include MemberPagination
 
   def show
     raise ActiveRecord::RecordNotFound unless Allure::Federation::Config.enabled?
@@ -17,11 +17,11 @@ class RemoteProfilesController < ApplicationController
     @profile_account = @actor
     @journal = Profiles::Journal.new(scope: notes_scope, viewer: current_user, sport: params[:sport], period: params[:period])
     scope = @journal.relation.includes({ actor: :avatar_cache_attachment }, attachments: :blob)
-    @pagy, notes = pagy(scope, limit: 12)
+    @pagy, notes = member_pagy(scope, limit: 12)
     @items = @journal.items_for(notes)
     @reaction_targets = notes.to_a
     @comment_targets = @reaction_targets
-    @pagy_segments, @remote_segments = pagy(segments_scope, limit: 12, page_key: "segments_page")
+    @pagy_segments, @remote_segments = member_pagy(segments_scope, limit: 12, page_key: "segments_page")
     return unless current_user && @actor.avatar_url.present? && !@actor.avatar_cached?
 
     Federation::FetchActorAvatarJob.perform_later(@actor.id)
