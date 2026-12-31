@@ -32,7 +32,8 @@
               <span class="fw-bold text-truncate"><%= latest_title %></span>
             </div>
             <div class="text-secondary small allure-table-nums mt-1">
-              <% facts = [ sport_display_name(@latest.sport), smart_started_at(@latest.started_at), format_distance(@latest.distance) ] %>
+              <% facts = [ sport_display_name(@latest.sport), smart_started_at(@latest.started_at) ] %>
+              <% facts << format_distance(@latest.distance) if workout_distance_recorded?(@latest) %>
               <% facts << format_elevation(@latest.ascent) if @latest.ascent.present? %>
               <%= safe_join(facts.map { |fact| tag.span(fact, class: "text-nowrap") }, " · ") %>
             </div>

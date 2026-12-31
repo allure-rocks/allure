@@ -778,7 +778,7 @@ module WorkoutsHelper
   # The list row's distance and ascent cells: a figure the file did not
   # record reads as a dash, exactly like an unrecorded channel on the summary.
   def workout_table_distance(workout)
-    workout_time_axis?(workout) || workout_manual_hidden?(workout, :distance) ? "—" : format_distance(workout.distance)
+    workout_time_axis?(workout) || !workout_distance_recorded?(workout) || workout_manual_hidden?(workout, :distance) ? "—" : format_distance(workout.distance)
   end
 
   def workout_table_ascent(workout)
@@ -788,10 +788,11 @@ module WorkoutsHelper
   # A manual entry's figure left empty reads as a dash (docs/dev/MANUAL-ENTRY.md).
   def workout_manual_hidden?(workout, key) = workout.is_a?(Workout) && workout.manual? && !workout.metric_visible?(key)
 
-  def workout_metric_items(workout)
+  def workout_metric_items(workout, recorded_only: false)
     sport = workout.sport
     items = workout_metric_definitions(workout).filter_map do |key, (value, has_unit)|
       next unless workout.metric_visible?(key)
+      next if recorded_only && key == :distance && !workout_distance_recorded?(workout)
       next unless workout_metric_channel_visible?(sport, key)
 
       { key:, label: t("workouts.show.metrics.#{key}"), value:, has_unit: }

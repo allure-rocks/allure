@@ -76,7 +76,7 @@
           <div class="flex-fill min-w-0">
             <div class="d-flex align-items-center gap-2">
               <div class="fw-bold text-truncate flex-fill min-w-0">
-                <%= link_to segment_row_title(segment, podium.sport), segment_path(segment),
+                <%= link_to segment.name, segment_path(segment),
                       class: "text-reset stretched-link",
                       aria: { label: "#{t('segments.index.view')} : #{segment_row_title(segment, podium.sport)}" } %>
               </div>

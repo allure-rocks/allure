@@ -534,6 +534,13 @@ RSpec.describe WorkoutsHelper do
     end
   end
 
+  describe "#workout_table_distance" do
+    it "dashes zero and nil distances" do
+      expect(helper.workout_table_distance(build(:workout, distance: 0))).to eq("—")
+      expect(helper.workout_table_distance(build(:workout, distance: nil))).to eq("—")
+    end
+  end
+
   describe "pagination navigation" do
     let(:pagy) { Pagy::Offset.new(count: 360, page: 5, limit: 20) }
 

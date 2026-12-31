@@ -1,5 +1,5 @@
 <% metadata = capture do %>
-  <%= format_distance(@equipment.total_distance) %> · <%= t("equipments.index.workouts", count: @equipment.total_workouts) %>
+  <%= format_equipment_distance(@equipment.total_distance) %> · <%= t("equipments.index.workouts", count: @equipment.total_workouts) %>
 <% end %>
 <% badges = capture do %>
   <% unless @equipment.is_active? %>
@@ -42,7 +42,7 @@
         </tr>
         <tr>
           <td><%= t("equipments.totals.distance") %></td>
-          <td class="text-end"><%= format_distance(@equipment.total_distance) %></td>
+          <td class="text-end"><%= format_equipment_distance(@equipment.total_distance) %></td>
         </tr>
         <tr>
           <td><%= t("equipments.totals.duration") %></td>

@@ -101,14 +101,14 @@
 
     <div class="card mb-3">
       <div class="card-header">
-        <h2 class="card-title h3"><%= t("settings.heart_rate.zones_title") %></h2>
+        <h2 class="card-title h3" id="heart-rate-zones-title"><%= t("settings.heart_rate.zones_title") %></h2>
       </div>
       <div class="card-body pb-0">
         <p class="text-secondary small mb-2" data-heart-rate-zones-preview-target="empty" <%= "hidden" if @zones %>><%= t("settings.heart_rate.empty") %></p>
         <p class="text-secondary small mb-2"><%= t("settings.heart_rate.preview_hint") %></p>
       </div>
       <div class="table-responsive">
-        <table class="table table-vcenter card-table allure-zones-table">
+        <table class="table table-vcenter card-table allure-zones-table" aria-labelledby="heart-rate-zones-title">
           <thead>
             <tr>
               <th scope="col"><%= t("heart_rate.zones.table.zone") %></th>

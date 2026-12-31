@@ -17,6 +17,9 @@ The developer contracts are published under `docs/dev/`; see
 - A page requested beyond the end returns to the last available page without
   losing filters, view state, or the list's own page key; endless scroll and
   Turbo Frame requests keep their empty-page behavior.
+- Workout and course lists no longer print unmeasured zero distances, stacked
+  courses keep their sport on the second line, profile actions stay side by
+  side on phones, and the heart-rate preview table has a caption.
 
 ## [0.11.4] - 2026-12-31
 

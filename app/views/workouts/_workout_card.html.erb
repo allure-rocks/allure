@@ -129,7 +129,7 @@
         <% if display.metrics_present? %>
           <% primary, secondary = pace_speed_values(average_pace: display.average_pace, average_speed: display.average_speed, sport: display.sport) %>
           <% facts = [] %>
-          <% facts << format_distance(display.distance) if display.metric_visible?(:distance) %>
+          <% facts << format_distance(display.distance) if display.metric_visible?(:distance) && workout_distance_recorded?(display) %>
           <% facts << format_duration_human(display.duration) if display.metric_visible?(:duration) && display.duration %>
           <%# A power-led virtual ride names its watts where the others name
               their speed: the platform's speed is a game output
@@ -153,7 +153,7 @@
         <div class="text-secondary small mb-2">
           <%= format_started_at(display.started_at) %>
           <% if display.metrics_present? %>
-            <% if display.metric_visible?(:distance) %>
+            <% if display.metric_visible?(:distance) && workout_distance_recorded?(display) %>
               · <%= format_distance(display.distance) %>
             <% end %>
             · <%= format_duration(display.duration) %>
