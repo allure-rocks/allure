@@ -1,5 +1,9 @@
-<%= render "shared/page_header", title: t("equipments.index.title"),
-            actions: link_to(t("equipments.index.new_button"), new_equipment_path, class: "btn btn-primary") %>
+<% new_action = capture do %>
+  <%= link_to new_equipment_path, class: "btn btn-primary" do %>
+    <i class="ti ti-plus me-1" aria-hidden="true"></i><%= t("equipments.index.new_button") %>
+  <% end %>
+<% end %>
+<%= render "shared/page_header", title: t("equipments.index.title"), actions: new_action %>
 
 <% if @equipments.any? %>
   <div class="row row-deck row-cards">
@@ -7,15 +11,20 @@
       <div class="col-md-6 col-lg-4">
         <div class="card h-100">
           <div class="card-body allure-touch-row">
-            <h2 class="card-title h3 mb-1 text-truncate"><%= link_to equipment.label, equipment_path(equipment), class: "allure-row-link text-reset" %></h2>
-            <div class="text-secondary small">
-              <%= equipment_type_name(equipment.equipment_type) %>
-              <% unless equipment.is_active? %>
-                <span class="badge bg-secondary-lt ms-1"><%= t("equipments.index.inactive") %></span>
-              <% end %>
-            </div>
-            <div class="mt-2 text-secondary small">
-              <%= format_equipment_distance(equipment.total_distance) %> · <%= t("equipments.index.workouts", count: equipment.total_workouts) %>
+            <div class="d-flex align-items-start gap-2">
+              <%= equipment_type_tile_tag(equipment.equipment_type) %>
+              <div class="flex-fill min-w-0">
+                <h2 class="card-title h3 mb-1 text-truncate"><%= link_to equipment.label, equipment_path(equipment), class: "allure-row-link text-reset" %></h2>
+                <div class="text-secondary small">
+                  <%= equipment_type_name(equipment.equipment_type) %>
+                  <% unless equipment.is_active? %>
+                    <span class="badge bg-secondary-lt ms-1"><%= t("equipments.index.inactive") %></span>
+                  <% end %>
+                </div>
+                <div class="mt-2 text-secondary small">
+                  <%= format_equipment_distance(equipment.total_distance) %> · <%= t("equipments.index.workouts", count: equipment.total_workouts) %>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -27,7 +36,7 @@
     <div class="card-body">
       <%= render "shared/empty", icon: "bike", title: t("equipments.index.empty_title"),
                  subtitle: t("equipments.index.empty_subtitle"), kind: "new" do %>
-        <%= link_to t("equipments.index.new_button"), new_equipment_path, class: "btn btn-primary" %>
+        <%= new_action %>
       <% end %>
     </div>
   </div>

@@ -15,6 +15,27 @@
 
 <%= render "styleguide/page_headers" %>
 
+<section data-styleguide-header-case="segment">
+  <p class="text-secondary small mb-2"><%= t("segments.details.title") %></p>
+  <% segment = Segment.new(uuid: SecureRandom.uuid, name: "Un très long nom de segment pour tester la mise en page", sport: @sports.first) %>
+  <% segment_metadata = capture do %>
+    <div class="allure-segment-sport"><%= segment.sport ? sport_display_name(segment.sport) : t("segments.details.all_sports") %></div>
+  <% end %>
+  <% segment_actions = capture do %>
+    <%= link_to t("segments.show.edit"), styleguide_path(anchor: "sg-page-headers"), class: "btn btn-outline-secondary d-none d-md-inline-flex" %>
+    <%= render "segments/favorite_button", segment:, favorited: false, icon_only: false, size: :md %>
+  <% end %>
+  <% segment_menu = capture do %>
+    <%= link_to t("segments.show.edit"), styleguide_path(anchor: "sg-page-headers"), class: "dropdown-item d-md-none" %>
+  <% end %>
+  <%= render "shared/page_header", inline: true, title: segment.name,
+        mark: (sport_tile_tag(segment.sport, size: :md) if segment.sport),
+        context: t("segments.show.pretitles.owner.segment"), metadata: segment_metadata,
+        badges: tag.span(t("segments.publication.unpublished"), class: "badge bg-secondary-lt"),
+        actions: segment_actions, menu: segment_menu,
+        actions_class: "allure-page-header__actions--icon" %>
+</section>
+
 <div class="card mb-3" id="sg-pagination">
   <div class="row g-0">
     <div class="col-12 col-md-3 settings-nav"><div class="card-body"></div></div>
@@ -456,6 +477,57 @@
   </div>
   <div class="col-12">
     <div class="card" id="sg-rhythm-second"><div class="card-body"><%= t("stats.hub.by_sport.title") %></div></div>
+  </div>
+</div>
+
+<div class="allure-detail-layout allure-detail-layout--split allure-detail-layout--segment" id="sg-detail-segment">
+  <div class="allure-detail-before-map">
+    <section class="allure-detail-section">
+      <div class="card mb-3" id="sg-detail-before" style="min-height: 800px"><div class="card-body"><%= t("segments.details.title") %></div></div>
+    </section>
+  </div>
+  <div class="allure-detail-map">
+    <section class="allure-detail-section allure-detail-map-panel">
+      <div class="card mb-3" style="height: 700px"><div class="card-body"><%= t("workouts.show.map.title") %></div></div>
+    </section>
+  </div>
+  <div class="allure-detail-after-map">
+    <section class="allure-detail-section">
+      <div class="card mb-3" id="sg-detail-after" style="min-height: 800px"><div class="card-body"><%= t("segments.show.chart.title") %></div></div>
+    </section>
+  </div>
+</div>
+
+<div class="allure-detail-layout allure-detail-layout--split" id="sg-detail-workout">
+  <div class="allure-detail-before-map">
+    <section class="allure-detail-section">
+      <div class="card mb-3" id="sg-workout-before"><div class="card-body"><%= t("workouts.show.sections.summary") %></div></div>
+    </section>
+  </div>
+  <div class="allure-detail-map">
+    <section class="allure-detail-section allure-detail-map-panel">
+      <div class="card mb-3" style="height: 700px"><div class="card-body"><%= t("workouts.show.map.title") %></div></div>
+    </section>
+  </div>
+  <div class="allure-detail-after-map">
+    <section class="allure-detail-section">
+      <div class="card mb-3" id="sg-workout-after"><div class="card-body"><%= t("workouts.show.sections.summary") %></div></div>
+    </section>
+  </div>
+</div>
+
+<div class="card mb-3" id="sg-records-sports-card">
+  <div class="card-body" id="sg-records-panel">
+    <div class="form-selectgroup paged-panels__choices" id="sg-records-sports" data-controller="scroll-fade">
+      <% @sports.first(8).each do |sport| %>
+        <label class="form-selectgroup-item">
+          <%= radio_button_tag :record_sport, sport.slug, false,
+                id: "sg-record-sport-#{sport.slug}", class: "form-selectgroup-input",
+                aria: { controls: "sg-records-panel" } %>
+          <span class="form-selectgroup-label"><%= sport_display_name(sport) %></span>
+        </label>
+      <% end %>
+    </div>
   </div>
 </div>
 

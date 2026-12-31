@@ -26,17 +26,15 @@
 <% end %>
 <% actions = capture do %>
   <% if @owner_view %>
-    <%= link_to t("segments.show.edit"), edit_segment_path(@segment), class: "btn btn-outline-secondary" %>
-    <div class="d-none d-md-inline-flex">
-      <%= render "segments/favorite_button", segment: @segment, favorited: @favorited, icon_only: false, size: :md %>
-    </div>
+    <%= link_to t("segments.show.edit"), edit_segment_path(@segment), class: "btn btn-outline-secondary d-none d-md-inline-flex" %>
+    <%= render "segments/favorite_button", segment: @segment, favorited: @favorited, icon_only: false, size: :md %>
   <% elsif participation_action %>
     <%= render "segments/favorite_button", segment: @segment, favorited: @favorited, icon_only: false, size: :md %>
   <% end %>
 <% end %>
 <% menu = capture do %>
   <% if @owner_view %>
-    <%= render "segments/favorite_button", segment: @segment, favorited: @favorited, icon_only: false, menu_item: true %>
+    <%= link_to t("segments.show.edit"), edit_segment_path(@segment), class: "dropdown-item d-md-none" %>
     <% if participation_action %>
       <% if @opted_out %>
         <%= button_to t("segments.listing.rejoin"), segment_opt_out_path(@segment), method: :delete, class: "dropdown-item" %>
@@ -86,13 +84,14 @@
 <%= render "shared/page_header", title: @segment.name,
             mark: (sport_tile_tag(@segment.sport, size: :md) if @segment.sport),
             context: segment_show_pretitle(@segment, owner_view: @owner_view),
-            metadata: metadata, badges: badges, actions: actions, menu: menu %>
+            metadata: metadata, badges: badges, actions: actions, menu: menu,
+            actions_class: ("allure-page-header__actions--icon" if @owner_view || participation_action) %>
 
 <% if @segment.description.present? %>
   <div class="card mb-3"><div class="card-body"><%= simple_format(h(@segment.description)) %></div></div>
 <% end %>
 
-<div class="allure-detail-layout allure-detail-layout--split">
+<div class="allure-detail-layout allure-detail-layout--split allure-detail-layout--segment">
   <div class="allure-detail-before-map">
     <section class="allure-detail-section">
       <% tiles = segment_detail_tiles(@segment, efforts: @efforts, owner_view: @owner_view,

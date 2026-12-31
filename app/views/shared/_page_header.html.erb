@@ -17,6 +17,7 @@
     - metadata:, badges:, places:, social: plain text or captured safe markup;
       blank rows are omitted. Badges and social share a full-width details row.
     - actions: captured controls in visual/markup order (primary, secondaries).
+    - actions_class: an optional class for a page-specific action layout.
     - menu: captured dropdown items; the translated ⋯ control is appended last.
     - display: a captured page-wide setting, replacing both actions and menu.
 
@@ -47,6 +48,7 @@
   parent_label = String.new(parent[:label].to_s) if parent.present?
   heading_tag = inline ? "h3" : "h1"
   actions = local_assigns[:actions]
+  actions_class = local_assigns[:actions_class]
   menu = local_assigns[:menu]
   display = local_assigns[:display]
   badges = local_assigns[:badges]
@@ -81,7 +83,7 @@
     </div>
 
     <% if display.present? || actions.present? || menu.present? %>
-      <div class="<%= class_names("allure-page-header__actions", "d-print-none", "allure-page-header__actions--display": display.present?) %>">
+      <div class="<%= class_names("allure-page-header__actions", "d-print-none", actions_class, "allure-page-header__actions--display": display.present?) %>">
         <% if display.present? %>
           <%= display %>
         <% else %>

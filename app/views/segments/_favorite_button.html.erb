@@ -31,7 +31,7 @@
         form: { class: (menu_item ? "m-0" : "d-inline") } do %>
     <i class="ti ti-star<%= " me-1" unless icon_only || menu_item %><%= " me-2" if menu_item %>" aria-hidden="true"></i>
     <% unless icon_only %>
-      <span><%= favorited ? t("segments.favorite.remove") : t("segments.favorite.add") %></span>
+      <span class="allure-favorite-label"><%= favorited ? t("segments.favorite.remove") : t("segments.favorite.add") %></span>
     <% end %>
   <% end %>
 </span>

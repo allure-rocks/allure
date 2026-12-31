@@ -777,7 +777,9 @@ tile, whose name is in the header metadata (§7.4):
 | `xs` | `avatar-xs` | 20px | 12px | 2px | table rows, records/stats/leaderboard group headings |
 
 The glyph box is Tabler's `--avatar-icon-size`, which the inline sport SVGs
-fill (`.sport-tile svg { width: 1em; height: 1em; }`).
+fill (`.sport-tile svg { width: 1em; height: 1em; }`). Equipment types reuse the
+same square, brand-tinted tile and sizes, with `Allure::EquipmentPalette` choosing
+the served Tabler glyph and a neutral package fallback for unknown types.
 
 A `xs` tile is never the sole content of a table's identifying column: the
 sport name is always adjacent. On a workout card the printed name is gone, so
@@ -906,9 +908,13 @@ wrapper; each page renders `shared/page_header` for this inner anatomy:
   then `⋯`. Controls are at least 40 px; `⋯` is 40×40 with translated label and
   tooltip. Coarse pointers get 44 px targets (§18.4). Below `md`, at most two stay
   visible: main task (secondary without a primary) and `⋯` when needed; others
-  move into that menu. The two stack at the right beside the metadata and
+  move into that menu. Equipment type marks use the same square, brand-tinted
+  tile anatomy as sport marks. The two stack at the right beside the metadata and
   places; a header with nothing under its title keeps them on the title's row,
   one control high. A `⋯` holding only those moved actions is hidden from `md`.
+  A course with an icon-only favorite action is the exception: its star and `⋯`
+  stay side by side on the title row at phone widths, with metadata on a
+  full-width row below. Edit moves into that menu.
 - **Destructive.** Only the separated, red last item in `⋯`, behind the shared
   confirmation (§10.10); cancelling returns focus to the visible `⋯`.
 
@@ -1851,7 +1857,8 @@ active-filter count, a clear-all action, and the result count.
   sports, most practised first, as Tabler's plain `form-selectgroup` checkbox
   group, each pill with its icon, name and count — wrapped from `md` up, one
   sideways-scrolling row with a faded trailing edge below it, the first
-  selected pill scrolled into view), then one row with the **period** and the
+  selected pill scrolled into view). Scrollable sport strips, including records,
+  use the shared `scroll-fade` rule only while there is more to scroll; then one row with the **period** and the
   **sort** selects (field and direction in one URL value, §13.2), each led by
   its icon, and the drawer toggle at the trailing edge. On phones the sort
   shrinks to its icon square (the native select still covers it and its

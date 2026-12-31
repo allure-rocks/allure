@@ -67,6 +67,16 @@ RSpec.describe "Records" do
     expect(page.at_css(".page-pretitle")).to be_nil
   end
 
+  it "marks the sport strip for conditional edge fading" do
+    create(:workout, user:, sport: catalog_sport("running"))
+    create(:workout, user:, sport: catalog_sport("cycling"))
+    sign_in_as
+
+    get records_path
+
+    expect(response.parsed_body.at_css(".paged-panels__choices")["data-controller"]).to include("scroll-fade")
+  end
+
   it "shows the record date in the reader's zone across midnight" do
     user.update!(time_zone: "Europe/Brussels")
     workout = create(:workout, user:, sport: catalog_sport("running"), started_at: Time.utc(2026, 12, 30, 23, 30))
