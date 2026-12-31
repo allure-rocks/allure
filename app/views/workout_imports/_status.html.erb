@@ -5,7 +5,7 @@
   <div class="card mb-3">
     <div class="card-body">
       <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
-        <h3 class="card-title mb-0"><%= t("workouts.batch_import.status.title") %></h3>
+        <h2 class="card-title h3 mb-0"><%= t("workouts.batch_import.status.title") %></h2>
         <span data-status-text><%= import_batch_status_badge(batch.status) %></span>
       </div>
 
@@ -82,7 +82,7 @@
 
   <div class="card">
     <div class="card-header">
-      <h3 class="card-title"><%= t("workouts.batch_import.entries.title") %></h3>
+      <h2 class="card-title h3"><%= t("workouts.batch_import.entries.title") %></h2>
     </div>
     <% if entries.any? %>
       <div class="table-responsive d-none d-md-block">

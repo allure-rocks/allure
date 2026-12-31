@@ -22,6 +22,8 @@ The developer contracts are published under `docs/dev/`; see
   side on phones, and the heart-rate preview table has a caption.
 - Settings shells use the whole phone width, card actions keep the shared
   right-aligned phone rule, and connected services link back to Settings.
+- Phone card grids keep a 16 px rhythm, and member card headings stay in
+  `h1` → `h2` order without changing their compact typography.
 
 ## [0.11.4] - 2026-12-31
 
