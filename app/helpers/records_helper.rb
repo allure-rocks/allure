@@ -20,7 +20,7 @@ module RecordsHelper
     case record.record_type
     when "AP", "BP" then format_pace(record.value, sport: record.sport)
     when "AS", "MS" then format_speed(record.value)
-    when "FD" then format_distance(record.value)
+    when "FD" then record.value.to_f.positive? ? format_distance(record.value) : "—"
     when "HA", "MC" then format_elevation(record.value)
     when "LD" then format_duration(record.value)
     end

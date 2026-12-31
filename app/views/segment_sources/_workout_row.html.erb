@@ -3,7 +3,8 @@
     link to the selection step. Locals: `workout`. %>
 <% title = workout_display_title(workout) %>
 <% places = workout_place_label(workout) %>
-<% facts = [ sport_display_name(workout.sport), smart_started_at(workout.started_at), format_distance(workout.distance) ] %>
+<% facts = [ sport_display_name(workout.sport), smart_started_at(workout.started_at) ] %>
+<% facts << format_distance(workout.distance) if workout_distance_recorded?(workout) %>
 <% facts << format_elevation(workout.ascent) if workout.ascent.present? %>
 <li class="list-group-item position-relative">
   <div class="d-flex align-items-center gap-3">

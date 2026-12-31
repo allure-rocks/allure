@@ -25,7 +25,9 @@
           <div class="text-secondary small allure-table-nums">
             <%= sport_display_name(display.sport) %> · <%= smart_started_at(display.started_at) %>
             <% if display.metrics_present? %>
-              · <span class="text-nowrap"><%= format_distance(display.distance) %></span>
+              <% if workout_distance_recorded?(display) %>
+                · <span class="text-nowrap"><%= format_distance(display.distance) %></span>
+              <% end %>
               · <span class="text-nowrap"><%= format_duration(display.duration) %></span>
             <% end %>
           </div>

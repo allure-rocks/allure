@@ -42,7 +42,7 @@
               </td>
               <td class="text-end"><%= profile.workout_publications.active.count %></td>
               <td class="text-end">
-                <div class="d-flex flex-column flex-sm-row align-items-end justify-content-end gap-1">
+                <div class="d-flex flex-row align-items-end justify-content-end gap-1">
                   <%= link_to edit_publishing_profile_path(profile), class: "btn btn-sm btn-ghost-secondary btn-icon",
                         aria: { label: "#{t("publishing_profiles.actions.edit")} : #{profile.name}" },
                         title: t("publishing_profiles.actions.edit") do %>

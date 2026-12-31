@@ -2898,7 +2898,7 @@ views that no member sees.
 | Active sessions | device (browser · system) | last seen | IP | — | — (sign-in date and method below `md`) |
 | Course lists | course name (badges, place) | distance | own best | sport, D+, record | grade in a box under 50rem, profile below `xl` |
 | Statistics by period and by sport | period (the sport on a by-sport card) | activities | distance | duration, calories, D+, D−, speed or pace | — (the stacked list lists every total and average) |
-| Publishing profiles | name (audience, built-in, unavailable badges) | active publications | — | — | — (its two actions stack below `sm`) |
+| Publishing profiles | name (audience, built-in, unavailable badges) | active publications | — | — | — (its two actions stay side by side below `sm`) |
 | API tokens | name and prefix | state or expiry | last use | permissions, « Révoquer » | — |
 | Webhooks | address and description | state | last delivery | events, menu | — |
 | Webhook deliveries | event | status and its error | time | HTTP code, attempts, « Renvoyer » | — |

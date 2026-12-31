@@ -96,7 +96,7 @@ module FeedsHelper
   # The primary metric tiles of a card, at most four (DESIGN.md §8.3, §10.2):
   # a metric the profile withheld has no tile at all.
   def feed_primary_metrics(view)
-    workout_metric_items(view).select { |metric| metric[:primary] }.sort_by { |metric| metric[:priority] }
+    workout_metric_items(view, recorded_only: true).select { |metric| metric[:primary] }.sort_by { |metric| metric[:priority] }
   end
 
   # A plain-text excerpt of the published description: whitespace collapsed,

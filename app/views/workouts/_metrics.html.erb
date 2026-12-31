@@ -1,4 +1,4 @@
-<% metrics = workout_metric_items(workout) %>
+<% metrics = workout_metric_items(workout, recorded_only: true) %>
 <% record_labels = local_assigns.fetch(:record_labels, {}) %>
 <%# Owner-only: a figure an anomaly makes wrong carries its plausible value
     (DESIGN.md §15.5). %>
