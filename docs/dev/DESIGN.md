@@ -2942,7 +2942,7 @@ views that no member sees.
 | Import entries | file name | status | sport | error message | path, distance |
 | Active sessions | device (browser · system) | last seen | IP | — | — (sign-in date and method below `md`) |
 | Course lists | course name (badges, place) | distance | own best | sport, D+, record | grade in a box under 50rem, profile below `xl` |
-| Statistics by period and by sport | period (the sport on a by-sport card) | activities | distance | duration, calories, D+, D−, speed or pace | — (the stacked list lists every total and average) |
+| Statistics by period and by sport | period (the sport on a by-sport card) | activities | distance | duration, calories, D+, D−, speed or pace | — (the stacked list lists every total, with an average only for several activities and an em dash for unmeasured distance-derived figures) |
 | Publishing profiles | name (audience, built-in, unavailable badges) | active publications | — | — | — (its two actions stay side by side below `sm`) |
 | API tokens | name and prefix | state or expiry | last use | permissions, « Révoquer » | — |
 | Webhooks | address and description | state | last delivery | events, menu | — |

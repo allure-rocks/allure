@@ -16,7 +16,9 @@ class StatsController < ApplicationController
     granularity = params[:time].presence || "month"
     sport = find_sport_if_requested
 
-    buckets = Stats::Aggregates.new(user: current_user).by_time(granularity:, sport_id: sport&.id)
+    buckets = Stats::Aggregates.new(user: current_user).by_time(
+      granularity:, sport_id: sport&.id, include_calorie_presence: request.format.html?
+    )
     @buckets_by_sport = group_for_tables(buckets)
     @granularity = granularity
 
@@ -34,7 +36,9 @@ class StatsController < ApplicationController
   def by_sport
     sport = find_sport_if_requested
 
-    rows = Stats::Aggregates.new(user: current_user).by_sport(sport_id: sport&.id)
+    rows = Stats::Aggregates.new(user: current_user).by_sport(
+      sport_id: sport&.id, include_calorie_presence: request.format.html?
+    )
     @rows_by_sport = group_for_tables(rows)
 
     respond_to do |format|
@@ -99,7 +103,11 @@ class StatsController < ApplicationController
       sport = sports[sport_id]
       next unless sport
 
-      visible = sport_rows.map { |row| row.slice(:period, *visible_metric_keys(sport)) }
+      visible = sport_rows.map do |row|
+        row.slice(:period, *visible_metric_keys(sport)).tap do |metrics|
+          metrics[:calories_recorded] = row[:calories_recorded] if row.key?(:calories_recorded)
+        end
+      end
       [ sport, visible ] unless visible.empty?
     end.sort_by { |sport, _| sport.position }.to_h
   end

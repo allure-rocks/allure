@@ -27,6 +27,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- Statistics phone lists print an average only for periods with several
+  activities, beside the total, and show unmeasured distance-derived figures as
+  dashes without changing the JSON payload.
 - Assistant metrics now reach `/metrics` from the persisted counters.
 - Empty and truncated assistant answers are counted, including towards
   `AI_MAX_REQUESTS_PER_DAY`.

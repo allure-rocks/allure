@@ -25,7 +25,7 @@ module Stats
     # viewer-calendar Date range; its bounds are converted from the user's zone
     # to the naive UTC column. A bounded caller still passes `limit: nil` when
     # it must not lose rows to the recent-workout cap.
-    def by_time(granularity:, sport_id: nil, limit: RECENT_LIMIT, range: nil)
+    def by_time(granularity:, sport_id: nil, limit: RECENT_LIMIT, range: nil, include_calorie_presence: false)
       raise ArgumentError, "unknown granularity: #{granularity.inspect}" unless GRANULARITIES.include?(granularity.to_s)
 
       period = period_node(granularity.to_s)
@@ -52,10 +52,11 @@ module Stats
           counted("AVG", :average_pace, "average_pace"),
           "(ARRAY_AGG(uuid))[1] AS first_uuid"
         )
-      rows.map { |row| serialize_row(row, include_period: true) }
+      rows = rows.select("COUNT(calories) AS calories_recorded") if include_calorie_presence
+      rows.map { |row| serialize_row(row, include_period: true, include_calorie_presence:) }
     end
 
-    def by_sport(sport_id: nil)
+    def by_sport(sport_id: nil, include_calorie_presence: false)
       scope = recent_workouts
       scope = scope.where(sport_id:) if sport_id
       rows = scope
@@ -76,7 +77,8 @@ module Stats
           counted("AVG", :average_speed, "average_speed"),
           counted("AVG", :average_pace, "average_pace")
         )
-      rows.map { |row| serialize_row(row, include_period: false) }
+      rows = rows.select("COUNT(calories) AS calories_recorded") if include_calorie_presence
+      rows.map { |row| serialize_row(row, include_period: false, include_calorie_presence:) }
     end
 
     private
@@ -132,7 +134,7 @@ module Stats
       end
     end
 
-    def serialize_row(row, include_period:)
+    def serialize_row(row, include_period:, include_calorie_presence: false)
       serialized = {
         sport_id: row.sport_id,
         total_workouts: row.total_workouts.to_i,
@@ -148,6 +150,7 @@ module Stats
         average_speed: row.average_speed&.to_f,
         average_pace: row.average_pace&.to_f
       }
+      serialized[:calories_recorded] = row.calories_recorded.to_i if include_calorie_presence
       return serialized unless include_period
 
       # A bucket holding one workout names it, so a period with a single

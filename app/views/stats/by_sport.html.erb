@@ -27,7 +27,7 @@
 <% if @rows_by_sport.any? %>
   <% @rows_by_sport.each do |sport, rows| %>
     <% row = rows.first %>
-    <% metric_keys = row.keys %>
+    <% metric_keys = row.keys - [ :calories_recorded ] %>
     <div class="card mb-3">
       <div class="card-header">
         <h2 class="card-title h3 d-flex align-items-center gap-2"><%= sport_tile_tag(sport, size: :xs) %><%= sport_display_name(sport) %></h2>
@@ -46,7 +46,7 @@
             <tr>
               <% stat_table_columns(metric_keys).each do |key, average| %>
                 <td class="text-end">
-                  <span class="text-nowrap"><%= format_stat_value(key, row[key], sport:) %></span>
+                  <span class="text-nowrap"><%= format_stat_value(key, row[key], sport:, row: row) %></span>
                   <%= stat_table_average(average, row, sport:) %>
                 </td>
               <% end %>
@@ -56,10 +56,10 @@
       </div>
       <ul class="list-group list-group-flush d-md-none allure-card-list">
         <li class="list-group-item">
-          <% metric_keys.each do |key| %>
+          <% stat_table_columns(metric_keys).each do |key, _average| %>
             <div class="d-flex justify-content-between text-secondary small">
               <span><%= t("stats.metrics.#{key}") %></span>
-              <span class="allure-table-nums"><%= format_stat_value(key, row[key], sport:) %></span>
+              <span class="allure-table-nums"><%= stat_list_value(key, row, sport:) %></span>
             </div>
           <% end %>
         </li>

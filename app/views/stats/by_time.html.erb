@@ -39,7 +39,7 @@
 
 <% if @buckets_by_sport.any? %>
   <% @buckets_by_sport.each do |sport, buckets| %>
-    <% metric_keys = buckets.first.keys - [ :period ] %>
+    <% metric_keys = buckets.first.keys - [ :period, :calories_recorded ] %>
     <div class="card mb-3">
       <div class="card-header">
         <h2 class="card-title h3 d-flex align-items-center gap-2"><%= sport_tile_tag(sport, size: :xs) %><%= sport_display_name(sport) %></h2>
@@ -61,7 +61,7 @@
                 <td><%= format_stat_period(bucket[:period], @granularity) %></td>
                 <% stat_table_columns(metric_keys).each do |key, average| %>
                   <td class="text-end">
-                    <span class="text-nowrap"><%= format_stat_value(key, bucket[key], sport:) %></span>
+                    <span class="text-nowrap"><%= format_stat_value(key, bucket[key], sport:, row: bucket) %></span>
                     <%= stat_table_average(average, bucket, sport:) %>
                   </td>
                 <% end %>
@@ -74,10 +74,10 @@
         <% buckets.each do |bucket| %>
           <li class="list-group-item">
             <div class="allure-card-title mb-1"><%= format_stat_period(bucket[:period], @granularity) %></div>
-            <% metric_keys.each do |key| %>
+            <% stat_table_columns(metric_keys).each do |key, _average| %>
               <div class="d-flex justify-content-between text-secondary small">
                 <span><%= t("stats.metrics.#{key}") %></span>
-                <span class="allure-table-nums"><%= format_stat_value(key, bucket[key], sport:) %></span>
+                <span class="allure-table-nums"><%= stat_list_value(key, bucket, sport:) %></span>
               </div>
             <% end %>
           </li>

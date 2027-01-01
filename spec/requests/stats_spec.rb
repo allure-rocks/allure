@@ -190,4 +190,62 @@ RSpec.describe "Stats" do
     get by_time_stats_path(time: "month", sport_id: 0)
     expect(response).to have_http_status(:not_found)
   end
+
+  it "puts a short, fully spoken average beside the phone total only for several activities" do
+    running = catalog_sport("running")
+    create(:workout, user:, sport: running, distance: 5000, started_at: Time.zone.parse("2026-02-15 08:00:00"))
+    2.times { |index| create(:workout, user:, sport: running, distance: 3000, started_at: Time.zone.parse("2026-03-1#{index} 08:00:00")) }
+    sign_in_as
+
+    get by_time_stats_path(time: "month")
+
+    phone = response.parsed_body.at_css("ul.allure-card-list")
+    average = phone.at_css(".stat-list-average")
+    expect(average).to be_present
+    expect(average.at_css("[aria-hidden='true']").text).to eq("moy. 3,0 km")
+    expect(average.at_css(".visually-hidden").text).to eq("#{I18n.t('stats.metrics.average_distance')} : 3,0 km")
+    expect(average.ancestors(".allure-table-nums").first).to be_present
+
+    get by_sport_stats_path
+    sport_average = response.parsed_body.at_css("ul.allure-card-list .stat-list-average")
+    expect(sport_average).to be_present
+    expect(sport_average.at_css("[aria-hidden='true']").text).to eq("moy. 3,67 km")
+  end
+
+  it "dashes unmeasured distance-derived figures in tables and phone lists" do
+    strength = create(:sport, label: "Strength", pace_speed_display: "speed")
+    create(:workout, user:, sport: strength, distance: 0, average_speed: 0, average_pace: 0,
+           calories: nil, ascent: 0, descent: 0)
+    sign_in_as
+
+    get by_time_stats_path(time: "month")
+
+    page = response.parsed_body
+    expect(page.at_css(".table-responsive tbody").text).to include("—")
+    expect(page.at_css(".table-responsive tbody").text).not_to include("0,0 km/h")
+    expect(page.at_css("ul.allure-card-list").text).to include("—")
+    expect(page.at_css("ul.allure-card-list").text).not_to include("0,0 km/h")
+    expect(page.at_css(".table-responsive tbody").text).to include("0 m")
+  end
+
+  it "distinguishes unrecorded calories in HTML without changing JSON" do
+    running = catalog_sport("running")
+    create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-01-15 08:00:00"), calories: nil)
+    create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-02-15 08:00:00"), calories: 0)
+    create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-03-15 08:00:00"), calories: nil)
+    create(:workout, user:, sport: running, started_at: Time.zone.parse("2026-03-16 08:00:00"), calories: 0)
+    sign_in_as
+
+    get by_time_stats_path(time: "month")
+
+    rows = response.parsed_body.css(".table-responsive tbody tr")
+    expect(rows[0].css("td")[4].text.squish).to eq("—")
+    expect(rows[1].css("td")[4].text.squish).to eq("0")
+    expect(rows[2].css("td")[4].text.squish).to eq("0")
+
+    get by_time_stats_path(time: "month", format: :json)
+    buckets = JSON.parse(response.body).fetch("buckets")
+    expect(buckets.map { |bucket| bucket.fetch("total_calories") }).to eq([ 0, 0, 0 ])
+    expect(buckets).to all(satisfy { |bucket| !bucket.key?("calories_recorded") })
+  end
 end
