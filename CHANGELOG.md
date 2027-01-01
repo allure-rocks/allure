@@ -10,6 +10,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+## [0.12.1] - 2027-01-01
+
 ### Changed
 
 - The year in review is ready for a coming version of the iOS app that shows it
