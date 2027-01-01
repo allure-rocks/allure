@@ -1,0 +1,48 @@
+<% records = year_review_featured_records(@review) %>
+<% remaining = year_review_records(@review).length - records.length %>
+<section id="year-review-records" class="year-review__screen year-review__screen--records<%= " has-note" if @facts["records"] %>"
+         data-year-review-target="screen" data-screen="records" data-duration="<%= year_review_screen_duration('records') %>"
+         aria-labelledby="year-review-records-title">
+  <%= render "year_reviews/scenes/rays", id: "year-review-rays-records" %>
+  <canvas class="year-review__confetti" data-year-review-target="confetti" aria-hidden="true"></canvas>
+  <div class="year-review__screen-inner year-review__screen-inner--wide">
+    <div class="year-review__lede">
+      <p class="year-review__eyebrow"><%= t("year_review.records.eyebrow") %></p>
+      <h2 id="year-review-records-title" class="year-review__heading"><%= t("year_review.records.title") %></h2>
+      <p class="year-review__screen-intro"><%= t("year_review.records.intro") %></p>
+    </div>
+    <%= render "year_reviews/note", screen: "records" %>
+
+    <ol class="year-review__records">
+      <% records.each do |record| %>
+        <% raw_value = year_review_record_raw_value(record) %>
+        <li class="year-review__record" data-year-review-target="record" data-record-id="<%= record.id %>"
+            data-record-kind="<%= year_review_record_kind(record) %>">
+          <span class="year-review__record-trophy" data-year-review-target="recordTrophy" aria-hidden="true">
+            <i class="ti ti-trophy"></i>
+          </span>
+          <div class="year-review__record-body">
+            <h3 class="year-review__record-label"><%= record_label(record) %></h3>
+            <p class="year-review__record-meta">
+              <%= sport_display_name(record.sport) %> · <%= year_review_date(reader_date(record.workout_started_at)) %>
+            </p>
+          </div>
+          <strong class="year-review__record-value">
+            <%= year_review_figure("record-#{record.id}", raw_value, format_record_value(record)) %>
+          </strong>
+          <% if record.workout %>
+            <%= link_to workout_path(record.workout), class: "year-review__record-link",
+                  aria: { label: t("year_review.records.open", record: record_label(record), title: workout_display_title(record.workout)) } do %>
+              <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+            <% end %>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+    <% if remaining.positive? %>
+      <p class="year-review__records-more">
+        <%= link_to year_review_plural("records.more", remaining), records_path, class: "year-review__text-link" %>
+      </p>
+    <% end %>
+  </div>
+</section>

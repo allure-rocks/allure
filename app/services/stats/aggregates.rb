@@ -21,13 +21,17 @@ module Stats
     end
 
     # `limit` caps the scan to the most recent workouts; nil scans the whole
-    # history, which only the all-time window asks for.
-    def by_time(granularity:, sport_id: nil, limit: RECENT_LIMIT)
+    # history, which only the all-time window asks for. `range` is an inclusive
+    # viewer-calendar Date range; its bounds are converted from the user's zone
+    # to the naive UTC column. A bounded caller still passes `limit: nil` when
+    # it must not lose rows to the recent-workout cap.
+    def by_time(granularity:, sport_id: nil, limit: RECENT_LIMIT, range: nil)
       raise ArgumentError, "unknown granularity: #{granularity.inspect}" unless GRANULARITIES.include?(granularity.to_s)
 
       period = period_node(granularity.to_s)
       scope = limit ? recent_workouts(limit) : @user.workouts
       scope = scope.where(sport_id:) if sport_id
+      scope = scope.where(started_at: date_bounds(range)) if range
       rows = scope
         .group(period, :sport_id)
         .order(period, :sport_id)
@@ -91,6 +95,15 @@ module Stats
     def recent_workouts(limit = RECENT_LIMIT)
       recent = @user.workouts.order(started_at: :desc, id: :desc).limit(limit)
       Workout.from(recent, :workouts)
+    end
+
+    def date_bounds(range)
+      zone = Time.find_zone!(@user.time_zone)
+      first = range.begin
+      following = range.end + 1
+      first_bound = zone.local(first.year, first.month, first.day)
+      following_bound = zone.local(following.year, following.month, following.day)
+      first_bound...following_bound
     end
 
     # Viewer-timezoned bucket start as an Arel node. `started_at` is stored

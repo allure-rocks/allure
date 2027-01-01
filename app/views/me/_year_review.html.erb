@@ -1,0 +1,14 @@
+<%# The way into the year's review from the hub, in December and January
+    (DESIGN.md §8.4): one quiet card, the whole of it a link. %>
+<div class="card year-review-invite mb-3">
+  <div class="card-body d-flex align-items-center gap-3">
+    <span class="year-review-invite__year" aria-hidden="true"><%= year %></span>
+    <div class="flex-fill min-w-0">
+      <h2 class="card-title h3 mb-1">
+        <%= link_to t("me.year_review.title", year:), year_review_path(year), class: "stretched-link text-reset" %>
+      </h2>
+      <p class="text-secondary mb-0"><%= t("me.year_review.text") %></p>
+    </div>
+    <i class="ti ti-chevron-right fs-2 text-primary" aria-hidden="true"></i>
+  </div>
+</div>

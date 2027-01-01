@@ -1,0 +1,724 @@
+// Palettes, the page, its bars and controls, and how screens stack.
+
+@mixin year-palette($a, $b, $ink, $muted, $glass, $button-ink) {
+  --yr-a: #{$a};
+  --yr-b: #{$b};
+  --yr-ink: #{$ink};
+  --yr-muted: #{$muted};
+  --yr-glass: #{$glass};
+  --yr-gradient: linear-gradient(160deg, #{$a} 0%, #{$b} 100%);
+  --yr-button-ink: #{$button-ink};
+}
+
+// The story opens and closes on the Allure rose.
+$year-rose: #be3b66;
+$year-rose-deep: #7e1d47;
+$year-rose-ink: #25101a;
+
+.year-review[data-year-review-current="opening"],
+.year-review__screen--opening,
+.year-review__check,
+.year-review[data-year-review-current="recap"],
+.year-review__screen--recap {
+  @include year-palette($year-rose, $year-rose-deep, #ffffff, #ffeef3, rgb(0 0 0 / 18%), $year-rose-deep);
+}
+
+.year-review[data-year-review-current="distance"],
+.year-review__screen--distance {
+  @include year-palette(#1d4ed8, #0e7490, #ffffff, #e0f2fe, rgb(0 0 0 / 22%), #16327f);
+}
+
+.year-review[data-year-review-current="elevation"],
+.year-review__screen--elevation {
+  @include year-palette(#10b981, #a3e635, #10231a, #10231a, rgb(255 255 255 / 34%), #ffffff);
+}
+
+.year-review[data-year-review-current="time"],
+.year-review__screen--time {
+  @include year-palette(#6d28d9, #a21caf, #ffffff, #f3e8ff, rgb(0 0 0 / 22%), #4c1d95);
+}
+
+.year-review[data-year-review-current="sports"],
+.year-review__screen--sports {
+  @include year-palette(#f59e0b, #fb7185, #381508, #3f1a0e, rgb(255 255 255 / 34%), #ffffff);
+}
+
+.year-review[data-year-review-current="months"],
+.year-review__screen--months {
+  @include year-palette(#f43f5e, #fb923c, #31101c, #2a0c16, rgb(255 255 255 / 34%), #ffffff);
+}
+
+.year-review[data-year-review-current="outing"],
+.year-review__screen--outing {
+  @include year-palette(#0e7490, #4338ca, #ffffff, #e0f2fe, rgb(0 0 0 / 22%), #1e2a78);
+}
+
+.year-review[data-year-review-current="records"],
+.year-review__screen--records {
+  // Small text crosses the rays of light here: it takes the full white.
+  @include year-palette(#7c3aed, #be185d, #ffffff, #ffffff, rgb(0 0 0 / 22%), #5b21b6);
+}
+
+.year-review-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #2a0e1a;
+}
+
+.year-review-layout:has(.year-review--enhanced) {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.year-review-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.year-review {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  color: var(--yr-ink);
+  background: var(--yr-gradient);
+}
+
+.year-review--enhanced {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  // Shows behind a screen that recedes during a change.
+  background: #1c0a13;
+  // Sideways gestures belong to the story, and two quick taps are two taps.
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.year-review [hidden] {
+  display: none !important;
+}
+
+.year-review__topbar {
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: .5rem clamp(1rem, 4vw, 2.5rem);
+  color: var(--yr-ink);
+}
+
+.year-review--enhanced .year-review__topbar {
+  position: absolute;
+  top: env(safe-area-inset-top);
+  right: env(safe-area-inset-right);
+  left: env(safe-area-inset-left);
+}
+
+.year-review__identity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  align-items: center;
+  min-width: 0;
+}
+
+// The opening and the data check carry the brand large, in their own content.
+.year-review--enhanced[data-year-review-current="opening"] .year-review__identity {
+  visibility: hidden;
+}
+
+.year-review__year {
+  color: var(--yr-muted);
+  font-size: .95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+// The brand in its own colours: ink letters and the rose full stop on white.
+.year-review__lockup {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: .4em;
+  align-items: center;
+  padding: .3em .75em .3em .5em;
+  background: #ffffff;
+  border-radius: 999px;
+
+  .allure-wordmark {
+    color: $year-rose-ink;
+    font-size: 1em;
+    // The pill is centred on the letters, not on their descender space.
+    padding-bottom: .12em;
+  }
+
+  > .text-primary {
+    font-size: 1.15em;
+  }
+
+  .year-review__mark {
+    display: block;
+  }
+}
+
+.year-review__lockup--bar {
+  font-size: 1.15rem;
+}
+
+.year-review__lockup--hero {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin-bottom: clamp(1rem, 4vh, 2.5rem);
+  box-shadow: 0 8px 22px rgb(40 4 18 / 28%);
+}
+
+.year-review__lockup--card {
+  padding: 0;
+  font-size: 1.35rem;
+}
+
+.year-review__close,
+.year-review__control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--yr-ink);
+  font: inherit;
+  font-size: 1.35rem;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--yr-glass);
+  border: 0;
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+
+.year-review__progress-wrap {
+  z-index: 20;
+  padding: .25rem clamp(1rem, 4vw, 2.5rem) .75rem;
+  color: var(--yr-ink);
+}
+
+.year-review--enhanced .year-review__progress-wrap {
+  position: absolute;
+  top: calc(3.5rem + env(safe-area-inset-top));
+  right: env(safe-area-inset-right);
+  left: env(safe-area-inset-left);
+  pointer-events: none;
+}
+
+.year-review__progress {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: .3rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.year-review__progress-segment {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 999px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: .25rem;
+  }
+}
+
+.year-review__progress-track,
+.year-review__progress-fill {
+  fill: var(--yr-ink);
+  transform-origin: 0 50%;
+}
+
+.year-review__progress-track {
+  opacity: .28;
+}
+
+.year-review__story {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.year-review--enhanced .year-review__story {
+  position: absolute;
+  z-index: 0;
+  isolation: isolate;
+  inset: 0;
+  overflow: hidden;
+}
+
+.year-review__screen,
+.year-review__check {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: var(--yr-ink);
+  background: var(--yr-gradient);
+}
+
+.year-review__screen {
+  display: flex;
+}
+
+// Screens are all laid out, one on top of the other. Only the active one shows;
+// during a change the one left behind stays alive beside it, and the
+// neighbours of a screen at rest are painted ahead, ready to move.
+.year-review--enhanced .year-review__screen {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  min-height: 0;
+  visibility: hidden;
+  pointer-events: none;
+  touch-action: pan-y;
+
+  // Over the screen at rest and as good as transparent: browsers do not paint
+  // what is covered, so underneath it would only be painted once it moves.
+  &.is-primed {
+    z-index: 3;
+    visibility: visible;
+    opacity: .001;
+    will-change: transform, opacity;
+  }
+
+  &.is-leaving {
+    z-index: 1;
+    visibility: visible;
+    will-change: transform, opacity;
+  }
+
+  &.is-active {
+    z-index: 2;
+    visibility: visible;
+    pointer-events: auto;
+    will-change: transform, opacity;
+  }
+
+  &.is-staging {
+    z-index: 0;
+  }
+
+  &.is-over {
+    z-index: 4;
+  }
+}
+
+// Artwork that will move keeps its layer from the moment a screen is primed.
+.year-review--enhanced .year-review__screen:is(.is-primed, .is-active, .is-leaving) {
+  :is(.year-review__drift, .year-review__spin, [data-depth]) {
+    will-change: transform;
+  }
+}
+
+.year-review--enhanced .year-review__story.is-transitioning {
+  .year-review__screen {
+    pointer-events: none;
+  }
+
+  .year-review__screen.is-primed {
+    z-index: 0;
+  }
+}
+
+.year-review__wipe {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  // Each part exists only for the change that sweeps with it.
+  > * {
+    visibility: hidden;
+  }
+
+  > .is-used {
+    visibility: visible;
+    will-change: transform, opacity;
+  }
+
+  --yr-wipe-a: #{$year-rose};
+  --yr-wipe-b: #{$year-rose-deep};
+  --yr-wipe-c: #ff9fbc;
+
+  &[data-tone="distance"] { --yr-wipe-a: #1d4ed8; --yr-wipe-b: #0e7490; --yr-wipe-c: #7dd3fc; }
+  &[data-tone="elevation"] { --yr-wipe-a: #10b981; --yr-wipe-b: #5fce58; --yr-wipe-c: #d9f99d; }
+  &[data-tone="time"] { --yr-wipe-a: #6d28d9; --yr-wipe-b: #a21caf; --yr-wipe-c: #d8b4fe; }
+  &[data-tone="sports"] { --yr-wipe-a: #f59e0b; --yr-wipe-b: #fb7185; --yr-wipe-c: #fde68a; }
+  &[data-tone="months"] { --yr-wipe-a: #f43f5e; --yr-wipe-b: #fb923c; --yr-wipe-c: #fed7aa; }
+  &[data-tone="outing"] { --yr-wipe-a: #0e7490; --yr-wipe-b: #4338ca; --yr-wipe-c: #67e8f9; }
+  &[data-tone="records"] { --yr-wipe-a: #7c3aed; --yr-wipe-b: #be185d; --yr-wipe-c: #f9a8d4; }
+}
+
+// Drawn small and scaled up: a flat circle needs no more pixels, and a
+// full-size one would cost a layer of several screens.
+.year-review__wipe-disc {
+  position: absolute;
+  top: calc(92% - 12vmax);
+  left: calc(86% - 12vmax);
+  width: 24vmax;
+  height: 24vmax;
+  background: var(--yr-wipe-a);
+  border-radius: 50%;
+  transform: scale(0);
+}
+
+.year-review__wipe[data-direction="back"] .year-review__wipe-disc {
+  left: calc(14% - 12vmax);
+}
+
+.year-review__wipe-band {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  left: -30%;
+  width: 160%;
+  transform: translate3d(120%, 0, 0);
+}
+
+.year-review__wipe-band--lead { background: var(--yr-wipe-c); }
+.year-review__wipe-band--main { background: linear-gradient(160deg, var(--yr-wipe-a), var(--yr-wipe-b)); }
+.year-review__wipe-band--trail { background: var(--yr-wipe-a); }
+
+.year-review__check {
+  display: flex;
+  padding: clamp(4.5rem, 9vh, 6.5rem) clamp(1rem, 4vw, 3rem);
+  overflow-y: auto;
+}
+
+// The first screen is painted ahead over the data check too.
+.year-review--enhanced.year-review--checking .year-review__story {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.year-review--enhanced .year-review__check {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  min-height: 0;
+}
+
+.year-review__controls {
+  z-index: 20;
+  color: var(--yr-ink);
+  pointer-events: none;
+}
+
+// A strip, not a sheet over the whole page: an overlay above moving layers
+// becomes a layer of its own, as large as its box.
+.year-review--enhanced .year-review__controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+.year-review__control {
+  position: absolute;
+  pointer-events: auto;
+
+  span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: .4;
+  }
+}
+
+.year-review__control[data-year-review-target="previous"] {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+}
+
+.year-review__control[data-year-review-target="next"] {
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.year-review__control--play {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.year-review :is(a, button):focus-visible {
+  outline: 3px solid var(--yr-ink);
+  outline-offset: 3px;
+}
+
+// The iOS companion keeps the application frame (DESIGN.md §7.7): its native
+// bar above the web view and its tab bar over the bottom of it. On this page
+// alone the layout gives up every pixel it would pad, so the story runs edge to
+// edge from the top of the web view (under the web topbar of an older
+// companion) to the end of the screen.
+body.native-app:has(.year-review--native.year-review--enhanced) {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+
+  .page {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .page-wrapper,
+  #main-content,
+  .page-body,
+  .page-body > .container-xl {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .page-wrapper {
+    padding-bottom: 0;
+  }
+
+  .page-body {
+    margin: 0;
+  }
+
+  .page-body > .container-xl {
+    max-width: none;
+    padding: 0;
+  }
+
+  // Anything else the layout puts in the page keeps its margin.
+  .page-body > .container-xl > :not(.year-review) {
+    margin: .5rem .75rem;
+  }
+
+  // A floating button would sit on the story's controls, as in no browser.
+  .feedback-widget-fab {
+    display: none;
+  }
+}
+
+.year-review--native.year-review--enhanced {
+  // What covers the end of the web view: the native tab bar reports itself as
+  // the bottom safe area.
+  --yr-reserve: env(safe-area-inset-bottom, 0px);
+
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  padding-bottom: 0;
+
+  .year-review__controls {
+    height: calc(4.5rem + var(--yr-reserve));
+  }
+
+  .year-review__control {
+    bottom: calc(var(--yr-reserve) + .75rem);
+  }
+
+  --yr-foot: calc(5rem + var(--yr-reserve));
+
+  .year-review__check {
+    padding-bottom: calc(5rem + var(--yr-reserve));
+  }
+}
+
+// On a phone the web view is far shorter than the screen it sits on: the story
+// draws in to fit it.
+@media (max-width: 37.5rem) {
+  .year-review--native.year-review--enhanced {
+    --yr-head: 4.5rem;
+    --yr-foot: calc(3.75rem + var(--yr-reserve));
+
+    .year-review__screen-inner--top { --yr-head: 4.75rem; }
+
+    .year-review__eyebrow {
+      margin-bottom: .35rem;
+    }
+
+    .year-review__heading {
+      margin-bottom: .35rem;
+      font-size: 1.4rem;
+    }
+
+    .year-review__figure-wrap {
+      margin: 0 0 .35rem;
+    }
+
+    .year-review__comparison-year {
+      margin-bottom: .35rem;
+      font-size: 1.05rem;
+    }
+
+    .year-review__lockup--hero {
+      margin-bottom: .75rem;
+      font-size: 1.4rem;
+    }
+
+    .year-review__opening-count {
+      margin: .25rem 0 0;
+    }
+
+    .year-review__opening-facts {
+      margin-bottom: 0;
+    }
+
+    .year-review__opening .year-review__hint {
+      margin-bottom: 0;
+    }
+
+    .year-review__podium {
+      margin-top: .5rem;
+    }
+
+    .year-review__podium-item {
+      --yr-step: 4.5rem;
+
+      &--1 { --yr-step: 6.25rem; }
+      &--3 { --yr-step: 3.25rem; }
+    }
+
+    .year-review__curve {
+      height: 12rem;
+      min-height: 0;
+    }
+
+    .year-review__track {
+      height: 14rem;
+      min-height: 0;
+      margin-bottom: .5rem;
+    }
+
+    .year-review__record {
+      padding: .35rem .6rem;
+      margin-bottom: .3rem;
+    }
+
+    .year-review__recap-card {
+      padding: .75rem 1rem;
+    }
+
+    .year-review__recap-year {
+      font-size: 2.75rem;
+    }
+
+    .year-review__recap-facts {
+      gap: .4rem .75rem;
+      margin: .4rem 0;
+    }
+
+    .year-review__secondary-action {
+      margin-top: .5rem;
+    }
+  }
+}
+
+// The calendar screen is the fullest: in a phone web view it draws tighter and
+// drops its legend (the days are spelt out to assistive technology).
+@media (max-width: 37.5rem) and (max-height: 56rem) {
+  .year-review--native.year-review--enhanced .year-review__screen--time {
+    .year-review__eyebrow,
+    .year-review__heading {
+      margin-bottom: .2rem;
+    }
+
+    .year-review__figure-wrap {
+      margin-bottom: .2rem;
+    }
+
+    .year-review__figure-label {
+      margin-top: 0;
+      font-size: .85rem;
+    }
+
+    .year-review__fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .2rem 1rem;
+      margin: .2rem 0 .4rem;
+
+      dt { font-size: .72rem; }
+      dd { margin: 0; font-size: .95rem; }
+    }
+
+    .year-review__fact-detail {
+      display: inline;
+      margin-left: .35rem;
+    }
+
+    .year-review__weekdays,
+    .year-review__calendar-legend {
+      display: none;
+    }
+
+    .year-review__month-grid {
+      gap: .3rem .5rem;
+    }
+
+    .year-review__month-days {
+      gap: 1px;
+    }
+
+    .year-review__calendar-month h3 {
+      margin-bottom: .1rem;
+      font-size: .6rem;
+    }
+  }
+}
+
+// The smallest phones: the top bar carries the brand, and the hint goes.
+@media (max-width: 37.5rem) and (max-height: 42rem) {
+  .year-review--native.year-review--enhanced {
+    .year-review__opening .year-review__hint,
+    .year-review__lockup--hero {
+      display: none;
+    }
+
+    &[data-year-review-current="opening"] .year-review__identity {
+      visibility: visible;
+    }
+
+    &.year-review--checking .year-review__identity {
+      visibility: hidden;
+    }
+  }
+}
+
+// An older companion keeps the web bottom bar, fixed over the page.
+@media (max-width: 991.98px) {
+  body.native-app:not(.native-tabs) .year-review--native.year-review--enhanced {
+    --yr-reserve: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}

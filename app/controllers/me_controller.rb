@@ -38,6 +38,7 @@ class MeController < ApplicationController
     @filter_sport = find_filter_sport
     @practiced_sports = practiced_sports
     @today = viewer_today
+    @year_review_year = Stats::YearReviewYears.new(user: current_user, today: @today).promoted
     @week_start = current_week_start
     @workouts_count = current_user.workouts.count
     @has_workouts = @workouts_count.positive?

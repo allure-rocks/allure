@@ -244,6 +244,11 @@ Rails.application.routes.draw do
   # windows the waveform scrolls back to (DESIGN.md §15.1).
   get "/me", to: "me#show", as: :me
   get "/me/pulse", to: "me#pulse", as: :pulse_me
+  # Owner-only animated year story (docs/dev/YEAR-REVIEW.md). The constraint
+  # keeps malformed and non-four-digit years out of the controller entirely.
+  get "/me/year/:year", to: "year_reviews#show", as: :year_review, constraints: { year: /\d{4}/ }
+  # The image of that story the owner may share: a file, not a public page.
+  get "/me/year/:year/image", to: "year_reviews#image", as: :year_review_image, constraints: { year: /\d{4}/ }
   # In-app notifications (docs/dev/NOTIFICATIONS.md): the topbar bell's badge and
   # dropdown, the paginated inbox, and read state. Owner-scoped throughout.
   resources :notifications, only: %i[index show] do

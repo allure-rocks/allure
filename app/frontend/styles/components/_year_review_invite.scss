@@ -1,0 +1,34 @@
+// The ways into the year review from the application's own pages (DESIGN.md
+// §8.4): an ordinary card with a breath of the brand rose, which the story
+// opens on.
+.year-review-invite {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--allure-border));
+
+  &:has(.stretched-link:hover) {
+    border-color: var(--primary);
+  }
+
+  &:has(.stretched-link:focus-visible) {
+    outline: 2px solid var(--allure-focus);
+    outline-offset: 2px;
+  }
+
+  .stretched-link:focus-visible {
+    outline: none;
+  }
+}
+
+.year-review-invite__year {
+  flex: 0 0 auto;
+  color: var(--primary-text);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.03em;
+
+  @include media-breakpoint-down(sm) {
+    display: none;
+  }
+}

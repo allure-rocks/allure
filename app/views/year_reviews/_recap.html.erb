@@ -1,0 +1,93 @@
+<section id="year-review-recap" class="year-review__screen year-review__screen--recap<%= " has-note" if @facts["recap"] %>"
+         data-year-review-target="screen" data-screen="recap" data-duration="<%= year_review_screen_duration('recap') %>"
+         aria-labelledby="year-review-recap-title">
+  <%= render "year_reviews/scenes/brand" %>
+  <div class="year-review__screen-inner year-review__recap">
+    <p class="year-review__eyebrow"><%= t("year_review.recap.eyebrow") %></p>
+    <h2 id="year-review-recap-title" class="year-review__heading"><%= t("year_review.recap.title") %></h2>
+
+    <div class="year-review__recap-card">
+      <div class="year-review__recap-head">
+        <p class="year-review__figure-wrap">
+          <%= year_review_figure("recap-year", @review.year, @review.year.to_s,
+                class_name: "year-review__figure year-review__recap-year") %>
+        </p>
+        <%= render "lockup", classes: "year-review__lockup--card" %>
+      </div>
+
+      <dl class="year-review__fact-grid year-review__recap-facts">
+        <div>
+          <dt><%= t("year_review.metrics.workouts") %></dt>
+          <dd><%= year_review_figure("recap-workouts", @review.totals.workouts, format_decimal(@review.totals.workouts)) %></dd>
+        </div>
+        <div>
+          <dt><%= t("year_review.metrics.distance") %></dt>
+          <dd><%= year_review_figure("recap-distance", @review.totals.distance, format_distance(@review.totals.distance)) %></dd>
+        </div>
+        <div>
+          <dt><%= t("year_review.metrics.moving_time") %></dt>
+          <dd><%= year_review_figure("recap-time", @review.totals.moving_time, format_duration_human(@review.totals.moving_time)) %></dd>
+        </div>
+        <div>
+          <dt><%= t("year_review.metrics.ascent") %></dt>
+          <dd><%= year_review_figure("recap-ascent", @review.totals.ascent, format_elevation(@review.totals.ascent)) %></dd>
+        </div>
+        <div>
+          <dt><%= t("year_review.recap.active_days") %></dt>
+          <dd><%= year_review_figure("recap-active-days", @review.active_day_count, format_decimal(@review.active_day_count)) %></dd>
+        </div>
+        <div>
+          <dt><%= t("year_review.recap.sports") %></dt>
+          <dd><%= year_review_figure("recap-sports", @review.sports.length,
+                year_review_plural("counts.sports", @review.sports.length)) %></dd>
+        </div>
+      </dl>
+
+      <% if @review.most_used_equipment %>
+        <% equipment = @review.most_used_equipment %>
+        <p class="year-review__equipment">
+          <%= t("year_review.recap.equipment", label: equipment.equipment.label,
+                workouts: year_review_plural("counts.workouts", equipment.workouts), distance: format_distance(equipment.distance)) %>
+        </p>
+      <% end %>
+    </div>
+
+    <%# Beside the card on a wide screen. %>
+    <div class="year-review__recap-side">
+      <%= render "year_reviews/note", screen: "recap" %>
+      <% previous = year_review_comparison_sentence(@review.previous_year.comparisons.distance) %>
+      <% if previous %>
+        <p class="year-review__previous"><%= previous %></p>
+      <% end %>
+      <p class="year-review__live-note<%= " year-review__live-note--complete" unless @review.in_progress? %>">
+        <% if @review.in_progress? %>
+          <%= t("year_review.recap.live", date: year_review_date(@review.covered_range.end)) %>
+        <% else %>
+          <%= t("year_review.recap.complete", from: year_review_date(@review.covered_range.begin),
+                to: year_review_date(@review.covered_range.end)) %>
+        <% end %>
+      </p>
+
+      <div class="year-review__recap-actions">
+        <%# Sharing: the sheet with the player on, a plain download without. %>
+        <div class="year-review__share" data-year-review-target="share" data-share-state="ready">
+          <button type="button" class="year-review__primary-action" data-action="year-review-share#open"
+                  data-year-review-target="enhancedOnly" aria-haspopup="dialog" hidden>
+            <i class="ti ti-share" aria-hidden="true"></i>
+            <%= t("year_review.share.button") %>
+          </button>
+          <%= link_to year_review_image_path(@review.year), class: "year-review__primary-action",
+                data: { turbo: false, year_review_target: "shareFallback" } do %>
+            <i class="ti ti-download" aria-hidden="true"></i>
+            <%= t("year_review.share.download") %>
+          <% end %>
+        </div>
+        <button type="button" class="year-review__secondary-action" data-action="year-review#restart"
+                data-year-review-target="enhancedOnly" hidden>
+          <i class="ti ti-refresh" aria-hidden="true"></i>
+          <%= t("year_review.recap.restart") %>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<% scene = year_review_brand_scene %>
+<div class="year-review__scene year-review__scene--brand" aria-hidden="true">
+  <div class="year-review__layer" data-depth="1">
+    <svg class="year-review__illustration year-review__drift year-review__drift--slow" viewBox="-300 0 1800 600"
+         preserveAspectRatio="xMidYMax slice" focusable="false">
+      <% scene[:contours].each do |contour| %>
+        <path class="yr-contour" d="<%= contour %>"></path>
+      <% end %>
+      <path class="yr-brand-far" d="<%= scene[:far] %>"></path>
+    </svg>
+  </div>
+  <div class="year-review__layer" data-depth="3">
+    <svg class="year-review__illustration" viewBox="-300 0 1800 600" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <path class="yr-brand-mid" d="<%= scene[:mid] %>"></path>
+      <path class="yr-brand-near" d="<%= scene[:near] %>"></path>
+      <path class="yr-brand-route" d="<%= scene[:route] %>"></path>
+      <% scene[:nodes].each do |x, y| %>
+        <circle class="yr-halo" cx="<%= x %>" cy="<%= y %>" r="17"></circle>
+        <circle class="yr-head" cx="<%= x %>" cy="<%= y %>" r="7"></circle>
+      <% end %>
+    </svg>
+  </div>
+</div>

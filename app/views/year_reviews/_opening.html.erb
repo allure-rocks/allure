@@ -1,0 +1,37 @@
+<section id="year-review-opening" class="year-review__screen year-review__screen--opening"
+         data-year-review-target="screen" data-screen="opening" data-duration="<%= year_review_screen_duration('opening') %>"
+         aria-labelledby="year-review-opening-title">
+  <%= render "year_reviews/scenes/brand" %>
+  <% if @review.places.any? %>
+    <%# The year's places drifting behind the title: decoration, so hidden from
+        assistive technology, placed and animated by screens/opening.js. %>
+    <ul class="year-review__places" data-year-review-target="places" aria-hidden="true">
+      <% @review.places.each do |place| %>
+        <li class="year-review__place" data-weight="<%= place.weight.round(3) %>"><%= place.name %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div class="year-review__screen-inner year-review__opening">
+    <%= render "lockup", classes: "year-review__lockup--hero" %>
+    <p class="year-review__eyebrow"><%= t("year_review.opening.eyebrow") %></p>
+    <h1 id="year-review-opening-title" class="year-review__heading year-review__opening-heading">
+      <%= t(@review.in_progress? ? "year_review.opening.title_live" : "year_review.opening.title_complete", year: @review.year) %>
+    </h1>
+    <div class="year-review__opening-year">
+      <%= year_review_figure("opening-year", @review.year, @review.year.to_s,
+            class_name: "year-review__figure year-review__figure--hero") %>
+    </div>
+    <p class="year-review__opening-count">
+      <%= year_review_figure("opening-workouts", @review.totals.workouts,
+            year_review_plural("counts.workouts", @review.totals.workouts), class_name: "year-review__figure year-review__opening-count-value") %>
+    </p>
+    <div class="year-review__opening-facts" aria-label="<%= t('year_review.opening.facts_label') %>">
+      <span><%= year_review_figure("opening-distance", @review.totals.distance, format_distance(@review.totals.distance)) %></span>
+      <span><%= year_review_figure("opening-time", @review.totals.moving_time, format_duration_human(@review.totals.moving_time)) %></span>
+    </div>
+    <%= link_to t("year_review.opening.start"), "#year-review-#{year_review_screens(@review).second}",
+          class: "year-review__primary-action",
+          data: { action: "year-review#start", year_review_mode_param: "advance", year_review_target: "start" } %>
+    <p class="year-review__hint"><%= t("year_review.opening.hint") %></p>
+  </div>
+</section>

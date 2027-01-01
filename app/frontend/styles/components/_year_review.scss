@@ -1,0 +1,12 @@
+// Owner-only year story (DESIGN.md §20.26). Saturated full-bleed scenes, with
+// measured ink palettes and motion scoped to this page only. Endpoint contrast
+// ratios for every ink/muted pair are at least 4.5:1 (see YEAR-REVIEW.md).
+//
+// The story speaks the application's own type: its font stack, weight 700 and
+// the wordmark's -0.03em tracking for everything large.
+@import "year_review/frame";
+@import "year_review/content";
+@import "year_review/share";
+@import "year_review/note";
+@import "year_review/scenery";
+@import "year_review/motion";

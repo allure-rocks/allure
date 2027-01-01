@@ -4248,6 +4248,9 @@ nl:
       title: Nog niets te zien
       subtitle: Importeer een activiteit en dit loopt snel vol.
       import: Een activiteit importeren
+    year_review:
+      title: "Je jaar %{year}"
+      text: "Je tochten, toppen en sporten in een kort verhaal."
   settings:
     account:
       title: Account
@@ -5345,6 +5348,308 @@ nl:
       first: Record
       second: 2e
       third: 3e
+  year_review:
+    title: "Jouw jaar %{year} in beweging"
+    screen_names:
+      opening: Opening
+      distance: Afstand
+      elevation: Hoogtemeters
+      time: Tijd en regelmaat
+      sports: Sportpodium
+      months: Maand per maand
+      outing: Activiteit van het jaar
+      records: Records
+      recap: Terugblik
+    controls:
+      close: Jaaroverzicht sluiten
+      progress_label: Voortgang van het verhaal
+      play: Afspelen
+      pause: Pauze
+      reduced_motion: Automatisch afspelen uit
+      previous: Vorig scherm
+      previous_short: Terug
+      next: Volgend scherm
+      next_short: Volgende
+    counts:
+      workouts:
+        one: "%{formatted_count} activiteit"
+        other: "%{formatted_count} activiteiten"
+      days:
+        one: "%{formatted_count} dag"
+        other: "%{formatted_count} dagen"
+      weeks:
+        one: "%{formatted_count} week"
+        other: "%{formatted_count} weken"
+      sports:
+        one: "%{formatted_count} sport"
+        other: "%{formatted_count} sporten"
+    metrics:
+      workouts: Activiteiten
+      distance: Afstand
+      moving_time: Actieve tijd
+      ascent: Hoogtemeters
+    comparison:
+      up: "Stijging van %{percent} ten opzichte van %{previous} in de vorige vergelijkbare periode."
+      down: "Daling van %{percent} ten opzichte van %{previous} in de vorige vergelijkbare periode."
+      flat: "Ongeveer evenveel als %{previous} in de vorige vergelijkbare periode."
+      times: "%{times} zoveel als de %{previous} van de vorige vergelijkbare periode."
+      from_little: "In de vorige vergelijkbare periode: %{previous}."
+    references:
+      times:
+        whole:
+          - "twee keer"
+          - "drie keer"
+          - "vier keer"
+          - "vijf keer"
+          - "zes keer"
+          - "zeven keer"
+          - "acht keer"
+          - "negen keer"
+          - "tien keer"
+        number: "%{ratio} keer"
+        almost: "bijna %{times}"
+        over: "ruim %{times}"
+      patterns:
+        length:
+          share: "Dat is %{percent} van de lengte %{subject}."
+          almost_once: "Je hebt bijna de hele lengte %{subject} afgelegd."
+          once: "Je hebt de hele lengte %{subject} afgelegd, van begin tot eind."
+          over_once: "Je hebt de hele lengte %{subject} afgelegd, en nog een stukje meer."
+          twice: "Je hebt de lengte %{subject} afgelegd, heen en terug."
+          multiple: "Je hebt %{times} de lengte %{subject} afgelegd."
+        journey:
+          share: "Hemelsbreed is dat %{percent} van de weg %{subject}."
+          almost_once: "Hemelsbreed kom je daarmee bijna %{subject}."
+          once: "Hemelsbreed kom je daarmee %{subject}."
+          over_once: "Hemelsbreed kom je daarmee %{subject}, en nog een stukje verder."
+          twice: "Hemelsbreed is dat een retourtje %{subject}."
+          multiple: "Hemelsbreed is dat %{times} de afstand %{subject}."
+        river:
+          share: "Dat is %{percent} van de weg die %{subject} aflegt van bron tot zee."
+          almost_once: "Je hebt %{subject} gevolgd van de bron tot bijna aan zee."
+          once: "Je hebt %{subject} gevolgd van de bron tot aan zee."
+          over_once: "Je hebt %{subject} gevolgd van de bron tot aan zee, en nog een stukje meer."
+          twice: "Je bent %{subject} afgezakt tot aan zee en weer helemaal terug naar de bron gegaan."
+          multiple: "Dat is %{times} de weg die %{subject} aflegt van bron tot zee."
+        marathon:
+          share: "Dat is %{percent} van een %{subject}."
+          almost_once: "Dat is bijna een %{subject}."
+          once: "Dat is een %{subject}, van startstreep tot finish."
+          over_once: "Dat is een %{subject}, met een rustig uitloopje erbij."
+          twice: "Dat zijn twee marathons achter elkaar."
+          multiple: "Dat is %{times} de marathonafstand."
+        lap:
+          share: "Dat is %{percent} van de weg rond %{subject}."
+          almost_once: "Je bent bijna helemaal rond %{subject} geweest, langs de evenaar."
+          once: "Je bent helemaal rond %{subject} geweest, langs de evenaar."
+          over_once: "Je bent helemaal rond %{subject} geweest, langs de evenaar, en nog een stukje verder."
+          twice: "Je bent twee keer rond %{subject} geweest, langs de evenaar."
+          multiple: "Je bent %{times} rond %{subject} geweest, langs de evenaar."
+        through:
+          share: "Dat is %{percent} van een tunnel dwars door %{subject}."
+          almost_once: "Dwars door %{subject} zou je er aan de andere kant bijna uit zijn."
+          once: "Dwars door %{subject} zou je er aan de andere kant weer uitkomen."
+          over_once: "Dwars door %{subject} zou je er aan de andere kant uitkomen en nog een stukje doorgaan."
+          twice: "Dat is dwars door %{subject} en weer terug."
+          multiple: "Dat is %{times} de weg dwars door %{subject}."
+        moon:
+          share: "Dat is %{percent} van de weg naar %{subject}."
+          almost_once: "Je hebt %{subject} bijna gehaald."
+          once: "Dat is de hele afstand van de aarde tot %{subject}."
+          over_once: "Je hebt %{subject} gehaald, en zelfs een stukje verder."
+          twice: "Dat is naar %{subject} en weer terug."
+          multiple: "Dat is %{times} de reis naar %{subject}."
+        structure:
+          share: "Je hebt %{percent} van de hoogte %{subject} beklommen."
+          almost_once: "Je bent bijna tot de top %{subject} geklommen."
+          once: "Je hebt de volle hoogte %{subject} beklommen, tot helemaal boven."
+          over_once: "Je hebt de volle hoogte %{subject} beklommen, en nog wat meer."
+          twice: "Je hebt de hoogte %{subject} beklommen en daarna nog een keer."
+          multiple: "Je hebt %{times} de hoogte %{subject} beklommen."
+        summit:
+          share: "Dat is %{percent} van de weg van zeeniveau naar de top %{subject}."
+          almost_once: "Vanaf zeeniveau zou je bijna op de top %{subject} staan."
+          once: "Dat is de klim van zeeniveau tot de top %{subject}."
+          over_once: "Vanaf zeeniveau zou je op de top %{subject} staan, met nog wat over."
+          twice: "Van zeeniveau tot de top %{subject}, en dan nog een keer voor de goede orde."
+          multiple: "Dat is %{times} de klim van zeeniveau tot de top %{subject}."
+        sky:
+          share: "Dat is %{percent} van de weg %{subject}."
+          almost_once: "Al je klimwerk reikt bijna %{subject}."
+          once: "Al je klimwerk reikt %{subject}."
+          over_once: "Al je klimwerk reikt %{subject}, en zelfs een stukje verder."
+          twice: "Al je klimwerk reikt twee keer %{subject}. Naar beneden gaat vanzelf."
+          multiple: "Al je klimwerk reikt %{times} %{subject}."
+      subjects:
+        oresund_bridge: "van de Sontbrug"
+        mont_blanc_tunnel: "van de Mont Blanctunnel"
+        confederation_bridge: "van de Confederation Bridge"
+        marathon: "marathon"
+        channel_tunnel: "van de Kanaaltunnel"
+        seikan_tunnel: "van de Seikantunnel"
+        gotthard_base_tunnel: "van de Gotthardbasistunnel"
+        suez_canal: "van het Suezkanaal"
+        london_paris: "van Londen naar Parijs"
+        rio_sao_paulo: "van Rio naar São Paulo"
+        tokyo_osaka: "van Tokio naar Osaka"
+        nairobi_mombasa: "van Nairobi naar Mombasa"
+        grand_canyon: "van de Grand Canyon"
+        london_edinburgh: "van Londen naar Edinburgh"
+        sydney_melbourne: "van Sydney naar Melbourne"
+        paris_berlin: "van Parijs naar Berlijn"
+        santiago_buenos_aires: "van Santiago naar Buenos Aires"
+        delhi_mumbai: "van Delhi naar Mumbai"
+        rhine: "de Rijn"
+        great_barrier_reef: "van het Great Barrier Reef"
+        murray: "de Murray"
+        danube: "de Donau"
+        new_york_los_angeles: "van New York naar Los Angeles"
+        london_new_york: "van Londen naar New York"
+        yangtze: "de Jangtsekiang"
+        cairo_cape_town: "van Caïro naar Kaapstad"
+        trans_siberian_railway: "van de Trans-Siberische spoorlijn"
+        moon_equator: "de maan"
+        earth_diameter: "de aarde"
+        london_sydney: "van Londen naar Sydney"
+        earth_equatorial_circumference: "de aarde"
+        earth_moon: "de maan"
+        arc_de_triomphe: "van de Arc de Triomphe"
+        statue_of_liberty: "van het Vrijheidsbeeld"
+        big_ben: "van de Big Ben"
+        great_pyramid: "van de Grote Piramide van Gizeh"
+        washington_monument: "van het Washington Monument"
+        eiffel_tower: "van de Eiffeltoren"
+        empire_state_building: "van het Empire State Building"
+        tokyo_skytree: "van de Tokyo Skytree"
+        burj_khalifa: "van de Burj Khalifa"
+        angel_falls: "van de Salto Ángel"
+        ben_nevis: "van de Ben Nevis"
+        kosciuszko: "van Mount Kosciuszko"
+        zugspitze: "van de Zugspitze"
+        teide: "van de Teide"
+        fuji: "van de Fuji"
+        matterhorn: "van de Matterhorn"
+        kilimanjaro: "van de Kilimanjaro"
+        denali: "van de Denali"
+        aconcagua: "van de Aconcagua"
+        everest: "van de Mount Everest"
+        stratos_jump: "tot de hoogte waarvan Felix Baumgartner sprong"
+        karman_line: "tot de rand van de ruimte"
+    opening:
+      eyebrow: Het verhaal van je jaar
+      title_live: "Jouw jaar, tot nu toe"
+      title_complete: "Jouw jaar in beweging"
+      facts_label: Je totalen voor dit jaar
+      start: Ontdek je jaar
+      hint: "Tik op een kant of gebruik de pijltjestoetsen. Met de spatiebalk pauzeer je, met Escape sluit je af."
+    distance:
+      eyebrow: Je afstand
+      title: De kilometers vlogen voorbij
+      title_imperial: "De mijlen vlogen voorbij"
+    elevation:
+      eyebrow: Je hoogtemeters
+      title: Je klom keer op keer
+    time:
+      eyebrow: Tijd en regelmaat
+      title: Je jaar, dag na dag
+      moving_time: actief bezig
+      active_days: Dagen met een activiteit
+      streak: Langste reeks actieve weken
+      favourite_weekday: Je favoriete weekdag
+      best_week: Je beste week
+      grid_label: "Kalender voor %{year}"
+      day_future: "%{date} — nog niet opgenomen in dit lopende overzicht"
+      day_empty: "%{date} — geen activiteit"
+      grid_legend: "Eén vakje per dag. Hoe lichter het vakje, hoe meer activiteiten. Gestippelde vakjes moeten nog komen."
+    sports:
+      eyebrow: Je sporten
+      title: Je persoonlijke podium
+      intro: "Je actieve tijd, alleen voor jou. Dit is geen klassement."
+    months:
+      eyebrow: Maand per maand
+      title: Het ritme van je jaar
+      moving_time: "Je actieve tijd, maand per maand"
+      workouts: "Je activiteiten, maand per maand"
+      peak:
+        time: "Je grootste maand: %{month}, met %{time} in beweging, %{workouts} en %{distance}."
+        time_without_distance: "Je grootste maand: %{month}, met %{time} in beweging en %{workouts}."
+        workouts: "Je grootste maand: %{month}, met %{workouts} en %{distance}."
+        workouts_without_distance: "Je grootste maand: %{month}, met %{workouts}."
+    outing:
+      eyebrow: Activiteit van het jaar
+      title: Degene die je bijblijft
+      track_label: "Track voor %{title}"
+      no_track: "Er zijn geen locatiepunten geregistreerd voor deze activiteit. De cijfers zijn er wel."
+      open: Activiteit openen
+    records:
+      eyebrow: Je records
+      title: Degenen die nog staan
+      intro: "Dit jaar gezet en vandaag nog steeds van jou. Records die later zijn verbeterd, staan hier niet."
+      more:
+        one: "en nog %{formatted_count} record"
+        other: "en nog %{formatted_count} records"
+      open: "%{record} openen — %{title}"
+    recap:
+      eyebrow: Dit was je jaar
+      title: Je jaar in één oogopslag
+      active_days: Actieve dagen
+      sports: Beoefende sporten
+      equipment: "Je meest gebruikte uitrusting: %{label}, %{workouts}, %{distance}."
+      live: "Het jaar loopt nog: de cijfers lopen tot %{date}."
+      complete: "Een volledig jaar, van %{from} tot %{to}."
+      restart: Bekijk het verhaal opnieuw
+    check:
+      eyebrow: Voordat je begint
+      title: Een paar cijfers verdienen een blik
+      intro:
+        one: "%{formatted_count} activiteit heeft metingen die je even kunt bekijken."
+        other: "%{formatted_count} activiteiten hebben metingen die je even kunt bekijken."
+      note: "Er is niets aangepast of verwijderd: deze activiteiten tellen nog steeds mee in alle totalen."
+      reasons:
+        contested_metrics: "Sommige metingen in het oorspronkelijke bestand spreken elkaar tegen."
+        probable_duplicate: "Deze opname overlapt een andere activiteit van je met een vergelijkbare afstand."
+        implausible_distance: "De geregistreerde afstand is ongewoon hoog voor deze sport."
+        implausible_average_speed: "De geregistreerde gemiddelde snelheid is ongewoon hoog voor deze sport."
+      more:
+        one: En nog één activiteit.
+        other: En nog %{formatted_count} activiteiten.
+      start: Toch beginnen
+    share:
+      button: "Delen"
+      title: "Mijn jaar delen"
+      close: "Sluiten"
+      format: "Formaat"
+      formats:
+        story: "Story"
+        square: "Vierkant"
+      style: "Stijl"
+      styles:
+        aurora: "Aurora"
+        editorial: "Editorial"
+        pop: "Pop"
+      name: "Mijn naam tonen (%{name})"
+      share: "Delen"
+      app_share: "Delen of bewaren"
+      download: "Afbeelding downloaden"
+      preview_alt: "Voorbeeld van de afbeelding om te delen"
+      loading: "Afbeelding wordt klaargezet…"
+      error: "De afbeelding kon niet worden gemaakt."
+      rate_limited: "Te veel verzoeken. Probeer het over een minuut opnieuw."
+      retry: "Opnieuw proberen"
+      failed: "Delen is niet gelukt. Je kunt de afbeelding downloaden."
+      update_app: "Werk de app bij om de afbeelding te bewaren."
+      privacy: "De afbeelding bevat alleen de totalen van je jaar en de vergelijking van de afstand met het jaar ervoor, je sporten, het ritme van je maanden en, als je het aan laat staan, je weergavenaam. Nooit gepubliceerde activiteiten tellen mee. Ze toont geen titel, geen activiteitsdatum, geen plaats en geen route. Zodra je haar deelt, kan Allure haar niet terughalen."
+    card:
+      headline: "Mijn jaar in beweging"
+      so_far: "Het jaar loopt nog"
+      distance: "afstand"
+      moving_time: "actieve tijd"
+      ascent: "hoogtemeters"
+      workouts:
+        one: "activiteit"
+        other: "activiteiten"
+      notice: "Nooit gepubliceerde activiteiten tellen mee."
+      brand_line: "Gemaakt met Allure"
   records:
     index:
       title: Records
@@ -5517,6 +5822,10 @@ nl:
         title: Hartslagzones
         subtitle: Tijd in elke zone, per week of maand.
         action: Zones bekijken
+      year_review:
+        title: "Jaaroverzicht"
+        subtitle: "Elk jaar verteld in een paar schermen, om te delen als je wilt."
+        in_progress: "loopt nog"
     by_time:
       title: Trends in de tijd
       granularity_label: Groepering
@@ -5743,6 +6052,34 @@ nl:
         climb_held: "Gelijkmatige inspanning in %{name}: %{gap} vlak gerekend, %{flat} op het vlakke"
         hr_flat: "Hetzelfde tempo op het eind voor %{delta} bpm meer"
         climb_share: "%{share} van de bewegingstijd klimmend"
+    year:
+      facts:
+        comeback: "Op %{date} ging je na %{days} dagen zonder geregistreerde activiteit weer van start: er volgden %{count} activiteiten."
+        streak_days: "%{count} dagen op rij actief, van %{from} tot en met %{to}."
+        progression:
+          pace: "%{sport}: op tochten van ongeveer %{distance} ging je tempo van %{before} (%{early}) naar %{after} (%{late})."
+          speed: "%{sport}: op tochten van ongeveer %{distance} ging je snelheid van %{before} (%{early}) naar %{after} (%{late})."
+        milestone:
+          distance: "%{distance} op %{date} (%{sport}): je eerste tocht van meer dan %{threshold}."
+          half_marathon: "Je eerste geregistreerde halve marathon: %{distance}, op %{date}."
+          marathon: "Je eerste geregistreerde marathon: %{distance}, op %{date}."
+          ascent: "%{ascent} klimmen op %{date} (%{sport}): je eerste tocht met meer dan %{threshold}."
+        first_sport: "Nieuw dit jaar: %{sport}, vanaf %{date}."
+        return_segment: "%{count} van je activiteiten gingen over ‘%{name}’."
+        segment_gain: "‘%{name}’: %{time} bij je beste keer, %{delta} sneller dan de eerste keer van het jaar."
+        return_place: "%{place} (%{kind}): %{count} van je activiteiten kwamen daar langs."
+        company: "%{count} activiteiten samen met %{name} dit jaar."
+        month_distance: "In %{month} legde je de meeste afstand af: %{distance}."
+        takeover: "Vanaf juli haalde %{sport} %{previous} in: %{share} van je activiteitstijd, tegenover %{before} daarvoor."
+        peak_day: "Op %{date}: %{duration} in beweging, %{ratio} keer een gewone actieve dag."
+        peak_week: "De week van %{date}: %{distance}, %{ratio} keer een gewone week."
+        peak_sports: "%{count} verschillende sporten op één dag: %{date}."
+        proportion:
+          ascent: "Eén tocht, op %{date} (%{sport}), leverde %{share} van de hoogtemeters van het jaar op: %{value}."
+          distance: "Eén tocht, op %{date} (%{sport}), leverde %{share} van de afstand van het jaar op: %{value}."
+        shift_days: "%{percent} meer actieve dagen dan in %{year}: %{current} tegenover %{previous}."
+        shift_days_so_far: "%{percent} meer actieve dagen dan op dit moment in %{year}: %{current} tegenover %{previous}."
+        shift_sport: "Dit jaar staat %{sport} bovenaan in je activiteitstijd; in %{year} was dat %{previous}."
   weather:
     range: "%{low}–%{high}"
     range_signed: "%{low} tot %{high}"

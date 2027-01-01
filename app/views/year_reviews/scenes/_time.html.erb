@@ -1,0 +1,17 @@
+<div class="year-review__backdrop" aria-hidden="true">
+  <div class="year-review__dial">
+    <svg class="year-review__illustration year-review__spin" viewBox="0 0 400 400" focusable="false">
+      <circle class="yr-dial-ring" cx="200" cy="200" r="196"></circle>
+      <circle class="yr-dial-ring" cx="200" cy="200" r="132"></circle>
+      <% 52.times do |week| %>
+        <path class="yr-dial-tick<%= ' yr-dial-tick--long' if (week % 13).zero? %>"
+              d="M200 <%= (week % 13).zero? ? 16 : 26 %> V40" transform="rotate(<%= (week * 360.0 / 52).round(2) %> 200 200)"></path>
+      <% end %>
+      <circle class="yr-dial-dot" cx="200" cy="4" r="9"></circle>
+      <circle class="yr-dial-dot" cx="86" cy="266" r="6"></circle>
+      <% [ [ 112, 118, 9 ], [ 92, 318, 7 ], [ 228, 312, 6 ] ].each do |x, y, size| %>
+        <path class="yr-spark" d="M<%= x %> <%= y - size %>Q<%= x %> <%= y %> <%= x + size %> <%= y %>Q<%= x %> <%= y %> <%= x %> <%= y + size %>Q<%= x %> <%= y %> <%= x - size %> <%= y %>Q<%= x %> <%= y %> <%= x %> <%= y - size %>Z"></path>
+      <% end %>
+    </svg>
+  </div>
+</div>

@@ -1,0 +1,7 @@
+<%# The brand in its own colours, on its own light surface, wherever the story
+    writes it: the screens behind are every colour, rose included. %>
+<span class="<%= class_names("year-review__lockup", local_assigns[:classes]) %>">
+  <%= render "shared/brand_mark", size: "year-review__mark" %>
+  <%= render "shared/brand_wordmark" %>
+  <span class="visually-hidden"><%= t("app.name") %></span>
+</span>

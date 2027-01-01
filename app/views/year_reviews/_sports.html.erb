@@ -1,0 +1,48 @@
+<% podium = @review.sports.first(3) %>
+<section id="year-review-sports" class="year-review__screen year-review__screen--sports<%= " has-note" if @facts["sports"] %>"
+         data-year-review-target="screen" data-screen="sports" data-duration="<%= year_review_screen_duration('sports') %>"
+         aria-labelledby="year-review-sports-title">
+  <%= render "year_reviews/scenes/rays", id: "year-review-rays-sports" %>
+  <div class="year-review__screen-inner year-review__screen-inner--wide">
+    <div class="year-review__lede">
+      <p class="year-review__eyebrow"><%= t("year_review.sports.eyebrow") %></p>
+      <h2 id="year-review-sports-title" class="year-review__heading"><%= t("year_review.sports.title") %></h2>
+      <p class="year-review__screen-intro"><%= t("year_review.sports.intro") %></p>
+    </div>
+    <%= render "year_reviews/note", screen: "sports" %>
+
+    <ol class="year-review__podium year-review__podium--count-<%= podium.length %>">
+      <% podium.each_with_index do |row, index| %>
+        <li class="year-review__podium-item year-review__podium-item--<%= index + 1 %>"
+            data-year-review-target="podiumItem" data-rank="<%= index + 1 %>">
+          <div class="year-review__podium-body">
+            <h3 class="year-review__podium-name"><%= sport_display_name(row.sport) %></h3>
+            <p class="year-review__podium-share">
+              <%= year_review_figure("sport-#{row.sport.slug}-share", row.moving_time_share,
+                    year_review_percentage(row.moving_time_share)) %>
+            </p>
+            <p class="year-review__podium-time">
+              <%= year_review_figure("sport-#{row.sport.slug}-time", row.moving_time, format_duration_human(row.moving_time)) %>
+            </p>
+            <p class="year-review__podium-facts">
+              <span><%= year_review_plural("counts.workouts", row.workouts) %></span>
+              <span><%= format_distance(row.distance) %></span>
+            </p>
+          </div>
+          <span class="year-review__podium-sport-icon" aria-hidden="true"><%= render(row.sport.icon) %></span>
+          <span class="year-review__podium-riser" aria-hidden="true">
+            <span class="year-review__podium-step" data-year-review-target="podiumStep">
+              <span class="year-review__podium-top"></span>
+              <span class="year-review__podium-front">
+                <span class="year-review__podium-rank"><%= format_decimal(index + 1) %></span>
+                <% if index.zero? %>
+                  <span class="year-review__podium-shine" data-year-review-target="podiumShine"></span>
+                <% end %>
+              </span>
+            </span>
+          </span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</section>

@@ -4212,6 +4212,9 @@ en:
       title: Nothing here yet
       subtitle: Import a workout and this fills up quickly.
       import: Import a workout
+    year_review:
+      title: "Your %{year}"
+      text: "Your outings, climbs and sports in one short story."
   settings:
     account:
       title: Account
@@ -5309,6 +5312,308 @@ en:
       first: Record
       second: 2nd
       third: 3rd
+  year_review:
+    title: "Your %{year} year in review"
+    screen_names:
+      opening: Opening
+      distance: Distance
+      elevation: Elevation
+      time: Time and regularity
+      sports: Sports podium
+      months: Month by month
+      outing: Outing of the year
+      records: Records
+      recap: Recap
+    controls:
+      close: Close the year in review
+      progress_label: Story progress
+      play: Play
+      pause: Pause
+      reduced_motion: Autoplay off
+      previous: Previous screen
+      previous_short: Back
+      next: Next screen
+      next_short: Next
+    counts:
+      workouts:
+        one: "%{formatted_count} workout"
+        other: "%{formatted_count} workouts"
+      days:
+        one: "%{formatted_count} day"
+        other: "%{formatted_count} days"
+      weeks:
+        one: "%{formatted_count} week"
+        other: "%{formatted_count} weeks"
+      sports:
+        one: "%{formatted_count} sport"
+        other: "%{formatted_count} sports"
+    metrics:
+      workouts: Workouts
+      distance: Distance
+      moving_time: Moving time
+      ascent: Ascent
+    comparison:
+      up: "Up %{percent} from %{previous} in the previous comparable period."
+      down: "Down %{percent} from %{previous} in the previous comparable period."
+      flat: "About the same as %{previous} in the previous comparable period."
+      times: "%{times} the %{previous} of the previous comparable period."
+      from_little: "In the previous comparable period: %{previous}."
+    references:
+      times:
+        whole:
+          - "twice"
+          - "three times"
+          - "four times"
+          - "five times"
+          - "six times"
+          - "seven times"
+          - "eight times"
+          - "nine times"
+          - "ten times"
+        number: "%{ratio} times"
+        almost: "almost %{times}"
+        over: "just over %{times}"
+      patterns:
+        length:
+          share: "That is %{percent} of the way from one end of %{subject} to the other."
+          almost_once: "That is %{subject}, from one end to very nearly the other."
+          once: "That is %{subject}, from one end to the other."
+          over_once: "That is %{subject} from end to end, with a little to spare."
+          twice: "That is %{subject}, end to end and all the way back."
+          multiple: "Your year would stretch the length of %{subject} %{times}."
+        journey:
+          share: "As the crow flies, that is %{percent} of the way %{subject}."
+          almost_once: "As the crow flies, that almost takes you %{subject}."
+          once: "As the crow flies, that takes you %{subject}."
+          over_once: "As the crow flies, that takes you %{subject} and a little further."
+          twice: "As the crow flies, that is the trip %{subject} and back again."
+          multiple: "As the crow flies, that is enough to go %{subject} %{times}."
+        river:
+          share: "That is %{percent} of the way down %{subject}, from source to sea."
+          almost_once: "That is %{subject} from its source very nearly to the sea."
+          once: "That is %{subject}, all the way from source to sea."
+          over_once: "That is %{subject} from source to sea, with a little to spare."
+          twice: "That is %{subject} from source to sea, then all the way back upstream."
+          multiple: "That would take you down %{subject}, source to sea, %{times}."
+        marathon:
+          share: "That is %{percent} of a %{subject}."
+          almost_once: "That is very nearly a %{subject}."
+          once: "That is a %{subject}, start line to finish line."
+          over_once: "That is a %{subject}, plus a little cool-down."
+          twice: "That is two marathons, back to back."
+          multiple: "That is enough to cover a marathon %{times}."
+        lap:
+          share: "That is %{percent} of the way around %{subject}."
+          almost_once: "That is almost a full lap of %{subject} at the equator."
+          once: "That is a full lap of %{subject}, right along the equator."
+          over_once: "That is a full lap of %{subject} at the equator, and then some."
+          twice: "That is two full laps of %{subject} at the equator."
+          multiple: "You could have circled %{subject} at the equator %{times}."
+        through:
+          share: "That is %{percent} of a tunnel straight through %{subject}."
+          almost_once: "Straight through %{subject}, you would almost be out the other side."
+          once: "Straight through %{subject}, you would be out the other side."
+          over_once: "Straight through %{subject}, you would be out the other side and still going."
+          twice: "That is straight through %{subject} and back again."
+          multiple: "You could have tunnelled straight through %{subject} %{times}."
+        moon:
+          share: "That is %{percent} of the way to %{subject}."
+          almost_once: "You very nearly reached %{subject}."
+          once: "That is the whole way from the Earth to %{subject}."
+          over_once: "That is all the way to %{subject}, and a bit beyond."
+          twice: "That is to %{subject} and back."
+          multiple: "That is enough to reach %{subject} %{times}."
+        structure:
+          share: "You climbed %{percent} of the height of %{subject}."
+          almost_once: "You climbed almost to the top of %{subject}."
+          once: "You climbed %{subject}, from the ground to the very top."
+          over_once: "You climbed the height of %{subject}, and then some."
+          twice: "You climbed the height of %{subject}, then did it all again."
+          multiple: "That is like climbing %{subject} %{times}."
+        summit:
+          share: "That is %{percent} of the way from sea level to the summit of %{subject}."
+          almost_once: "Starting from sea level, you would be almost at the summit of %{subject}."
+          once: "That is the climb from sea level to the summit of %{subject}."
+          over_once: "Starting from sea level, you would have topped %{subject} with a little to spare."
+          twice: "From sea level to the summit of %{subject}, then once more for good measure."
+          multiple: "That is like climbing from the sea to the summit of %{subject} %{times}."
+        sky:
+          share: "Stacked up, your climbs reach %{percent} of the way to %{subject}."
+          almost_once: "Stacked up, your climbs very nearly reach %{subject}."
+          once: "Stacked up, your climbs reach %{subject}."
+          over_once: "Stacked up, your climbs reach %{subject} and keep going."
+          twice: "Stacked up, your climbs reach %{subject} twice. Coming down is the easy part."
+          multiple: "Stacked up, your climbs reach %{subject} %{times}."
+      subjects:
+        oresund_bridge: "the Øresund Bridge"
+        mont_blanc_tunnel: "the Mont Blanc Tunnel"
+        confederation_bridge: "the Confederation Bridge"
+        marathon: "marathon"
+        channel_tunnel: "the Channel Tunnel"
+        seikan_tunnel: "the Seikan Tunnel"
+        gotthard_base_tunnel: "the Gotthard Base Tunnel"
+        suez_canal: "the Suez Canal"
+        london_paris: "from London to Paris"
+        rio_sao_paulo: "from Rio to São Paulo"
+        tokyo_osaka: "from Tokyo to Osaka"
+        nairobi_mombasa: "from Nairobi to Mombasa"
+        grand_canyon: "the Grand Canyon"
+        london_edinburgh: "from London to Edinburgh"
+        sydney_melbourne: "from Sydney to Melbourne"
+        paris_berlin: "from Paris to Berlin"
+        santiago_buenos_aires: "from Santiago to Buenos Aires"
+        delhi_mumbai: "from Delhi to Mumbai"
+        rhine: "the Rhine"
+        great_barrier_reef: "the Great Barrier Reef"
+        murray: "the Murray"
+        danube: "the Danube"
+        new_york_los_angeles: "from New York to Los Angeles"
+        london_new_york: "from London to New York"
+        yangtze: "the Yangtze"
+        cairo_cape_town: "from Cairo to Cape Town"
+        trans_siberian_railway: "the Trans-Siberian Railway"
+        moon_equator: "the Moon"
+        earth_diameter: "the Earth"
+        london_sydney: "from London to Sydney"
+        earth_equatorial_circumference: "the Earth"
+        earth_moon: "the Moon"
+        arc_de_triomphe: "the Arc de Triomphe"
+        statue_of_liberty: "the Statue of Liberty"
+        big_ben: "Big Ben’s tower"
+        great_pyramid: "the Great Pyramid of Giza"
+        washington_monument: "the Washington Monument"
+        eiffel_tower: "the Eiffel Tower"
+        empire_state_building: "the Empire State Building"
+        tokyo_skytree: "Tokyo Skytree"
+        burj_khalifa: "the Burj Khalifa"
+        angel_falls: "Angel Falls"
+        ben_nevis: "Ben Nevis"
+        kosciuszko: "Mount Kosciuszko"
+        zugspitze: "the Zugspitze"
+        teide: "Mount Teide"
+        fuji: "Mount Fuji"
+        matterhorn: "the Matterhorn"
+        kilimanjaro: "Kilimanjaro"
+        denali: "Denali"
+        aconcagua: "Aconcagua"
+        everest: "Everest"
+        stratos_jump: "the height Felix Baumgartner jumped from"
+        karman_line: "the edge of space"
+    opening:
+      eyebrow: The story of your year
+      title_live: "Your year, so far"
+      title_complete: "Your year in motion"
+      facts_label: Your totals for the year
+      start: Discover my year
+      hint: Tap either side or use the arrow keys. Space pauses; Escape closes.
+    distance:
+      eyebrow: Distance
+      title: The kilometres went by
+      title_imperial: "The miles went by"
+    elevation:
+      eyebrow: Elevation
+      title: You climbed, again and again
+    time:
+      eyebrow: Time and regularity
+      title: Your year, day by day
+      moving_time: spent moving
+      active_days: Days with a workout
+      streak: Longest active-week streak
+      favourite_weekday: Your favourite weekday
+      best_week: Your best week
+      grid_label: Calendar for %{year}
+      day_future: "%{date} — not included in this live review yet"
+      day_empty: "%{date} — no workout"
+      grid_legend: One square per day. Brighter squares hold more workouts. Dashed squares are still to come.
+    sports:
+      eyebrow: Your sports
+      title: Your personal podium
+      intro: Your moving time, just for you. This is not a leaderboard.
+    months:
+      eyebrow: Month by month
+      title: The rhythm of your year
+      moving_time: "Your moving time, month by month"
+      workouts: "Your workouts, month by month"
+      peak:
+        time: "Your biggest month was %{month}: %{time} in motion, %{workouts}, %{distance}."
+        time_without_distance: "Your biggest month was %{month}: %{time} in motion, %{workouts}."
+        workouts: "Your biggest month was %{month}: %{workouts}, %{distance}."
+        workouts_without_distance: "Your biggest month was %{month}: %{workouts}."
+    outing:
+      eyebrow: Outing of the year
+      title: The one that stayed with you
+      track_label: "Track for %{title}"
+      no_track: No location points were recorded for this workout. Its figures are still here.
+      open: Open the workout
+    records:
+      eyebrow: Your records
+      title: The ones still standing
+      intro: Set this year and still yours today. Records beaten later do not appear here.
+      more:
+        one: "and %{formatted_count} more record"
+        other: "and %{formatted_count} more records"
+      open: "Open %{record} — %{title}"
+    recap:
+      eyebrow: That is your year
+      title: Your year at a glance
+      active_days: Active days
+      sports: Sports practised
+      equipment: "Your most-used equipment: %{label}, %{workouts}, %{distance}."
+      live: "This year is still unfolding: the figures stop at %{date}."
+      complete: "A complete year, from %{from} to %{to}."
+      restart: Watch the story again
+    check:
+      eyebrow: Before you start
+      title: A few figures deserve a look
+      intro:
+        one: "%{formatted_count} workout has readings worth checking."
+        other: "%{formatted_count} workouts have readings worth checking."
+      note: Nothing has been changed or removed. These workouts still count in every total.
+      reasons:
+        contested_metrics: Some readings in the original file contradict one another.
+        probable_duplicate: This recording overlaps another of your workouts with a similar distance.
+        implausible_distance: The recorded distance is unusually high for this sport.
+        implausible_average_speed: The recorded average speed is unusually high for this sport.
+      more:
+        one: And one more workout.
+        other: And %{formatted_count} more workouts.
+      start: Start anyway
+    share:
+      button: "Share"
+      title: "Share my year"
+      close: "Close"
+      format: "Format"
+      formats:
+        story: "Story"
+        square: "Square"
+      style: "Style"
+      styles:
+        aurora: "Aurora"
+        editorial: "Editorial"
+        pop: "Pop"
+      name: "Show my name (%{name})"
+      share: "Share"
+      app_share: "Share or save"
+      download: "Download the image"
+      preview_alt: "Preview of the image to share"
+      loading: "Preparing the image…"
+      error: "The image could not be prepared."
+      rate_limited: "Too many requests. Try again in a minute."
+      retry: "Try again"
+      failed: "Sharing did not go through. You can download the image."
+      update_app: "Update the app to save the image."
+      privacy: "The image contains only your year’s totals and how the distance compares with the year before, your sports, the rhythm of your months and, if you keep it on, your display name. Activities you never published are counted. It shows no title, no activity date, no place and no route. Once you share it, Allure cannot take it back."
+    card:
+      headline: "My year in motion"
+      so_far: "The year so far"
+      distance: "distance"
+      moving_time: "moving time"
+      ascent: "elevation gain"
+      workouts:
+        one: "workout"
+        other: "workouts"
+      notice: "Activities never published are counted."
+      brand_line: "Made with Allure"
   records:
     index:
       title: Records
@@ -5481,6 +5786,10 @@ en:
         title: Heart-rate zones
         subtitle: Time spent in each zone, per week or month.
         action: See the zones
+      year_review:
+        title: "Year in review"
+        subtitle: "Each year told in a few screens, yours to share if you wish."
+        in_progress: "so far"
     by_time:
       title: Trends over time
       granularity_label: Grouping
@@ -5707,6 +6016,34 @@ en:
         climb_held: "Even effort on %{name}: %{gap} flat-equivalent, %{flat} on the flat"
         hr_flat: "Same pace late on for %{delta} bpm more"
         climb_share: "%{share} of the moving time spent climbing"
+    year:
+      facts:
+        comeback: "Back on %{date} after %{days} days without a recorded workout: %{count} workouts followed."
+        streak_days: "%{count} days in a row with a workout, from %{from} to %{to}."
+        progression:
+          pace: "%{sport}: on outings of about %{distance}, your pace went from %{before} (%{early}) to %{after} (%{late})."
+          speed: "%{sport}: on outings of about %{distance}, your speed went from %{before} (%{early}) to %{after} (%{late})."
+        milestone:
+          distance: "%{distance} on %{date} (%{sport}): your first outing beyond %{threshold}."
+          half_marathon: "Your first recorded half marathon: %{distance}, on %{date}."
+          marathon: "Your first recorded marathon: %{distance}, on %{date}."
+          ascent: "%{ascent} of climbing on %{date} (%{sport}): your first outing over %{threshold}."
+        first_sport: "New this year: %{sport}, from %{date}."
+        return_segment: "%{count} of your workouts went over “%{name}”."
+        segment_gain: "“%{name}”: %{time} at your best, %{delta} faster than your first go of the year."
+        return_place: "%{place} (%{kind}): %{count} of your workouts went that way."
+        company: "%{count} workouts shared with %{name} this year."
+        month_distance: "%{month} was the month you covered the most distance: %{distance}."
+        takeover: "From July, %{sport} overtook %{previous}: %{share} of your activity time, up from %{before}."
+        peak_day: "%{date}: %{duration} of activity, %{ratio} times one of your usual active days."
+        peak_week: "The week of %{date}: %{distance}, %{ratio} times a usual week."
+        peak_sports: "%{count} different sports on a single day, %{date}."
+        proportion:
+          ascent: "One outing, on %{date} (%{sport}), made %{share} of the year’s climbing: %{value}."
+          distance: "One outing, on %{date} (%{sport}), made %{share} of the year’s distance: %{value}."
+        shift_days: "%{percent} more active days than in %{year}: %{current} against %{previous}."
+        shift_days_so_far: "%{percent} more active days than at this date in %{year}: %{current} against %{previous}."
+        shift_sport: "This year %{sport} leads your activity time; in %{year} it was %{previous}."
   weather:
     range: "%{low}–%{high}"
     range_signed: "%{low} to %{high}"

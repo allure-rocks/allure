@@ -56,6 +56,15 @@ The weather icons under `app/views/weather/icons/` are Meteocons by Bas Milius
 (<https://github.com/basmilius/weather-icons>), licensed under the MIT License.
 The licence text is in `app/views/weather/icons/LICENSE`.
 
+## Inter
+
+`lib/assets/fonts/inter/Inter-Bold.ttf` is Inter 4.1
+(<https://github.com/rsms/inter>), Copyright (c) 2016 The Inter Project
+Authors, licensed under the SIL Open Font License 1.1
+(`LICENSES/OFL-1.1.txt`; the release's own copy, with the copyright line, ships
+beside the file as `lib/assets/fonts/inter/LICENSE.txt`). It is unmodified and
+is used only to draw the year-review share images.
+
 ## Maps and charts
 
 - MapLibre GL JS (<https://maplibre.org>), BSD-3-Clause

@@ -144,7 +144,7 @@ Examples of the sober register are fixed in §19 and must be used verbatim.
 
 ### 3.3 Gamification
 
-Limited to **copy and micro-celebration**:
+Limited to **copy and celebration**:
 
 - one rule for every place (§10.4): **the shape says who you measure
   against, the colour says the place**. The **trophy** is a personal place,
@@ -161,14 +161,20 @@ Limited to **copy and micro-celebration**:
   the feed, a profile or a received note;
 - a single, quiet celebration moment when a workout import produces a new
   record — a highlighted card and a sentence, nothing more (not implemented,
-  §25).
+  §25);
+- the full-screen year review (§20.26), whose retrospective celebration may be
+  loud under [YEAR-REVIEW.md](YEAR-REVIEW.md). It remains interruptible and
+  adds no points, goals or pressure to train.
 
-Explicitly out of scope: points, levels, XP, streak counters, goal tracking,
-badges collections, leaderboard-driven notifications, and any mechanic that
-creates pressure to train. None of them have a dataset in M3, and none of them
-survive the "would this still be kind on a bad week?" test.
+Explicitly out of scope: points, levels, XP, goal tracking, badges collections,
+leaderboard-driven notifications, and any mechanic that creates pressure to
+train. Streak counters are also out of scope except for the retrospective
+consecutive-week fact in the year review: it sets no goal and sends no
+notification. None of these mechanics survives the "would this still be kind
+on a bad week?" test.
 
-Celebration never animates beyond §16's limits and never blocks interaction.
+Celebration never animates beyond §16's limits, except for the scoped year
+review exception below, and never blocks interaction.
 
 The assistant's summary (§10.26) is the one place the playful register may
 raise its voice: it talks like a training partner texting right after the
@@ -1299,6 +1305,14 @@ periods never do. The sport filter scopes the period summary, its charts and
 deltas, the calendar dataset, the sport mix, regularity, the segment efforts,
 the records teaser and the recent list; equipment is no longer on this page.
 
+Between the header and the toolbar, from **1 December to 31 January** on the
+viewer's own calendar, one **year review invitation** (§20.26) for the year
+concerned — December's own year, and in January the one just ended — and only
+when that year has activities. It is a single card with the year, a short
+sentence and a chevron, the whole of it one link; a light primary wash sets it
+apart without a filled button. It costs one existence query, and none the rest
+of the year.
+
 Below the toolbar:
 
 - the period card: a **figure strip** (§10.2) of four bare figures —
@@ -1935,8 +1949,9 @@ available, a recompute completing, a publication being delivered.
 
 The uses are **destructive confirmation** (§10.10), **focused creation** that
 would otherwise lose page context (adding equipment from a workout page), the
-**release notes dialog** below, the **About dialog**, and the **unsaved-changes
-dialog**.
+**release notes dialog** below, the **About dialog**, the **unsaved-changes
+dialog**, and the **share sheet** of the year review (§20.26), which belongs to
+a story that a navigation would leave.
 
 Everything else is a page. Modals are hostile to deep links, Turbo caching and
 small screens. The guided setup is a page drawn as a dialog (§10.29), not a
@@ -3717,14 +3732,19 @@ slow loop — a drifting cloud, falling rain, a turning sun — on the weather
 card, the header badge and the analysis markers. The hourly table draws them
 static, since a column of moving icons competes with the figures.
 
+A second, strictly scoped exception applies only to the year review story at
+`/me/year/:year` (§20.26, [YEAR-REVIEW.md](YEAR-REVIEW.md)): screen transitions,
+count-ups, confetti, animated gradients and illustrations may tell that
+story. No other page or component inherits this exception.
+
 ### `prefers-reduced-motion`
 
-When set, **all** of the above is disabled, including the two library
-exceptions: ECharts `animation: false`, MapLibre `jumpTo` instead
-of `flyTo`, no skeleton shimmer, no toast slide, the static weather icons.
-This is checked at
-initialisation and is not merely a CSS rule, because both libraries animate in
-JavaScript.
+When set, **all** motion above is disabled, including the library, weather and
+year-review exceptions: ECharts `animation: false`, MapLibre `jumpTo` instead
+of `flyTo`, no skeleton shimmer, no toast slide, static weather icons. The year
+review becomes a static version with every figure and word intact and no
+autoplay. This is checked at initialisation and is not merely a CSS rule,
+because both libraries animate in JavaScript.
 
 ---
 
@@ -5148,6 +5168,28 @@ The German, Spanish and Dutch texts faithfully translate every condition. The
 API contract states the same boundary; a publication export never uses this
 owner-only builder.
 
+### 19.42 Year review image — in the share sheet
+
+Placement: in the share sheet of `/me/year/:year` (§20.26), with the Share and
+Download actions, always visible while they are.
+
+> **FR** — « L’image ne contient que les totaux de votre année et l’évolution
+> de la distance par rapport à l’année précédente, vos sports, le rythme de
+> vos mois et, si vous le laissez activé, votre nom d’affichage. Les activités
+> jamais publiées sont comptées. Elle n’affiche aucun titre, aucune date
+> d’activité, aucun lieu ni aucun tracé. Une fois partagée, Allure ne peut
+> plus la reprendre. »
+>
+> **EN** — "The image contains only your year’s totals and how the distance
+> compares with the year before, your sports, the rhythm of your months and,
+> if you keep it on, your display name. Activities you never published are
+> counted. It shows no title, no activity date, no place and no route. Once
+> you share it, Allure cannot take it back."
+
+The German, Spanish and Dutch texts faithfully translate every condition. The
+image is built from totals only ([YEAR-REVIEW.md](YEAR-REVIEW.md) §4): adding
+anything else to it changes this text first.
+
 ## 20. Screen anatomies
 
 Block diagrams of the twenty-two screens that define the product. Order is
@@ -5198,6 +5240,9 @@ Signed-in home: `/` redirects here.
 ┌ page header ─────────────────────────────────────────────┐
 │ (avatar) h1: Marie Dufour                                │
 │             @marie · 178 activités (if any)              │
+└──────────────────────────────────────────────────────────┘
+┌ 1 Dec – 31 Jan only ─────────────────────────────────────┐
+│ 2026  Votre année 2026                                 › │
 └──────────────────────────────────────────────────────────┘
   (Tous 16) (Vélo 7) (Course 5) …   [semaine|30j|année|tout]
   sport pills, no card; phones: one row of two native selects
@@ -6106,7 +6151,10 @@ its subject-specific `h1`.
 Statistics are a hub plus three dependent pages. The hub has `h1: Statistiques`
 and three cards — « Dans le temps », « Par sport » and « Zones cardiaques » —
 each with its summary and link. Every subpage has a `‹ Statistiques` parent and
-its own `h1` (§7.4):
+its own `h1` (§7.4). Above them, once the account has an activity, a full-width
+card « Rétrospective annuelle » lists the year review (§20.26) of every year
+with activities as outline buttons, the current one first and marked « en
+cours ». It is there all year.
 
 ```
 ┌ /me/stats/by_time ───────────────────────────────────────┐
@@ -6937,6 +6985,79 @@ order as desktop:
   `application` layout (§7.7); pull-to-refresh disabled on the path, the theme
   field hidden on the preferences step; a native modal sheet is a later
   follow-up.
+
+### 20.26 `/me/year/:year` — Year review
+
+The owner-only, full-screen nine-screen retrospective defined by
+[YEAR-REVIEW.md](YEAR-REVIEW.md). It is never published or federated. Its
+scoped §16 motion exception and static reduced-motion equivalent apply here
+only. The data layer, owner-only route, server-rendered story, animated browser
+player, image sharing and the facts are implemented. Browsers use a dedicated chrome-free layout. The companion keeps its
+native frame (§7.7), and on this page alone the layout's padding is lifted: the
+story fills the web view edge to edge, under the native bar, with its controls
+above the tab bar and the bottom safe area.
+
+At rest no text is under a control: each screen's words live in a box between
+the bars and the controls, and scroll inside it when they are too tall.
+
+The recap ends on a filled **Share** button beside « watch again ». It opens
+the **share sheet**, a modal of the story (§10.9) — a white sheet rising from
+the bottom on phones, a centred two-column dialog from `md` up — which pauses
+the story and leaves the screen behind finished and still:
+
+```
+┌ Partager mon année ─────────────────────── × ┐
+│            ┌──────────┐                     │
+│            │ preview  │  the real image     │
+│            └──────────┘                     │
+│        (Story) (Carré)                      │
+│   (● Aurore) (○ Éditorial) (◐ Pop)          │
+│   [▣] Afficher mon nom (Marie)              │
+│ ─────────────────────────────────────────── │
+│ privacy text §19.42                         │
+│ [ Partager ]          [ Télécharger l’image ]│
+└─────────────────────────────────────────────┘
+```
+
+- the preview is fetched when the sheet opens and again on each choice, with a
+  spinner, and an error message with « Réessayer »; it is the file itself, so
+  *Share* is disabled until it is there;
+- *Share* appears only where the browser can share a file
+  (`navigator.canShare`); elsewhere the sheet offers the download alone. A
+  cancelled share says nothing; a failed one says so and points to the
+  download;
+- in the companion, one button hands the image to the app
+  (`bridge--download`), which opens the system share sheet. A companion without
+  that component keeps the web share, or asks for an update;
+- on phones the choices' legends are for assistive technology only;
+- `Escape`, the close button and a click beside the panel close the sheet, not
+  the story, and give the focus back to the button that opened it;
+- without JavaScript the recap offers a plain download link;
+- reduced motion: the sheet appears without its rise.
+
+**The fact.** A screen may tell one notable fact ([YEAR-REVIEW.md](YEAR-REVIEW.md)
+§5.7). It is a sentence set in the composition, never a box and never a
+footnote: regular weight in the screen's ink, started by a short stroke of its
+marker colour (yellow on the screens with white words, dark on the light ones).
+It enters with the screen's animation, after the figure. A screen without a
+fact is complete as it is. The opening has none, and no fact is ever on the
+shared image or in the share sheet.
+
+Where it stands:
+
+| Width | Place |
+|---|---|
+| Phones | after the screen's figure or title block, before its content |
+| From 62 rem wide | opposite the title; on distance and elevation beside the comparison, past the sun and the summit; on the recap, beside the card |
+
+Where a screen gets crowded (phones and short windows), the fact takes the
+place of lesser text: the year-before line (distance, elevation, recap), the
+introduction (sports, records), the busiest-month sentence (months), the best
+weekday, best week and legend (time), and the equipment and dates of a complete
+year (recap). On short phones the record rows close up, the calendar screen
+drops its two figures and the recap drops its eyebrow. The main figure never
+gives way. The elevation and distance landscapes stand lower under a fact, and
+distance dims its sun and far hills, so that the words keep 4.5:1.
 
 ---
 

@@ -1,0 +1,19 @@
+<section id="year-review-elevation" class="year-review__screen year-review__screen--elevation<%= " has-note" if @facts["elevation"] %>"
+         data-year-review-target="screen" data-screen="elevation" data-duration="<%= year_review_screen_duration('elevation') %>"
+         aria-labelledby="year-review-elevation-title">
+  <%= render "year_reviews/scenes/elevation" %>
+  <div class="year-review__screen-inner year-review__screen-inner--top">
+    <p class="year-review__eyebrow"><%= t("year_review.elevation.eyebrow") %></p>
+    <h2 id="year-review-elevation-title" class="year-review__heading"><%= t("year_review.elevation.title") %></h2>
+    <p class="year-review__figure-wrap">
+      <%= year_review_figure("total-ascent", @review.totals.ascent, format_elevation(@review.totals.ascent),
+            class_name: "year-review__figure year-review__figure--hero", format: :elevation) %>
+    </p>
+    <p class="year-review__comparison-year"><%= year_review_reference_comparison(@review.elevation_comparison) %></p>
+    <%= render "year_reviews/note", screen: "elevation" %>
+    <% previous = year_review_comparison_sentence(@review.previous_year.comparisons.ascent, metric: :ascent) %>
+    <% if previous %>
+      <p class="year-review__previous"><%= previous %></p>
+    <% end %>
+  </div>
+</section>

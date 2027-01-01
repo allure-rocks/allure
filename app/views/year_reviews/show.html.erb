@@ -1,0 +1,84 @@
+<% content_for :title, t("year_review.title", year: @review.year) %>
+<% screens = year_review_screens(@review) %>
+
+<div class="year-review<%= ' year-review--native' if hotwire_native_app? %>"
+     data-controller="year-review year-review-share"
+     data-action="year-review-share:open->year-review#hold"
+     data-year-review-share-url-value="<%= year_review_image_path(@review.year) %>"
+     data-year-review-share-year-value="<%= @review.year %>"
+     data-year-review-share-failed-value="<%= t('year_review.share.failed') %>"
+     data-year-review-share-rate-limited-value="<%= t('year_review.share.rate_limited') %>"
+     data-year-review-target="player"
+     data-year-review-current="opening"
+     data-year-review-play-text="<%= t('year_review.controls.play') %>"
+     data-year-review-pause-text="<%= t('year_review.controls.pause') %>"
+     data-year-review-reduced-text="<%= t('year_review.controls.reduced_motion') %>">
+  <header class="year-review__topbar">
+    <div class="year-review__identity">
+      <%= render "lockup", classes: "year-review__lockup--bar" %>
+      <span class="year-review__year" aria-hidden="true"><%= @review.year %></span>
+    </div>
+    <%= link_to me_path, class: "year-review__close", aria: { label: t("year_review.controls.close") },
+          data: { year_review_target: "close" } do %>
+      <i class="ti ti-x" aria-hidden="true"></i>
+    <% end %>
+  </header>
+
+  <nav class="year-review__progress-wrap" aria-label="<%= t('year_review.controls.progress_label') %>"
+       data-year-review-target="controls" hidden>
+    <ol class="year-review__progress" data-year-review-target="progress"
+        role="progressbar" aria-valuemin="1" aria-valuemax="<%= screens.length %>" aria-valuenow="1"
+        aria-label="<%= t('year_review.controls.progress_label') %>">
+      <% screens.each_with_index do |name, index| %>
+        <li class="year-review__progress-segment<%= ' is-current' if index.zero? %>"
+            data-year-review-target="progressSegment" data-screen="<%= name %>" aria-hidden="true">
+          <svg viewBox="0 0 100 4" preserveAspectRatio="none" focusable="false">
+            <rect class="year-review__progress-track" x="0" y="0.5" width="100" height="3"></rect>
+            <rect class="year-review__progress-fill" x="0" y="0.5" width="100" height="3"
+                  transform="scale(0 1)" data-year-review-target="progressFill"></rect>
+          </svg>
+        </li>
+      <% end %>
+    </ol>
+  </nav>
+
+  <% if @review.suspicious_activities.any? %>
+    <%= render "data_check" %>
+  <% end %>
+
+  <div id="year-review-story" class="year-review__story" data-year-review-target="story">
+    <% screens.each do |name| %>
+      <%= render name %>
+    <% end %>
+  </div>
+
+  <%# The colour the story sweeps across itself between two screens. %>
+  <div class="year-review__wipe" data-year-review-target="wipe" aria-hidden="true">
+    <span class="year-review__wipe-disc"></span>
+    <span class="year-review__wipe-band year-review__wipe-band--lead"></span>
+    <span class="year-review__wipe-band year-review__wipe-band--main"></span>
+    <span class="year-review__wipe-band year-review__wipe-band--trail"></span>
+  </div>
+
+  <footer class="year-review__controls" data-year-review-target="controls" hidden>
+    <button type="button" class="year-review__control" data-action="year-review#previous"
+            data-year-review-target="previous" aria-label="<%= t('year_review.controls.previous') %>">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i>
+      <span><%= t("year_review.controls.previous_short") %></span>
+    </button>
+    <button type="button" class="year-review__control year-review__control--play" data-action="year-review#toggle"
+            data-year-review-target="play" aria-label="<%= t('year_review.controls.play') %>">
+      <i class="ti ti-player-play" aria-hidden="true" data-year-review-target="playIcon"></i>
+      <span data-year-review-target="playLabel"><%= t("year_review.controls.play") %></span>
+    </button>
+    <button type="button" class="year-review__control" data-action="year-review#next"
+            data-year-review-target="next" aria-label="<%= t('year_review.controls.next') %>">
+      <span><%= t("year_review.controls.next_short") %></span>
+      <i class="ti ti-arrow-right" aria-hidden="true"></i>
+    </button>
+  </footer>
+
+  <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-year-review-target="announcement"></p>
+
+  <%= render "year_reviews/share_sheet" %>
+</div>

@@ -1,0 +1,10 @@
+<div class="year-review__scene year-review__scene--months" aria-hidden="true">
+  <div class="year-review__layer" data-depth="1">
+    <svg class="year-review__illustration year-review__drift" viewBox="-300 0 1800 600"
+         preserveAspectRatio="xMidYMax slice" focusable="false">
+      <% year_review_waves.each do |wave| %>
+        <path class="yr-wave" d="<%= wave %>"></path>
+      <% end %>
+    </svg>
+  </div>
+</div>

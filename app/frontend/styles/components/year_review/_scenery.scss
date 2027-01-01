@@ -1,0 +1,216 @@
+// The artwork behind the screens. Every moving part is its own box, so drifting
+// and rising are transforms the compositor runs without repainting.
+
+.year-review__scene {
+  position: absolute;
+  z-index: 0;
+  right: -3%;
+  bottom: 0;
+  left: -3%;
+  height: 56%;
+  pointer-events: none;
+}
+
+// A tall window has sky to spare: let the landscape climb into it.
+@media (orientation: portrait) {
+  .year-review__scene--distance,
+  .year-review__scene--elevation {
+    height: 62%;
+  }
+}
+
+.year-review__layer,
+.year-review__backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+// Turning artwork is larger than its screen, and must not make it scroll.
+.year-review__backdrop {
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// Clipped to its box: a layer is as large as what it shows, not as the whole
+// geometry, which keeps its memory and its painting small on a phone.
+.year-review__layer > .year-review__illustration,
+.year-review__rays > .year-review__illustration,
+.year-review__dial > .year-review__illustration,
+.year-review__scene > .year-review__illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.year-review__scene--brand { height: 42%; }
+.year-review__screen--recap .year-review__scene--brand,
+.year-review__check .year-review__scene--brand { height: 52%; }
+.year-review__scene--months { height: 36%; }
+
+.yr-stop-glow {
+  stop-color: #ffffff;
+  stop-opacity: .55;
+}
+
+.yr-stop-clear {
+  stop-color: #ffffff;
+  stop-opacity: 0;
+}
+
+.yr-halo {
+  fill: #ffffff;
+  opacity: .35;
+}
+
+.yr-head {
+  fill: #ffffff;
+}
+
+.yr-contour {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  opacity: .13;
+}
+
+// Distance: hills fading into the blue, and a trail winding through them.
+.yr-dist-sun { fill: #fef3c7; opacity: .9; }
+.yr-dist-far { fill: #7dc4f5; opacity: .34; }
+.yr-dist-mid { fill: #2383b3; }
+.yr-dist-mid-pine { fill: #17648f; }
+.yr-dist-near { fill: #11648b; }
+.yr-dist-near-pine { fill: #0c4766; }
+.yr-dist-front { fill: #0a466a; }
+.yr-dist-front-pine { fill: #06283f; }
+.yr-dist-trail { fill: #fde9c8; opacity: .72; }
+
+.yr-dist-line,
+.yr-dist-walked {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.yr-dist-line {
+  stroke: #0a466a;
+  stroke-width: 2;
+  stroke-dasharray: 6 10;
+  opacity: .55;
+}
+
+.yr-dist-walked {
+  stroke: #ffffff;
+  stroke-width: 5;
+}
+
+// Elevation: three ranges, snow and a flag on the highest.
+.yr-elev-sun { fill: #fffbeb; }
+.yr-elev-cloud { fill: #ffffff; opacity: .55; }
+.yr-elev-far { fill: #e9fff0; opacity: .42; }
+.yr-elev-massif { fill: #1b8a47; }
+.yr-elev-shade { fill: #0f6636; }
+.yr-elev-snow { fill: #fbfffa; }
+.yr-elev-snow-shade { fill: #c4e7d2; }
+.yr-elev-near { fill: #0b4a2c; }
+
+.yr-elev-pole {
+  fill: none;
+  stroke: #10231a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.yr-elev-flag { fill: #e11d63; }
+
+// The brand's landscape: rose hills under contour lines.
+.yr-brand-far { fill: #e0688f; opacity: .42; }
+.yr-brand-mid { fill: #8f2352; }
+.yr-brand-near { fill: #661538; }
+
+.yr-brand-route {
+  fill: none;
+  stroke: #ffd9e4;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 2 13;
+}
+
+// Months: water.
+.yr-wave {
+  fill: #ffffff;
+  opacity: .13;
+}
+
+// Sports and records: light from behind.
+// Soft light is drawn small and scaled up (year-review-shine): a ninth of the
+// pixels to paint and hold.
+.year-review__rays {
+  position: absolute;
+  z-index: 0;
+  top: 56%;
+  left: 50%;
+  width: 50vmin;
+  height: 50vmin;
+  margin: -25vmin 0 0 -25vmin;
+  pointer-events: none;
+}
+
+.year-review__screen--records .year-review__rays {
+  top: 14%;
+
+  path {
+    opacity: .18;
+  }
+}
+
+.year-review__rays path {
+  opacity: .5;
+}
+
+// Time: a dial of fifty-two weeks, and a few sparks.
+.year-review__dial {
+  position: absolute;
+  top: -16vmin;
+  right: -36vmin;
+  width: 82vmin;
+  height: 82vmin;
+  opacity: .24;
+}
+
+.yr-dial-ring,
+.yr-dial-tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.yr-dial-tick--long {
+  stroke-width: 5;
+}
+
+.yr-dial-dot,
+.yr-spark {
+  fill: #ffffff;
+}
+
+// Outing: a contour map under the drawn line.
+.year-review__scene--contours {
+  top: 0;
+  height: 100%;
+}
+
+// Little height: the words need the room the landscape would take.
+@media (orientation: portrait) and (max-height: 43.75rem) {
+  .year-review__scene--distance,
+  .year-review__scene--elevation {
+    height: 50%;
+  }
+}
+
+@media (max-height: 31.25rem) {
+  .year-review__scene:not(.year-review__scene--contours) {
+    opacity: .3;
+  }
+}
