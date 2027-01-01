@@ -44,10 +44,23 @@ Rules:
 - By sport: **horizontal bars** (`DESIGN.md` §15.1), category axis inverted so
   the first sport is on top, about 32 px per sport with a floor, long names
   truncated with the full name in the tooltip.
-- By time: a time axis with one smoothed (`smoothMonotone: "x"`) area line per
-  sport; calendar-day periods are read in the reader's zone.
+- By time: stacked vertical bars, one per calendar period at its true place on
+  a time axis; a period without activity draws nothing. Every series carries
+  every shown period in the same order, with an empty zero entry where it has
+  no distance; empty entries have no border, minimum height or tooltip. With
+  exactly five sports, each keeps its name and the fifth is muted grey; with
+  six or more, the four most practised sports (activities, then distance, then
+  name) are joined by « Autres sports » for at least two others. Sports without
+  distance are omitted. Bars stay between 3 and 24 px wide, nonzero parts stay
+  at least 2 px high, and the stack follows the axis total within 2 px. A
+  card-coloured 1 px border appears only between parts of a multi-part stack
+  when the bar is at least 8 px wide. A static HTML legend below the plot
+  follows the stack and wraps on phones. The tooltip names the period, every
+  sport (including the real sports behind the remainder), and the total when
+  several are present. Calendar-day periods are read in the reader's zone.
 - The unit label is translated (`units.symbols.*`); the chart follows a live
-  theme change.
+  theme change. Series use distinct existing palette tokens, with the fifth or
+  remainder series in muted grey.
 
 ### 2.2 Sport mix (`hub_pie_controller.js`)
 

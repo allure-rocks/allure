@@ -3226,8 +3226,7 @@ Apache ECharts only (SVG renderer, [CHARTS.md](CHARTS.md)). No second charting l
 | Course (segment) profile | elevation area in primary, single series |
 | Course progression | the viewer's own efforts over time: one point per effort, the three best times as their gold, silver and bronze trophy, a thin muted trend line (dotted where it rests on too few outings), a reversed time axis (faster reads higher), no legend, chronological table as the equivalent |
 | Speed / pace over distance | line on the configurable secondary axis |
-| Stats by time — totals | column |
-| Stats by time — trend | line, overlaid on the column when comparing |
+| Stats by time | stacked vertical bars, one per calendar period at its true time; every series aligned to those periods with invisible zero entries; exactly five sports keep individual names (the fifth grey), six or more use the top four plus « Autres sports » for at least two; a static HTML legend, bounded visible bars, and a period tooltip with every sport and the total |
 | Stats by sport | horizontal bar, one bar per sport, identified by its label |
 | `/me` intensity pulse | a mirrored weekly waveform over the whole history — one capsule per week around a baseline, height and tint both carrying the 0–100 score, rest weeks as muted dots, the selected period in the primary ramp and the rest of the history in a grey ramp — X labels, a "week · score / facts" tooltip, a peak named by the reading line below, navigation buttons and an explanatory ⓘ hint |
 | `/me` sport mix | donut, one slice per sport, legend at its side, primary shade ramp |

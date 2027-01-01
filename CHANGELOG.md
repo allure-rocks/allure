@@ -18,6 +18,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- Statistics over time now draw aligned stacked bars at each real calendar
+  period, with invisible empty entries, exact-five-sport naming, readable small
+  bars, a static sport legend and a tooltip that names every sport and total.
 - Assistant call duration is now exported as the
   `allure_ai_request_duration_seconds_total` counter instead of the
   `allure_ai_request_duration_seconds` histogram.

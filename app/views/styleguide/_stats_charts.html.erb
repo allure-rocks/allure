@@ -1,0 +1,46 @@
+<% stats_rows = [
+     { period: "2021", sport_id: 1, total_workouts: 1, total_distance: 1000 },
+     { period: "2021", sport_id: 2, total_workouts: 1, total_distance: 2000 },
+     { period: "2021", sport_id: 3, total_workouts: 1, total_distance: 3000 },
+     { period: "2023", sport_id: 4, total_workouts: 1, total_distance: 4000 },
+     { period: "2023", sport_id: 5, total_workouts: 1, total_distance: 5000 },
+     { period: "2023", sport_id: 6, total_workouts: 1, total_distance: 6000 },
+     { period: "2024", sport_id: 1, total_workouts: 1, total_distance: 21_850 },
+     { period: "2024", sport_id: 2, total_workouts: 1, total_distance: 100_000 },
+     { period: "2024", sport_id: 3, total_workouts: 1, total_distance: 50_000 },
+     { period: "2026", sport_id: 1, total_workouts: 1, total_distance: 100_000 },
+     { period: "2026", sport_id: 2, total_workouts: 1, total_distance: 50_000 },
+     { period: "2026", sport_id: 4, total_workouts: 1, total_distance: 1 },
+     { period: "2026", sport_id: 6, total_workouts: 1, total_distance: 3000 }
+   ] %>
+<% stats_sports = { 1 => "Randonnée", 2 => "Course à pied", 3 => "Vélo route",
+                    4 => "Natation", 5 => "Ski de fond", 6 => "Vélo virtuel" } %>
+<% stats_months = { "2021" => "2026-01-01", "2023" => "2026-03-01",
+                    "2024" => "2026-06-01", "2026" => "2026-12-01" } %>
+<% %w[year month].each do |granularity| %>
+  <% payload = { buckets: granularity == "month" ? stats_rows.map { |row| row.merge(period: stats_months.fetch(row[:period])) } : stats_rows } %>
+  <div class="card mb-3" id="sg-stats-<%= granularity %>">
+    <div class="card-header"><h2 class="card-title h3"><%= t("stats.chart.distance_title") %></h2></div>
+    <div class="card-body">
+      <div data-controller="stats-chart"
+           data-stats-chart-inline-payload-value="<%= payload.to_json %>"
+           data-stats-chart-granularity-value="<%= granularity %>"
+           data-stats-chart-sports-value="<%= stats_sports.to_json %>"
+           data-stats-chart-unit-system-value="metric"
+           data-stats-chart-distance-label-value="<%= t("stats.chart.distance_title") %>"
+           data-stats-chart-unit-label-value="<%= t("units.symbols.kilometre") %>"
+           data-stats-chart-metre-label-value="<%= t("units.symbols.metre") %>"
+           data-stats-chart-foot-label-value="<%= t("units.symbols.foot") %>"
+           data-stats-chart-other-sports-label-value="<%= t("stats.chart.other_sports") %>"
+           data-stats-chart-total-label-value="<%= t("stats.calendar.total") %>"
+           data-stats-chart-locale-value="<%= I18n.locale %>">
+        <div data-stats-chart-target="container" aria-hidden="true"></div>
+        <ul class="hub-mix-legend stats-chart-legend" data-stats-chart-target="legend" aria-label="<%= t("stats.chart.legend_label") %>" hidden></ul>
+        <div data-stats-chart-target="loading" class="text-secondary"><%= t("stats.chart.loading") %></div>
+        <div data-stats-chart-target="empty" class="text-secondary" hidden><%= t("stats.chart.empty") %></div>
+        <div data-stats-chart-target="error" class="text-danger" hidden><%= t("stats.chart.error") %></div>
+      </div>
+    </div>
+  </div>
+<% end %>
+

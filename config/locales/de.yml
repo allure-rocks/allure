@@ -5844,6 +5844,8 @@ de:
       loading: Diagramm wird geladen…
       empty: Keine Daten für ein Diagramm.
       error: Das Diagramm konnte nicht geladen werden.
+      other_sports: Andere Sportarten
+      legend_label: Sportarten im Diagramm
     calendar:
       label: Aktivitätskalender
       hint: "Jede Zelle ist ein Tag, eingefärbt nach dem gewählten Messwert. Der Kalender zeigt die letzten Wochen; mit den Pfeilen blätterst du zurück. Tippe oder klicke auf einen Tag, um die Details pro Sportart und einen Link zu seinen Aktivitäten zu sehen; lange drücken und wischen, um durch die Tage zu fahren."

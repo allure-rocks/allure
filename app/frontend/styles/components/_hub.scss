@@ -404,6 +404,25 @@
   border-radius: 3px;
 }
 
+// The by-time chart uses the same swatch and a static, wrapping HTML legend.
+.stats-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.75rem;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.stats-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+}
+
 // Pulse and sport-mix tooltips: a bold title line and a muted detail line
 // inside the chart's tooltip wrapper.
 .hub-chart-tooltip {

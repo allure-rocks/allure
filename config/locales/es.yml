@@ -5844,6 +5844,8 @@ es:
       loading: Cargando el gráfico…
       empty: No hay datos para mostrar.
       error: No se pudo cargar el gráfico.
+      other_sports: Otros deportes
+      legend_label: Deportes del gráfico
     calendar:
       label: Calendario de actividad
       hint: "Cada celda es un día, sombreado según la métrica elegida. El calendario muestra las últimas semanas; las flechas retroceden en el tiempo. Toca o haz clic en un día para ver su detalle por deporte y un botón hacia sus actividades; mantén pulsado y desliza para recorrer los días."

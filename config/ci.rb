@@ -5,6 +5,7 @@ CI.run do
 
   step "Tests: Prepare database", "RAILS_ENV=test bin/rails db:prepare"
   step "Tests: RSpec", "RAILS_ENV=test bundle exec rspec"
+  step "Tests: Statistics time series", "npm run test:stats-time-series"
 
   step "Style: Ruby", "bin/rubocop"
 

@@ -5808,6 +5808,8 @@ en:
       loading: Loading chart…
       empty: No data to chart.
       error: The chart could not be loaded.
+      other_sports: Other sports
+      legend_label: Sports in the chart
     calendar:
       label: Activity calendar
       hint: "Each cell is a day, shaded by the selected metric. The calendar shows the latest weeks; the arrows page back in time. Tap or click a day for its per-sport detail and a button to its workouts; long-press and slide to scrub through the days."
