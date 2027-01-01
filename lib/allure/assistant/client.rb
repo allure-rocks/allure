@@ -26,7 +26,22 @@ module Allure
       class InvalidRequestError < Error; end
 
       # A 2xx answer that is not a JSON object, or carries no usable content.
-      class MalformedResponseError < Error; end
+      class MalformedResponseError < Error
+        attr_reader :calls, :usage, :finish_reason
+
+        def initialize(message, calls: 1, usage: {}, finish_reason: nil)
+          super(message)
+          @calls = calls
+          @usage = {
+            prompt_tokens: usage.fetch(:prompt_tokens, 0),
+            completion_tokens: usage.fetch(:completion_tokens, 0)
+          }
+          @finish_reason = finish_reason
+        end
+
+        def prompt_tokens = usage.fetch(:prompt_tokens, 0)
+        def completion_tokens = usage.fetch(:completion_tokens, 0)
+      end
 
       CHAT_PATH = "/v1/chat/completions"
       # Always sent: the reference endpoint returned no answer at all on a
@@ -43,7 +58,7 @@ module Allure
       # A refusal of the response format names one of these.
       FORMAT_REFUSAL = /response_format|json_schema/i
 
-      Result = Data.define(:content, :model, :usage, :calls, :prompt_only, :reasoning) do
+      Result = Data.define(:content, :model, :usage, :calls, :prompt_only, :reasoning, :finish_reason) do
         def prompt_tokens = usage.fetch(:prompt_tokens, 0)
         def completion_tokens = usage.fetch(:completion_tokens, 0)
         def prompt_only? = prompt_only
@@ -130,7 +145,7 @@ module Allure
           Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == "https",
                                                   open_timeout: OPEN_TIMEOUT, read_timeout: timeout) do |http|
             http.request(request) do |response|
-              raw = read_body(response)
+              raw = read_body(response, calls:)
               return parse(raw, calls:, prompt_only:, capture_reasoning:) if response.is_a?(Net::HTTPSuccess)
 
               message = error_message(raw, response)
@@ -148,11 +163,13 @@ module Allure
 
       def retryable?(response) = response.code == "429" || response.is_a?(Net::HTTPServerError)
 
-      def read_body(response)
+      def read_body(response, calls:)
         body = +""
         response.read_body do |chunk|
           body << chunk
-          raise MalformedResponseError, "the answer exceeds #{MAX_RESPONSE_BYTES} bytes" if body.bytesize > MAX_RESPONSE_BYTES
+          if body.bytesize > MAX_RESPONSE_BYTES
+            raise MalformedResponseError.new("the answer exceeds #{MAX_RESPONSE_BYTES} bytes", calls:)
+          end
         end
         body
       end
@@ -168,16 +185,25 @@ module Allure
 
       def parse(raw, calls:, prompt_only:, capture_reasoning: false)
         json = JSON.parse(raw)
-        raise MalformedResponseError, "the answer is not a JSON object" unless json.is_a?(Hash)
+        unless json.is_a?(Hash)
+          raise MalformedResponseError.new("the answer is not a JSON object", calls:)
+        end
 
-        message = json.dig("choices", 0, "message")
+        choices = json["choices"]
+        choice = choices.is_a?(Array) ? choices.first : nil
+        choice = {} unless choice.is_a?(Hash)
+        message = choice["message"]
+        usage = answer_usage(json)
+        finish_reason = choice["finish_reason"]
         content = message.is_a?(Hash) ? strip_reasoning(message["content"]) : nil
-        raise MalformedResponseError, "the answer carries no content" if content.blank?
+        if content.blank?
+          raise MalformedResponseError.new("the answer carries no content", calls:, usage:, finish_reason:)
+        end
 
         reasoning = capture_reasoning && message.is_a?(Hash) ? message["reasoning_content"].to_s.strip.presence : nil
-        Result.new(content:, model: answer_model(json), usage: answer_usage(json), calls:, prompt_only:, reasoning:)
+        Result.new(content:, model: answer_model(json), usage:, calls:, prompt_only:, reasoning:, finish_reason:)
       rescue JSON::ParserError
-        raise MalformedResponseError, "the answer is not JSON"
+        raise MalformedResponseError.new("the answer is not JSON", calls:)
       end
 
       def answer_model(json)
@@ -189,8 +215,8 @@ module Allure
         usage = json["usage"]
         usage = {} unless usage.is_a?(Hash)
         {
-          prompt_tokens: usage["prompt_tokens"].to_i,
-          completion_tokens: usage["completion_tokens"].to_i
+          prompt_tokens: usage["prompt_tokens"].to_s.to_i,
+          completion_tokens: usage["completion_tokens"].to_s.to_i
         }
       end
 

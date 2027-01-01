@@ -84,16 +84,43 @@ RSpec.describe "Metrics endpoint" do
     expect(missing).to eq([])
   end
 
+  it "exports durable assistant counters with their database totals" do
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "ok" }, by: 3)
+    MetricCounter.add(name: "ai_tokens_total", labels: { kind: "summary", direction: "prompt" }, by: 120)
+    MetricCounter.add(name: "ai_request_duration_seconds_total", labels: { kind: "summary" }, by: 1.25)
+    with_token("s3cret")
+
+    get "/metrics", headers: { "Authorization" => "Bearer s3cret" }
+
+    expect(response).to have_http_status(:ok)
+    expect(response.body).to include("# TYPE allure_ai_requests_total counter")
+    expect(response.body).to include("# TYPE allure_ai_tokens_total counter")
+    expect(response.body).to include("# TYPE allure_ai_request_duration_seconds_total counter")
+    request_sample = response.body.lines.find do |line|
+      line.start_with?("allure_ai_requests_total{") && line.include?('result="ok"')
+    end
+    token_sample = response.body.lines.find do |line|
+      line.start_with?("allure_ai_tokens_total{") && line.include?('direction="prompt"')
+    end
+    duration_sample = response.body.lines.find { |line| line.start_with?("allure_ai_request_duration_seconds_total{") }
+    expect(request_sample).to match(/\} 3(?:\.0)?\n\z/)
+    expect(token_sample).to match(/\} 120(?:\.0)?\n\z/)
+    expect(duration_sample).to match(/\} 1\.25\n\z/)
+    expect(response.body).to include('result="rejected"')
+  end
+
   it "never exposes identifiers or user content" do
     with_token("s3cret")
     user = create(:user, username: "distinctive_rider", display_name: "Distinctive Rider")
-    create(:workout, user:, title: "Secret route title", sport: catalog_sport("running"))
+    workout = create(:workout, user:, title: "Secret route title", sport: catalog_sport("running"))
+    create(:workout_summary, workout:, model: "Distinctive Model")
     create(:remote_note, actor: create(:actor, uri: "https://leaky.example/users/demo"),
                          source_domain: "leaky.example", status: "active")
 
     get "/metrics", headers: { "Authorization" => "Bearer s3cret" }
 
-    expect(response.body).not_to include("distinctive_rider", "Distinctive Rider", "Secret route title", "leaky.example")
+    expect(response.body).not_to include("distinctive_rider", "Distinctive Rider", "Secret route title",
+                                         "Distinctive Model", "leaky.example")
   end
 
   it "omits funding entirely after disabling, even after a previous scrape", :funding do

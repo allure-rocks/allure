@@ -7,6 +7,7 @@ module Metrics
   # (docs/dev/METRICS.md).
   class Collector
     PROCESS_KINDS = %w[Worker Dispatcher Scheduler Supervisor].freeze
+    EXPORT_MUTEX = Mutex.new
 
     class << self
       def mark_started!(at = Time.current)
@@ -26,6 +27,7 @@ module Metrics
         safely { emit_databases(snapshot.databases) }
         safely { emit_jobs(snapshot.jobs) }
         safely { emit_federation(snapshot.federation) }
+        safely { emit_counters(snapshot.counters) }
       end
 
       private
@@ -40,6 +42,22 @@ module Metrics
 
       def set(metric, labels, value)
         Yabeda.allure.public_send(metric).set(labels, value)
+      end
+
+      # Prometheus counters only grow. Read the value this process already
+      # exported and add just the positive difference from the durable total.
+      # The mutex makes the read/increment pair atomic across simultaneous
+      # scrapes; a restored, lower database total leaves the counter unchanged.
+      def emit_counters(counters)
+        return unless counters
+
+        EXPORT_MUTEX.synchronize do
+          counters.each do |(name, labels), total|
+            metric = Yabeda.allure.public_send(name)
+            exported = Yabeda::Prometheus.registry.get(:"allure_#{name}").get(labels: labels)
+            metric.increment(labels, by: [ total - exported, 0 ].max)
+          end
+        end
       end
 
       def emit_info

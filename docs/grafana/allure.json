@@ -1563,6 +1563,801 @@
     },
     {
       "type": "row",
+      "id": 81,
+      "title": "Assistant",
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      },
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "id": 82,
+      "title": "Summaries ready",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 40
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"ready\"})",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "auto",
+        "orientation": "auto"
+      }
+    },
+    {
+      "type": "stat",
+      "id": 83,
+      "title": "Summaries pending",
+      "description": "Waiting for the model, or being written.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 40
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"pending\"})",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 10
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "auto",
+        "orientation": "auto"
+      }
+    },
+    {
+      "type": "stat",
+      "id": 84,
+      "title": "Summaries failed",
+      "description": "Current rows: the model was unavailable, refused the request or gave no usable answer. These do not count as failed jobs.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 40
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"failed\"})",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "auto",
+        "orientation": "auto"
+      }
+    },
+    {
+      "type": "stat",
+      "id": 85,
+      "title": "Success share",
+      "description": "Ready over ready and failed, for the rows as they stand now.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 40
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"ready\"}) / (sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"ready\"}) + sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"failed\"}))",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.9
+              },
+              {
+                "color": "green",
+                "value": 0.98
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "auto",
+        "orientation": "auto"
+      }
+    },
+    {
+      "type": "stat",
+      "id": 86,
+      "title": "Jobs in the AI queue",
+      "description": "Ready and running. Several jobs may concern one workout.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 40
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_jobs_ready{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"}) + sum(allure_jobs_claimed{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"})",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 10
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "auto",
+        "orientation": "auto"
+      }
+    },
+    {
+      "type": "stat",
+      "id": 87,
+      "title": "AI queue wait",
+      "description": "Age of the oldest job waiting for the single AI thread.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 40
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max(allure_jobs_latency_seconds{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"})",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 900
+              },
+              {
+                "color": "red",
+                "value": 3600
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto",
+        "justifyMode": "auto",
+        "orientation": "auto"
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 88,
+      "title": "Pending and failed summaries",
+      "description": "A rising failed line while jobs keep finishing points at unusable answers, such as a token limit reached.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 44
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"pending\"})",
+          "legendFormat": "Pending",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_workout_summaries{job=~\"$job\", instance=~\"$instance\", status=\"failed\"})",
+          "legendFormat": "Failed",
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 89,
+      "title": "AI queue",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 44
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_jobs_ready{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"})",
+          "legendFormat": "Ready",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_jobs_claimed{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"})",
+          "legendFormat": "Running",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_jobs_scheduled{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"})",
+          "legendFormat": "Scheduled",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(allure_jobs_failed{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"})",
+          "legendFormat": "Failed",
+          "refId": "D"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 90,
+      "title": "AI queue latency",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 44
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "max(allure_jobs_latency_seconds{job=~\"$job\", instance=~\"$instance\", queue=\"ai\"})",
+          "legendFormat": "Oldest job",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 91,
+      "title": "Model calls by result",
+      "description": "Calls by result. Truncated means the token limit was reached before a usable answer.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 52
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (result) (increase(allure_ai_requests_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
+          "legendFormat": "{{result}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 60,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 92,
+      "title": "Tokens",
+      "description": "Tokens reported by the provider, by direction.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 52
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (direction) (increase(allure_ai_tokens_total{job=~\"$job\", instance=~\"$instance\"}[$__rate_interval]))",
+          "legendFormat": "{{direction}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 93,
+      "title": "Average call duration",
+      "description": "Average seconds per answered call over the last hour; no data when there were no calls.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 52
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "expr": "sum(increase(allure_ai_request_duration_seconds_total{job=~\"$job\", instance=~\"$instance\"}[1h])) / sum(increase(allure_ai_requests_total{job=~\"$job\", instance=~\"$instance\", result=~\"ok|truncated|invalid\"}[1h]))",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "palette-classic"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "row",
       "id": 24,
       "title": "Federation",
       "collapsed": false,
@@ -1570,7 +2365,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 39
+        "y": 60
       },
       "panels": []
     },
@@ -1587,7 +2382,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 40
+        "y": 61
       },
       "targets": [
         {
@@ -1646,7 +2441,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 40
+        "y": 61
       },
       "targets": [
         {
@@ -1705,7 +2500,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 40
+        "y": 61
       },
       "targets": [
         {
@@ -1764,7 +2559,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 48
+        "y": 69
       },
       "targets": [
         {
@@ -1823,7 +2618,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 48
+        "y": 69
       },
       "targets": [
         {
@@ -1882,7 +2677,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 48
+        "y": 69
       },
       "targets": [
         {
@@ -1944,7 +2739,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 56
+        "y": 77
       },
       "targets": [
         {
@@ -2006,7 +2801,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 56
+        "y": 77
       },
       "targets": [
         {
@@ -2068,7 +2863,7 @@
         "h": 4,
         "w": 4,
         "x": 8,
-        "y": 56
+        "y": 77
       },
       "targets": [
         {
@@ -2130,7 +2925,7 @@
         "h": 4,
         "w": 3,
         "x": 12,
-        "y": 56
+        "y": 77
       },
       "targets": [
         {
@@ -2192,7 +2987,7 @@
         "h": 4,
         "w": 3,
         "x": 15,
-        "y": 56
+        "y": 77
       },
       "targets": [
         {
@@ -2254,7 +3049,7 @@
         "h": 4,
         "w": 3,
         "x": 18,
-        "y": 56
+        "y": 77
       },
       "targets": [
         {
@@ -2316,7 +3111,7 @@
         "h": 4,
         "w": 3,
         "x": 21,
-        "y": 56
+        "y": 77
       },
       "targets": [
         {
@@ -2382,7 +3177,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 60
+        "y": 81
       },
       "targets": [
         {
@@ -2450,7 +3245,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 60
+        "y": 81
       },
       "targets": [
         {
@@ -2500,7 +3295,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 68
+        "y": 89
       },
       "panels": []
     },
@@ -2517,7 +3312,7 @@
         "h": 4,
         "w": 3,
         "x": 0,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -2579,7 +3374,7 @@
         "h": 4,
         "w": 3,
         "x": 3,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -2641,7 +3436,7 @@
         "h": 4,
         "w": 3,
         "x": 6,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -2703,7 +3498,7 @@
         "h": 4,
         "w": 3,
         "x": 9,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -2765,7 +3560,7 @@
         "h": 4,
         "w": 3,
         "x": 12,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -2827,7 +3622,7 @@
         "h": 4,
         "w": 3,
         "x": 15,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -2889,7 +3684,7 @@
         "h": 4,
         "w": 3,
         "x": 18,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -2951,7 +3746,7 @@
         "h": 4,
         "w": 3,
         "x": 21,
-        "y": 69
+        "y": 90
       },
       "targets": [
         {
@@ -3013,7 +3808,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 73
+        "y": 94
       },
       "targets": [
         {
@@ -3117,7 +3912,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 73
+        "y": 94
       },
       "targets": [
         {
@@ -3185,7 +3980,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 81
+        "y": 102
       },
       "targets": [
         {
@@ -3253,7 +4048,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 81
+        "y": 102
       },
       "targets": [
         {
@@ -3312,7 +4107,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 81
+        "y": 102
       },
       "targets": [
         {
@@ -3362,7 +4157,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 89
+        "y": 110
       },
       "panels": []
     },
@@ -3379,7 +4174,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 90
+        "y": 111
       },
       "targets": [
         {
@@ -3438,7 +4233,7 @@
         "h": 8,
         "w": 4,
         "x": 8,
-        "y": 90
+        "y": 111
       },
       "targets": [
         {
@@ -3497,7 +4292,7 @@
         "h": 8,
         "w": 6,
         "x": 12,
-        "y": 90
+        "y": 111
       },
       "targets": [
         {
@@ -3551,7 +4346,7 @@
         "h": 8,
         "w": 6,
         "x": 18,
-        "y": 90
+        "y": 111
       },
       "targets": [
         {
@@ -3631,7 +4426,7 @@
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 98
+        "y": 119
       },
       "targets": [
         {
@@ -3686,7 +4481,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 104
+        "y": 125
       },
       "panels": []
     },
@@ -3703,7 +4498,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 105
+        "y": 126
       },
       "targets": [
         {
@@ -3762,7 +4557,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 105
+        "y": 126
       },
       "targets": [
         {
@@ -3821,7 +4616,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 105
+        "y": 126
       },
       "targets": [
         {
@@ -3880,7 +4675,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 113
+        "y": 134
       },
       "targets": [
         {
@@ -3939,7 +4734,7 @@
         "h": 8,
         "w": 4,
         "x": 8,
-        "y": 113
+        "y": 134
       },
       "targets": [
         {
@@ -4009,7 +4804,7 @@
         "h": 8,
         "w": 4,
         "x": 12,
-        "y": 113
+        "y": 134
       },
       "targets": [
         {
@@ -4074,7 +4869,7 @@
         "h": 8,
         "w": 5,
         "x": 16,
-        "y": 113
+        "y": 134
       },
       "targets": [
         {
@@ -4133,7 +4928,7 @@
         "h": 8,
         "w": 3,
         "x": 21,
-        "y": 113
+        "y": 134
       },
       "targets": [
         {
@@ -4191,7 +4986,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 121
+        "y": 142
       },
       "panels": []
     },
@@ -4208,7 +5003,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 122
+        "y": 143
       },
       "targets": [
         {
@@ -4267,7 +5062,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 122
+        "y": 143
       },
       "targets": [
         {
@@ -4322,7 +5117,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 130
+        "y": 151
       },
       "panels": []
     },
@@ -4339,7 +5134,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 131
+        "y": 152
       },
       "targets": [
         {
@@ -4398,7 +5193,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 131
+        "y": 152
       },
       "targets": [
         {
@@ -4457,7 +5252,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 131
+        "y": 152
       },
       "targets": [
         {
@@ -4511,7 +5306,7 @@
         "h": 8,
         "w": 6,
         "x": 0,
-        "y": 139
+        "y": 160
       },
       "targets": [
         {
@@ -4570,7 +5365,7 @@
         "h": 8,
         "w": 6,
         "x": 6,
-        "y": 139
+        "y": 160
       },
       "targets": [
         {
@@ -4629,7 +5424,7 @@
         "h": 8,
         "w": 6,
         "x": 12,
-        "y": 139
+        "y": 160
       },
       "targets": [
         {
@@ -4688,7 +5483,7 @@
         "h": 8,
         "w": 6,
         "x": 18,
-        "y": 139
+        "y": 160
       },
       "targets": [
         {
@@ -4747,7 +5542,7 @@
         "h": 8,
         "w": 24,
         "x": 0,
-        "y": 147
+        "y": 168
       },
       "targets": [
         {

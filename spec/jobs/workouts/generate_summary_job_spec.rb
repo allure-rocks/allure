@@ -11,17 +11,18 @@ RSpec.describe Workouts::GenerateSummaryJob, :assistant do
   let(:user) { create(:user, ai_enabled: true) }
   let(:workout) { create(:workout, user:, started_at: 2.days.ago) }
 
-  def completion(content, model: "qwen")
+  def completion(content, model: "qwen", finish_reason: "stop", prompt_tokens: 100, completion_tokens: 40)
     {
       "id" => "chatcmpl-spec", "model" => model,
-      "choices" => [ { "finish_reason" => "stop", "message" => { "role" => "assistant", "content" => content } } ],
-      "usage" => { "prompt_tokens" => 100, "completion_tokens" => 40 }
+      "choices" => [ { "finish_reason" => finish_reason, "message" => { "role" => "assistant", "content" => content } } ],
+      "usage" => { "prompt_tokens" => prompt_tokens, "completion_tokens" => completion_tokens }
     }
   end
 
-  def stub_answers(*contents)
-    responses = contents.map do |content|
-      { status: 200, body: completion(content).to_json, headers: { "Content-Type" => "application/json" } }
+  def stub_answers(*answers)
+    responses = answers.map do |answer|
+      body = answer.is_a?(Hash) ? answer : completion(answer)
+      { status: 200, body: body.to_json, headers: { "Content-Type" => "application/json" } }
     end
     stub_request(:post, url).to_return(*responses)
   end
@@ -49,6 +50,10 @@ RSpec.describe Workouts::GenerateSummaryJob, :assistant do
     previous.nil? ? ENV.delete("AI_REQUEST_OPTIONS") : ENV["AI_REQUEST_OPTIONS"] = previous
   end
 
+  def counter_value(name, labels = {})
+    MetricCounter.find_by(name: name.to_s, labels: labels.transform_keys(&:to_s))&.value
+  end
+
   it "writes a verified answer and counts the call" do
     schedule
     stub_answers(valid_answer)
@@ -63,6 +68,58 @@ RSpec.describe Workouts::GenerateSummaryJob, :assistant do
     expect(row.requests_count).to eq(1)
     expect(row.generated_at).to be_present
     expect(row.last_error).to be_nil
+  end
+
+  it "counts two truncated empty answers without marking the row ready" do
+    schedule
+    truncated = completion("", finish_reason: "length")
+    stub_answers(truncated, truncated)
+
+    described_class.perform_now(workout)
+
+    row = workout.reload.assistant_summary
+    expect(row).to be_failed
+    expect(row.last_error).to eq("invalid")
+    expect(row.requests_count).to eq(2)
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "truncated")).to eq(2)
+    expect(counter_value(:ai_tokens_total, kind: "summary", direction: "prompt")).to eq(200)
+    expect(counter_value(:ai_tokens_total, kind: "summary", direction: "completion")).to eq(80)
+  end
+
+  it "counts a malformed answer and its valid retry separately" do
+    schedule
+    stub_answers(completion(""), valid_answer)
+
+    described_class.perform_now(workout)
+
+    row = workout.reload.assistant_summary
+    expect(row).to be_ready
+    expect(row.requests_count).to eq(2)
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "invalid")).to eq(1)
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(1)
+    expect(counter_value(:ai_tokens_total, kind: "summary", direction: "prompt")).to eq(200)
+    expect(counter_value(:ai_tokens_total, kind: "summary", direction: "completion")).to eq(80)
+  end
+
+  it "marks a verified answer ok even when the provider hit its length limit" do
+    schedule
+    stub_answers(completion(valid_answer, finish_reason: "length"))
+
+    described_class.perform_now(workout)
+
+    expect(workout.reload.assistant_summary).to be_ready
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(1)
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "truncated")).to be_nil
+  end
+
+  it "leaves the summary ready when a counter write fails" do
+    schedule
+    stub_answers(valid_answer)
+    allow(MetricCounter).to receive(:add).and_raise(StandardError, "metrics unavailable")
+
+    expect { described_class.perform_now(workout) }.not_to raise_error
+
+    expect(workout.reload.assistant_summary).to be_ready
   end
 
   it "asks the provider in the member's voice" do
@@ -144,6 +201,8 @@ RSpec.describe Workouts::GenerateSummaryJob, :assistant do
     row = workout.reload.assistant_summary
     expect(row).to be_ready
     expect(row.requests_count).to eq(2)
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "invalid")).to eq(1)
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(1)
     expect(a_request(:post, url).with { |request|
       JSON.parse(request.body)["messages"].last["content"].include?("previous answer was refused")
     }).to have_been_requested
@@ -168,6 +227,29 @@ RSpec.describe Workouts::GenerateSummaryJob, :assistant do
     expect(row.requests_count).to eq(2)
   end
 
+  it "keeps metrics from a completed attempt when the retry is unavailable" do
+    schedule
+    invented = JSON.generate(
+      "title" => "Le tour",
+      "sentences" => [
+        { "text" => "Vous avez parcouru 300 m.", "fact_ids" => [ "baseline:distance" ] },
+        { "text" => "Votre vitesse moyenne était de 99,0 km/h.", "fact_ids" => [ "baseline:average" ] }
+      ]
+    )
+    stub_request(:post, url).to_return(
+      { status: 200, body: completion(invented).to_json, headers: { "Content-Type" => "application/json" } },
+      { status: 503, body: { "error" => { "message" => "Upstream is down" } }.to_json,
+        headers: { "Content-Type" => "application/json" } }
+    )
+
+    described_class.perform_now(workout)
+
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "invalid")).to eq(1)
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "unavailable")).to eq(1)
+    expect(counter_value(:ai_tokens_total, kind: "summary", direction: "prompt")).to eq(100)
+    expect(counter_value(:ai_tokens_total, kind: "summary", direction: "completion")).to eq(40)
+  end
+
   it "fails rejected on a terminal provider rejection" do
     schedule
     stub_request(:post, url).to_return(
@@ -179,6 +261,8 @@ RSpec.describe Workouts::GenerateSummaryJob, :assistant do
 
     expect(workout.reload.assistant_summary).to be_failed
     expect(workout.assistant_summary.last_error).to eq("rejected")
+    expect(counter_value(:ai_requests_total, kind: "summary", result: "rejected")).to eq(1)
+    expect(counter_value(:ai_request_duration_seconds_total, kind: "summary")).to be_nil
   end
 
   it "deletes a pending row whose owner withdrew consent" do

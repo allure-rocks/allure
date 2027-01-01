@@ -10,6 +10,24 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- The reference Grafana dashboard has an Assistant row: summaries ready, pending
+  and failed, their success share, and the AI queue's jobs and wait. It also has
+  panels for model calls by result, tokens and average call duration.
+
+### Changed
+
+- Assistant call duration is now exported as the
+  `allure_ai_request_duration_seconds_total` counter instead of the
+  `allure_ai_request_duration_seconds` histogram.
+
+### Fixed
+
+- Assistant metrics now reach `/metrics` from the persisted counters.
+- Empty and truncated assistant answers are counted, including towards
+  `AI_MAX_REQUESTS_PER_DAY`.
+
 ## [0.12.1] - 2027-01-01
 
 ### Changed

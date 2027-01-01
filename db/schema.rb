@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_01_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "postgis"
@@ -627,6 +627,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_120000) do
     t.check_constraint "elapsed_time >= 0", name: "laps_elapsed_time"
     t.check_constraint "moving_time >= 0 AND moving_time <= elapsed_time", name: "laps_moving_time"
     t.check_constraint "number >= 1", name: "laps_number"
+  end
+
+  create_table "metric_counters", force: :cascade do |t|
+    t.string "name", null: false
+    t.jsonb "labels", default: {}, null: false
+    t.float "value", default: 0.0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name", "labels"], name: "index_metric_counters_on_name_and_labels", unique: true
+    t.check_constraint "value >= 0::double precision", name: "metric_counters_value_nonnegative"
   end
 
   create_table "notifications", force: :cascade do |t|

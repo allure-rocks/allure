@@ -52,6 +52,7 @@ cached for 15 seconds, so frequent scrapes cost little.
 | Build and process | `allure_info{version}`, `allure_process_*`, `allure_gc_*` |
 | HTTP | `rails_requests_total`, `rails_request_duration_seconds`, `rails_view_runtime_seconds`, `rails_db_runtime_seconds` |
 | Jobs | `allure_jobs_{ready,scheduled,claimed,blocked,failed,paused}{queue}`, `allure_jobs_latency_seconds{queue}`, `allure_jobs_processes{kind,state}`, `allure_jobs_recurring_last_run_age_seconds{task}`, `allure_jobs_database_up` |
+| Assistant | `allure_workout_summaries{status}`, `allure_ai_requests_total{kind,result}`, `allure_ai_request_duration_seconds_total{kind}`, `allure_ai_tokens_total{kind,direction}` |
 | Accounts | `allure_users{state}`, new and active accounts over 7 and 30 days, `allure_sessions_open`, `allure_users_second_factor{state}`, `allure_users_sign_in_methods{method}` |
 | Activities | `allure_workouts`, distance and moving time totals, `allure_workout_publications{status,audience}`, `allure_segment_publications`, `allure_segments`, `allure_segment_efforts` |
 | Imports | `allure_import_batches{status,source}`, `allure_import_failed_entries`, `allure_import_connection*` |
@@ -73,8 +74,8 @@ The repository ships a dashboard, `docs/grafana/allure.json`. In Grafana, open
 **Dashboards → New → Import**, upload the file and pick your Prometheus data
 source. Its variables select the data source, the scrape job, the instance and
 the queue; version changes appear as annotations. Its rows cover instance
-health, HTTP, background jobs, federation, usage, imports, API and push,
-authentication and resources.
+health, HTTP, background jobs, the workout assistant, federation, usage,
+imports, API and push, authentication and resources.
 
 It defines no alerts. Good first candidates:
 
