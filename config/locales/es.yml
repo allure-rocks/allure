@@ -1981,6 +1981,7 @@ es:
       - sessions.json: sesiones abiertas, con el dispositivo, la dirección IP y el método de inicio de sesión.
       - workouts/index.json y workouts/index.csv: una fila por actividad.
       - workouts/originals-NNN.zip: tus archivos originales tal como se importaron, como máximo %{per_archive} por archivo.
+      - assistant.json: los resúmenes de tus actividades escritos por el asistente.
       - records.json: récords y mejores esfuerzos.
       - segments.json y segments.geojson: tus segmentos y su perfil de altitud.
       - equipment.json, publishing_profiles.json, privacy_zones.geojson: equipo, perfiles de publicación, zonas de privacidad.

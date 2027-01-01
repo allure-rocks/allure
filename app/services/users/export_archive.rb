@@ -44,6 +44,7 @@ module Users
         write_json("privacy_zones.geojson", privacy_zones)
         write_json("publications.json", publications)
         write_social
+        write_json("assistant.json", assistant_summaries)
         write_avatar
         write_photos
       end
@@ -411,6 +412,23 @@ module Users
           undone_at: time(reaction.undone_at),
           workout_id: reaction.workout&.to_param,
           remote_note_uri: reaction.remote_note&.uri
+        }
+      end
+    end
+
+    # The assistant's workout summaries (docs/dev/AI.md §5): what it wrote,
+    # never the facts it wrote from.
+    def assistant_summaries
+      WorkoutSummary.where(workout: @user.workouts).includes(:workout).order(:id).filter_map do |summary|
+        next if summary.sentences.empty?
+
+        {
+          workout_id: summary.workout.to_param,
+          locale: summary.locale,
+          title: summary.title,
+          sentences: summary.sentences.map { it["text"] },
+          model: summary.model,
+          generated_at: time(summary.generated_at)
         }
       end
     end

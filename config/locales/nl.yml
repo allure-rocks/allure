@@ -1981,6 +1981,7 @@ nl:
       - sessions.json: open sessies, met het apparaat, het IP-adres en de inlogmethode.
       - workouts/index.json en workouts/index.csv: één regel per activiteit.
       - workouts/originals-NNN.zip: je originele bestanden zoals ze zijn geïmporteerd, maximaal %{per_archive} per archief.
+      - assistant.json: de samenvattingen van je activiteiten die de assistent heeft geschreven.
       - records.json: records en beste prestaties.
       - segments.json en segments.geojson: je segmenten en hun hoogteprofiel.
       - equipment.json, publishing_profiles.json, privacy_zones.geojson: uitrusting, publicatieprofielen, privacyzones.
