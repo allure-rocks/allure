@@ -33,7 +33,9 @@ RSpec.describe "Session hardening" do
           expect(session[:_csrf_token]).to be_present
           cookie = Array(response.headers["Set-Cookie"]).join("\n")
             .lines.find { |line| line.start_with?("_allure_session=") }
-          expect(cookie).to include("expires=#{(Time.current + Allure::Auth::Config.session_max_lifetime).httpdate}")
+          # Rack counts the days from the server's local clock (`Time.now`), so
+          # across a daylight-saving change they are not 24 hours each.
+          expect(cookie).to include("expires=#{(Time.now + Allure::Auth::Config.session_max_lifetime).httpdate}")
           expect(cookie).to include("httponly", "samesite=lax")
         end
       end
