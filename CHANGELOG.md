@@ -33,6 +33,8 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- The account export now includes your workout summaries (`assistant.json`), as
+  documented.
 - Pagination keeps its links inside narrow cards on phones and in the settings
   column, with a compact phone presentation and an accessible current page.
 - A page requested beyond the end returns to the last available page without

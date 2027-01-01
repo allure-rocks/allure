@@ -1945,6 +1945,7 @@ en:
       - sessions.json: open sessions, with the device, IP address and sign-in method.
       - workouts/index.json and workouts/index.csv: one row per workout.
       - workouts/originals-NNN.zip: your original files as imported, at most %{per_archive} per archive.
+      - assistant.json: the assistant's summaries of your workouts.
       - records.json: records and best efforts.
       - segments.json and segments.geojson: your segments and their elevation profile.
       - equipment.json, publishing_profiles.json, privacy_zones.geojson: equipment, publishing profiles, privacy zones.

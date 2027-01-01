@@ -38,6 +38,21 @@ RSpec.describe Users::ExportArchive do
     expect(JSON.parse(entries["sessions.json"]).sole).to include("ip_address" => "192.0.2.10", "device" => "Firefox")
   end
 
+  it "exports the workout summaries, never their facts, and nobody else's" do
+    workout = recording(Time.utc(2026, 8, 1, 6))
+    create(:workout_summary, :ready, workout:, facts: [ { "id" => "company:secret" } ])
+    create(:workout_summary, workout: recording(Time.utc(2026, 8, 2, 6)))
+    create(:workout_summary, :ready, workout: create(:workout))
+
+    described_class.new(user:, now:).write(path)
+
+    summary = JSON.parse(entries["assistant.json"]).sole
+    expect(summary).to include("workout_id" => workout.to_param, "locale" => "fr", "title" => "Le tour du lac",
+                               "model" => "qwen",
+                               "sentences" => [ "Vous avez parcouru 62,4 km avec 850 m de dénivelé." ])
+    expect(entries["assistant.json"]).not_to include("company:secret", "baseline:distance")
+  end
+
   it "exports the power curve and the power records" do
     workout = recording(Time.utc(2026, 8, 1, 6))
     create(:power_effort, workout:, user:, sport: workout.sport, duration_key: "min5", duration_seconds: 300,
