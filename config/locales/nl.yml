@@ -5844,6 +5844,8 @@ nl:
       loading: Grafiek laden…
       empty: Geen gegevens om weer te geven.
       error: De grafiek kon niet worden geladen.
+      other_sports: Andere sporten
+      legend_label: Sporten in de grafiek
     calendar:
       label: Activiteitenkalender
       hint: "Elke cel is een dag, gekleurd volgens de gekozen meetwaarde. De kalender toont de laatste weken; met de pijlen ga je terug in de tijd. Tik of klik op een dag voor de details per sport en een knop naar de activiteiten van die dag; houd ingedrukt en schuif om door de dagen te bladeren."

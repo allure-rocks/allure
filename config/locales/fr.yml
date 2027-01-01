@@ -5845,6 +5845,8 @@ fr:
       loading: Chargement du graphique…
       empty: Aucune donnée à afficher.
       error: Le graphique n'a pas pu être chargé.
+      other_sports: Autres sports
+      legend_label: Sports du graphique
     calendar:
       label: Calendrier d'activité
       hint: "Chaque case est un jour, colorée selon la métrique choisie. Le calendrier montre les dernières semaines ; les flèches remontent dans le temps. Touchez ou cliquez un jour pour son détail par sport et le bouton vers ses activités ; un appui long puis un glissement parcourt les jours."

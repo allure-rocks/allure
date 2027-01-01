@@ -21,8 +21,13 @@
          data-stats-chart-unit-system-value="<%= current_user.unit_system %>"
          data-stats-chart-distance-label-value="<%= t("stats.chart.distance_title") %>"
          data-stats-chart-unit-label-value="<%= t(current_user.unit_system == "imperial" ? "units.symbols.mile" : "units.symbols.kilometre") %>"
+         data-stats-chart-metre-label-value="<%= t("units.symbols.metre") %>"
+         data-stats-chart-foot-label-value="<%= t("units.symbols.foot") %>"
+         data-stats-chart-other-sports-label-value="<%= t("stats.chart.other_sports") %>"
+         data-stats-chart-total-label-value="<%= t("stats.calendar.total") %>"
          data-stats-chart-locale-value="<%= I18n.locale %>">
-      <div data-stats-chart-target="container"></div>
+      <div data-stats-chart-target="container" aria-hidden="true"></div>
+      <ul class="hub-mix-legend stats-chart-legend" data-stats-chart-target="legend" aria-label="<%= t("stats.chart.legend_label") %>" hidden></ul>
       <div data-stats-chart-target="loading" class="text-secondary">
         <i class="ti ti-loader me-1"></i><%= t("stats.chart.loading") %>
       </div>

@@ -420,7 +420,8 @@ locked Ruby environment.
 simplification, interactive-map accessibility, the confirmation focus, the
 iGPSPORT protocol, shared files, the import-source contract, the analysis-tabs
 keyboard stops, the photo consent withdrawal, the year-review player logic,
-the served icon font and the defined CSS custom properties, but no general
+the statistics time-series grouping, the served icon font and the defined CSS
+custom properties, but no general
 frontend test, lint, formatter, typecheck, or build script. `test:browser`
 (`spec/browser/`) needs a served application: run it through
 `dip browser_checks`, which measures the styleguide in Chromium
@@ -439,7 +440,8 @@ There is no general JavaScript test suite; the focused Node tests cover the
 static route renderer, interactive-map accessibility, the confirmation focus,
 the iGPSPORT protocol, shared files, the import-source contract, the
 analysis-tabs keyboard stops, the photo consent withdrawal, the year-review
-player logic, the served icon font and the defined CSS custom properties.
+player logic, the statistics time-series grouping, the served icon font and the
+defined CSS custom properties.
 `dip browser_checks` covers only what `/styleguide` renders: metric-tile
 layout, a clean page, surfaces and edges, sideways scroll, cut text, broken
 words, accessibility rules, colour contrast, touch targets, and the keyboard in
@@ -1144,7 +1146,8 @@ Brakeman. `.github/workflows/ci.yml` runs those checks against PostgreSQL
 18/PostGIS 3.6 on every pull request and on `main`, and also performs an
 explicit Vite build and the focused static-route renderer, iGPSPORT protocol,
 confirmation-focus, shared-files, import-source, analysis-tabs keyboard,
-icon-font, photo-consent, year-review player and CSS-variables tests with
+statistics time-series, icon-font, photo-consent, year-review player and
+CSS-variables tests with
 Node 24, and the styleguide browser checks (`script/browser-checks`) in the
 runner's Chrome. Its
 `docs` job builds the operator documentation on every pull request and on
@@ -1169,6 +1172,7 @@ dip npm run test:shared-files
 dip npm run test:import-source
 dip npm run test:icon-font
 dip npm run test:analysis-tabs
+dip npm run test:stats-time-series
 dip npm run test:photo-consent
 dip npm run test:year-review
 dip npm run test:css-variables
