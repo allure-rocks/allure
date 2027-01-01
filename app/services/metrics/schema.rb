@@ -100,10 +100,17 @@ module Metrics
       { name: :weather_requests_total, tags: %i[endpoint result],
         comment: "Open-Meteo requests by endpoint (forecast, archive) and result (ok, unavailable, rejected)." },
       { name: :ai_requests_total, tags: %i[kind result],
-        comment: "Assistant provider calls by kind and result (ok, invalid, rejected, unavailable)." },
+        label_values: { kind: %w[summary], result: %w[ok truncated invalid rejected unavailable] }, persisted: true,
+        comment: "Assistant provider calls by kind and result (ok, truncated, invalid, rejected, unavailable)." },
       { name: :ai_tokens_total, tags: %i[kind direction],
-        comment: "Tokens reported by the assistant provider, by kind and direction (prompt, completion)." }
+        label_values: { kind: %w[summary], direction: %w[prompt completion] }, persisted: true,
+        comment: "Tokens reported by the assistant provider, by kind and direction (prompt, completion)." },
+      { name: :ai_request_duration_seconds_total, tags: %i[kind],
+        label_values: { kind: %w[summary] }, persisted: true,
+        comment: "Seconds spent on answered assistant provider attempts, by kind." }
     ].freeze
+
+    PERSISTED_COUNTERS = COUNTERS.select { |counter| counter[:persisted] }.freeze
 
     HISTOGRAMS = [
       { name: :best_efforts_rebuild_duration_seconds, tags: %i[phase context],
@@ -111,10 +118,7 @@ module Metrics
         comment: "Best-efforts rebuild duration; phase is compute or persist, context import, reanalysis, backfill, or credit." },
       { name: :power_efforts_rebuild_duration_seconds, tags: %i[phase context],
         buckets: [ 0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60 ],
-        comment: "Power-efforts rebuild duration; phase is compute or persist, context import, reanalysis, or backfill." },
-      { name: :ai_request_duration_seconds, tags: %i[kind],
-        buckets: [ 1, 2.5, 5, 10, 20, 30, 60, 120, 300 ],
-        comment: "Assistant provider call duration, by kind." }
+        comment: "Power-efforts rebuild duration; phase is compute or persist, context import, reanalysis, or backfill." }
     ].freeze
 
     class << self

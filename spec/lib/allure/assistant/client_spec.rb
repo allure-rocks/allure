@@ -61,6 +61,7 @@ RSpec.describe Allure::Assistant::Client do
     expect(result.prompt_tokens).to eq(120)
     expect(result.completion_tokens).to eq(40)
     expect(result.calls).to eq(1)
+    expect(result.finish_reason).to eq("stop")
     expect(result).not_to be_prompt_only
 
     expect(body_sent).to include(
@@ -216,6 +217,69 @@ RSpec.describe Allure::Assistant::Client do
     expect {
       client.complete(system: "s", user: "u", schema:)
     }.to raise_error(described_class::MalformedResponseError, /not JSON/)
+  end
+
+  it "keeps usage and the finish reason when a 2xx answer has no content" do
+    body = answer.merge(
+      "choices" => [ { "finish_reason" => "length", "message" => { "content" => "  " } } ]
+    )
+    stub_completion(body:)
+
+    expect {
+      client.complete(system: "s", user: "u", schema:)
+    }.to raise_error(described_class::MalformedResponseError, "the answer carries no content") do |error|
+      expect(error.calls).to eq(1)
+      expect(error.prompt_tokens).to eq(120)
+      expect(error.completion_tokens).to eq(40)
+      expect(error.finish_reason).to eq("length")
+    end
+  end
+
+  it "uses safe accounting defaults for a non-JSON answer" do
+    stub_completion(body: "<html>proxy</html>")
+
+    expect {
+      client.complete(system: "s", user: "u", schema:)
+    }.to raise_error(described_class::MalformedResponseError, "the answer is not JSON") do |error|
+      expect(error.calls).to eq(1)
+      expect(error.prompt_tokens).to eq(0)
+      expect(error.completion_tokens).to eq(0)
+      expect(error.finish_reason).to be_nil
+    end
+  end
+
+  it "uses safe accounting defaults when an answer is oversized" do
+    stub_completion(body: "x" * (described_class::MAX_RESPONSE_BYTES + 1))
+
+    expect {
+      client.complete(system: "s", user: "u", schema:)
+    }.to raise_error(described_class::MalformedResponseError,
+                     "the answer exceeds #{described_class::MAX_RESPONSE_BYTES} bytes") do |error|
+      expect(error.calls).to eq(1)
+      expect(error.prompt_tokens).to eq(0)
+      expect(error.completion_tokens).to eq(0)
+      expect(error.finish_reason).to be_nil
+    end
+  end
+
+  it "keeps both calls when the schema fallback answer is malformed" do
+    refusal = {
+      "error" => { "message" => "response_format json_schema is refused" }
+    }
+    malformed = answer.merge(
+      "choices" => [ { "finish_reason" => "length", "message" => { "content" => "" } } ]
+    )
+    stub_request(:post, url).to_return(json_response(refusal, status: 400), json_response(malformed))
+
+    expect {
+      client.complete(system: "s", user: "u", schema:)
+    }.to raise_error(described_class::MalformedResponseError, "the answer carries no content") do |error|
+      expect(error.calls).to eq(2)
+      expect(error.prompt_tokens).to eq(120)
+      expect(error.completion_tokens).to eq(40)
+      expect(error.finish_reason).to eq("length")
+    end
+    expect(a_request(:post, url)).to have_been_requested.twice
   end
 
   it "falls back to the configured model when the answer names none" do

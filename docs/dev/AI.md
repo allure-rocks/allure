@@ -106,6 +106,8 @@ endpoint stalled without it), `stream: false`, and:
   validation.
 - The answer's `usage` feeds the token metrics; its `model` is what
   `workout_summaries.model` stores.
+- Every answered call counts, including an empty one, both in the metrics and
+  towards `AI_MAX_REQUESTS_PER_DAY`; each attempt carries its own result.
 - Errors: a 400 is terminal, except the one `json_schema` fallback; 401, 403
   and 404 are terminal; 429 and 5xx are retried with exponential back-off
   (three attempts); a transport error or a timeout is retried like a 5xx.
@@ -693,9 +695,11 @@ The account export does carry it, because it is the member's own data
   `bin/rails workouts:summaries` (`AFTER_ID=` to resume).
 - `/metrics`: `allure_workout_summaries{status}`,
   `allure_ai_requests_total{kind,result}`,
-  `allure_ai_request_duration_seconds{kind}` (histogram) and
-  `allure_ai_tokens_total{kind,direction}`; `ai` joins the fixed queue
-  vocabulary of `allure_jobs_*`; `Metrics::Catalog` mapping and the i18n guard
+  `allure_ai_request_duration_seconds_total{kind}` (counter of seconds over
+  answered attempts) and `allure_ai_tokens_total{kind,direction}`. Average call
+  duration is its increase divided by the increase of requests with
+  `result=~"ok|truncated|invalid"`; there are no percentiles. `ai` joins the fixed
+  queue vocabulary of `allure_jobs_*`; `Metrics::Catalog` mapping and the i18n guard
   ([METRICS.md](METRICS.md)).
 - Queues: `ai`, one thread. A dedicated `ai-worker` service in
   `docker-compose.yml` and `docker-compose.production.yml`, never in the main

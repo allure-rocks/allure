@@ -100,4 +100,62 @@ RSpec.describe Metrics::Collector do
       expect(metric_value(:import_batches, status: "queued", source: "garmin_connect")).to eq(1)
     end
   end
+
+  it "exports durable assistant counters with closed zero-filled labels" do
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "ok" }, by: 3)
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "invalid" }, by: 2)
+    MetricCounter.add(name: "ai_tokens_total", labels: { kind: "summary", direction: "prompt" }, by: 120)
+    MetricCounter.add(name: "ai_request_duration_seconds_total", labels: { kind: "summary" }, by: 1.5)
+    MetricCounter.add(name: "unknown_total", labels: { secret: "do-not-export" }, by: 99)
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "other" }, by: 99)
+    MetricCounter.add(name: "ai_tokens_total", labels: { kind: "chat", direction: "prompt" }, by: 99)
+
+    refresh_counters
+
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(3)
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "invalid")).to eq(2)
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "truncated")).to eq(0)
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "other")).to be_nil
+    expect(metric_value(:ai_tokens_total, kind: "summary", direction: "prompt")).to eq(120)
+    expect(metric_value(:ai_tokens_total, kind: "summary", direction: "completion")).to eq(0)
+    expect(metric_value(:ai_request_duration_seconds_total, kind: "summary")).to eq(1.5)
+    exposition = Prometheus::Client::Formats::Text.marshal(Yabeda::Prometheus.registry)
+    expect(exposition).not_to include("unknown_total", "do-not-export", 'result="other"', 'kind="chat"')
+  end
+
+  it "does not double count a second refresh and adds growth once" do
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "ok" }, by: 2)
+    refresh_counters
+    refresh_counters
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(2)
+
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "ok" }, by: 3)
+    refresh_counters
+    refresh_counters
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(5)
+  end
+
+  it "does not raise or decrease when a durable total is restored lower" do
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "ok" }, by: 5)
+    refresh_counters
+    MetricCounter.find_by!(name: "ai_requests_total").update_column(:value, 1)
+
+    expect { refresh_counters }.not_to raise_error
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(5)
+  end
+
+  it "keeps previous counter values when the durable family query fails" do
+    MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: "ok" }, by: 4)
+    refresh_counters
+    Metrics::Cache.reset!
+    allow(MetricCounter).to receive(:where).and_raise(ActiveRecord::ConnectionNotEstablished)
+
+    expect { described_class.refresh! }.not_to raise_error
+    expect(metric_value(:ai_requests_total, kind: "summary", result: "ok")).to eq(4)
+  end
+
+  def refresh_counters
+    Metrics::Cache.reset!
+    described_class.refresh!
+  end
 end

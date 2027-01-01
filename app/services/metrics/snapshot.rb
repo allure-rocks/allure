@@ -6,11 +6,11 @@ module Metrics
   # failing family is omitted from the exposition, never propagated into
   # Yabeda's collect block.
   #
-  # Everything here is a bounded count or sum over check-constrained enums and
-  # fixed queue names. No query returns user-supplied identifiers, domains, or
-  # payloads.
+  # Domain queries return bounded counts or sums over check-constrained enums
+  # and fixed queue names. Persisted counter labels are checked against closed
+  # declarations and discarded otherwise; no identifiers or payloads are exported.
   class Snapshot
-    Result = Data.define(:domain, :activity, :users, :storage, :databases, :jobs, :federation)
+    Result = Data.define(:domain, :activity, :users, :storage, :databases, :jobs, :federation, :counters)
 
     def call
       Result.new(
@@ -20,7 +20,8 @@ module Metrics
         storage: safe { storage_family },
         databases: safe { databases_family },
         jobs: safe { jobs_family },
-        federation: safe { federation_family }
+        federation: safe { federation_family },
+        counters: safe { counters_family }
       )
     end
 
@@ -31,6 +32,50 @@ module Metrics
     rescue StandardError => error
       Rails.error.report(error, handled: true, context: { component: self.class.name })
       nil
+    end
+
+    # Worker-written counters are read independently so a failure here does not
+    # hide the other database families. The hash contains every closed label
+    # combination, including zeroes; unknown names and labels never enter it.
+    def counters_family
+      declarations = Metrics::Schema::PERSISTED_COUNTERS.index_by { |counter| counter[:name].to_s }
+      totals = {}
+      declarations.each_value do |declaration|
+        counter_combinations(declaration).each do |labels|
+          totals[[ declaration[:name].to_s, labels ]] = 0.0
+        end
+      end
+
+      MetricCounter.where(name: declarations.keys).pluck(:name, :labels, :value).each do |name, labels, value|
+        declaration = declarations[name]
+        next unless declaration
+
+        normalized = normalize_counter_labels(labels, declaration)
+        next unless normalized
+
+        key = [ name, normalized ]
+        totals[key] = value.to_f if totals.key?(key)
+      end
+      totals
+    end
+
+    def counter_combinations(declaration)
+      declaration.fetch(:label_values).reduce([ {} ]) do |combinations, (key, values)|
+        combinations.flat_map do |labels|
+          values.map { |value| labels.merge(key => value) }
+        end
+      end
+    end
+
+    def normalize_counter_labels(labels, declaration)
+      return unless labels.is_a?(Hash)
+
+      normalized = labels.to_h { |key, value| [ key.to_s, value.to_s ] }
+      allowed = declaration.fetch(:label_values)
+      return unless normalized.keys.sort == allowed.keys.map(&:to_s).sort
+      return unless allowed.all? { |key, values| values.include?(normalized[key.to_s]) }
+
+      allowed.keys.index_with { |key| normalized[key.to_s] }
     end
 
     def domain_family

@@ -96,5 +96,9 @@ model.
 ## Metrics
 
 `allure_workout_summaries{status}`, `allure_ai_requests_total{kind,result}`,
-`allure_ai_request_duration_seconds{kind}` and
+`allure_ai_request_duration_seconds_total{kind}` and
 `allure_ai_tokens_total{kind,direction}`.
+
+`truncated` means the token limit was reached before a usable answer. Raise
+`max_tokens` in `AI_REQUEST_OPTIONS`, and raise `AI_TIMEOUT` with it so the longer
+answer has time to finish.

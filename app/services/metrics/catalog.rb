@@ -137,14 +137,14 @@ module Metrics
       Entry.new(family: "allure_push_deliveries_total", kind: :counter, admin: nil),
       Entry.new(family: "allure_weather_requests_total", kind: :counter, admin: nil),
       Entry.new(family: "allure_ai_requests_total", kind: :counter, admin: nil),
-      Entry.new(family: "allure_ai_tokens_total", kind: :counter, admin: nil)
+      Entry.new(family: "allure_ai_tokens_total", kind: :counter, admin: nil),
+      Entry.new(family: "allure_ai_request_duration_seconds_total", kind: :counter, admin: nil)
     ].freeze
 
     # Declared by Metrics::Schema; technical timings with no console panel.
     HISTOGRAMS = [
       Entry.new(family: "allure_best_efforts_rebuild_duration_seconds", kind: :histogram, admin: nil),
-      Entry.new(family: "allure_power_efforts_rebuild_duration_seconds", kind: :histogram, admin: nil),
-      Entry.new(family: "allure_ai_request_duration_seconds", kind: :histogram, admin: nil)
+      Entry.new(family: "allure_power_efforts_rebuild_duration_seconds", kind: :histogram, admin: nil)
     ].freeze
 
     # A family that may legitimately be absent from a scrape: RSS is only

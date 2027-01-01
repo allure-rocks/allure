@@ -35,9 +35,7 @@ module Workouts
       return if row.ready? && row.version == Allure::Insights::VERSION && row.facts_digest == snapshot.digest
       raise BudgetExhaustedError if SummaryRefresh.budget_exhausted?
 
-      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-      outcome = SummaryGeneration.new.call(snapshot)
-      record_metrics(outcome, Process.clock_gettime(Process::CLOCK_MONOTONIC) - started)
+      outcome = SummaryGeneration.new.call(snapshot, on_attempt: ->(attempt) { record_attempt_metrics(attempt) })
       row = WorkoutSummary.find_by(id: row.id)
       return unless row
 
@@ -68,19 +66,22 @@ module Workouts
 
     private
 
-    def record_metrics(outcome, duration)
-      result = outcome.verified&.valid? ? "ok" : "invalid"
-      Yabeda.allure.ai_requests_total.increment({ kind: "summary", result: }, by: outcome.calls)
-      Yabeda.allure.ai_request_duration_seconds.measure({ kind: "summary" }, duration)
-      Yabeda.allure.ai_tokens_total.increment({ kind: "summary", direction: "prompt" }, by: outcome.prompt_tokens)
-      Yabeda.allure.ai_tokens_total.increment({ kind: "summary", direction: "completion" },
-                                              by: outcome.completion_tokens)
+    def record_attempt_metrics(attempt)
+      return unless %w[ok truncated invalid].include?(attempt.result)
+
+      MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: attempt.result },
+                        by: attempt.calls)
+      MetricCounter.add(name: "ai_request_duration_seconds_total", labels: { kind: "summary" }, by: attempt.duration)
+      MetricCounter.add(name: "ai_tokens_total", labels: { kind: "summary", direction: "prompt" },
+                        by: attempt.prompt_tokens)
+      MetricCounter.add(name: "ai_tokens_total", labels: { kind: "summary", direction: "completion" },
+                        by: attempt.completion_tokens)
     rescue StandardError => error
       Rails.error.report(error, handled: true, context: { component: "summary_metrics" })
     end
 
     def count_request(result)
-      Yabeda.allure.ai_requests_total.increment({ kind: "summary", result: })
+      MetricCounter.add(name: "ai_requests_total", labels: { kind: "summary", result: })
     rescue StandardError => error
       Rails.error.report(error, handled: true, context: { component: "ai_requests_total" })
     end

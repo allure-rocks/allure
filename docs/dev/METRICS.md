@@ -51,6 +51,21 @@ supported answer is the prometheus-client `DirectFileStore` (documented, not
 configured) or a single web process. Database-derived gauges are identical in
 every process.
 
+The `allure_ai_requests_total`, `allure_ai_tokens_total` and
+`allure_ai_request_duration_seconds_total` families are persisted in the
+`metric_counters` table. The AI job adds to cumulative totals; when the snapshot
+is refreshed, the web process reads them and increments its own Prometheus
+counters by the positive difference from the total it already exported. The totals survive
+restarts and start from zero at the upgrade. If the counter-table query fails,
+the family keeps its previous values instead of being filled with false zeroes;
+other families are still collected.
+
+This does not persist every family. `allure_weather_requests_total`,
+`allure_push_deliveries_total` and the `allure_best_efforts_rebuild_duration_seconds`
+and `allure_power_efforts_rebuild_duration_seconds` histograms remain
+per-process. They are incremented in workers, which serve no `/metrics`, so they
+can be absent from the web scrape; that limit is not fixed here.
+
 ## 3. Metric catalog
 
 All labels are bounded enums, fixed queue names, or short identifiers.
@@ -188,9 +203,13 @@ it), so it measures usable sessions, not page views.
 | Metric | Type | Labels | Meaning |
 |---|---|---|---|
 | `allure_workout_summaries` | gauge | `status` | assistant summary rows: `pending`, `ready`, `failed` ([AI.md](AI.md)) |
-| `allure_ai_requests_total` | counter | `kind`, `result` | provider calls: `kind` `summary` (the conversation adds `chat`); `result` `ok`, `invalid` (schema or verification), `rejected` (a terminal 4xx) or `unavailable` (429, 5xx, timeout, retried) |
-| `allure_ai_request_duration_seconds` | histogram | `kind` | one provider call, from the request to the last byte |
+| `allure_ai_requests_total` | counter | `kind`, `result` | provider calls: `kind` `summary` (the conversation adds `chat`); `result` `ok`, `truncated` (the token limit was reached before a usable answer), `invalid` (any other unusable answer, including an empty one), `rejected` (a terminal 4xx) or `unavailable` (429, 5xx, timeout, retried) |
+| `allure_ai_request_duration_seconds_total` | counter | `kind` | seconds over answered attempts (`ok`, `truncated`, `invalid`); average duration is its increase divided by the increase of the `ok`, `truncated` and `invalid` requests |
 | `allure_ai_tokens_total` | counter | `kind`, `direction` | tokens the answer's `usage` reported: `prompt` and `completion`; nothing when the endpoint reports none |
+
+Each attempt has its own result, including when the answer is empty. Empty
+answers also count towards `AI_MAX_REQUESTS_PER_DAY`, and a summary that ends as
+truncated is stored as `failed` / `invalid`.
 
 Never a prompt, an answer, a fact, a model alias or an endpoint host: the
 labels are closed vocabularies like every other family here.
@@ -228,9 +247,13 @@ labels are closed vocabularies like every other family here.
   `Metrics::Cache` memoizes it for `Metrics::CACHE_TTL = 15.seconds` behind a
   `Mutex`. A scrape inside the TTL is nearly free; a scrape after it pays the
   grouped counts once.
+- The persisted `allure_ai_*` families come from `metric_counters`; the
+  collector exports only the positive difference from the total this process
+  already exported, so repeated scrapes do not double-count.
 - Each family is rescued independently. A failure (queue database down, slow
-  query) omits that family and reports through `Rails.error`; the exporter
-  never returns 500 and never raises into `Yabeda.collect!`.
+  query) omits that family and reports through `Rails.error`; a persisted-counter
+  query failure keeps its previous exported values instead of emitting false
+  zeroes. The exporter never returns 500 and never raises into `Yabeda.collect!`.
 - Counts are bounded by check-constrained enums; the only joins are indexed
   (`workouts.user_id`, `sessions.user_id`, attachment blobs). No query lists
   users, domains, or identifiers.
@@ -300,20 +323,23 @@ Rows, top to bottom:
    controller actions, DB and view p95, the 5xx ratio.
 3. **Background jobs** — ready, running, scheduled, blocked, failed and latency
    per queue, paused queues, processes, recurring tasks' last run.
-4. **Federation** — open and terminal deliveries, outbox and inbox statuses,
+4. **Assistant** — summaries ready, pending and failed, the success share, the
+   `ai` queue's jobs and its wait, model calls by result, tokens and average
+   call duration.
+5. **Federation** — open and terminal deliveries, outbox and inbox statuses,
    remote media, the outbox by activity type, follows, remote actors, blocks,
    peer policies, remote notes and courses.
-5. **Usage** — accounts, activity-based active users, connected accounts,
+6. **Usage** — accounts, activity-based active users, connected accounts,
    workouts and their totals, daily creations, workout and course
    publications, courses by kind and visibility.
-6. **Imports and connections** — batches by source and status, failed entries,
+7. **Imports and connections** — batches by source and status, failed entries,
    connections by provider and status, sync age, connection errors.
-7. **API, MCP, webhooks and push** — REST requests by status class and scope,
+8. **API, MCP, webhooks and push** — REST requests by status class and scope,
    MCP tool calls, webhook deliveries and backlog, tokens and endpoints, push
    results and subscriptions.
-8. **Authentication** — second-factor obligation and sign-in methods.
-9. **Resources** — database and storage sizes, storage by owner, Ruby
-   process and GC, the best-efforts rebuild p95.
+9. **Authentication** — second-factor obligation and sign-in methods.
+10. **Resources** — database and storage sizes, storage by owner, Ruby
+    process and GC, the best-efforts rebuild p95.
 
 Every gauge is a current state: trends use `delta`/`deriv`, never
 `rate`/`increase`, which are reserved for the `_total` counters and the
