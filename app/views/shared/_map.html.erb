@@ -10,6 +10,7 @@
 <% basemap = local_assigns.fetch(:basemap, true) %>
 <% chrome = local_assigns.fetch(:chrome, true) %>
 <% controls = local_assigns.fetch(:controls, true) %>
+<% map_id = local_assigns[:id] %>
 <% geojson = local_assigns[:geojson] %>
 <% summary = local_assigns[:summary].presence %>
 <%# A page whose summary tiles already state the same figures keeps the
@@ -29,6 +30,9 @@
 <%# A virtual world's own map image replaces the ordinary basemap
     (docs/dev/VIRTUAL-PLATFORMS.md); nil on every real-world activity. %>
 <% virtual_basemap = local_assigns[:virtual_basemap] %>
+<%# An inline style is for offline fixtures and tile-less previews; it never
+    causes a basemap request. %>
+<% inline_style = local_assigns[:inline_style] %>
 <%# A power-led virtual ride offers its watts first and remembers its own
     colour choice (docs/dev/VIRTUAL-PLATFORMS.md). %>
 <% power_led = local_assigns.fetch(:power_led, false) %>
@@ -43,12 +47,14 @@
                   "allure:photo-place-error@window->map#photoPlaceError", "allure:photo-focus@window->map#photoFocus") %>
 <% end %>
 <div class="<%= chrome ? "card mb-3" : "allure-map-embed" %>"
+     <% if map_id %>id="<%= map_id %>"<% end %>
      data-controller="map"
      data-action="<%= actions.join(" ") %>"
      data-map-url-value="<%= local_assigns[:url] %>"
      <% if geojson %>data-map-geojson-value="<%= geojson.to_json %>"<% end %>
-     data-map-style-url-value="<%= basemap ? map_style_url : "" %>"
-     data-map-style-url-dark-value="<%= basemap ? map_dark_style_url : "" %>"
+     data-map-style-url-value="<%= basemap && !inline_style ? map_style_url : "" %>"
+     data-map-style-url-dark-value="<%= basemap && !inline_style ? map_dark_style_url : "" %>"
+     <% if inline_style %>data-map-inline-style-value="<%= inline_style.to_json %>"<% end %>
      <% if virtual_basemap %>data-map-virtual-basemap-value="<%= virtual_basemap.to_map.to_json %>"<% end %>
      data-map-controls-value="<%= controls %>"
      data-map-unit-system-value="<%= current_user&.unit_system || "metric" %>"

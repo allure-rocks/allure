@@ -257,23 +257,35 @@ class SegmentsController < ApplicationController
       .visible_to(current_user)
       .where(kind: "segment", active: true)
       .exists?
+    nearby = Segments::NearbyQuery.new(viewer: current_user)
     @discover_map_center = discover_map_center
     # The « around your places » list is anchored when the viewer holds recent
     # positioned workouts; without anchors it follows the map's viewport
     # (docs/dev/SEGMENTS.md §7.1).
-    @nearby_anchored = Segments::NearbyQuery.new(viewer: current_user).anchors.any?
+    @nearby_anchored = nearby.anchors.any?
     @segments = []
   end
 
   # The map opens on the viewer's own position when the browser grants it;
   # this is only the fallback underneath: the start point of the most recent
-  # workout, so the first screen is usually already meaningful. Without any
-  # activity the client keeps its default centre until the first payload fits.
+  # real-world workout. Virtual platforms have their own worlds, so a virtual-
+  # only history has no real-world centre. Without any activity the client
+  # keeps its default centre until the first payload fits.
   def discover_map_center
-    start_point = current_user.workouts.positioned.order(started_at: :desc).limit(1).pick(:start_point)
-    return nil if start_point.nil?
+    # Check a bounded, newest-first set without loading each credit's source
+    # separately: a non-real practice place simply moves to the next candidate.
+    candidates = current_user.workouts
+      .joins(:sport)
+      .where(sports: { virtual: false })
+      .order(started_at: :desc)
+      .limit(Segments::NearbyQuery::ANCHOR_WORKOUTS)
+      .includes(:sport, credited_from: :sport)
+    workout = candidates.detect do |candidate|
+      candidate.practice_place == Allure::Catalogs::PracticePlace::REAL && candidate.start_point.present?
+    end
+    return nil unless workout
 
-    [ start_point.x, start_point.y ]
+    [ workout.start_point.x, workout.start_point.y ]
   end
 
   # « Mes parcours » (docs/dev/SEGMENTS.md §7.1): the courses the viewer

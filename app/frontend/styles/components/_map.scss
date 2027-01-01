@@ -58,8 +58,13 @@
     }
   }
 
-  // MapLibre's canvas container is a static, zero-height box. Draw the ring on
-  // the full map frame while that container owns keyboard focus.
+  // The named keyboard region covers the map frame, so it is visible to the
+  // keyboard walker as well as to a screen reader. Draw the ring on that frame.
+  .maplibregl-canvas-container {
+    position: absolute;
+    inset: 0;
+  }
+
   &:has(.maplibregl-canvas-container:focus-visible) {
     outline: 3px solid var(--primary);
     outline-offset: -3px;

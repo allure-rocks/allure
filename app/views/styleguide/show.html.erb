@@ -516,6 +516,21 @@
   </div>
 </div>
 
+<%# An offline map through the real controller: an empty inline style and an
+    invented track, with no basemap URL and therefore no external request. %>
+<% offline_style = { version: 8, sources: {}, layers: [] } %>
+<% offline_track = {
+     type: "FeatureCollection",
+     features: [ {
+       type: "Feature",
+       geometry: { type: "LineString", coordinates: [ [ 2.35, 48.85 ], [ 2.36, 48.86 ], [ 2.37, 48.85 ] ] },
+       properties: { segment_index: 0 }
+     } ]
+   } %>
+<%= render "shared/map", id: "sg-offline-map", scope: "workouts.show.map",
+      geojson: offline_track, inline_style: offline_style, basemap: false,
+      summary: t("workouts.show.map.summary_distance", value: format_distance(1000)) %>
+
 <%= render "styleguide/stats_charts" %>
 
 <div class="card mb-3" id="sg-records-sports-card">

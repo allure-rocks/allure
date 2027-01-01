@@ -633,6 +633,134 @@ describe("segment header with context", () => {
   });
 });
 
+describe("offline map", () => {
+  const openOfflineMap = async (options = {}) => {
+    const view = await openStyleguide(browser, { language: "fr", width: 1280, ...options });
+    await view.page.waitForFunction(() => {
+      const element = document.querySelector("#sg-offline-map");
+      const controller = element && window.Stimulus?.getControllerForElementAndIdentifier(element, "map");
+      return Boolean(controller?.map?.getSource("allure-track"));
+    }, null, { timeout: 10_000 });
+    return view;
+  };
+
+  test("exposes one keyboard region, pans, makes no external request, and releases on Turbo navigation", async () => {
+    const view = await openOfflineMap();
+    try {
+      const initial = await view.page.evaluate(() => {
+        const element = document.querySelector("#sg-offline-map");
+        const controller = window.Stimulus.getControllerForElementAndIdentifier(element, "map");
+        const region = element.querySelector(".maplibregl-canvas-container");
+        const canvas = element.querySelector("canvas");
+        return {
+          role: region.getAttribute("role"),
+          label: region.getAttribute("aria-label"),
+          tabindex: region.getAttribute("tabindex"),
+          canvasHidden: canvas.getAttribute("aria-hidden"),
+          canvasTabindex: canvas.getAttribute("tabindex"),
+          canvasRole: canvas.getAttribute("role"),
+          center: controller.map.getCenter().toArray(),
+        };
+      });
+      assert.equal(initial.role, "region");
+      assert.equal(initial.label, "Carte du parcours");
+      assert.equal(initial.tabindex, "0");
+      assert.equal(initial.canvasHidden, "true");
+      assert.equal(initial.canvasTabindex, null);
+      assert.equal(initial.canvasRole, null);
+
+      await view.page.locator("#sg-offline-map .maplibregl-canvas-container").focus();
+      await view.page.keyboard.press("ArrowRight");
+      await view.page.waitForFunction((center) => {
+        const element = document.querySelector("#sg-offline-map");
+        const controller = window.Stimulus.getControllerForElementAndIdentifier(element, "map");
+        const current = controller.map.getCenter();
+        return Math.abs(current.lng - center[0]) > 0.0001 || Math.abs(current.lat - center[1]) > 0.0001;
+      }, initial.center);
+      const outline = await view.page.locator("#sg-offline-map .allure-map").evaluate((element) => getComputedStyle(element).outlineStyle);
+      assert.notEqual(outline, "none");
+
+      const external = await view.page.evaluate(() => performance.getEntriesByType("resource")
+        .map((entry) => entry.name)
+        .filter((url) => new URL(url).origin !== location.origin));
+      assert.deepEqual(external, []);
+
+      await view.page.evaluate(() => {
+        const element = document.querySelector("#sg-offline-map");
+        const controller = window.Stimulus.getControllerForElementAndIdentifier(element, "map");
+        const map = controller.map;
+        const remove = map.remove.bind(map);
+        window.__offlineMapRemoved = false;
+        map.remove = () => {
+          window.__offlineMapRemoved = true;
+          return remove();
+        };
+        window.Turbo.visit("/styleguide?locale=fr#sg-tiles");
+      });
+      await view.page.waitForURL("**/styleguide?locale=fr*");
+      await view.page.waitForFunction(() => window.__offlineMapRemoved === true);
+      assert.equal(await view.page.evaluate(() => window.__offlineMapRemoved), true);
+      assert.deepEqual(view.problems.filter((problem) => problem.rule === "No page error"), []);
+    } finally {
+      await view.close();
+    }
+  });
+
+  test("keeps translated 44px touch controls and dark-theme icons", async () => {
+    const view = await openOfflineMap({ width: 360, touch: true });
+    try {
+      const controls = await view.page.locator("#sg-offline-map .maplibregl-ctrl-group button").evaluateAll((buttons) => buttons.map((button) => {
+        const box = button.getBoundingClientRect();
+        return { label: button.getAttribute("aria-label"), width: box.width, height: box.height };
+      }));
+      assert.ok(controls.length >= 3);
+      for (const control of controls) {
+        assert.ok(control.label, JSON.stringify(control));
+        assert.ok(control.width >= 43.5 && control.height >= 43.5, JSON.stringify(control));
+      }
+      const labels = await view.page.locator("#sg-offline-map").evaluate((element) => Object.values(JSON.parse(element.dataset.mapLocaleValue)));
+      for (const control of controls) assert.ok(labels.includes(control.label), JSON.stringify({ control, labels }));
+
+      await view.page.evaluate(() => {
+        document.documentElement.dataset.bsTheme = "dark";
+        window.dispatchEvent(new CustomEvent("allure:theme-changed", { detail: { theme: "dark" } }));
+      });
+      await view.page.waitForFunction(() => document.querySelector("#sg-offline-map .allure-map")?.dataset.bsTheme === "dark");
+      const dark = await view.page.locator("#sg-offline-map .maplibregl-ctrl-group").first().evaluate((group) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        const rgb = (color) => {
+          context.clearRect(0, 0, 1, 1);
+          context.fillStyle = "#010203";
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+          return [...context.getImageData(0, 0, 1, 1).data].slice(0, 3);
+        };
+        const luminance = (value) => {
+          const channels = value.map((channel) => {
+            const part = channel / 255;
+            return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+          });
+          return channels.reduce((sum, channel, index) => sum + channel * [ 0.2126, 0.7152, 0.0722 ][index], 0);
+        };
+        const background = rgb(getComputedStyle(group).backgroundColor);
+        const filter = getComputedStyle(group.querySelector(".maplibregl-ctrl-icon")).filter;
+        // MapLibre's icons are #333; the dark rule inverts them to #ccc.
+        const foreground = filter.includes("invert(1)") ? [ 204, 204, 204 ] : [ 51, 51, 51 ];
+        const values = [ luminance(background), luminance(foreground) ].sort((a, b) => a - b);
+        return { background, filter, contrast: (values[1] + 0.05) / (values[0] + 0.05) };
+      });
+      assert.notEqual(dark.background.join(","), "255,255,255");
+      assert.match(dark.filter, /invert\(1\)/);
+      assert.ok(dark.contrast >= 3, JSON.stringify(dark));
+      assert.deepEqual(view.problems.filter((problem) => problem.rule === "No page error"), []);
+    } finally {
+      await view.close();
+    }
+  });
+});
+
 describe("validation summary", () => {
   test("aligns an outside marker with a wrapped block link and keeps its touch area", async () => {
     const view = await openStyleguide(browser, { language: "de", width: 375, touch: true });

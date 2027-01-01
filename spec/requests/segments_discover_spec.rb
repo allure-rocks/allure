@@ -37,6 +37,53 @@ RSpec.describe "Discover page" do
       .to eq(I18n.t("segments.discover.map.count.other", count: "%{count}"))
   end
 
+  it "opens on the latest real-world outing instead of a newer virtual ride" do
+    create(:segment, user: owner, sport:, visibility: "public")
+    real_sport = create(:sport, virtual: false)
+    virtual_sport = create(:sport, virtual: true)
+    real_point = RGeo::Geographic.spherical_factory(srid: 4326).point(6.4074, 45.0710)
+    virtual_point = RGeo::Geographic.spherical_factory(srid: 4326).point(166.95501, -11.68342)
+    create(:workout, user: viewer, sport: real_sport, start_point: real_point,
+           started_at: 2.days.ago)
+    create(:workout, user: viewer, sport: virtual_sport, source: "Zwift", start_point: virtual_point,
+           started_at: 1.day.ago)
+
+    get segments_path
+
+    controller = response.parsed_body.at_css('[data-controller="segments-map"]')
+    expect(JSON.parse(controller["data-segments-map-center-value"])).to eq([ 6.4074, 45.071 ])
+  end
+
+  it "has no opening centre for a virtual-only history" do
+    create(:segment, user: owner, sport:, visibility: "public")
+    virtual_sport = create(:sport, virtual: true)
+    virtual_point = RGeo::Geographic.spherical_factory(srid: 4326).point(166.95501, -11.68342)
+    create(:workout, user: viewer, sport: virtual_sport, source: "Zwift", start_point: virtual_point)
+
+    get segments_path
+
+    controller = response.parsed_body.at_css('[data-controller="segments-map"]')
+    expect(controller["data-segments-map-center-value"]).to be_nil
+  end
+
+  it "skips a credited virtual source and continues to an older real workout" do
+    create(:segment, user: owner, sport:, visibility: "public")
+    real_sport = create(:sport, virtual: false)
+    virtual_sport = create(:sport, virtual: true)
+    factory = RGeo::Geographic.spherical_factory(srid: 4326)
+    virtual_recording = create(:workout, user: owner, sport: virtual_sport, source: "Zwift",
+      start_point: factory.point(166.95501, -11.68342), started_at: 3.days.ago)
+    create(:workout, :credit, user: viewer, sport: real_sport, credited_from: virtual_recording,
+      started_at: 1.day.ago)
+    real_point = factory.point(6.4074, 45.0710)
+    create(:workout, user: viewer, sport: real_sport, start_point: real_point, started_at: 2.days.ago)
+
+    get segments_path
+
+    controller = response.parsed_body.at_css('[data-controller="segments-map"]')
+    expect(JSON.parse(controller["data-segments-map-center-value"])).to eq([ 6.4074, 45.071 ])
+  end
+
   it "feeds the localized region label without labelling a generic map div" do
     create(:segment, user: owner, sport:, visibility: "public", name: "Col partagé")
 

@@ -152,8 +152,13 @@ history is the wrong default. The single exception is the discover map
 for. There the control never prompts unsolicited — the map centres silently
 only when the permission is already granted, and the explicit `Me localiser`
 button is the only path to a prompt; the camera is capped at city zoom (12), and
-without a granted position the map falls back to the start point of the viewer's
-most recent workout.
+without a granted position the map walks a bounded, newest-first set of
+non-virtual candidates with their associations preloaded, skips every candidate
+whose practice place is not real (including a credit's source recording), and
+uses the first real positioned start point. A virtual-only history has no
+fallback centre. An offline fixture may instead supply an inline style object;
+it makes no style request and the map's own `data-bs-theme` still drives its
+controls.
 
 Control labels are user-visible and go through MapLibre's `locale` option with
 keys in both locale files. The scale bar reuses `units.symbols`, the same keys
@@ -168,9 +173,9 @@ completely: `aria-hidden="true"`, with no `tabindex`, `role` or `aria-label`.
 Its canvas container becomes the single named `region`, with the localized
 label supplied by the view, `tabindex="0"` and the optional text-summary
 `aria-describedby`. MapLibre listens for keyboard input on that container, so
-arrow-key panning and `+`/`−` zoom keep working. Since that container is a
-static zero-height box, the visible focus ring is drawn on the full map frame
-while it owns focus, never on the hidden canvas.
+arrow-key panning and `+`/`−` zoom keep working. The container covers the full
+map frame, making the region visible to keyboard navigation; the visible focus
+ring is drawn on that frame while it owns focus, never on the hidden canvas.
 
 Custom start/finish markers use `role="img"` with their existing scope-specific
 translations. The privacy-zone marker is `aria-hidden`: the adjacent numeric

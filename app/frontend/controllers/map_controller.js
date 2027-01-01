@@ -98,6 +98,7 @@ export default class extends Controller {
     geojson: Object,
     styleUrl: String,
     styleUrlDark: String,
+    inlineStyle: Object,
     // The candidate preview embeds the map as a thumbnail: no zoom, fullscreen
     // or scale controls. Attribution is always kept — the tile licence requires
     // it, and it is not optional chrome.
@@ -192,11 +193,13 @@ export default class extends Controller {
     // document with no availability guarantee, and losing it must not lose the
     // track. The trade-off is that a style using relative asset URLs would lose
     // its base; the configured basemaps use absolute ones.
-    this.currentStyleUrl = this.hasVirtualBasemapValue ? null : this.#styleUrlForTheme(this.#basemapTheme());
+    this.currentStyleUrl = this.hasInlineStyleValue || this.hasVirtualBasemapValue ? null : this.#styleUrlForTheme(this.#basemapTheme());
     const [style, features] = await Promise.all([
-      this.hasVirtualBasemapValue
-        ? Promise.resolve(this.#worldStyle(this.#basemapTheme()))
-        : this.#loadStyle(this.currentStyleUrl),
+      this.hasInlineStyleValue
+        ? Promise.resolve(this.inlineStyleValue)
+        : this.hasVirtualBasemapValue
+          ? Promise.resolve(this.#worldStyle(this.#basemapTheme()))
+          : this.#loadStyle(this.currentStyleUrl),
       this.#loadTrack(),
     ]);
     if (!this.connected) return;
@@ -467,6 +470,14 @@ export default class extends Controller {
 
   async #applyTheme(theme) {
     if (!this.map) return;
+    if (this.hasInlineStyleValue) {
+      this.#paintTrack();
+      if (this.map.getLayer(SELECTION_LAYER)) {
+        this.map.setPaintProperty(SELECTION_LAYER, "line-color", this.#selectionColor());
+      }
+      this.#refreshDirections();
+      return;
+    }
     // A world image is one picture for both themes: the dark variant dims it
     // rather than swapping a style document.
     if (this.hasVirtualBasemapValue) {
