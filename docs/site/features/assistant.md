@@ -64,6 +64,15 @@ AI_MODEL=qwen
 
 The assistant is offered only while `AI_BASE_URL` and `AI_MODEL` are both set.
 
+## Models that think
+
+A model that reasons before it answers can use up its answer limit and return
+nothing. Measured on one deployment with four workouts, Mistral 5 Nano on
+llama.cpp: with `AI_REQUEST_OPTIONS={"reasoning_effort":"none"}` the workout
+summaries came back empty, and
+`AI_REQUEST_OPTIONS={"thinking_budget_tokens":4096,"max_tokens":12000}` with
+`AI_TIMEOUT=900` worked. These options belong to the engine, not to Allure.
+
 ## Queue and budget
 
 - The assistant has its own `ai` queue, served by the `ai-worker` service with
