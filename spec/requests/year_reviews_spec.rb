@@ -96,6 +96,19 @@ RSpec.describe "Year review" do
     expect(response.parsed_body.at_css("body.year-review-layout")).to be_nil
   end
 
+  # The full-screen companion looks for the story's element, and draws the status
+  # bar's text from the theme colour the story keeps up to date (DESIGN.md §7.7).
+  it "keeps the two hooks a full-screen companion relies on" do
+    create_year_workout(user:, sport: running, started_at: Time.utc(2026, 5, 1, 10))
+    sign_in_as(user)
+
+    get year_review_path(year: 2026), headers: { "User-Agent" => native_agent }
+
+    page = response.parsed_body
+    expect(page.css("[data-controller~='year-review']").length).to eq(1)
+    expect(page.css("head meta[name='theme-color']").length).to eq(1)
+  end
+
   it "never includes another member's figures, title or data check" do
     own = create_year_workout(user:, sport: running, started_at: Time.utc(2026, 5, 1, 10), title: "Own quiet workout")
     create_year_workout(user: create(:user), sport: running, started_at: Time.utc(2026, 5, 1, 10),

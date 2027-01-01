@@ -1113,7 +1113,20 @@ and a client that does not advertise a bridge keeps the web counterpart.
   cannot discard entered data.
 - The native navigation bar has an opaque, system-themed surface in every
   scroll state. The web viewport starts below it, keeping Allure's header and
-  controls visible on initial load, navigation and rotation.
+  controls visible on initial load, navigation and rotation; the full-screen
+  year review is the exception below.
+- A companion may show the year review (`/me/year/:year`, §20.26) full screen,
+  with neither bar, from the top of the screen to its end. An older one keeps
+  its bars, and one server serves both: the page goes by the safe-area insets
+  and the room it has, never by a version. The story's art reaches every edge;
+  its words, controls, place names and share sheet stay clear of the insets. A
+  top inset means the web view is under the status bar: the story controller
+  then hides what the layout draws before the story (notices, the demo strip).
+  The app depends on two things in the page, which a change here must keep: the
+  story's element matches `[data-controller~="year-review"]`, by which the app
+  knows the page it hid its bars for is there, and `meta[name="theme-color"]`
+  follows the screen showing, from which it draws the status bar's text white
+  or black.
 - A page-load failure has a native error heading, plain-language explanation,
   and retry action. The native server action appears to correct the address.
 - The companion owns its native design reference and strings in
@@ -6992,10 +7005,12 @@ The owner-only, full-screen nine-screen retrospective defined by
 [YEAR-REVIEW.md](YEAR-REVIEW.md). It is never published or federated. Its
 scoped §16 motion exception and static reduced-motion equivalent apply here
 only. The data layer, owner-only route, server-rendered story, animated browser
-player, image sharing and the facts are implemented. Browsers use a dedicated chrome-free layout. The companion keeps its
-native frame (§7.7), and on this page alone the layout's padding is lifted: the
-story fills the web view edge to edge, under the native bar, with its controls
-above the tab bar and the bottom safe area.
+player, image sharing and the facts are implemented. Browsers use a dedicated
+chrome-free layout. The companion keeps the `application` layout, and on this
+page alone its padding is lifted: the story fills the web view edge to edge.
+Under the app's own bars its controls sit above the tab bar; full screen (§7.7)
+the story's own bars sit below the top inset, and its controls above the home
+indicator.
 
 At rest no text is under a control: each screen's words live in a box between
 the bars and the controls, and scroll inside it when they are too tall.
@@ -7058,6 +7073,12 @@ year (recap). On short phones the record rows close up, the calendar screen
 drops its two figures and the recap drops its eyebrow. The main figure never
 gives way. The elevation and distance landscapes stand lower under a fact, and
 distance dims its sun and far hills, so that the words keep 4.5:1.
+
+**A tall frame** — a phone's, more than twice as high as wide, as the full-screen
+companion's on a phone without a home button — is not crowded: all of that
+lesser text stays, and the calendar screen draws its gaps tighter to hold it.
+The shape decides, not the app: under the app's bars no phone's web view is
+that tall.
 
 ---
 

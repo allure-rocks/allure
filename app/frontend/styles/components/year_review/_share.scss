@@ -401,9 +401,12 @@
 // A phone on its side: two columns again, the image beside the choices.
 @media (max-height: 31.25rem) and (min-width: 37.5rem) {
   .year-review-share {
-    width: calc(100vw - 2rem);
+    // Between the side insets and above the home indicator.
+    width: calc(100vw - (2 * max(1rem, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))));
     height: auto;
-    max-height: calc(100dvh - 1rem);
+    max-height: calc(100dvh - 1rem - env(safe-area-inset-bottom, 0px));
+    // Centred in what the home indicator leaves.
+    bottom: env(safe-area-inset-bottom, 0px);
     margin: auto;
     border-radius: 1.25rem;
   }
@@ -413,15 +416,26 @@
     padding-bottom: .25rem;
   }
 
+  // The image stays whole; only the choices scroll when there is no room.
   .year-review-share__body {
     display: grid;
     grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     padding-bottom: .25rem;
+    overflow: hidden;
   }
 
   .year-review-share__preview {
     height: 100%;
-    min-height: 9rem;
+    min-height: 0;
+  }
+
+  .year-review-share__options {
+    min-height: 0;
+    // Room for the focus outlines inside the scrolling box.
+    padding: 5px;
+    margin: -5px;
+    overflow-y: auto;
   }
 
   .year-review-share__footer {

@@ -171,8 +171,10 @@
   .yr-dist-mid { fill: #1c709d; }
 }
 
-// Where a screen gets crowded, the fact takes the place of a lesser line.
-@media (max-width: 47.99rem), (max-height: 50rem) {
+// Where a screen gets crowded, the fact takes the place of a lesser line. A
+// phone's frame more than twice as high as wide has room for both: an app that
+// gives the story the whole screen.
+@media (max-width: 47.99rem) and (min-aspect-ratio: 1/2), (max-height: 50rem) {
   .year-review__screen.has-note {
     // The year before is told again on the recap's image; the reference
     // comparison stays.
@@ -187,21 +189,20 @@
     &.year-review__screen--recap .year-review__live-note--complete,
     // Active days and the streak stay.
     &.year-review__screen--time .year-review__fact-grid > div:nth-child(n+3),
-    &.year-review__screen--time .year-review__calendar-legend {
+    &.year-review__screen--time .year-review__calendar-legend,
+    &.year-review__screen--time .year-review__weekdays {
       display: none;
     }
   }
+}
 
+@media (max-width: 47.99rem), (max-height: 50rem) {
   .year-review__note {
     margin-top: .6rem;
   }
 
   // The calendar draws tighter.
   .year-review__screen--time.has-note {
-    .year-review__weekdays {
-      display: none;
-    }
-
     .year-review__month-grid {
       gap: .35rem .5rem;
     }
@@ -306,6 +307,58 @@
 
     .year-review__note-fact::before {
       display: none;
+    }
+  }
+}
+
+// In that tall frame the calendar screen has all its parts back, the longest
+// fact included: it draws as tight as in a companion's web view, whoever reads.
+@media (max-width: 47.99rem) and (max-aspect-ratio: 1/2) {
+  .year-review--enhanced .year-review__screen.year-review__screen--time.has-note {
+    .year-review__heading {
+      margin-bottom: .2rem;
+      font-size: 1.4rem;
+    }
+
+    .year-review__figure-wrap {
+      margin: 0 0 .2rem;
+    }
+
+    .year-review__figure-label {
+      margin-top: 0;
+      font-size: .85rem;
+    }
+
+    .year-review__fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .2rem 1rem;
+      margin: .2rem 0 .4rem;
+
+      dt { font-size: .72rem; }
+      dd { margin: 0; font-size: .95rem; }
+    }
+
+    .year-review__fact-detail {
+      display: inline;
+      margin-left: .35rem;
+    }
+
+    .year-review__month-grid {
+      row-gap: .15rem;
+    }
+
+    .year-review__month-days {
+      gap: 1px;
+    }
+
+    .year-review__calendar-month h3 {
+      margin-bottom: 0;
+      font-size: .6rem;
+    }
+
+    .year-review__calendar-legend {
+      margin: .1rem 0 0;
     }
   }
 }

@@ -406,6 +406,8 @@ $year-rose-ink: #25101a;
 .year-review__check {
   display: flex;
   padding: clamp(4.5rem, 9vh, 6.5rem) clamp(1rem, 4vw, 3rem);
+  // Clear of the close button, wherever the top inset puts it.
+  padding-top: max(clamp(4.5rem, 9vh, 6.5rem), calc(3.25rem + env(safe-area-inset-top, 0px)));
   overflow-y: auto;
 }
 
@@ -678,11 +680,6 @@ body.native-app:has(.year-review--native.year-review--enhanced) {
       margin-left: .35rem;
     }
 
-    .year-review__weekdays,
-    .year-review__calendar-legend {
-      display: none;
-    }
-
     .year-review__month-grid {
       gap: .3rem .5rem;
     }
@@ -698,8 +695,20 @@ body.native-app:has(.year-review--native.year-review--enhanced) {
   }
 }
 
-// The smallest phones: the top bar carries the brand, and the hint goes.
-@media (max-width: 37.5rem) and (max-height: 42rem) {
+// A tall frame (more than twice as high as wide: a phone whose app gives the
+// story the whole screen) keeps the calendar's days and legend.
+@media (max-width: 37.5rem) and (max-height: 56rem) and (min-aspect-ratio: 1/2) {
+  .year-review--native.year-review--enhanced .year-review__screen--time {
+    .year-review__weekdays,
+    .year-review__calendar-legend {
+      display: none;
+    }
+  }
+}
+
+// The smallest phones: the top bar carries the brand, and the hint goes. An SE
+// whose app gives up its bars (667px) keeps both.
+@media (max-width: 37.5rem) and (max-height: 41rem) {
   .year-review--native.year-review--enhanced {
     .year-review__opening .year-review__hint,
     .year-review__lockup--hero {

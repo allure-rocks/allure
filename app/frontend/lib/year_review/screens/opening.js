@@ -94,11 +94,15 @@ function placeNames(screen) {
   });
   const largest = placeFontSize(1, room);
   const count = visiblePlaces(room);
+  // The story's own padding carries the device's insets: no name goes there.
+  const frame = getComputedStyle(screen.closest(".year-review"));
+  const inset = (side) => parseFloat(frame[`padding${side}`]) || 0;
   const slots = spreadSlots(freeSlots({
     width,
     height,
     exclusions: contentBoxes(screen),
-    top: 74,
+    margin: Math.max(10, inset("Left") + 8, inset("Right") + 8),
+    top: 74 + inset("Top"),
     // Above the controls and whatever covers the end of the page, which the
     // margin under the screen's words already clears.
     bottom: Math.max(74, parseFloat(getComputedStyle(screen.querySelector(".year-review__opening")).marginBottom) - 6),
