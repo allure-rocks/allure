@@ -7,6 +7,15 @@
 # One locale root, one exact Allure::VERSION key per release, a list of short
 # sentences. Do not move existing entries: a user's seen marker is the version.
 fr:
+  "0.12.0":
+    - "Votre année en mouvement : la rétrospective annuelle raconte en plein écran votre distance, votre dénivelé, vos sports, vos mois et vos records. Elle n'est visible que par vous."
+    - "Retrouvez-la sur votre page d'accueil en décembre et en janvier, et toute l'année dans les Statistiques."
+    - "Elle relève aussi ce que les totaux ne disent pas : une reprise après une pause, un premier marathon, vos progrès, votre plus fidèle compagnon de sortie."
+    - "Avant de commencer, elle signale les activités qui semblent fausses, comme un doublon probable. Rien n'est modifié."
+    - "Vous pouvez la partager en image, avec ou sans votre nom. L'image n'affiche ni titre, ni lieu, ni tracé, et compte aussi les activités jamais publiées."
+    - "Sur téléphone, les réglages occupent toute la largeur de l'écran, et les cartes sont espacées de la même façon partout."
+    - "Sur téléphone, les numéros de page restent dans leur carte. Une page située après la fin d'une liste affiche désormais la dernière."
+    - "Les listes n'affichent plus de distance à zéro quand rien n'a été mesuré, et chaque type d'équipement a son icône."
   "0.11.4":
     - "Quand votre mot de passe change, vous recevez un e-mail qui indique l'heure et le navigateur utilisé."
     - "Les heures s'affichent dans votre fuseau horaire partout : notifications, sessions, publications programmées et e-mails."
@@ -326,6 +335,15 @@ fr:
     - "Le badge de record de l'en-tête couvre désormais tous les records détenus par l'activité : types classiques, meilleurs efforts et plus grande ascension. Les tuiles de résumé portent le même trophée."
     - "Un nouveau réglage « records » des profils de publication, désactivé par défaut, partage ces marqueurs avec vos abonnés. Aucun chiffre n'est publié, et les marqueurs ne se mettent à jour qu'à la republication."
 en:
+  "0.12.0":
+    - "Your year in motion: the year in review tells your distance, climbing, sports, months and records full screen. Only you can see it."
+    - "Find it on your home page in December and January, and all year under Statistics."
+    - "It also tells what totals hide: a return after a break, a first marathon, your progress, your most faithful companion."
+    - "Before it starts, it points out activities that look wrong, such as a likely duplicate. Nothing is changed."
+    - "You can share it as an image, with or without your name. The image shows no title, place or route, and counts activities never published too."
+    - "On a phone, the settings use the whole width of the screen, and cards are spaced the same way everywhere."
+    - "On a phone, page numbers stay inside their card. A page past the end of a list now shows the last one."
+    - "Lists no longer show a zero distance when none was measured, and each type of equipment has its own icon."
   "0.11.4":
     - "When your password changes, you receive an email that says when it happened and which browser was used."
     - "Times are shown in your own time zone everywhere: notifications, sessions, scheduled publications and emails."
@@ -647,6 +665,15 @@ en:
 # Release 0.9.4 adds native notes for the remaining supported locales; older
 # releases continue to use the English fallback when no translation exists.
 de:
+  "0.12.0":
+    - "Dein Jahr in Bewegung: Der Jahresrückblick erzählt deine Distanz, deine Höhenmeter, deine Sportarten, Monate und Rekorde im Vollbild. Nur du siehst ihn."
+    - "Du findest ihn im Dezember und Januar auf deiner Startseite und das ganze Jahr über in den Statistiken."
+    - "Er erzählt auch, was die Summen verschweigen: eine Rückkehr nach einer Pause, einen ersten Marathon, deine Fortschritte, deine treueste Begleitung."
+    - "Vor dem Start zeigt er Aktivitäten, die nicht stimmen könnten, etwa ein wahrscheinliches Duplikat. Geändert wird nichts."
+    - "Du kannst ihn als Bild teilen, mit oder ohne deinen Namen. Das Bild zeigt keinen Titel, keinen Ort und keine Route und zählt auch nie veröffentlichte Aktivitäten mit."
+    - "Auf dem Smartphone nutzen die Einstellungen die ganze Bildschirmbreite, und Karten haben überall denselben Abstand."
+    - "Auf dem Smartphone bleiben die Seitenzahlen in ihrer Karte. Eine Seite hinter dem Ende einer Liste zeigt jetzt die letzte."
+    - "Listen zeigen keine Distanz von null mehr, wenn nichts gemessen wurde, und jede Art von Ausrüstung hat ihr eigenes Symbol."
   "0.11.4":
     - "Wenn sich dein Passwort ändert, erhältst du eine E-Mail mit der Uhrzeit und dem verwendeten Browser."
     - "Uhrzeiten erscheinen überall in deiner Zeitzone: in Benachrichtigungen, Sitzungen, geplanten Veröffentlichungen und E-Mails."
@@ -763,6 +790,15 @@ de:
     - "Eine vollständige Runde reicht jetzt aus, um einen bekannten Rundkurs wiederzuerkennen, auch nach einem Anlaufweg. Für einen neuen Rundkurs sind weiterhin zwei Runden nötig."
     - "Ältere Aktivitäten werden im Hintergrund neu berechnet: Doppelte Rundkurse werden zusammengeführt, ihr Name und ihr Verlauf bleiben erhalten. Deine Veröffentlichungen ändern sich nicht."
 es:
+  "0.12.0":
+    - "Tu año en movimiento: el resumen anual cuenta a pantalla completa tu distancia, tu desnivel, tus deportes, tus meses y tus récords. Solo tú lo ves."
+    - "Lo encuentras en tu página de inicio en diciembre y enero, y todo el año en las Estadísticas."
+    - "También cuenta lo que los totales no dicen: una vuelta tras una pausa, un primer maratón, tus progresos, tu compañía más fiel."
+    - "Antes de empezar, señala las actividades que parecen erróneas, como un probable duplicado. No se cambia nada."
+    - "Puedes compartirlo como imagen, con o sin tu nombre. La imagen no muestra títulos, lugares ni rutas, y cuenta también las actividades nunca publicadas."
+    - "En el teléfono, los ajustes ocupan todo el ancho de la pantalla, y las tarjetas tienen la misma separación en todas partes."
+    - "En el teléfono, los números de página se quedan dentro de su tarjeta. Una página posterior al final de una lista muestra ahora la última."
+    - "Las listas ya no muestran una distancia de cero cuando no se ha medido nada, y cada tipo de equipo tiene su icono."
   "0.11.4":
     - "Cuando cambia tu contraseña, recibes un correo que indica la hora y el navegador utilizado."
     - "Las horas se muestran en tu zona horaria en todas partes: notificaciones, sesiones, publicaciones programadas y correos."
@@ -879,6 +915,15 @@ es:
     - "Una vuelta completa ya basta para reconocer un circuito conocido, incluso tras un tramo de aproximación. Para descubrir un circuito nuevo siguen haciendo falta dos vueltas."
     - "Las actividades antiguas se recalculan en segundo plano: los circuitos duplicados se agrupan conservando su nombre y su historial. Tus publicaciones no cambian."
 nl:
+  "0.12.0":
+    - "Jouw jaar in beweging: het jaaroverzicht vertelt schermvullend je afstand, hoogtemeters, sporten, maanden en records. Alleen jij ziet het."
+    - "Je vindt het in december en januari op je startpagina, en het hele jaar bij Statistieken."
+    - "Het vertelt ook wat de totalen niet laten zien: een terugkeer na een pauze, een eerste marathon, je vooruitgang, je trouwste gezelschap."
+    - "Voordat het begint, wijst het op activiteiten die niet lijken te kloppen, zoals een waarschijnlijk duplicaat. Er wordt niets gewijzigd."
+    - "Je kunt het als afbeelding delen, met of zonder je naam. De afbeelding toont geen titel, plaats of route en telt ook nooit gepubliceerde activiteiten mee."
+    - "Op een telefoon gebruiken de instellingen de hele breedte van het scherm, en kaarten staan overal even ver uit elkaar."
+    - "Op een telefoon blijven de paginanummers binnen hun kaart. Een pagina voorbij het einde van een lijst toont nu de laatste."
+    - "Lijsten tonen geen afstand van nul meer als er niets is gemeten, en elk soort uitrusting heeft een eigen pictogram."
   "0.11.4":
     - "Als je wachtwoord verandert, krijg je een e-mail met het tijdstip en de gebruikte browser."
     - "Tijden staan overal in je eigen tijdzone: in meldingen, sessies, geplande publicaties en e-mails."
