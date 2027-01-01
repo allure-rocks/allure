@@ -12,6 +12,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Added
 
+- The styleguide includes an offline, keyboard-accessible map with an inline
+  empty style and an invented track, so map controls can be checked without a
+  basemap network request.
 - The reference Grafana dashboard has an Assistant row: summaries ready, pending
   and failed, their success share, and the AI queue's jobs and wait. It also has
   panels for model calls by result, tokens and average call duration.
@@ -27,6 +30,10 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- The discover map now opens on the first real positioned outing in a bounded
+  newest-first candidate set, skipping virtual and credited-virtual sources
+  without per-row queries, while an already-granted device position still takes
+  precedence.
 - Statistics phone lists print an average only for periods with several
   activities, beside the total, and show unmeasured distance-derived figures as
   dashes without changing the JSON payload.

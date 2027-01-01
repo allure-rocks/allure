@@ -5929,8 +5929,10 @@ catalogs are excluded from the map and the list alike. The map is the one map
 allowed to centre on the reader's own position (§14.4): an already-granted
 browser permission centres it silently at city zoom, otherwise only the
 `Me localiser` control button ever prompts — never an unsolicited dialog.
-Without a granted position it opens on the start point of the viewer's most
-recent workout, and with no activity at all on its default centre. A viewer
+Without a granted position it opens on the first real positioned start point in
+a bounded, newest-first candidate set, skipping non-real practice places including
+credit sources without per-row queries; a virtual-only history has no centre,
+just as an account without activity has none. A viewer
 with nothing to show gets the §11.4 empty state pointing at `/people` instead
 of an empty canvas. The `segments-map` component reads the scope through
 `GET /segments/discover_map?bbox=…` as the viewport moves (debounced, in-flight
