@@ -1,0 +1,8 @@
+<%# The screen's notable fact (DESIGN.md §20.26). Nothing at all on a screen
+    without one. %>
+<% fact = @facts[screen] %>
+<% if fact %>
+  <div class="year-review__note">
+    <p class="year-review__note-fact"><%= fact.display %></p>
+  </div>
+<% end %>

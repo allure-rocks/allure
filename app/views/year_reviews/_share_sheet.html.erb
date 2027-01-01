@@ -1,0 +1,93 @@
+<%# The share sheet (DESIGN.md §10.9, §19.42): a dialog of the story, drawn
+    closed. The preview is fetched when it opens. In the companion the button
+    hands the image's address to the app (bridge--download); elsewhere the file
+    is fetched first, so that sharing runs inside the tap. %>
+<% app_download = hotwire_native_app? && hotwire_native_bridge?(:download) %>
+<dialog class="year-review-share" data-year-review-share-target="dialog" aria-labelledby="year-review-share-title"
+        data-action="close->year-review-share#closed click->year-review-share#backdrop">
+  <div class="year-review-share__panel">
+    <header class="year-review-share__header">
+      <h2 id="year-review-share-title" class="year-review-share__title"><%= t("year_review.share.title") %></h2>
+      <button type="button" class="year-review-share__close" data-action="year-review-share#close"
+              aria-label="<%= t('year_review.share.close') %>">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="year-review-share__body">
+      <div class="year-review-share__preview" data-year-review-share-target="preview" data-state="idle" data-format="story">
+        <img data-year-review-share-target="image" alt="<%= t('year_review.share.preview_alt') %>" hidden>
+        <p class="year-review-share__loading" role="status">
+          <span class="spinner-border" aria-hidden="true"></span>
+          <span><%= t("year_review.share.loading") %></span>
+        </p>
+        <div class="year-review-share__error" role="alert">
+          <p data-year-review-share-target="errorText"><%= t("year_review.share.error") %></p>
+          <button type="button" class="year-review-share__button" data-action="year-review-share#retry">
+            <%= t("year_review.share.retry") %>
+          </button>
+        </div>
+      </div>
+
+      <div class="year-review-share__options">
+        <fieldset class="year-review-share__choices">
+          <legend><%= t("year_review.share.format") %></legend>
+          <% Stats::YearReviewImage::FORMATS.each_with_index do |format, index| %>
+            <label>
+              <input type="radio" name="year-review-share-format" value="<%= format %>"<%= " checked" if index.zero? %>
+                     data-action="year-review-share#change">
+              <span><%= t("year_review.share.formats.#{format}") %></span>
+            </label>
+          <% end %>
+        </fieldset>
+
+        <fieldset class="year-review-share__choices">
+          <legend><%= t("year_review.share.style") %></legend>
+          <% Stats::YearReviewImage::STYLES.each_with_index do |style, index| %>
+            <label class="year-review-share__style year-review-share__style--<%= style %>">
+              <input type="radio" name="year-review-share-style" value="<%= style %>"<%= " checked" if index.zero? %>
+                     data-action="year-review-share#change">
+              <span><%= t("year_review.share.styles.#{style}") %></span>
+            </label>
+          <% end %>
+        </fieldset>
+
+        <label class="form-check form-switch year-review-share__name">
+          <input type="checkbox" class="form-check-input" role="switch" checked
+                 data-year-review-share-target="name" data-action="year-review-share#change">
+          <span class="form-check-label"><%= t("year_review.share.name", name: current_user.display_name) %></span>
+        </label>
+      </div>
+    </div>
+
+    <footer class="year-review-share__footer">
+      <%# Beside the actions it warns about, and never scrolled away. %>
+      <p class="year-review-share__privacy"><%= t("year_review.share.privacy") %></p>
+      <% if app_download %>
+        <%= link_to year_review_image_path(@review.year), class: "year-review-share__button year-review-share__button--primary",
+              data: { turbo: false, controller: "bridge--download", year_review_share_target: "download",
+                      bridge__download_url_value: year_review_image_path(@review.year) } do %>
+          <i class="ti ti-share" aria-hidden="true"></i> <%= t("year_review.share.app_share") %>
+        <% end %>
+      <% else %>
+        <button type="button" class="year-review-share__button year-review-share__button--primary" hidden disabled
+                data-year-review-share-target="share" data-action="year-review-share#share">
+          <i class="ti ti-share" aria-hidden="true"></i> <%= t("year_review.share.share") %>
+        </button>
+        <% if hotwire_native_app? %>
+          <%# An older companion cannot save a download: without the system's
+              share sheet, it has to be updated. %>
+          <p class="year-review-share__status" data-year-review-share-target="unsupported" hidden>
+            <%= t("year_review.share.update_app") %>
+          </p>
+        <% else %>
+          <%= link_to year_review_image_path(@review.year), class: "year-review-share__button",
+                data: { turbo: false, year_review_share_target: "download" } do %>
+            <i class="ti ti-download" aria-hidden="true"></i> <%= t("year_review.share.download") %>
+          <% end %>
+        <% end %>
+      <% end %>
+      <p class="year-review-share__status" role="status" data-year-review-share-target="status"></p>
+    </footer>
+  </div>
+</dialog>

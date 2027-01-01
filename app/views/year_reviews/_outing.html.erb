@@ -1,0 +1,55 @@
+<% workout = @review.highlights.outing_of_the_year %>
+<% track = year_review_track(workout) %>
+<section id="year-review-outing" class="year-review__screen year-review__screen--outing<%= " has-note" if @facts["outing"] %>"
+         data-year-review-target="screen" data-screen="outing" data-duration="<%= year_review_screen_duration('outing') %>"
+         aria-labelledby="year-review-outing-title">
+  <%= render "year_reviews/scenes/contours", seed: 90 %>
+  <div class="year-review__screen-inner year-review__screen-inner--wide">
+    <div class="year-review__lede">
+      <p class="year-review__eyebrow"><%= t("year_review.outing.eyebrow") %></p>
+      <h2 id="year-review-outing-title" class="year-review__heading"><%= t("year_review.outing.title") %></h2>
+    </div>
+
+    <%= render "year_reviews/note", screen: "outing" %>
+
+    <% if track %>
+      <svg class="year-review__track year-review__illustration" viewBox="<%= track.view_box %>"
+           role="img" aria-labelledby="year-review-track-title" focusable="false">
+        <title id="year-review-track-title"><%= t("year_review.outing.track_label", title: workout_display_title(workout)) %></title>
+        <% track.paths.each_with_index do |path, index| %>
+          <path class="year-review__track-path" d="<%= path %>" pathLength="1"
+                data-year-review-target="trackPath" data-track-segment="<%= index %>"></path>
+        <% end %>
+        <% start_point, finish_point = year_review_track_ends(track) %>
+        <path class="year-review__track-start" d="M <%= start_point.join(' ') %> h 0.01" aria-hidden="true"></path>
+        <path class="year-review__track-finish" d="M <%= finish_point.join(' ') %> h 0.01" data-year-review-target="trackFinish" aria-hidden="true"></path>
+        <path class="year-review__track-halo" data-year-review-target="trackHalo" d="" aria-hidden="true"></path>
+        <path class="year-review__track-head" data-year-review-target="trackHead" d="" aria-hidden="true"></path>
+      </svg>
+    <% else %>
+      <p class="year-review__no-track"><%= t("year_review.outing.no_track") %></p>
+    <% end %>
+
+    <div class="year-review__outing-details">
+      <p class="year-review__outing-meta">
+        <%= sport_display_name(workout.sport) %> · <%= year_review_date(reader_date(workout.started_at)) %>
+      </p>
+      <h3 class="year-review__outing-name"><%= workout_display_title(workout) %></h3>
+      <dl class="year-review__outing-facts">
+        <div>
+          <dt><%= t("year_review.metrics.distance") %></dt>
+          <dd><%= year_review_figure("outing-distance", workout.counted_distance, format_distance(workout.counted_distance)) %></dd>
+        </div>
+        <div>
+          <dt><%= t("year_review.metrics.moving_time") %></dt>
+          <dd><%= year_review_figure("outing-time", workout.moving_time, format_duration_human(workout.moving_time)) %></dd>
+        </div>
+        <div>
+          <dt><%= t("year_review.metrics.ascent") %></dt>
+          <dd><%= year_review_figure("outing-ascent", workout.counted_ascent, format_elevation(workout.counted_ascent)) %></dd>
+        </div>
+      </dl>
+      <%= link_to t("year_review.outing.open"), workout_path(workout), class: "year-review__text-link" %>
+    </div>
+  </div>
+</section>

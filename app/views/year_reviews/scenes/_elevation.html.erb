@@ -1,0 +1,41 @@
+<% scene = year_review_elevation_scene %>
+<div class="year-review__scene year-review__scene--elevation" aria-hidden="true">
+  <div class="year-review__layer" data-depth="1">
+    <svg class="year-review__illustration year-review__drift year-review__drift--slow" viewBox="-300 0 1800 600"
+         preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <radialGradient id="year-review-sun-elevation">
+          <stop offset="0" class="yr-stop-glow"></stop>
+          <stop offset="1" class="yr-stop-clear"></stop>
+        </radialGradient>
+      </defs>
+      <circle fill="url(#year-review-sun-elevation)" cx="812" cy="226" r="160"></circle>
+      <circle class="yr-elev-sun" cx="812" cy="226" r="40"></circle>
+      <% scene[:clouds].each do |cloud| %>
+        <path class="yr-elev-cloud" d="<%= cloud %>"></path>
+      <% end %>
+      <path class="yr-elev-far" d="<%= scene[:far] %>"></path>
+    </svg>
+  </div>
+  <div class="year-review__layer" data-depth="3" data-year-review-target="mountainFill">
+    <svg class="year-review__illustration year-review__mountain-scene" viewBox="-300 0 1800 600"
+         preserveAspectRatio="xMidYMax slice" focusable="false">
+      <path class="yr-elev-massif" d="<%= scene[:massif] %>"></path>
+      <% scene[:shades].each do |shade| %>
+        <path class="yr-elev-shade" d="<%= shade %>"></path>
+      <% end %>
+      <% scene[:snows].each do |snow| %>
+        <path class="yr-elev-snow" d="<%= snow %>"></path>
+      <% end %>
+      <% scene[:snow_shades].each do |snow| %>
+        <path class="yr-elev-snow-shade" d="<%= snow %>"></path>
+      <% end %>
+      <path class="yr-elev-near" d="<%= scene[:near] %>"></path>
+      <path class="yr-elev-near" d="<%= scene[:near_pines] %>"></path>
+      <g class="year-review__summit-flag" data-year-review-target="summitFlag">
+        <path class="yr-elev-pole" d="M618 228 V158"></path>
+        <path class="yr-elev-flag" d="M619 160 C634 152 646 170 668 164 L664 190 C644 196 634 180 619 188 Z"></path>
+      </g>
+    </svg>
+  </div>
+</div>

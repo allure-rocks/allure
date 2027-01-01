@@ -1,0 +1,15 @@
+<div class="year-review__backdrop" aria-hidden="true">
+  <div class="year-review__rays" aria-hidden="true">
+    <svg class="year-review__illustration year-review__shine" viewBox="-400 -400 800 800" focusable="false">
+      <defs>
+        <radialGradient id="<%= id %>" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="400">
+          <stop offset="0" class="yr-stop-glow"></stop>
+          <stop offset="1" class="yr-stop-clear"></stop>
+        </radialGradient>
+      </defs>
+      <% 14.times do |ray| %>
+        <path fill="url(#<%= id %>)" d="M0 0 L-34 -398 L34 -398 Z" transform="rotate(<%= (ray * 360.0 / 14).round(2) %>)"></path>
+      <% end %>
+    </svg>
+  </div>
+</div>

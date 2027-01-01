@@ -1,0 +1,10 @@
+<div class="year-review__backdrop" aria-hidden="true">
+  <div class="year-review__scene year-review__scene--contours" aria-hidden="true">
+    <svg class="year-review__illustration year-review__drift year-review__drift--slow" viewBox="0 0 800 800"
+         preserveAspectRatio="xMidYMid slice" focusable="false">
+      <% year_review_contours(seed: seed).each do |contour| %>
+        <path class="yr-contour" d="<%= contour %>"></path>
+      <% end %>
+    </svg>
+  </div>
+</div>

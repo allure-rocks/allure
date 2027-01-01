@@ -1,0 +1,64 @@
+<% rows = year_review_month_rows(@review) %>
+<% peak = year_review_peak_month(rows) %>
+<section id="year-review-months" class="year-review__screen year-review__screen--months<%= " has-note" if @facts["months"] %>"
+         data-year-review-target="screen" data-screen="months" data-duration="<%= year_review_screen_duration('months') %>"
+         aria-labelledby="year-review-months-title">
+  <%= render "year_reviews/scenes/months" %>
+  <div class="year-review__screen-inner year-review__screen-inner--wide">
+    <div class="year-review__lede">
+      <p class="year-review__eyebrow"><%= t("year_review.months.eyebrow") %></p>
+      <h2 id="year-review-months-title" class="year-review__heading"><%= t("year_review.months.title") %></h2>
+      <p class="year-review__screen-intro"><%= year_review_month_metric_label(@review) %></p>
+    </div>
+
+    <%# The curve is drawn from the list below by screens/months.js; without
+        JavaScript the list alone carries every value. %>
+    <div class="year-review__curve" data-year-review-target="curve" aria-hidden="true">
+      <svg class="year-review__curve-svg" focusable="false">
+        <defs>
+          <linearGradient id="year-review-curve-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="yr-stop-curve-top"></stop>
+            <stop offset="1" class="yr-stop-curve-bottom"></stop>
+          </linearGradient>
+          <clipPath id="year-review-curve-reveal">
+            <rect data-year-review-target="curveReveal" x="0" y="-50%" width="100%" height="200%"></rect>
+          </clipPath>
+        </defs>
+        <path class="year-review__curve-area" data-year-review-target="curveArea" fill="url(#year-review-curve-fill)"
+              clip-path="url(#year-review-curve-reveal)"></path>
+        <path class="year-review__curve-line" data-year-review-target="curveLine" pathLength="1"></path>
+        <g data-year-review-target="curveHead" opacity="0">
+          <circle class="year-review__curve-halo" r="15"></circle>
+          <circle class="year-review__curve-dot" r="6"></circle>
+        </g>
+      </svg>
+      <div class="year-review__curve-peak" data-year-review-target="curvePeak" data-month="<%= peak[:month].month %>">
+        <span class="year-review__curve-pulse"></span>
+        <span class="year-review__curve-point"></span>
+        <span class="year-review__curve-label">
+          <strong><%= peak[:formatted_value] %></strong>
+          <span><%= peak[:name] %></span>
+        </span>
+      </div>
+    </div>
+
+    <ol class="year-review__months">
+      <% rows.each do |row| %>
+        <% number = row[:month].month %>
+        <li class="year-review__month<%= ' is-busiest' if row[:busiest] %><%= ' is-peak' if number == peak[:month].month %>"
+            data-year-review-target="month" data-month="<%= number %>" data-busiest="<%= row[:busiest] %>"
+            data-value="<%= row[:value] %>" data-future="<%= number > @review.covered_range.end.month %>">
+          <span class="year-review__month-name" aria-hidden="true">
+            <span class="year-review__month-short"><%= row[:short_name] %></span>
+            <span class="year-review__month-initial"><%= row[:short_name].first %></span>
+          </span>
+          <span class="year-review__month-value" aria-hidden="true"><%= row[:formatted_value] %></span>
+          <span class="visually-hidden"><%= row[:name] %> — <%= row[:formatted_value] %> · <%= row[:workouts] %> · <%= row[:distance] %></span>
+        </li>
+      <% end %>
+    </ol>
+
+    <p class="year-review__busiest"><%= year_review_month_peak_sentence(peak) %></p>
+    <%= render "year_reviews/note", screen: "months" %>
+  </div>
+</section>

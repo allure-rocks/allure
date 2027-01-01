@@ -10,6 +10,27 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Added
+
+- A private year in review at `/me/year/:year`: a full-screen story of the
+  year's distance and elevation, told against real places and against the year
+  before, its calendar, sports, months, outing of the year and records, ending
+  on a recap. It plays in the browser and in the iOS app, by tap, swipe or
+  keyboard, stands still for readers who reduce motion, and can be read without
+  JavaScript.
+- Before the story starts, activities that look wrong (a probable duplicate, an
+  impossible distance or speed, contested figures) are listed for a look;
+  nothing is changed or left out.
+- The year can be shared as an image, in story or square format and three
+  styles, with or without your name. It carries the year's totals and the change
+  in distance since the year before, your sports and the monthly rhythm only,
+  never a title, an activity date, a place or a route.
+- The year in review is offered on your home page in December and January, and
+  every year with activities is listed on the statistics page.
+- Beyond the totals, the year in review can tell what they hide: a return after
+  a pause, a first marathon or hundred kilometres, progress at comparable
+  effort, a favourite segment, the companion of the year, a sport that took over.
+
 ### Fixed
 
 - Pagination keeps its links inside narrow cards on phones and in the settings

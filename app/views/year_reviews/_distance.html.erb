@@ -1,0 +1,19 @@
+<section id="year-review-distance" class="year-review__screen year-review__screen--distance<%= " has-note" if @facts["distance"] %>"
+         data-year-review-target="screen" data-screen="distance" data-duration="<%= year_review_screen_duration('distance') %>"
+         aria-labelledby="year-review-distance-title">
+  <%= render "year_reviews/scenes/distance" %>
+  <div class="year-review__screen-inner year-review__screen-inner--top">
+    <p class="year-review__eyebrow"><%= t("year_review.distance.eyebrow") %></p>
+    <h2 id="year-review-distance-title" class="year-review__heading"><%= t("year_review.distance.#{current_user.unit_system == 'imperial' ? 'title_imperial' : 'title'}") %></h2>
+    <p class="year-review__figure-wrap">
+      <%= year_review_figure("total-distance", @review.totals.distance, format_distance(@review.totals.distance),
+            class_name: "year-review__figure year-review__figure--hero", format: :distance) %>
+    </p>
+    <p class="year-review__comparison-year"><%= year_review_reference_comparison(@review.distance_comparison) %></p>
+    <%= render "year_reviews/note", screen: "distance" %>
+    <% previous = year_review_comparison_sentence(@review.previous_year.comparisons.distance) %>
+    <% if previous %>
+      <p class="year-review__previous"><%= previous %></p>
+    <% end %>
+  </div>
+</section>

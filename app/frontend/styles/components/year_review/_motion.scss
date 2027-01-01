@@ -1,0 +1,83 @@
+// Slow drift while a screen is shown; still when it is not, when paused and
+// with reduced motion.
+
+.year-review__drift {
+  animation: year-review-drift 13s ease-in-out infinite alternate;
+
+  &--slow { animation-duration: 23s; }
+
+}
+
+.year-review__spin {
+  animation: year-review-spin 110s linear infinite;
+}
+
+.year-review__shine {
+  transform: scale(3);
+  animation: year-review-shine 200s linear infinite;
+  will-change: transform;
+}
+
+.year-review__curve-peak.is-reached .year-review__curve-pulse {
+  animation: year-review-pulse 1.8s ease-out infinite;
+}
+
+.year-review--enhanced .year-review__screen:not(.is-active, .is-leaving),
+.year-review__screen.is-paused {
+  :is(.year-review__drift, .year-review__spin, .year-review__shine, .year-review__curve-pulse) {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes year-review-drift {
+  from { transform: translate3d(-1.4%, 0, 0); }
+  to { transform: translate3d(1.4%, 0, 0); }
+}
+
+@keyframes year-review-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes year-review-shine {
+  from { transform: rotate(0deg) scale(3); }
+  to { transform: rotate(360deg) scale(3); }
+}
+
+@keyframes year-review-pulse {
+  0% {
+    opacity: .9;
+    transform: scale(.4);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-review__primary-action,
+  .year-review__secondary-action,
+  .year-review__curve-peak {
+    transition: none;
+  }
+
+  .year-review__primary-action:hover,
+  .year-review__secondary-action:hover {
+    transform: none;
+  }
+
+  .year-review__drift,
+  .year-review__spin,
+  .year-review__shine,
+  .year-review__curve-pulse {
+    animation: none !important;
+  }
+}
+
+.year-review--reduced *,
+.year-review--reduced *::before,
+.year-review--reduced *::after {
+  animation: none !important;
+  transition: none !important;
+}

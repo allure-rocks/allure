@@ -4249,6 +4249,9 @@ fr:
       title: Rien ici pour l'instant
       subtitle: Importez une activité et ça se remplit vite.
       import: Importer une activité
+    year_review:
+      title: "Votre année %{year}"
+      text: "Vos sorties, vos sommets et vos sports en une courte histoire."
   settings:
     account:
       title: Compte
@@ -5346,6 +5349,308 @@ fr:
       first: Record
       second: 2e
       third: 3e
+  year_review:
+    title: "Votre année %{year} en mouvement"
+    screen_names:
+      opening: Ouverture
+      distance: Distance
+      elevation: Dénivelé
+      time: Temps et régularité
+      sports: Podium des sports
+      months: Mois par mois
+      outing: Sortie de l’année
+      records: Records
+      recap: Bilan
+    controls:
+      close: Fermer le récit de l’année
+      progress_label: Progression du récit
+      play: Lecture
+      pause: Pause
+      reduced_motion: Lecture automatique désactivée
+      previous: Écran précédent
+      previous_short: Retour
+      next: Écran suivant
+      next_short: Suivant
+    counts:
+      workouts:
+        one: "%{formatted_count} activité"
+        other: "%{formatted_count} activités"
+      days:
+        one: "%{formatted_count} jour"
+        other: "%{formatted_count} jours"
+      weeks:
+        one: "%{formatted_count} semaine"
+        other: "%{formatted_count} semaines"
+      sports:
+        one: "%{formatted_count} sport"
+        other: "%{formatted_count} sports"
+    metrics:
+      workouts: Activités
+      distance: Distance
+      moving_time: Temps en mouvement
+      ascent: Dénivelé positif
+    comparison:
+      up: "En hausse de %{percent} par rapport à %{previous} sur la période comparable précédente."
+      down: "En baisse de %{percent} par rapport à %{previous} sur la période comparable précédente."
+      flat: "Stable par rapport à %{previous} sur la période comparable précédente."
+      times: "%{times} plus que les %{previous} de la période comparable précédente."
+      from_little: "Sur la période comparable précédente : %{previous}."
+    references:
+      times:
+        whole:
+          - "deux fois"
+          - "trois fois"
+          - "quatre fois"
+          - "cinq fois"
+          - "six fois"
+          - "sept fois"
+          - "huit fois"
+          - "neuf fois"
+          - "dix fois"
+        number: "%{ratio} fois"
+        almost: "presque %{times}"
+        over: "un peu plus de %{times}"
+      patterns:
+        length:
+          share: "Cela fait %{percent} de la longueur %{subject}."
+          almost_once: "Vous avez parcouru presque toute la longueur %{subject}."
+          once: "C’est toute la longueur %{subject}, d’un bout à l’autre."
+          over_once: "Vous avez parcouru toute la longueur %{subject}, avec un peu de marge."
+          twice: "Vous avez parcouru la longueur %{subject}, aller et retour."
+          multiple: "Vous avez parcouru %{times} la longueur %{subject}."
+        journey:
+          share: "À vol d’oiseau, cela fait %{percent} du chemin %{subject}."
+          almost_once: "À vol d’oiseau, cela vous mène presque %{subject}."
+          once: "À vol d’oiseau, cela vous mène %{subject}."
+          over_once: "À vol d’oiseau, cela vous mène %{subject}, et même un peu plus loin."
+          twice: "À vol d’oiseau, c’est un aller-retour %{subject}."
+          multiple: "À vol d’oiseau, c’est %{times} le trajet %{subject}."
+        river:
+          share: "Cela fait %{percent} du chemin en suivant %{subject} de sa source à la mer."
+          almost_once: "Vous avez suivi %{subject} depuis sa source, presque jusqu’à la mer."
+          once: "Vous avez suivi %{subject} de sa source jusqu’à la mer."
+          over_once: "Vous avez suivi %{subject} de sa source à la mer, avec un peu de marge."
+          twice: "Vous avez descendu %{subject} jusqu’à la mer, puis vous l’avez remonté jusqu’à sa source."
+          multiple: "Vous avez suivi %{subject} de sa source à la mer, %{times}."
+        marathon:
+          share: "Cela fait %{percent} d’un %{subject}."
+          almost_once: "C’est presque un %{subject}."
+          once: "C’est un %{subject}, de la ligne de départ à la ligne d’arrivée."
+          over_once: "C’est un %{subject}, avec un petit retour au calme en prime."
+          twice: "C’est deux marathons d’affilée."
+          multiple: "C’est %{times} la distance d’un marathon."
+        lap:
+          share: "Cela fait %{percent} du tour %{subject}."
+          almost_once: "Vous avez presque bouclé le tour %{subject} par l’équateur."
+          once: "Vous avez bouclé le tour %{subject} par l’équateur."
+          over_once: "Vous avez bouclé le tour %{subject} par l’équateur, et un peu plus."
+          twice: "Vous avez fait deux fois le tour %{subject} par l’équateur."
+          multiple: "Vous avez fait %{times} le tour %{subject} par l’équateur."
+        through:
+          share: "Cela fait %{percent} d’un tunnel creusé droit à travers %{subject}."
+          almost_once: "En coupant droit à travers %{subject}, vous verriez presque le jour de l’autre côté."
+          once: "En coupant droit à travers %{subject}, vous voilà de l’autre côté."
+          over_once: "En coupant droit à travers %{subject}, vous voilà de l’autre côté, et même un peu plus loin."
+          twice: "C’est un aller-retour droit à travers %{subject}."
+          multiple: "De quoi traverser %{subject} de part en part %{times}."
+        moon:
+          share: "Cela fait %{percent} du chemin jusqu’à %{subject}."
+          almost_once: "Vous avez presque atteint %{subject}."
+          once: "Vous avez parcouru la distance de la Terre à %{subject}."
+          over_once: "Vous avez atteint %{subject}, et même un peu au-delà."
+          twice: "C’est un aller-retour jusqu’à %{subject}."
+          multiple: "C’est %{times} le trajet jusqu’à %{subject}."
+        structure:
+          share: "Vous avez grimpé %{percent} de la hauteur %{subject}."
+          almost_once: "Vous avez presque atteint le sommet %{subject}."
+          once: "Vous avez grimpé toute la hauteur %{subject}, du pied au sommet."
+          over_once: "Vous avez grimpé toute la hauteur %{subject}, et même un peu plus."
+          twice: "Vous avez grimpé la hauteur %{subject}, puis vous avez recommencé."
+          multiple: "Vous avez grimpé %{times} la hauteur %{subject}."
+        summit:
+          share: "Cela fait %{percent} du chemin entre la mer et le sommet %{subject}."
+          almost_once: "En partant de la mer, vous seriez presque au sommet %{subject}."
+          once: "C’est l’ascension depuis la mer jusqu’au sommet %{subject}."
+          over_once: "En partant de la mer, vous seriez au sommet %{subject}, avec encore de la marge."
+          twice: "De la mer au sommet %{subject}, puis une seconde fois pour le plaisir."
+          multiple: "C’est comme monter %{times} de la mer au sommet %{subject}."
+        sky:
+          share: "Vous avez fait %{percent} du chemin %{subject}."
+          almost_once: "Vous avez grimpé presque %{subject}."
+          once: "Vous avez grimpé %{subject}."
+          over_once: "Vous avez grimpé %{subject}, et même un peu au-delà."
+          twice: "Vous avez grimpé deux fois %{subject}. La descente est plus facile."
+          multiple: "Vous avez grimpé %{times} %{subject}."
+      subjects:
+        oresund_bridge: "du pont de l’Øresund"
+        mont_blanc_tunnel: "du tunnel du Mont-Blanc"
+        confederation_bridge: "du pont de la Confédération"
+        marathon: "marathon"
+        channel_tunnel: "du tunnel sous la Manche"
+        seikan_tunnel: "du tunnel du Seikan"
+        gotthard_base_tunnel: "du tunnel de base du Saint-Gothard"
+        suez_canal: "du canal de Suez"
+        london_paris: "de Londres à Paris"
+        rio_sao_paulo: "de Rio à São Paulo"
+        tokyo_osaka: "de Tokyo à Osaka"
+        nairobi_mombasa: "de Nairobi à Mombasa"
+        grand_canyon: "du Grand Canyon"
+        london_edinburgh: "de Londres à Édimbourg"
+        sydney_melbourne: "de Sydney à Melbourne"
+        paris_berlin: "de Paris à Berlin"
+        santiago_buenos_aires: "de Santiago à Buenos Aires"
+        delhi_mumbai: "de Delhi à Bombay"
+        rhine: "le Rhin"
+        great_barrier_reef: "de la Grande Barrière de corail"
+        murray: "le Murray"
+        danube: "le Danube"
+        new_york_los_angeles: "de New York à Los Angeles"
+        london_new_york: "de Londres à New York"
+        yangtze: "le Yangtsé"
+        cairo_cape_town: "du Caire au Cap"
+        trans_siberian_railway: "du Transsibérien"
+        moon_equator: "de la Lune"
+        earth_diameter: "la Terre"
+        london_sydney: "de Londres à Sydney"
+        earth_equatorial_circumference: "de la Terre"
+        earth_moon: "la Lune"
+        arc_de_triomphe: "de l’Arc de Triomphe"
+        statue_of_liberty: "de la statue de la Liberté"
+        big_ben: "de Big Ben"
+        great_pyramid: "de la grande pyramide de Gizeh"
+        washington_monument: "du Washington Monument"
+        eiffel_tower: "de la tour Eiffel"
+        empire_state_building: "de l’Empire State Building"
+        tokyo_skytree: "de la Tokyo Skytree"
+        burj_khalifa: "du Burj Khalifa"
+        angel_falls: "du Salto Ángel"
+        ben_nevis: "du Ben Nevis"
+        kosciuszko: "du mont Kosciuszko"
+        zugspitze: "de la Zugspitze"
+        teide: "du Teide"
+        fuji: "du mont Fuji"
+        matterhorn: "du Cervin"
+        kilimanjaro: "du Kilimandjaro"
+        denali: "du Denali"
+        aconcagua: "de l’Aconcagua"
+        everest: "de l’Everest"
+        stratos_jump: "jusqu’à l’altitude du saut de Felix Baumgartner"
+        karman_line: "jusqu’à la frontière de l’espace"
+    opening:
+      eyebrow: Le récit de votre année
+      title_live: "Votre année, pour l’instant"
+      title_complete: "Votre année en mouvement"
+      facts_label: Vos totaux de l’année
+      start: Découvrir mon année
+      hint: "Avancez d’un geste ou avec les flèches. La barre d’espace met le récit en pause ; Échap le ferme."
+    distance:
+      eyebrow: La distance
+      title: Les kilomètres ont défilé
+      title_imperial: "Les miles ont défilé"
+    elevation:
+      eyebrow: Le dénivelé
+      title: Vous avez grimpé, encore et encore
+    time:
+      eyebrow: Le temps et le rythme
+      title: Votre année, jour après jour
+      moving_time: passées en mouvement
+      active_days: Jours avec une activité
+      streak: Plus longue série de semaines actives
+      favourite_weekday: Votre jour de prédilection
+      best_week: Votre meilleure semaine
+      grid_label: "Calendrier de l’année %{year}"
+      day_future: "%{date} — pas encore inclus dans ce récit en cours"
+      day_empty: "%{date} — aucune activité"
+      grid_legend: "Une case par jour. Plus la case est claire, plus il y a d’activités. Les cases en pointillé sont à venir."
+    sports:
+      eyebrow: Vos sports
+      title: Votre podium personnel
+      intro: "Votre temps en mouvement, rien que pour vous. Ce n’est pas un classement."
+    months:
+      eyebrow: Mois par mois
+      title: Le rythme de votre année
+      moving_time: "Votre temps en mouvement, mois après mois"
+      workouts: "Vos activités, mois après mois"
+      peak:
+        time: "Votre plus gros mois : %{month}, avec %{time} en mouvement, %{workouts} et %{distance}."
+        time_without_distance: "Votre plus gros mois : %{month}, avec %{time} en mouvement et %{workouts}."
+        workouts: "Votre plus gros mois : %{month}, avec %{workouts} et %{distance}."
+        workouts_without_distance: "Votre plus gros mois : %{month}, avec %{workouts}."
+    outing:
+      eyebrow: La sortie de l’année
+      title: Celle qui est restée
+      track_label: "Tracé de l’activité %{title}"
+      no_track: "Aucun point de localisation n’a été enregistré pour cette activité. Ses chiffres sont bien là."
+      open: Ouvrir l’activité
+    records:
+      eyebrow: Vos records
+      title: Ceux qui tiennent toujours
+      intro: "Établis cette année et toujours à vous aujourd’hui. Les records battus plus tard n’apparaissent pas ici."
+      more:
+        one: "et %{formatted_count} autre record"
+        other: "et %{formatted_count} autres records"
+      open: "Ouvrir %{record} — %{title}"
+    recap:
+      eyebrow: Et voilà votre année
+      title: Votre année en un regard
+      active_days: Jours actifs
+      sports: Sports pratiqués
+      equipment: "Votre équipement le plus utilisé : %{label}, %{workouts}, %{distance}."
+      live: "Année en cours : les chiffres s’arrêtent au %{date}."
+      complete: "Année complète, du %{from} au %{to}."
+      restart: Revoir le récit
+    check:
+      eyebrow: Avant de commencer
+      title: Quelques chiffres à regarder
+      intro:
+        one: "%{formatted_count} activité a des mesures qui méritent votre attention."
+        other: "%{formatted_count} activités ont des mesures qui méritent votre attention."
+      note: "Rien n’a été modifié ni retiré : ces activités comptent toujours dans tous les totaux."
+      reasons:
+        contested_metrics: Certaines mesures du fichier d’origine se contredisent.
+        probable_duplicate: "Cet enregistrement chevauche une autre de vos activités, avec une distance semblable."
+        implausible_distance: "La distance enregistrée est inhabituellement élevée pour ce sport."
+        implausible_average_speed: "La vitesse moyenne enregistrée est inhabituellement élevée pour ce sport."
+      more:
+        one: Et une autre activité.
+        other: Et %{formatted_count} autres activités.
+      start: Commencer quand même
+    share:
+      button: "Partager"
+      title: "Partager mon année"
+      close: "Fermer"
+      format: "Format"
+      formats:
+        story: "Story"
+        square: "Carré"
+      style: "Style"
+      styles:
+        aurora: "Aurore"
+        editorial: "Éditorial"
+        pop: "Pop"
+      name: "Afficher mon nom (%{name})"
+      share: "Partager"
+      app_share: "Partager ou enregistrer"
+      download: "Télécharger l’image"
+      preview_alt: "Aperçu de l’image à partager"
+      loading: "Préparation de l’image…"
+      error: "L’image n’a pas pu être préparée."
+      rate_limited: "Trop de demandes. Réessayez dans une minute."
+      retry: "Réessayer"
+      failed: "Le partage n’a pas abouti. Vous pouvez télécharger l’image."
+      update_app: "Mettez l’application à jour pour enregistrer l’image."
+      privacy: "L’image ne contient que les totaux de votre année et l’évolution de la distance par rapport à l’année précédente, vos sports, le rythme de vos mois et, si vous le laissez activé, votre nom d’affichage. Les activités jamais publiées sont comptées. Elle n’affiche aucun titre, aucune date d’activité, aucun lieu ni aucun tracé. Une fois partagée, Allure ne peut plus la reprendre."
+    card:
+      headline: "Mon année en mouvement"
+      so_far: "Année en cours"
+      distance: "distance"
+      moving_time: "en mouvement"
+      ascent: "dénivelé positif"
+      workouts:
+        one: "activité"
+        other: "activités"
+      notice: "Les activités jamais publiées sont comptées."
+      brand_line: "Réalisé avec Allure"
   records:
     index:
       title: Records
@@ -5518,6 +5823,10 @@ fr:
         title: Zones cardiaques
         subtitle: Temps passé dans chaque zone, par semaine ou par mois.
         action: Voir les zones
+      year_review:
+        title: "Rétrospective annuelle"
+        subtitle: "Chaque année racontée en quelques écrans, à partager si vous le souhaitez."
+        in_progress: "en cours"
     by_time:
       title: Tendances
       granularity_label: Découpage
@@ -5744,6 +6053,34 @@ fr:
         climb_held: "Effort régulier dans %{name} : %{gap} à plat équivalent, %{flat} sur le plat"
         hr_flat: "Même allure en fin de parcours pour %{delta} bpm de plus"
         climb_share: "%{share} du temps passé en montée"
+    year:
+      facts:
+        comeback: "Retour le %{date} après %{days} jours sans activité enregistrée : %{count} activités ont suivi."
+        streak_days: "%{count} jours d’affilée avec une activité, du %{from} au %{to}."
+        progression:
+          pace: "%{sport} : sur des sorties d’environ %{distance}, votre allure est passée de %{before} (%{early}) à %{after} (%{late})."
+          speed: "%{sport} : sur des sorties d’environ %{distance}, votre vitesse est passée de %{before} (%{early}) à %{after} (%{late})."
+        milestone:
+          distance: "%{distance} le %{date} (%{sport}) : votre première sortie au-delà de %{threshold}."
+          half_marathon: "Votre premier semi-marathon enregistré : %{distance}, le %{date}."
+          marathon: "Votre premier marathon enregistré : %{distance}, le %{date}."
+          ascent: "%{ascent} de dénivelé le %{date} (%{sport}) : votre première sortie au-delà de %{threshold}."
+        first_sport: "Une première cette année : %{sport}, à partir du %{date}."
+        return_segment: "%{count} de vos activités sont passées par « %{name} »."
+        segment_gain: "« %{name} » : %{time} à votre meilleur passage, %{delta} de mieux qu’au premier de l’année."
+        return_place: "%{place} (%{kind}) : %{count} de vos activités sont passées par là."
+        company: "%{count} activités partagées avec %{name} cette année."
+        month_distance: "C’est en %{month} que vous avez couvert le plus de distance : %{distance}."
+        takeover: "À partir de juillet, « %{sport} » passe devant « %{previous} » : %{share} de votre temps d’activité, contre %{before} avant."
+        peak_day: "Le %{date}, %{duration} d’activité, soit %{ratio} fois une de vos journées actives habituelles."
+        peak_week: "La semaine du %{date} : %{distance}, %{ratio} fois une semaine habituelle."
+        peak_sports: "Le %{date}, %{count} sports différents dans la même journée."
+        proportion:
+          ascent: "Une seule sortie, le %{date} (%{sport}), a fait %{share} du dénivelé de l’année : %{value}."
+          distance: "Une seule sortie, le %{date} (%{sport}), a fait %{share} de la distance de l’année : %{value}."
+        shift_days: "%{percent} de jours actifs en plus qu’en %{year} : %{current} contre %{previous}."
+        shift_days_so_far: "%{percent} de jours actifs en plus qu’à la même date en %{year} : %{current} contre %{previous}."
+        shift_sport: "Cette année, « %{sport} » passe en tête de votre temps d’activité ; en %{year}, c’était « %{previous} »."
   weather:
     range: "%{low}–%{high}"
     range_signed: "%{low} à %{high}"

@@ -5,8 +5,12 @@
 # HTML (server-rendered tables) and JSON (chart/calendar datasets) from the
 # same aggregates; JSON carries `Cache-Control: private, no-store`.
 class StatsController < ApplicationController
-  # Stats hub (M4 Slice 0): landing page for the by_time / by_sport datasets.
-  def show; end
+  # Stats hub (M4 Slice 0): landing page for the by_time / by_sport datasets,
+  # and the way into each year's review.
+  def show
+    @today = viewer_today
+    @year_review_years = Stats::YearReviewYears.new(user: current_user, today: @today).call
+  end
 
   def by_time
     granularity = params[:time].presence || "month"

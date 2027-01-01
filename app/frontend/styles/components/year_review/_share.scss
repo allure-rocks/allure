@@ -1,0 +1,455 @@
+// The share sheet (DESIGN.md §10.9): a white surface of the story, like the
+// data check, with the brand rose for what it asks.
+
+.year-review__recap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: .75rem;
+
+  .year-review__primary-action,
+  .year-review__secondary-action {
+    margin: 0;
+  }
+}
+
+.year-review__share {
+  display: inline-flex;
+}
+
+@media (max-width: 37.5rem) {
+  .year-review__recap-actions {
+    gap: .5rem;
+
+    .year-review__primary-action,
+    .year-review__secondary-action {
+      padding-right: 1.1rem;
+      padding-left: 1.1rem;
+    }
+  }
+}
+
+.year-review-share {
+  box-sizing: border-box;
+  width: min(56rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: min(48rem, calc(100vh - 2rem));
+  max-height: min(48rem, calc(100dvh - 2rem));
+  padding: 0;
+  overflow: hidden;
+  color: $year-rose-ink;
+  user-select: none;
+  background: #ffffff;
+  border: 0;
+  border-radius: 1.5rem;
+  box-shadow: 0 16px 40px rgb(20 2 10 / 45%);
+
+  &::backdrop {
+    background: rgb(28 6 17 / 66%);
+  }
+
+  :is(a, button):focus-visible,
+  input:focus-visible + span {
+    outline: 3px solid $year-rose-deep;
+    outline-offset: 2px;
+  }
+
+  .form-check-input:focus-visible {
+    outline: 3px solid $year-rose-deep;
+    outline-offset: 2px;
+  }
+}
+
+.year-review-share[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.year-review-share__panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.year-review-share__header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem .5rem;
+}
+
+.year-review-share__title {
+  margin: 0;
+  color: $year-rose-ink;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+.year-review-share__close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: $year-rose-ink;
+  font-size: 1.35rem;
+  cursor: pointer;
+  background: #f6eef1;
+  border: 0;
+  border-radius: 50%;
+}
+
+.year-review-share__body {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  min-height: 0;
+  padding: .5rem 1.25rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+// The room for the image is set by the sheet, not by the image: nothing moves
+// when it arrives.
+.year-review-share__preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(30rem, 58vh);
+  min-width: 0;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    margin: auto;
+    border-radius: .75rem;
+    box-shadow: 0 0 0 1px #ecdde2;
+  }
+}
+
+.year-review-share__loading,
+.year-review-share__error {
+  display: none;
+  flex-direction: column;
+  gap: .75rem;
+  align-items: center;
+  padding: 1rem;
+  margin: 0;
+  color: #4a2335;
+  font-size: .9rem;
+  text-align: center;
+}
+
+.year-review-share__preview[data-state="loading"] .year-review-share__loading,
+.year-review-share__preview[data-state="error"] .year-review-share__error {
+  display: flex;
+}
+
+.year-review-share__options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.year-review-share__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+
+  legend {
+    float: none;
+    width: 100%;
+    margin: 0 0 .4rem;
+    color: #6d4355;
+    font-size: .8rem;
+    font-weight: 700;
+  }
+
+  label {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  span {
+    display: inline-flex;
+    gap: .45rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font-weight: 700;
+    border: 2px solid #d9c3cb;
+    border-radius: 999px;
+  }
+
+  input:checked + span {
+    color: #ffffff;
+    background: $year-rose;
+    border-color: $year-rose;
+  }
+}
+
+// A swatch of each style's background.
+.year-review-share__style span::before {
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  border: 1px solid rgb(37 16 26 / 30%);
+  border-radius: 50%;
+}
+
+.year-review-share__style--aurora span::before { background: linear-gradient(135deg, #10182d, #511d42); }
+.year-review-share__style--editorial span::before { background: #fbf8f3; }
+.year-review-share__style--pop span::before { background: linear-gradient(135deg, #ffd86b 50%, #202c51 50%); }
+
+.year-review-share__name {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-left: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+
+  .form-check-input {
+    flex: 0 0 auto;
+    float: none;
+    margin: 0;
+    cursor: pointer;
+
+    &:checked {
+      background-color: $year-rose;
+      border-color: $year-rose;
+    }
+  }
+
+  .form-check-label {
+    color: $year-rose-ink;
+  }
+}
+
+.year-review-share__privacy {
+  flex: 1 0 100%;
+  margin: 0;
+  color: #4a2335;
+  font-size: .85rem;
+  line-height: 1.45;
+  user-select: text;
+}
+
+.year-review-share__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: flex-end;
+  padding: .75rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  border-top: 1px solid #f0d5de;
+
+  .year-review-share__status {
+    flex-basis: 100%;
+    margin: 0;
+    color: #4a2335;
+    font-size: .85rem;
+    text-align: center;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+.year-review-share__button {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: .6rem 1.4rem;
+  color: $year-rose-ink;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: #ffffff;
+  border: 2px solid #d9c3cb;
+  border-radius: 999px;
+  touch-action: manipulation;
+
+  &:hover {
+    color: $year-rose-ink;
+    text-decoration: none;
+    border-color: $year-rose;
+  }
+
+  &--primary {
+    color: #ffffff;
+    background: $year-rose;
+    border-color: $year-rose;
+
+    &:hover {
+      color: #ffffff;
+      background: $year-rose-deep;
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: .5;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// On a phone the sheet rises from the bottom, preview first; the image takes
+// the height the choices and the privacy text leave.
+@media (max-width: 47.99rem) {
+  .year-review-share {
+    width: 100%;
+    // Below the companion's native bar, which reports itself as the top inset.
+    height: calc(100vh - 1.5rem - env(safe-area-inset-top, 0px));
+    height: calc(100dvh - 1.5rem - env(safe-area-inset-top, 0px));
+    max-height: none;
+    margin: auto 0 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+
+  .year-review-share__header {
+    padding-top: .75rem;
+  }
+
+  .year-review-share__body {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding-bottom: .75rem;
+  }
+
+  .year-review-share__preview {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 10rem;
+  }
+
+  .year-review-share__options {
+    flex: 0 0 auto;
+    gap: .5rem;
+  }
+
+  // The choices name themselves; their legends stay for assistive technology,
+  // and the room goes to the image.
+  .year-review-share__choices {
+    justify-content: center;
+
+    legend {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    span {
+      padding: 0 .85rem;
+    }
+  }
+
+  .year-review-share__name {
+    justify-content: center;
+  }
+
+  .year-review-share__footer {
+    justify-content: stretch;
+
+    .year-review-share__button {
+      flex: 1 1 8rem;
+      padding-right: 1rem;
+      padding-left: 1rem;
+      white-space: nowrap;
+    }
+  }
+
+  .year-review-share__privacy {
+    font-size: .8rem;
+  }
+}
+
+// A phone on its side: two columns again, the image beside the choices.
+@media (max-height: 31.25rem) and (min-width: 37.5rem) {
+  .year-review-share {
+    width: calc(100vw - 2rem);
+    height: auto;
+    max-height: calc(100dvh - 1rem);
+    margin: auto;
+    border-radius: 1.25rem;
+  }
+
+  .year-review-share__header {
+    padding-top: .5rem;
+    padding-bottom: .25rem;
+  }
+
+  .year-review-share__body {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    padding-bottom: .25rem;
+  }
+
+  .year-review-share__preview {
+    height: 100%;
+    min-height: 9rem;
+  }
+
+  .year-review-share__footer {
+    flex-wrap: nowrap;
+    align-items: center;
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+
+    .year-review-share__privacy {
+      flex: 1 1 auto;
+      font-size: .72rem;
+    }
+
+    .year-review-share__button {
+      flex: 0 0 auto;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .year-review-share[open] {
+    animation: year-review-sheet 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@keyframes year-review-sheet {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2rem, 0);
+  }
+}

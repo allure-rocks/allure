@@ -1,0 +1,39 @@
+<section class="year-review__check" data-year-review-target="check" aria-labelledby="year-review-check-title">
+  <%= render "year_reviews/scenes/brand" %>
+  <div class="year-review__check-card">
+    <%= render "lockup", classes: "year-review__lockup--card" %>
+    <p class="year-review__eyebrow"><%= t("year_review.check.eyebrow") %></p>
+    <h2 id="year-review-check-title" class="year-review__check-title"><%= t("year_review.check.title") %></h2>
+    <p class="year-review__check-intro">
+      <%= t("year_review.check.intro", count: @review.suspicious_activities.length,
+            formatted_count: format_decimal(@review.suspicious_activities.length)) %>
+    </p>
+    <p class="year-review__check-note"><%= t("year_review.check.note") %></p>
+
+    <ol class="year-review__check-list">
+      <% @review.suspicious_activities.first(3).each do |finding| %>
+        <% workout = finding.workout %>
+        <li class="year-review__check-item">
+          <%= link_to workout_display_title(workout), workout_path(workout), class: "year-review__check-link" %>
+          <span class="year-review__check-meta">
+            <%= sport_display_name(workout.sport) %> · <%= year_review_date(reader_date(workout.started_at)) %>
+          </span>
+          <ul class="year-review__check-reasons">
+            <% finding.reasons.each do |reason| %>
+              <li><%= t("year_review.check.reasons.#{reason}") %></li>
+            <% end %>
+          </ul>
+        </li>
+      <% end %>
+    </ol>
+
+    <% remaining = @review.suspicious_activities.length - 3 %>
+    <% if remaining.positive? %>
+      <p class="year-review__check-more"><%= year_review_plural("check.more", remaining) %></p>
+    <% end %>
+
+    <%= link_to t("year_review.check.start"), "#year-review-story",
+          class: "year-review__primary-action",
+          data: { action: "year-review#start", year_review_target: "start" } %>
+  </div>
+</section>

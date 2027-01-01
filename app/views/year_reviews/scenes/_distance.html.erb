@@ -1,0 +1,35 @@
+<% scene = year_review_distance_scene %>
+<div class="year-review__scene year-review__scene--distance" aria-hidden="true">
+  <div class="year-review__layer" data-depth="1">
+    <svg class="year-review__illustration year-review__drift year-review__drift--slow" viewBox="-300 0 1800 600"
+         preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        <radialGradient id="year-review-sun-distance">
+          <stop offset="0" class="yr-stop-glow"></stop>
+          <stop offset="1" class="yr-stop-clear"></stop>
+        </radialGradient>
+      </defs>
+      <circle fill="url(#year-review-sun-distance)" cx="742" cy="232" r="170"></circle>
+      <circle class="yr-dist-sun" cx="742" cy="232" r="36"></circle>
+      <path class="yr-dist-far" d="<%= scene[:far] %>"></path>
+    </svg>
+  </div>
+  <div class="year-review__layer" data-depth="3">
+    <svg class="year-review__illustration year-review__distance-scene" viewBox="-300 0 1800 600"
+         preserveAspectRatio="xMidYMax slice" focusable="false">
+      <path class="yr-dist-mid" d="<%= scene[:mid] %>"></path>
+      <path class="yr-dist-mid-pine" d="<%= scene[:mid_pines] %>"></path>
+      <path class="yr-dist-near" d="<%= scene[:near] %>"></path>
+      <path class="yr-dist-near-pine" d="<%= scene[:near_pines] %>"></path>
+      <path class="yr-dist-front" d="<%= scene[:front] %>"></path>
+      <path class="yr-dist-front-pine" d="<%= scene[:front_pines] %>"></path>
+      <path class="yr-dist-trail" d="<%= scene[:trail] %>"></path>
+      <path class="yr-dist-line" d="<%= scene[:trail_line] %>"></path>
+      <path class="yr-dist-walked" data-year-review-target="distanceRoad" pathLength="1" d="<%= scene[:trail_line] %>"></path>
+      <g data-year-review-target="distanceHead" opacity="0">
+        <circle class="yr-halo" r="24"></circle>
+        <circle class="yr-head" r="10"></circle>
+      </g>
+    </svg>
+  </div>
+</div>

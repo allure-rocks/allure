@@ -1,0 +1,311 @@
+// A screen's notable fact (DESIGN.md §20.26): a sentence set in the composition
+// itself, not a box, started by a short stroke of a marker.
+
+.year-review {
+  // The marker on the screens with white words; the light screens take a dark
+  // one.
+  --yr-mark: #ffe45c;
+}
+
+.year-review__screen--elevation,
+.year-review__screen--sports,
+.year-review__screen--months {
+  --yr-mark: #25101a;
+}
+
+.year-review__note {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 36rem;
+  margin: 1rem 0 .25rem;
+  text-align: left;
+}
+
+.year-review__note-fact {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--yr-ink);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.year-review__note-fact::before {
+  display: block;
+  width: 2.5rem;
+  height: .3rem;
+  margin-bottom: .55rem;
+  content: "";
+  background: var(--yr-mark);
+  border-radius: 999px;
+}
+
+.year-review__lede {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.year-review__recap-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+// Centred screens.
+.year-review__recap .year-review__note {
+  align-items: center;
+  max-width: 40rem;
+  text-align: center;
+
+  .year-review__note-fact::before {
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+// A wide screen has room to the side: the note stands there, beside the title,
+// and on the landscape screens beside the comparison under the figure.
+@media (min-width: 62rem) and (min-height: 31.26rem) {
+  .year-review--enhanced .year-review__screen.has-note:not(.year-review__screen--recap) .year-review__screen-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    grid-auto-rows: max-content;
+    column-gap: 3rem;
+    align-content: safe center;
+    justify-items: start;
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    > :first-child,
+    > :last-child {
+      margin-top: 0;
+    }
+
+    > .year-review__lede {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: end;
+    }
+
+    > .year-review__note {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+      margin: 0 0 .5rem;
+    }
+  }
+
+  .year-review--enhanced .year-review__screen.has-note:not(.year-review__screen--recap) .year-review__screen-inner--top {
+    // To the far side, past the sun and the summit.
+    grid-template-columns: minmax(0, 34rem) minmax(0, 24rem);
+    column-gap: 3rem;
+    align-content: start;
+    justify-content: space-between;
+
+    // The eyebrow, the heading and the figure keep their rows and the width.
+    > .year-review__comparison-year,
+    > .year-review__previous {
+      grid-column: 1;
+    }
+
+    > .year-review__note {
+      grid-row: 4 / span 2;
+      align-self: start;
+      margin: .25rem 0 0;
+    }
+  }
+
+  .year-review--enhanced .year-review__screen--recap.has-note .year-review__screen-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) minmax(0, 28rem);
+    grid-auto-rows: max-content;
+    column-gap: 3rem;
+    align-content: safe center;
+    justify-content: center;
+    justify-items: center;
+
+    > :first-child,
+    > :last-child {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    > .year-review__eyebrow,
+    > .year-review__heading {
+      grid-column: 1 / -1;
+    }
+
+    > .year-review__recap-card,
+    > .year-review__recap-side {
+      align-self: center;
+    }
+  }
+}
+
+// The landscape gives the words more sky, and the sun stops short of them: white
+// on its glow would fall under 4.5:1.
+.year-review__screen--elevation.has-note .year-review__scene--elevation {
+  height: 44%;
+}
+
+.year-review__screen--distance.has-note {
+  .year-review__scene--distance {
+    height: 48%;
+  }
+
+  .yr-stop-glow {
+    stop-opacity: .2;
+  }
+
+  // The far hills a shade deeper, for the same reason.
+  .yr-dist-far { opacity: .16; }
+  .yr-dist-mid { fill: #1c709d; }
+}
+
+// Where a screen gets crowded, the fact takes the place of a lesser line.
+@media (max-width: 47.99rem), (max-height: 50rem) {
+  .year-review__screen.has-note {
+    // The year before is told again on the recap's image; the reference
+    // comparison stays.
+    &.year-review__screen--distance .year-review__previous,
+    &.year-review__screen--elevation .year-review__previous,
+    // The curve's peak already carries the busiest month and its value.
+    &.year-review__screen--months .year-review__busiest,
+    &.year-review__screen--sports .year-review__screen-intro,
+    &.year-review__screen--records .year-review__screen-intro,
+    &.year-review__screen--recap .year-review__previous,
+    &.year-review__screen--recap .year-review__equipment,
+    &.year-review__screen--recap .year-review__live-note--complete,
+    // Active days and the streak stay.
+    &.year-review__screen--time .year-review__fact-grid > div:nth-child(n+3),
+    &.year-review__screen--time .year-review__calendar-legend {
+      display: none;
+    }
+  }
+
+  .year-review__note {
+    margin-top: .6rem;
+  }
+
+  // The calendar draws tighter.
+  .year-review__screen--time.has-note {
+    .year-review__weekdays {
+      display: none;
+    }
+
+    .year-review__month-grid {
+      gap: .35rem .5rem;
+    }
+
+    .year-review__month-days {
+      gap: 1px;
+    }
+
+    .year-review__calendar-month h3 {
+      margin-bottom: .1rem;
+    }
+  }
+
+  .year-review__note-fact {
+    font-size: .95rem;
+  }
+
+  .has-note .year-review__track {
+    height: 24vh;
+    min-height: 8rem;
+  }
+
+  .has-note .year-review__record {
+    padding-top: .3rem;
+    padding-bottom: .3rem;
+    margin-bottom: .3rem;
+  }
+
+  .has-note .year-review__recap-card {
+    padding: .75rem 1rem;
+  }
+
+  .has-note .year-review__recap-year {
+    font-size: 2.75rem;
+  }
+
+  .has-note .year-review__recap-facts {
+    gap: .4rem .75rem;
+    margin: .4rem 0 0;
+  }
+}
+
+// A short phone (the companion's web view, a browser with its bars): the fact
+// needs more of the room.
+@media (max-width: 37.5rem) and (max-height: 50rem) {
+  .year-review--enhanced .year-review__note {
+    margin: .35rem 0 0;
+  }
+
+  // Records draw as compact rows, all five still there.
+  .year-review--enhanced .year-review__screen--records.has-note {
+    .year-review__record {
+      padding-top: .2rem;
+      padding-bottom: .2rem;
+      margin-bottom: .25rem;
+    }
+
+    .year-review__record-trophy {
+      width: 2rem;
+      height: 2rem;
+      font-size: 1.15rem;
+    }
+  }
+
+  .year-review--enhanced .year-review__screen--time.has-note .year-review__fact-grid {
+    display: none;
+  }
+
+  .year-review--enhanced .year-review__screen--recap.has-note {
+    .year-review__eyebrow {
+      display: none;
+    }
+
+    .year-review__recap-year {
+      font-size: 2.25rem;
+    }
+
+    .year-review__recap-actions {
+      flex-wrap: nowrap;
+      margin-top: .25rem;
+    }
+
+    .year-review__primary-action,
+    .year-review__secondary-action {
+      min-height: 2.75rem;
+      padding: .4rem .9rem;
+      margin-top: 0;
+      font-size: .85rem;
+    }
+  }
+}
+
+// A phone on its side.
+@media (max-height: 31.25rem) and (min-width: 37.5rem) {
+  .year-review--enhanced .year-review__note {
+    margin: .1rem 0 0;
+
+    .year-review__note-fact {
+      max-width: 60ch;
+      font-size: .85rem;
+    }
+
+    .year-review__note-fact::before {
+      display: none;
+    }
+  }
+}

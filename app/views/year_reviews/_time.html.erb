@@ -1,0 +1,100 @@
+<section id="year-review-time" class="year-review__screen year-review__screen--time<%= " has-note" if @facts["time"] %>"
+         data-year-review-target="screen" data-screen="time" data-duration="<%= year_review_screen_duration('time') %>"
+         aria-labelledby="year-review-time-title">
+  <%= render "year_reviews/scenes/time" %>
+  <div class="year-review__screen-inner year-review__screen-inner--wide">
+    <div class="year-review__lede">
+      <p class="year-review__eyebrow"><%= t("year_review.time.eyebrow") %></p>
+      <h2 id="year-review-time-title" class="year-review__heading"><%= t("year_review.time.title") %></h2>
+      <p class="year-review__figure-wrap">
+        <%= year_review_figure("total-moving-time", @review.totals.moving_time, format_duration_human(@review.totals.moving_time),
+              class_name: "year-review__figure year-review__figure--hero") %>
+        <span class="year-review__figure-label"><%= t("year_review.time.moving_time") %></span>
+      </p>
+    </div>
+
+    <%= render "year_reviews/note", screen: "time" %>
+
+    <dl class="year-review__fact-grid">
+      <div>
+        <dt><%= t("year_review.time.active_days") %></dt>
+        <dd><%= year_review_figure("active-days", @review.active_day_count,
+              year_review_plural("counts.days", @review.active_day_count)) %></dd>
+      </div>
+      <% if @review.longest_active_week_streak.positive? %>
+        <div>
+          <dt><%= t("year_review.time.streak") %></dt>
+          <dd><%= year_review_figure("week-streak", @review.longest_active_week_streak,
+                year_review_plural("counts.weeks", @review.longest_active_week_streak)) %></dd>
+        </div>
+      <% end %>
+      <% if @review.favourite_weekday %>
+        <div>
+          <dt><%= t("year_review.time.favourite_weekday") %></dt>
+          <dd><%= t("date.day_names").fetch(@review.favourite_weekday) %></dd>
+        </div>
+      <% end %>
+      <% if @review.best_week %>
+        <div>
+          <dt><%= t("year_review.time.best_week") %></dt>
+          <dd>
+            <%= year_review_date(@review.best_week.start_date, format: :day_month) %> – <%= year_review_date(@review.best_week.end_date, format: :day_month) %>
+            <span class="year-review__fact-detail"><%= format_distance(@review.best_week.distance) %></span>
+          </dd>
+        </div>
+      <% end %>
+    </dl>
+
+    <div class="year-review__calendar">
+      <% weeks = year_review_calendar_weeks(@review) %>
+      <svg class="year-review__calendar-weeks year-review__illustration" data-layout="weeks"
+           viewBox="0 0 <%= weeks.length * 12 %> 84" preserveAspectRatio="xMidYMid meet"
+           aria-hidden="true" focusable="false">
+        <% weeks.each_with_index do |week, week_index| %>
+          <% week.each_with_index do |day, weekday_index| %>
+            <% next unless day %>
+            <% future = day.date > @review.covered_range.end %>
+            <rect class="year-review__day year-review__day--level-<%= year_review_day_level(day) %><%= ' is-future' if future %>"
+                  x="<%= week_index * 12 %>" y="<%= weekday_index * 12 %>" width="9" height="9" rx="2"
+                  data-year-review-target="day" data-day="<%= day.date.iso8601 %>"
+                  data-level="<%= year_review_day_level(day) %>" data-future="<%= future %>"></rect>
+          <% end %>
+        <% end %>
+      </svg>
+
+      <div class="year-review__calendar-months" data-layout="months" aria-hidden="true">
+        <div class="year-review__weekdays">
+          <% year_review_weekdays.each do |weekday| %>
+            <span><%= weekday %></span>
+          <% end %>
+        </div>
+        <div class="year-review__month-grid">
+          <% year_review_month_calendar(@review).each do |month| %>
+            <section class="year-review__calendar-month">
+              <h3><%= month[:name] %></h3>
+              <div class="year-review__month-days">
+                <% month[:cells].each do |day| %>
+                  <% if day %>
+                    <% future = day.date > @review.covered_range.end %>
+                    <span class="year-review__day year-review__day--level-<%= year_review_day_level(day) %><%= ' is-future' if future %>"
+                          data-year-review-target="day" data-day="<%= day.date.iso8601 %>"
+                          data-level="<%= year_review_day_level(day) %>" data-future="<%= future %>"></span>
+                  <% else %>
+                    <span class="year-review__day year-review__day--blank"></span>
+                  <% end %>
+                <% end %>
+              </div>
+            </section>
+          <% end %>
+        </div>
+      </div>
+
+      <ul class="visually-hidden">
+        <% @review.days.each do |day| %>
+          <li><%= year_review_day_label(@review, day) %></li>
+        <% end %>
+      </ul>
+      <p class="year-review__calendar-legend"><%= t("year_review.time.grid_legend") %></p>
+    </div>
+  </div>
+</section>

@@ -10,6 +10,8 @@
 <%= render "shared/page_header", title: current_user.display_name,
             mark: avatar_tag(current_user, size: "lg"), metadata: metadata %>
 
+<%= render "me/year_review", year: @year_review_year if @year_review_year %>
+
 <%= render "me/toolbar" %>
 
 <div class="row row-deck row-cards">
