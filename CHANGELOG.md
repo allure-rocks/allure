@@ -10,6 +10,18 @@ The developer contracts are published under `docs/dev/`; see
 
 ## [Unreleased]
 
+### Changed
+
+- The year in review is ready for a coming version of the iOS app that shows it
+  full screen: it stays clear of the status bar, the Dynamic Island, the notch
+  and the home indicator, and a tall phone shows what smaller screens leave out.
+  The current app looks as before.
+
+### Fixed
+
+- In landscape in the iOS app, the year in review's place names and share sheet
+  no longer reach under the camera housing.
+
 ## [0.12.0] - 2027-01-01
 
 ### Added

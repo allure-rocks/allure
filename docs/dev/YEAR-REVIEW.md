@@ -89,16 +89,20 @@ the summit carries no word.
 
 Browsers use the dedicated `year_review` layout without the application chrome.
 The iOS companion keeps the normal `application` layout, as guided setup does,
-with its native bars (or the web topbar and bottom bar of an older companion).
-On this page alone the layout's padding is lifted, so the story fills the web
-view edge to edge; its controls stay above the tab bar and the bottom safe
-area and the floating feedback button is hidden. The close link returns to
-`/me`, and every story response carries `Cache-Control: private, no-store`.
+with its native bars (or the web topbar and bottom bar of an older companion),
+or full screen without them (`DESIGN.md` §7.7, which names the two hooks the
+app relies on). On this page alone the layout's padding is lifted, so the story
+fills the web view edge to edge; its words and controls stay clear of the
+safe-area insets and the tab bar, and the floating feedback button is hidden.
+The close link returns to `/me`, and every story response carries
+`Cache-Control: private, no-store`.
 
 **Nothing under a control.** With the player on, each screen's words live in a
 box between the progress bar and the controls (beside them on a short, wide
 screen). A screen too tall for it scrolls inside that box; the calendar screen
-tightens and drops its legend on phone web views.
+tightens and drops its legend on phone web views. A phone's frame more than
+twice as high as wide keeps what the crowded screens drop (`DESIGN.md`
+§20.26).
 
 ## 3. Navigation and motion — implemented
 

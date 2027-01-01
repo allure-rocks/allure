@@ -26,12 +26,16 @@
   --yr-foot: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem);
 
   .year-review__screen-inner {
+    // The bars sit below the top inset, and so do the words under them: a web
+    // view that reaches under the status bar reports one.
+    --yr-clear: max(var(--yr-head), calc(4.5rem + env(safe-area-inset-top, 0px)));
+
     justify-content: flex-start;
-    height: calc(100% - var(--yr-head) - var(--yr-foot));
+    height: calc(100% - var(--yr-clear) - var(--yr-foot));
     min-height: 0;
     padding-top: 0;
     padding-bottom: 0;
-    margin: var(--yr-head) auto var(--yr-foot);
+    margin: var(--yr-clear) auto var(--yr-foot);
     overflow: hidden auto;
     overscroll-behavior: contain;
     touch-action: pan-y;

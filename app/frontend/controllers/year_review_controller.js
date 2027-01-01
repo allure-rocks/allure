@@ -74,6 +74,8 @@ export default class extends Controller {
     this.element.addEventListener("pointercancel", this.onPointerCancel);
     this.media.addEventListener("change", this.onMotionChange);
 
+    this.cleared = [];
+    this.clearFrame();
     this.size = this.measure();
     this.screens.forEach(fitScreen);
     if (this.checking) {
@@ -419,12 +421,29 @@ export default class extends Controller {
   onResize() {
     clearTimeout(this.resizeTimer);
     this.resizeTimer = setTimeout(() => {
+      this.clearFrame();
       const size = this.measure();
       if (size === this.size) return;
       this.size = size;
       this.stage.finish();
       this.rebuild("landed");
     }, 140);
+  }
+
+  // The companion's web view under the status bar (a top inset) has no room for
+  // what the layout draws before the story: notices, the demo strip. Under the
+  // app's own bar they stay (DESIGN.md §7.7).
+  clearFrame() {
+    if (!this.element.classList.contains("year-review--native")) return;
+    if (!(parseFloat(getComputedStyle(this.element).paddingTop) > 0)) return;
+
+    for (let node = this.element; node.parentElement && node.parentElement !== document.body; node = node.parentElement) {
+      for (let before = node.previousElementSibling; before; before = before.previousElementSibling) {
+        if (before.hidden) continue;
+        before.hidden = true;
+        this.cleared.push(before);
+      }
+    }
   }
 
   measure() {
@@ -528,6 +547,8 @@ export default class extends Controller {
   }
 
   reset() {
+    this.cleared?.forEach((element) => { element.hidden = false; });
+    this.cleared = [];
     this.element.classList.remove("year-review--enhanced", "year-review--reduced", "year-review--checking");
     this.element.dataset.yearReviewCurrent = "opening";
     this.animationPaused = false;
