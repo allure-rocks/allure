@@ -688,12 +688,9 @@ The account export does carry it, because it is the member's own data
 
 ## 9. Operations
 
-- `/admin/system`: whether the assistant is configured, the endpoint host
-  (never the key), the model alias, the day's requests against the cap, and
-  the last 24 hours' outcomes.
-- `/admin/jobs`: a « Synthèses » card with the pending count and one audited
-  sweep (`summaries_backfill_enqueued`), and `bin/rails workouts:summaries`
-  (`AFTER_ID=` to resume).
+- `/admin/jobs`: a « Synthèses » card with the day's requests against the cap,
+  the pending count and one audited sweep (`summaries_backfill_enqueued`), and
+  `bin/rails workouts:summaries` (`AFTER_ID=` to resume).
 - `/metrics`: `allure_workout_summaries{status}`,
   `allure_ai_requests_total{kind,result}`,
   `allure_ai_request_duration_seconds{kind}` (histogram) and
