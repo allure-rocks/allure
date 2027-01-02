@@ -94,9 +94,11 @@ RSpec.describe "Workout game distance" do
     create(:detected_lap, :descent, workout:, number: 6, start_distance: 1_000.0, end_distance: 2_400.0,
                                     distance: 1_400.0, elapsed_time: 500, moving_time: 490,
                                     average_speed: 2.8, average_pace: 357, average_power: 170)
-    create(:lap, workout:, distance: 3_200.0, elapsed_time: 600, moving_time: 580,
-                 average_speed: 5.333, average_pace: 188, average_power: 220,
-                 ascent: 80.0, descent: 20.0)
+    1.upto(2) do |number|
+      create(:lap, workout:, number:, distance: 3_200.0, elapsed_time: 600, moving_time: 580,
+                   average_speed: 5.333, average_pace: 188, average_power: 220,
+                   ascent: 80.0, descent: 20.0)
+    end
 
     segment = create(:segment, user:, sport:, distance: 1_000.0)
     create(:segment_effort, workout:, segment:, user:, sport:, distance: 1_000.0,
@@ -189,8 +191,10 @@ RSpec.describe "Workout game distance" do
     user = create(:user)
     workout = create(:workout, user:, sport: catalog_sport("cycling_virtual"), game_distance: true)
     create(:track_segment, workout:)
-    create(:lap, :sparse, workout:, distance: 3_200.0, elapsed_time: 600, moving_time: 580,
-                          average_speed: 5.5)
+    1.upto(2) do |number|
+      create(:lap, :sparse, workout:, number:, distance: 3_200.0, elapsed_time: 600, moving_time: 580,
+                            average_speed: 5.5)
+    end
     sign_in_as(user)
 
     get workout_path(workout)

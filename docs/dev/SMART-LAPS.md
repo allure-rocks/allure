@@ -214,7 +214,9 @@ render a tab, and the card opens on the first one:
 4. **Descentes** — descents;
 5. **Arrêts** — stops;
 6. **Efforts** — speed and power intervals with a source badge;
-7. **Tours enregistrés** — the file-recorded laps;
+7. **Tours enregistrés** — the file-recorded laps, shown only when the recording
+   has at least two: one lap can span the whole activity and would just repeat
+   the summary;
 8. **Intervalles** — the existing splits.
 
 Every tab label carries its row count. Hiding empty tabs is what keeps a

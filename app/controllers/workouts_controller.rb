@@ -98,7 +98,10 @@ class WorkoutsController < ApplicationController
     # Laps, climbs, descents, stops, intervals, and splits are owner-only.
     # Recorded laps keep their own tab; every smart-lap source is a derived row
     # rebuilt with the matching job and is never part of a publication.
-    @laps = owner ? @workout.laps : []
+    # A file without lap presses still holds one lap, the whole activity, which
+    # only repeats the summary.
+    @laps = owner ? @workout.laps.to_a : []
+    @laps = [] unless @laps.many?
     @detected_laps = owner ? @workout.shown_detected_laps.laps.chronological.to_a : []
     @climbs = owner ? @workout.shown_detected_laps.climbs.chronological.to_a : []
     @descents = owner ? @workout.shown_detected_laps.descents.chronological.to_a : []

@@ -1354,6 +1354,39 @@ RSpec.describe "Workouts" do
         expect(row["data-end-distance"]).to eq("200.0")
       end
 
+      it "leaves the recorded-laps tab out when only one lap was recorded" do
+        w = create(:workout, user: user, sport: sport)
+        create(:track_segment, workout: w)
+        create(:lap, workout: w, number: 1)
+        sign_in_user
+
+        get workout_path(w)
+
+        expect(response.parsed_body.at_css("#workout-laps-tab-recorded")).to be_nil
+      end
+
+      it "renders the recorded-laps tab from two recorded laps" do
+        w = create(:workout, user: user, sport: sport)
+        create(:track_segment, workout: w)
+        create(:lap, workout: w, number: 1)
+        create(:lap, workout: w, number: 2)
+        sign_in_user
+
+        get workout_path(w)
+
+        expect(response.parsed_body.at_css("#workout-laps-tab-recorded")).to be_present
+      end
+
+      it "leaves the analysis card out when a single lap is its only analysis" do
+        w = create(:workout, user: user, sport: sport)
+        create(:lap, workout: w, number: 1)
+        sign_in_user
+
+        get workout_path(w)
+
+        expect(response.parsed_body.at_css("#section-laps")).to be_nil
+      end
+
       it "offers the tabs that do not fit in a « Plus » menu, listed once each" do
         w = create(:workout, user: user, sport: sport)
         create(:track_segment, workout: w)
