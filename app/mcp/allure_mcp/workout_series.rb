@@ -23,12 +23,13 @@ module AllureMcp
 
     def call
       segments = @workout.track_segments.to_a
+      available = SERIES - @workout.hidden_series
       points = Allure::Gpx::ChartSeries.new(
         workout_started_at: @workout.started_at, segments:, max_points: Float::INFINITY,
-        include_index: true, series: SERIES
+        include_index: true, series: available
       ).call
-      recorded = SERIES.select { |key| points.any? { !it[key].nil? } }
-      chosen = @requested ? SERIES & @requested & recorded : recorded
+      recorded = available.select { |key| points.any? { !it[key].nil? } }
+      chosen = @requested ? available & @requested & recorded : recorded
       selected = points.select { in_range?(it) }
       bounded = Allure::Gpx::ChartSeries.new(points: selected, max_points: @max_points, series: chosen).call
       columns = [ :distance, :elapsed_time, *chosen ]

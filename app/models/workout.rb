@@ -277,6 +277,9 @@ class Workout < ApplicationRecord
   # Marking the distance as the game's own output drops the workout's standard
   # distance efforts; clearing the mark rebuilds them from the stored track.
   after_commit :settle_game_distance_efforts, on: :update, if: :saved_change_to_game_distance?
+  # A stored summary may name figures hidden or restored by the mark, so it is
+  # regenerated only after the efforts have settled.
+  after_commit :refresh_game_distance_summary, on: :update, if: :saved_change_to_game_distance?
 
   # Credit rows (docs/dev/SHARED-ACTIVITIES.md). A source's change reaches its
   # attached credit rows; deleting a source detaches and keeps them; deleting
@@ -370,17 +373,21 @@ class Workout < ApplicationRecord
   DISTANCE_METRIC_KEYS = %i[
     distance average_speed max_speed average_pace best_pace grade_adjusted_pace
   ].freeze
-  # A virtual workout whose distance was computed by the game's own model of
-  # another machine (a rowing ergometer file written by a cycling game) keeps
-  # its distance, marked as the game's, but shows nothing derived from it: the
-  # speed, the pace and the elevation describe the game, not the athlete
-  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  # A virtual workout whose distance was computed by a game with another
+  # machine's model (a rowing ergometer file written by a cycling game) keeps
+  # its distance, marked as the game's, but the speed, the pace and the elevation
+  # describe the game, not the athlete. The three constants are the one place
+  # this rule lives, read by the page, the chart, the map, the assistant and the
+  # MCP tools (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
   GAME_DISTANCE_HIDDEN_METRIC_KEYS = %i[
     average_speed max_speed average_pace best_pace grade_adjusted_pace
     ascent descent min_elevation max_elevation
   ].freeze
+  GAME_DISTANCE_HIDDEN_SERIES = %i[elevation speed].freeze
+  GAME_DISTANCE_HIDDEN_LAP_SOURCES = %w[speed_interval climb descent].freeze
   # The metrics a totals query may filter through `counted_metric_node`.
   COUNTED_METRICS = %w[distance ascent descent average_speed average_pace].freeze
+  GAME_DISTANCE_HIDDEN_AVERAGE_METRICS = %w[average_speed average_pace].freeze
 
   # A manual entry shows what its owner typed in and nothing an analysis
   # derives: no maximum speed, best pace, descent or elevation range.
@@ -390,10 +397,27 @@ class Workout < ApplicationRecord
   ].freeze
   MANUAL_OPTIONAL_METRIC_KEYS = %i[average_heart_rate max_heart_rate calories average_power].freeze
 
+  # True when the figure describes the game rather than the athlete, so no surface shows it.
+  def game_figure?(key)
+    game_distance? && GAME_DISTANCE_HIDDEN_METRIC_KEYS.include?(key.to_sym)
+  end
+
+  # Charts, maps and data series use this to omit recorded channels that describe the game.
+  def hidden_series
+    game_distance? ? GAME_DISTANCE_HIDDEN_SERIES : []
+  end
+
+  # Pages and data series use this relation to omit the game's speed and terrain laps.
+  def shown_detected_laps
+    return detected_laps unless game_distance?
+
+    detected_laps.where.not(source: GAME_DISTANCE_HIDDEN_LAP_SOURCES)
+  end
+
   def metric_visible?(key)
     key = key.to_sym
     return manual_metric_visible?(key) if manual?
-    return false if game_distance? && GAME_DISTANCE_HIDDEN_METRIC_KEYS.include?(key)
+    return false if game_figure?(key)
     return grade_adjusted_pace.present? if key == :grade_adjusted_pace
     return false if positionless? && ELEVATION_METRIC_KEYS.include?(key)
 
@@ -413,16 +437,17 @@ class Workout < ApplicationRecord
   def counted_ascent = game_distance? && !user.count_game_distance? ? 0 : ascent
 
   # The column a totals query aggregates for one metric: the bare column when
-  # the account counts game-computed figures, NULL for the ones it does not,
-  # so SUM skips them and AVG does not read them as a zero
-  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3). An Arel node, never a string, so no
+  # the account counts game-computed distance and elevation, NULL otherwise.
+  # Speed and pace always stay NULL for a marked workout because the game, not
+  # the athlete, computed them (docs/dev/VIRTUAL-PLATFORMS.md §7.3). SUM skips
+  # NULL and AVG does not read it as a zero. An Arel node, never a string, so no
   # caller can splice it into SQL.
   def self.counted_metric_node(metric, user)
     metric = metric.to_s
     raise ArgumentError, "unknown counted metric: #{metric.inspect}" unless COUNTED_METRICS.include?(metric)
 
     column = arel_table[metric]
-    return column if user&.count_game_distance?
+    return column if user&.count_game_distance? && !GAME_DISTANCE_HIDDEN_AVERAGE_METRICS.include?(metric)
 
     Arel::Nodes::Case.new
       .when(arel_table[:game_distance])
@@ -640,6 +665,17 @@ class Workout < ApplicationRecord
     else
       BestEfforts::RebuildWorkoutJob.perform_later(self)
     end
+  rescue StandardError => error
+    Rails.error.report(error, handled: true, context: { component: self.class.name, workout_id: id })
+  end
+
+  def refresh_game_distance_summary
+    summary = assistant_summary
+    return unless summary
+
+    summary.destroy!
+    association(:assistant_summary).reset
+    Workouts::SummaryRefresh.schedule(self, bypass_window: true)
   rescue StandardError => error
     Rails.error.report(error, handled: true, context: { component: self.class.name, workout_id: id })
   end

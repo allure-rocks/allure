@@ -8,6 +8,7 @@
     <% display = workout_display(workout) %>
     <% title = workout_display_title(display) %>
     <% publication_badges = workout_publication_badges(workout, fit: :icon, unpublished: false) %>
+    <% game_distance = workout_game_distance?(display) %>
     <li class="list-group-item position-relative">
       <div class="d-flex align-items-start gap-2">
         <%= sport_tile_tag(display.sport, size: :xs) %>
@@ -18,8 +19,13 @@
                     class: "text-reset stretched-link",
                     aria: { label: "#{t('workouts.show.title')} : #{title}" } %>
             </div>
-            <% if publication_badges.present? %>
-              <span class="flex-shrink-0 d-inline-flex gap-1 position-relative z-2"><%= publication_badges %></span>
+            <% if game_distance || publication_badges.present? %>
+              <span class="flex-shrink-0 d-inline-flex gap-1 position-relative z-2">
+                <% if game_distance %>
+                  <%= render "workouts/game_distance_badge", compact: true %>
+                <% end %>
+                <%= publication_badges %>
+              </span>
             <% end %>
           </div>
           <div class="text-secondary small allure-table-nums">

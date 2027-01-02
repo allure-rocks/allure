@@ -34,7 +34,8 @@
             <div class="text-secondary small allure-table-nums mt-1">
               <% facts = [ sport_display_name(@latest.sport), smart_started_at(@latest.started_at) ] %>
               <% facts << format_distance(@latest.distance) if workout_distance_recorded?(@latest) %>
-              <% facts << format_elevation(@latest.ascent) if @latest.ascent.present? %>
+              <% facts << t("workouts.game_distance.badge") if workout_game_distance?(@latest) %>
+              <% facts << format_elevation(@latest.ascent) if @latest.ascent.present? && @latest.metric_visible?(:ascent) %>
               <%= safe_join(facts.map { |fact| tag.span(fact, class: "text-nowrap") }, " · ") %>
             </div>
             <% if latest_places.present? %>

@@ -162,7 +162,7 @@ RSpec.describe Stats::Aggregates do
 
       row = described_class.new(user:).by_sport(sport_id: virtual.id).first
       expect(row).to include(total_workouts: 2, total_distance: 21_000.0, average_distance: 10_500.0,
-                            total_ascent: 320.0, average_speed: 7.5)
+                            total_ascent: 320.0, average_speed: 5.0, average_pace: 200.0)
     end
   end
 end

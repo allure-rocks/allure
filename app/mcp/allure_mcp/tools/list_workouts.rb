@@ -15,7 +15,9 @@ module AllureMcp
         Lists the athlete's own workouts, newest first, as compact rows (id, sport, start, distance,
         times, ascent, average speed and pace, heart rate, power, places). Filter by sport slugs, a date
         range in the athlete's time zone, a place name, or text in the title and description. Pass the
-        returned next_cursor to read further back. Use an id with get_workout_context.
+        returned next_cursor to read further back. Use an id with get_workout_context. When `game_distance`
+        is true, a game computed the distance with another machine's model, so the speed, the pace, the splits
+        and the elevation are left out.
       TEXT
       annotations(**READ_ONLY, title: "List workouts")
       input_schema(

@@ -1009,7 +1009,9 @@ only the viewer's own efforts, and is never published or federated. One chart
 is drawn per sport holding two efforts (`EffortHistory#chartable_series`), each
 with its own payload; the `segment-progress-chart` controller draws the points,
 the trophy callouts and the grey trend with ECharts, and each chart's
-chronological table is its text equivalent.
+chronological table is its text equivalent. Efforts from **game-distance
+recordings** are left out of the progression, like efforts excluded from records
+([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
 
 ## 8. Jobs
 

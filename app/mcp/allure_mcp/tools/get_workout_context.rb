@@ -23,7 +23,8 @@ module AllureMcp
         segment efforts with leaderboard rank and the athlete's own history on each segment, records
         set (classic, distance and power), equipment, and the training of the four weeks before.
         Optionally adds a measurement series over distance and time, and the track geometry when the
-        token allows it.
+        token allows it. When `game_distance` is true, a game computed the distance with another
+        machine's model, so the speed, the pace, the splits and the elevation are left out.
       TEXT
       annotations(**READ_ONLY, title: "Get workout context")
       input_schema(

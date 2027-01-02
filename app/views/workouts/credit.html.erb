@@ -18,6 +18,9 @@
 <% end %>
 <% badges = capture do %>
   <%= together_badge(credit_badge_text(@workout), href: source_path, detached: @workout.credit_detached?) %>
+  <% if workout_game_distance?(@workout) %>
+    <%= render "workouts/game_distance_badge" %>
+  <% end %>
 <% end %>
 <% menu = capture do %>
   <%= button_to workout_path(@workout), method: :delete,

@@ -39,6 +39,8 @@ module Workouts
     # not match the workout's own ascent. The stored elevations are the
     # canonical filtered profile, so nothing is smoothed twice.
     def course(context)
+      return if workout.game_distance?
+
       total = workout.distance.to_f
       plan = Allure::Insights::CoursePlan.terrain(total:, detected: context.dig(:laps, :detected) || {})
       if plan

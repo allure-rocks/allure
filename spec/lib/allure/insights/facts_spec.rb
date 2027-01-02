@@ -938,6 +938,75 @@ RSpec.describe Allure::Insights::Facts do
     end
   end
 
+  describe "game distance" do
+    def marked_context
+      context = base_context
+      context[:workout].merge!(game_distance: true, average_power: 210, average_speed: 7.17,
+                               average_pace: 139, ascent: 850.0)
+      context[:workout][:sport_details].merge!(slug: "rowing_virtual", name: "Virtual rowing", virtual: true,
+                                                pace_basis_metres: 500, pace_speed_display: "pace")
+      context[:records_set][:records] = [
+        { sport: "rowing_virtual", type: "LD", metric: "moving_time", value: 9_000 }
+      ]
+      context[:best_efforts] = [ { distance_key: "km10", elapsed_time: 2_492, personal_place: 1 } ]
+      context[:splits][:rows] = Array.new(3) do |index|
+        { number: index + 1, distance: 1_000.0, elapsed_time: 300 + index }
+      end
+      context[:laps][:detected] = {
+        "climb" => [ { number: 1, distance: 1_000.0, ascent: 100.0, average_grade: 10.0 } ],
+        "speed_interval" => Array.new(3) do |index|
+          { number: index + 1, distance: 1_000.0, average_speed: 8.0 }
+        end
+      }
+      context[:segment_efforts] = [
+        { segment: { id: "seg", name: "Le lac" }, elapsed_time: 1_200, personal_place: 1,
+          leaderboard: { rank: 1, participants: 4 },
+          own_history: { attempts: 6, median_time: 1_200, previous_attempt: { elapsed_time: 1_210 } } }
+      ]
+      context[:training][:same_sport] = {
+        workouts: 10, distance: 500_000.0, moving_time: 20_000, elapsed_time: 21_000, ascent: 5_000
+      }
+      context[:history] = {
+        same_sport: Array.new(6) do |index|
+          day = "2026-10-0#{index + 1}"
+          { started_at: "#{day}T08:00:00Z", local_start: "#{day}T09:00:00+02:00", distance: 62_000.0,
+            moving_time: 9_000, ascent: 850.0, average_speed: 7.17, average_heart_rate: 150, places: [] }
+        end,
+        sport_workouts: 3, last_same_sport_at: "2026-10-25T08:00:00Z", older_same_sport: false,
+        previous_workouts: 10,
+        year_to_date: { workouts: 10, distance: 450_000.0, moving_time: 0, elapsed_time: 0, ascent: 0 },
+        places: {}, route_places: []
+      }
+      context
+    end
+
+    it "keeps only the facts that do not describe the game" do
+      facts = build(marked_context)
+
+      expect(facts.map(&:id)).to contain_exactly(
+        "baseline:date", "baseline:sport", "baseline:distance", "baseline:moving_time", "baseline:average",
+        "record:rowing_virtual:LD", "history:sport_count", "history:gap", "heart_rate:average"
+      )
+      expect(facts.map(&:display).join(" ")).not_to include("km/h", "/km", "/500m")
+      expect(fact(facts, "baseline:distance")).to have_attributes(
+        display: "62,4 km (distance du jeu)", value: 62_400.0, unit: "m"
+      )
+      expect(fact(facts, "baseline:average")).to have_attributes(display: "210 W", value: 210, unit: "W")
+      expect(fact(facts, "baseline:ascent")).to be_nil
+      expect(fact(facts, "record:best_effort:km10")).to be_nil
+      expect(fact(facts, "pacing:best_split")).to be_nil
+      expect(fact(facts, "climb:1")).to be_nil
+      expect(fact(facts, "interval:speed")).to be_nil
+    end
+
+    it "omits the baseline average when the marked recording has no power" do
+      context = marked_context
+      context[:workout][:average_power] = nil
+
+      expect(fact(build(context), "baseline:average")).to be_nil
+    end
+  end
+
   describe "the selection" do
     it "keeps every baseline and every record, not just three" do
       context = base_context

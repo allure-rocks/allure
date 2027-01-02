@@ -26,8 +26,9 @@ module Allure
         power: PointSerializer::KEY_POWER
       }.freeze
 
-      def initialize(segments:)
+      def initialize(segments:, without: [])
         @segments = segments
+        @without = Array(without).map(&:to_sym)
       end
 
       def call
@@ -71,6 +72,8 @@ module Allure
         }
 
         METRICS.each do |name, key|
+          next if @without.include?(name)
+
           values = points.map { it[key] }
           result[name] = values if values.any? { !it.nil? }
         end

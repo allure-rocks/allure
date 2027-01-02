@@ -10,6 +10,19 @@ RSpec.describe Workouts::ContextPayload do
   let(:sport) { catalog_sport("cycling") }
   let(:workout) { create(:workout, user:, sport:) }
 
+  def expect_no_game_figure_keys(value)
+    hidden = Workout::GAME_DISTANCE_HIDDEN_METRIC_KEYS.map(&:to_s)
+    case value
+    when Hash
+      value.each do |key, nested|
+        expect(hidden).not_to include(key.to_s)
+        expect_no_game_figure_keys(nested)
+      end
+    when Array
+      value.each { |nested| expect_no_game_figure_keys(nested) }
+    end
+  end
+
   it "builds the owner-only sections in order" do
     expect(payload.keys).to eq(
       %i[account units workout equipment records_set laps splits best_efforts power_efforts segment_efforts training]
@@ -43,6 +56,49 @@ RSpec.describe Workouts::ContextPayload do
 
     it "keeps only the always-present sections" do
       expect(payload.keys).to eq(%i[account units workout equipment records_set])
+    end
+  end
+
+  context "with a game-distance workout" do
+    let(:sport) { catalog_sport("rowing_virtual") }
+    let(:options) { { include_training: false } }
+    let(:workout) do
+      create(:workout, user:, sport:, game_distance: true, distance: 62_400.0,
+               average_speed: 4.0, average_pace: 250, average_power: 220, max_power: 300,
+               ascent: 120.0, descent: 40.0, min_elevation: 100.0, max_elevation: 220.0)
+    end
+
+    before do
+      create(:lap, workout:)
+      create(:detected_lap, workout:)
+      create(:detected_lap, :power_interval, workout:)
+      create(:detected_lap, :speed_interval, workout:)
+      create(:detected_lap, :climb, workout:)
+      create(:detected_lap, :descent, workout:)
+      create(:segment_effort, workout:)
+      create(:track_segment, workout:)
+    end
+
+    it "leaves every game figure out of the context while keeping power" do
+      workout.update_column(:data_anomalies, { "impact" => { "max_speed" => { "plausible" => 8.0 } } })
+
+      expect(payload).not_to have_key(:splits)
+      expect(payload[:laps][:detected].keys).to contain_exactly("pause", "power_interval")
+      expect(payload[:workout]).to include(game_distance: true, average_power: 220)
+      expect(payload[:workout][:plausible_values]).not_to have_key("max_speed")
+      expect(payload[:laps][:recorded].sole).to include(average_power: 210)
+      expect(payload[:laps][:detected]["power_interval"].sole).to include(average_power: 280)
+      expect(payload[:segment_efforts].sole).to include(average_power: 200)
+
+      expect_no_game_figure_keys(payload.except(:units))
+    end
+
+    it "keeps the compact row's keys and nulls only its game figures" do
+      row = described_class.summary(workout, user)
+
+      expect(row).to include(distance: 62_400, game_distance: true, ascent: nil,
+                             average_speed: nil, average_pace: nil, average_power: 220)
+      expect(row.keys.index(:game_distance)).to eq(row.keys.index(:distance) + 1)
     end
   end
 
@@ -118,6 +174,40 @@ RSpec.describe Workouts::ContextPayload do
     end
   end
 
+  context "with game-distance comparisons" do
+    let(:sport) { catalog_sport("rowing_virtual") }
+    let(:options) { { include_history: true } }
+    let(:workout) do
+      create(:workout, user:, sport:, started_at: Time.zone.parse("2026-11-17 09:00:00"), distance: 60_000.0)
+    end
+
+    it "leaves marked recordings out of same_sport while an unmarked one counts" do
+      create(:workout, user:, sport:, game_distance: true, distance: 5_000.0,
+                       started_at: Time.zone.parse("2026-10-01 09:00:00"))
+      create(:workout, user:, sport:, distance: 7_000.0,
+                       started_at: Time.zone.parse("2026-10-10 09:00:00"))
+
+      expect(payload[:history][:same_sport].map { it[:distance] }).to eq([ 7_000 ])
+    end
+
+    it "leaves marked efforts out of own_history while an unmarked one counts" do
+      segment = create(:segment, user:, sport:)
+      marked = create(:workout, user:, sport:, game_distance: true,
+                                started_at: Time.zone.parse("2026-10-01 09:00:00"))
+      earlier = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-10-10 09:00:00"))
+      create(:segment_effort, workout: marked, segment:, user:, sport:, elapsed_time: 100,
+                               started_at: marked.started_at)
+      create(:segment_effort, workout: earlier, segment:, user:, sport:, elapsed_time: 300,
+                               started_at: earlier.started_at)
+      create(:segment_effort, workout:, segment:, user:, sport:, elapsed_time: 320, started_at: workout.started_at)
+
+      history = payload[:segment_efforts].sole[:own_history]
+
+      expect(history).to include(attempts: 2, best_time: 300)
+      expect(history[:previous_attempt][:elapsed_time]).to eq(300)
+    end
+  end
+
   context "with the companions section" do
     let(:options) { { include_history: true, include_companions: true } }
     let(:workout) do
@@ -178,7 +268,7 @@ RSpec.describe Workouts::ContextPayload do
   it "serves the compact row of list_workouts to the same owner" do
     row = described_class.summary(workout, user)
 
-    expect(row).to include(id: workout.to_param, sport: "cycling", origin: "import")
+    expect(row).to include(id: workout.to_param, sport: "cycling", origin: "import", game_distance: false)
     expect(row[:started_at]).to eq(workout.started_at.utc.iso8601)
     expect(row[:local_start]).to eq(workout.started_at.in_time_zone("Europe/Paris").iso8601)
     expect(row[:average_pace]).to be_a(Integer)

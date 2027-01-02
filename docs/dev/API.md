@@ -464,6 +464,9 @@ account's `heart_rate_profile` (`HEART-RATE.md`).
 Absent measurements are `null`, never `0`. The list endpoint returns the same
 object without `description`, `notes`, `analysis_version`, `data_anomalies`,
 `plausible_values`, `import`, `publications`, `weather` and `heart_rate`.
+For a **game-distance recording**, `game_distance: true` does not hide the raw
+speed or elevation fields; the REST API, webhooks and account export keep those
+figures beside the flag ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
 
 ### 7.2 `Publication` (reader)
 

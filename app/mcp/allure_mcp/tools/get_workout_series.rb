@@ -12,7 +12,9 @@ module AllureMcp
         table over cumulative distance and elapsed time, never a GPS coordinate. Narrow it to a distance
         range (metres from the start) or a time range (seconds from the start) to study an interval, a
         climb or a lap from get_workout_context in detail. Extremes and recording gaps are always kept when
-        the range is thinned to max_points. Speed is in m/s.
+        the range is thinned to max_points. Speed is in m/s. When `game_distance` is true, a game
+        computed the distance with another machine's model, so the speed, the pace, the splits and the elevation
+        are left out.
       TEXT
       annotations(**READ_ONLY, title: "Get workout series")
       input_schema(
@@ -47,6 +49,7 @@ module AllureMcp
           {
             workout_id: workout.to_param,
             sport: workout.sport.slug,
+            game_distance: workout.game_distance?,
             units: Workouts::ContextPayload::UNITS,
             series: WorkoutSeries.new(workout, series:, from_distance:, to_distance:, from_time:, to_time:,
                                                max_points:).call

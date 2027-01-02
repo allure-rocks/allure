@@ -3061,7 +3061,7 @@ fr:
       records_excluded: Exclure des records
       records_excluded_hint: Cette activité ne détiendra aucun record, y compris un record personnel sur un segment, et n'apparaîtra pas dans les classements. Son analyse et ses totaux restent inchangés. Utile pour un entraînement Zwift en groupe, dont la vitesse ne dépend pas de vos watts.
       game_distance: Distance calculée par le jeu
-      game_distance_hint: "Le jeu a converti votre effort avec le modèle d'une autre machine : la distance, la vitesse et le dénivelé décrivent le jeu, pas votre effort. La puissance, la durée et le cœur restent vos mesures ; l'allure et le dénivelé sont masqués, la distance reste visible et marquée. Utile pour du rameur fait dans un jeu de vélo."
+      game_distance_hint: "Le jeu a converti votre effort avec le modèle d'une autre machine : la distance, la vitesse et le dénivelé décrivent le jeu, pas votre effort. La puissance, la durée et le cœur restent vos mesures ; l'allure, la vitesse, les intervalles et le dénivelé sont masqués, la distance reste visible et marquée. Utile pour du rameur fait dans un jeu de vélo."
       equipment: Équipement utilisé
       equipment_hint: Sélectionnez le matériel utilisé pour cette activité. Un matériel inactif ne peut pas être nouvellement associé.
       equipment_inactive: inactif
@@ -6016,6 +6016,7 @@ fr:
         finish: "arrivée"
         passage: "passage"
       venue: "Monde : %{place}"
+      game_distance: "%{distance} (distance du jeu)"
       regular_place: "%{place} : %{count} activités cette année"
       place_kind: "%{name} (%{kind})"
       place_kinds:

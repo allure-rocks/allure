@@ -13,6 +13,7 @@
 <% author = show_author ? feed_author_for(item) : nil %>
 <% record_labels = editorial ? {} : record_labels_from_types(view.record_types) %>
 <% badge_labels = editorial ? [] : snapshot_record_labels(view.record_types, view.record_distances, view.record_durations) %>
+<% game_distance = !editorial && workout_game_distance?(view) %>
 <% excerpt = feed_excerpt(view.description) %>
 <article class="card mb-3 position-relative workout-card--linked feed-item">
   <% if author %>
@@ -88,10 +89,13 @@
         <%= link_to title, presentation.href, class: "text-reset stretched-link",
               aria: { label: "#{presentation.open_label} : #{title}" } %>
       </h3>
-      <% if view.commute || badge_labels.any? || (editorial && presentation.audience) %>
+      <% if view.commute || game_distance || badge_labels.any? || (editorial && presentation.audience) %>
         <div class="ms-auto d-flex align-items-center gap-1 flex-shrink-0 feed-item__lift">
           <% if view.commute %>
             <%= render "workouts/commute_badge" %>
+          <% end %>
+          <% if game_distance %>
+            <%= render "workouts/game_distance_badge", compact: true %>
           <% end %>
           <%= render "workouts/record_badge", labels: badge_labels %>
           <%= publication_badge(presentation.audience, fit: :icon) if editorial && presentation.audience %>

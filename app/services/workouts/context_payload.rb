@@ -76,11 +76,12 @@ module Workouts
           started_at: time(workout.started_at),
           local_start: local_time(user, workout.started_at),
           distance: number(workout.distance),
+          game_distance: workout.game_distance?,
           elapsed_time: workout.duration,
           moving_time: workout.moving_time,
-          ascent: number(workout.ascent),
-          average_speed: number(workout.average_speed),
-          average_pace: pace(workout.average_speed, workout.sport),
+          ascent: workout.game_figure?(:ascent) ? nil : number(workout.ascent),
+          average_speed: workout.game_figure?(:average_speed) ? nil : number(workout.average_speed),
+          average_pace: workout.game_figure?(:average_pace) ? nil : pace(workout.average_speed, workout.sport),
           average_heart_rate: workout.average_heart_rate,
           average_power: workout.average_power,
           places: Array(workout.places).filter_map { it["name"] if it.is_a?(Hash) },
@@ -109,7 +110,7 @@ module Workouts
         records_set: records_set
       }
       body[:laps] = laps if include_laps
-      body[:splits] = splits(split_distance) if include_splits
+      body[:splits] = splits(split_distance) if include_splits && !workout.game_distance?
       if include_efforts
         body[:best_efforts] = best_efforts
         body[:power_efforts] = power_efforts
@@ -127,20 +128,32 @@ module Workouts
       serialized = Api::Rest::V1::WorkoutSerializer.new(workout, detail: true).as_json
       links = serialized.delete(:links)
       sport = workout.sport
-      serialized.merge(
-        web_url: links[:web],
-        local_start: local_time(workout.started_at),
-        sport_details: {
-          slug: sport.slug,
-          name: I18n.t("sports.#{sport.slug}", locale: :en, default: sport.label),
-          family: sport.colour_group,
-          virtual: sport.virtual,
-          pace_basis_metres: sport.pace_basis_metres || 1_000,
-          pace_speed_display: sport.pace_speed_display
-        },
-        average_pace: pace(workout.average_speed, sport),
-        elevation_filter: workout.elevation_filter
+      serialized = without_game_figures(
+        serialized.merge(
+          web_url: links[:web],
+          local_start: local_time(workout.started_at),
+          sport_details: {
+            slug: sport.slug,
+            name: I18n.t("sports.#{sport.slug}", locale: :en, default: sport.label),
+            family: sport.colour_group,
+            virtual: sport.virtual,
+            pace_basis_metres: sport.pace_basis_metres || 1_000,
+            pace_speed_display: sport.pace_speed_display
+          },
+          average_pace: pace(workout.average_speed, sport),
+          elevation_filter: workout.elevation_filter
+        )
       )
+      serialized[:plausible_values] = serialized[:plausible_values].except("max_speed") if workout.game_distance?
+      serialized
+    end
+
+    # Facts about the athlete come from this context: leave out the game's
+    # figures, while the REST API keeps the raw figures beside the flag.
+    def without_game_figures(row)
+      return row unless workout.game_distance?
+
+      row.except(*Workout::GAME_DISTANCE_HIDDEN_METRIC_KEYS)
     end
 
     # The records this workout holds today: classic records (value in the SI
@@ -164,13 +177,17 @@ module Workouts
     end
 
     def laps
-      recorded = workout.laps.order(:number).map { Api::Rest::V1::LapSerializers.recorded(it).compact }
-      detected = workout.detected_laps.chronological.to_a.group_by(&:source)
+      recorded = workout.laps.order(:number).map do |lap|
+        without_game_figures(Api::Rest::V1::LapSerializers.recorded(lap).compact)
+      end
+      detected = workout.shown_detected_laps.chronological.to_a.group_by(&:source)
       truncated = detected.select { |_source, rows| rows.size > DETECTED_LAPS_PER_SOURCE }.keys
       {
         recorded:,
         detected: detected.transform_values do |rows|
-          rows.first(DETECTED_LAPS_PER_SOURCE).map { Api::Rest::V1::LapSerializers.detected(it).except(:source).compact }
+          rows.first(DETECTED_LAPS_PER_SOURCE).map do |lap|
+            without_game_figures(Api::Rest::V1::LapSerializers.detected(lap).except(:source).compact)
+          end
         end,
         truncated_sources: truncated
       }
@@ -215,16 +232,21 @@ module Workouts
                                          .index_by { [ it.segment.id, it.sport.id ] }
       history = own_history(efforts)
       efforts.map do |effort|
-        Api::Rest::V1::LapSerializers.segment_effort(effort, places[effort.id], standings[[ effort.segment_id, effort.sport_id ]])
-          .except(:id)
-          .merge(own_history: history_for(effort, history[[ effort.segment_id, effort.sport_id ]]))
+        row = Api::Rest::V1::LapSerializers.segment_effort(effort, places[effort.id], standings[[ effort.segment_id, effort.sport_id ]])
+                .except(:id)
+                .merge(own_history: history_for(effort, history[[ effort.segment_id, effort.sport_id ]]))
+        without_game_figures(row)
       end
     end
 
-    # Every own effort on the same (segment, sport), oldest first.
+    # Every own effort on the same (segment, sport), oldest first. A marked
+    # recording's time was computed by the game, so it is not an athlete's
+    # comparison.
     def own_history(efforts)
       user.segment_efforts
+          .joins(:workout)
           .where(segment_id: efforts.map(&:segment_id).uniq, sport_id: efforts.map(&:sport_id).uniq)
+          .where(workouts: { game_distance: false })
           .order(:started_at, :id)
           .pluck(:segment_id, :sport_id, :id, :elapsed_time, :started_at)
           .group_by { [ it[0], it[1] ] }
@@ -260,11 +282,12 @@ module Workouts
 
     # A year of the same sport, for the assistant's comparisons and its places
     # (AI.md §3.1, §3.3). Manual entries carry no track and stay out: comparing
-    # a recorded ride with a typed one is not a comparison of outings.
+    # a recorded ride with a typed one is not a comparison of outings. Marked
+    # recordings stay out too, because the game computed their figures.
     def history
       since = workout.started_at - HISTORY_WINDOW
       before = user.workouts.where(started_at: since...workout.started_at)
-      same = before.where(sport_id: workout.sport_id).where.not(origin: "manual")
+      same = before.where(sport_id: workout.sport_id).where.not(origin: "manual").where(game_distance: false)
       {
         window_days: HISTORY_WINDOW.in_days.to_i,
         same_sport: same.order(:started_at)

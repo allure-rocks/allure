@@ -24,9 +24,9 @@ class WorkoutChartsController < ApplicationController
 
     extended = params[:version] == "2"
     series_keys = extended ? Allure::Gpx::ChartSeries::SERIES_KEYS.keys : [ :elevation ]
-    # A game's elevation is its own route, not the athlete's
+    # A game's speed and elevation describe the game, not the athlete
     # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
-    series_keys -= [ :elevation ] if workout.game_distance?
+    series_keys -= workout.hidden_series
     points = Allure::Gpx::ChartSeries.new(
       workout_started_at: workout.started_at,
       segments: workout.track_segments,

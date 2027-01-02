@@ -267,8 +267,12 @@ module WorkoutsHelper
   # The effort column of the analysis tables. A power-led workout reads its
   # watts first, with the speed as a quiet second line, exactly like its
   # summary tiles (docs/dev/VIRTUAL-PLATFORMS.md); every other sport keeps the
-  # pace/speed cell.
-  def effort_cell(average_pace:, average_speed:, average_power:, sport:, grade_adjusted_pace: nil, power_led: nil)
+  # pace/speed cell. A game-distance recording never falls back to the game's
+  # speed or pace: its effort is the athlete's power alone.
+  def effort_cell(average_pace:, average_speed:, average_power:, sport:, grade_adjusted_pace: nil, power_led: nil,
+                  game_distance: false)
+    return format_power(average_power) if game_distance
+
     power_led = sport&.power_led? if power_led.nil?
     unless power_led && average_power.present?
       return pace_speed_cell(average_pace:, average_speed:, sport:, grade_adjusted_pace:)
@@ -421,7 +425,8 @@ module WorkoutsHelper
                       count: efforts.length, steps: segment_effort_steps(workout, efforts))
     end
     if laps.any?
-      tabs << lap_tab("detected", "repeat", "detected_laps", { detected_laps: laps, sport: workout.sport, power_led: workout.power_led? },
+      tabs << lap_tab("detected", "repeat", "detected_laps",
+                      { detected_laps: laps, sport: workout.sport, power_led: workout.power_led?, game_distance: workout.game_distance? },
                       count: laps.length, boundaries: analysis_boundaries(laps), steps: detected_lap_steps(laps))
     end
     if climbs.any?
@@ -434,16 +439,18 @@ module WorkoutsHelper
                       steps: descent_steps(descents))
     end
     if stops.any?
-      tabs << lap_tab("stops", "player-pause", "stops", { stops:, sport: workout.sport },
+      tabs << lap_tab("stops", "player-pause", "stops", { stops:, sport: workout.sport, game_distance: workout.game_distance? },
                       count: stops.length, markers: stop_analysis_markers(stops), steps: stop_steps(stops))
     end
     if intervals.any?
-      tabs << lap_tab("intervals", "bolt", "intervals", { intervals:, sport: workout.sport, power_led: workout.power_led? },
+      tabs << lap_tab("intervals", "bolt", "intervals",
+                      { intervals:, sport: workout.sport, power_led: workout.power_led?, game_distance: workout.game_distance? },
                       count: intervals.length, boundaries: analysis_boundaries(intervals))
     end
     if recorded.any?
       tabs << lap_tab("recorded", "list-numbers", "recorded_laps",
-                      { laps: recorded, total_distance: workout.distance, sport: workout.sport, power_led: workout.power_led? },
+                      { laps: recorded, total_distance: workout.distance, sport: workout.sport, power_led: workout.power_led?,
+                        game_distance: workout.game_distance? },
                       count: recorded.length, boundaries: recorded_lap_boundaries(recorded, workout.distance),
                       steps: recorded_lap_steps(recorded, workout.distance))
     end
@@ -771,6 +778,13 @@ module WorkoutsHelper
   # the mark; a remote note and a course chart carry none.
   def workout_game_distance?(workout) = workout.respond_to?(:game_distance?) && workout.game_distance?
 
+  # Recorded channels that describe the game rather than the athlete on a
+  # game-distance recording. Publication views and courses without the mark
+  # keep every channel.
+  def workout_hidden_series(workout)
+    workout_game_distance?(workout) ? Workout::GAME_DISTANCE_HIDDEN_SERIES : []
+  end
+
   # A positionless recording with no distance plots elapsed time: there is no
   # kilometre to place a point at (docs/dev/NO-GPS.md).
   def workout_time_axis?(workout) = workout_positionless?(workout) && !workout_distance_recorded?(workout)
@@ -782,7 +796,7 @@ module WorkoutsHelper
   end
 
   def workout_table_ascent(workout)
-    workout_positionless?(workout) || workout_manual_hidden?(workout, :ascent) ? "—" : format_elevation(workout.ascent)
+    workout_game_distance?(workout) || workout_positionless?(workout) || workout_manual_hidden?(workout, :ascent) ? "—" : format_elevation(workout.ascent)
   end
 
   # A manual entry's figure left empty reads as a dash (docs/dev/MANUAL-ENTRY.md).
@@ -965,14 +979,13 @@ module WorkoutsHelper
 
   # The series the chart draws and lists in its data table, in reading order.
   # A power-led virtual ride opens on its watts — the effort it measures — and
-  # the selector keeps the speed (docs/dev/VIRTUAL-PLATFORMS.md).
+  # the selector keeps the speed. A game-distance recording hides every channel
+  # that describes the game, including the pace drawn from its speed series
+  # (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
   def workout_chart_display_series(workout, available_series)
-    available = available_series.map(&:to_sym)
+    available = available_series.map(&:to_sym) - workout_hidden_series(workout)
     display = []
-    # A game-distance recording's elevation is the game's route, not the
-    # athlete's (docs/dev/VIRTUAL-PLATFORMS.md §7.3); a course chart keeps its
-    # profile, as a course has no mark of its own.
-    display << :elevation if available.include?(:elevation) && !workout_game_distance?(workout)
+    display << :elevation if available.include?(:elevation)
     display << :power if available.include?(:power) && workout.power_led?
     if available.include?(:speed)
       display << :pace if %w[pace pace_and_speed].include?(workout.sport.pace_speed_display)
@@ -1207,6 +1220,7 @@ module WorkoutsHelper
   # the instance configured a provider, the account opted in, and there is a
   # recorded profile to fall back to (docs/dev/ELEVATION.md).
   def elevation_source_control?(workout)
+    return false if workout_game_distance?(workout)
     return false unless current_user && current_user == workout.user
     return false unless Allure::Elevation::Config.configured?
     return false unless current_user.elevation_enrichment_enabled?
@@ -1222,6 +1236,7 @@ module WorkoutsHelper
   # that fixes it where one exists (docs/dev/ELEVATION.md). Nil means the
   # summary needs no notice.
   def workout_elevation_notice(workout)
+    return nil if workout_game_distance?(workout)
     return nil unless current_user && current_user == workout.user
     return nil unless workout_elevation_absent?(workout)
     return :sport_without_elevation unless workout.sport.records_elevation?

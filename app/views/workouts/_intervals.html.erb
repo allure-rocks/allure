@@ -1,5 +1,7 @@
 <% power_led = local_assigns.fetch(:power_led) { sport.power_led? } %>
+<% game_distance = local_assigns.fetch(:game_distance, false) %>
 <% show_heart_rate = column_present?(intervals, :average_heart_rate) %>
+<% show_effort = !game_distance || column_present?(intervals, :average_power) %>
 <%# A power-led virtual ride reads its watts in the effort column instead. %>
 <% show_power = column_present?(intervals, :average_power) && !power_led %>
 <% show_cadence = column_present?(intervals, :average_cadence) %>
@@ -13,9 +15,11 @@
           <th scope="col"><%= t("workouts.show.laps.kind") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.distance") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.time") %></th>
-          <th scope="col" class="text-end"><%= effort_column_label(sport, scope: "workouts.show.laps", power_led:) %></th>
-          <th scope="col" class="text-end"><%= t("workouts.show.laps.gain") %></th>
-          <th scope="col" class="text-end"><%= t("workouts.show.laps.loss") %></th>
+          <% if show_effort %><th scope="col" class="text-end"><%= effort_column_label(sport, scope: "workouts.show.laps", power_led:) %></th><% end %>
+          <% unless game_distance %>
+            <th scope="col" class="text-end"><%= t("workouts.show.laps.gain") %></th>
+            <th scope="col" class="text-end"><%= t("workouts.show.laps.loss") %></th>
+          <% end %>
           <% if show_heart_rate %><th scope="col" class="text-end allure-col-extra"><%= t("workouts.show.laps.heart_rate") %></th><% end %>
           <% if show_power %><th scope="col" class="text-end allure-col-extra"><%= t("workouts.show.laps.power") %></th><% end %>
           <% if show_cadence %><th scope="col" class="text-end allure-col-extra"><%= t("workouts.show.laps.cadence") %></th><% end %>
@@ -28,9 +32,11 @@
             <td><span class="badge bg-secondary-lt"><%= t("workouts.show.laps.sources.#{interval.source}") %></span></td>
             <td class="text-end"><%= format_distance(interval.distance) %></td>
             <td class="text-end"><strong><%= format_duration(interval.elapsed_time) %></strong></td>
-            <td class="text-end"><%= effort_cell(average_pace: interval.average_pace, average_speed: interval.average_speed, average_power: interval.average_power, sport: sport, grade_adjusted_pace: interval.grade_adjusted_pace, power_led:) %></td>
-            <td class="text-end"><%= format_elevation(interval.ascent) %></td>
-            <td class="text-end"><%= format_elevation(interval.descent) %></td>
+            <% if show_effort %><td class="text-end"><%= effort_cell(average_pace: interval.average_pace, average_speed: interval.average_speed, average_power: interval.average_power, sport: sport, grade_adjusted_pace: interval.grade_adjusted_pace, power_led:, game_distance:) %></td><% end %>
+            <% unless game_distance %>
+              <td class="text-end"><%= format_elevation(interval.ascent) %></td>
+              <td class="text-end"><%= format_elevation(interval.descent) %></td>
+            <% end %>
             <% if show_heart_rate %><td class="text-end allure-col-extra"><%= interval.average_heart_rate || "—" %></td><% end %>
             <% if show_power %><td class="text-end allure-col-extra"><%= format_power(interval.average_power) %></td><% end %>
             <% if show_cadence %><td class="text-end allure-col-extra"><%= interval.average_cadence ? metric_with_unit(interval.average_cadence, sport.cadence_unit) : "—" %></td><% end %>
@@ -50,12 +56,17 @@
           <strong class="allure-table-nums"><%= format_duration(interval.elapsed_time) %></strong>
         </div>
         <div class="text-secondary small allure-table-nums">
-          <%= format_distance(interval.distance) %> · <%= effort_cell(average_pace: interval.average_pace, average_speed: interval.average_speed, average_power: interval.average_power, sport: sport, grade_adjusted_pace: interval.grade_adjusted_pace, power_led:) %>
+          <%= format_distance(interval.distance) %>
+          <% if show_effort %>
+            · <%= effort_cell(average_pace: interval.average_pace, average_speed: interval.average_speed, average_power: interval.average_power, sport: sport, grade_adjusted_pace: interval.grade_adjusted_pace, power_led:, game_distance:) %>
+          <% end %>
           <% if interval.average_power && !power_led %><span class="ms-1">· <%= format_power(interval.average_power) %></span><% end %>
         </div>
-        <div class="text-secondary small allure-table-nums">
-          <%= elevation_change(ascent: interval.ascent, descent: interval.descent) %>
-        </div>
+        <% unless game_distance %>
+          <div class="text-secondary small allure-table-nums">
+            <%= elevation_change(ascent: interval.ascent, descent: interval.descent) %>
+          </div>
+        <% end %>
       </li>
     <% end %>
   </ul>

@@ -101,6 +101,8 @@ module Allure
       # never competes for the bounded slots (AI.md §4.2). The prompt renders
       # the facts thematically; this order only keeps the digest stable.
       def build
+        return selected(game_distance_facts) if game_distance?
+
         selected(
           baseline_facts + record_facts + segment_facts + comparison_facts + training_facts +
           history_facts + place_facts + company_facts + course_facts + pacing_facts + heart_rate_facts +
@@ -114,6 +116,15 @@ module Allure
 
       def workout = context.fetch(:workout)
       def sport = workout.fetch(:sport_details, {})
+      def game_distance? = workout[:game_distance] == true
+
+      # A game computed the distance with another machine's model. Keep the
+      # facts that do not read its speed, pace or elevation; the distance stays
+      # labelled as the game's, and power is the athlete's own average.
+      def game_distance_facts
+        baseline_facts + classic_record_facts + [ sport_count_fact, gap_fact ].compact +
+          place_facts + company_facts + heart_rate_facts + weather_facts
+      end
 
       def fact(id, kind, display, value: nil, unit: nil, direction: nil, sentiment: :neutral, weight: 50, source: nil)
         Fact.new(id:, kind:, display:, value:, unit:, direction:, sentiment:, weight:, source: source || SOURCES.fetch(kind))
@@ -128,13 +139,16 @@ module Allure
           fact("baseline:date", "baseline", format.date(local_start), weight: 100),
           fact("baseline:sport", "baseline", sport_name, weight: 100)
         ]
-        facts << fact("baseline:distance", "baseline", format.distance(workout[:distance], precision: 1),
-                      value: workout[:distance], unit: "m", weight: 100) if workout[:distance].to_f.positive?
+        if workout[:distance].to_f.positive?
+          distance = format.distance(workout[:distance], precision: 1)
+          distance = t("insights.facts.game_distance", distance:) if game_distance?
+          facts << fact("baseline:distance", "baseline", distance, value: workout[:distance], unit: "m", weight: 100)
+        end
         if workout[:moving_time].to_i.positive?
           facts << fact("baseline:moving_time", "baseline", format.duration_human(workout[:moving_time]),
                         value: workout[:moving_time], unit: "s", weight: 100)
         end
-        if workout[:ascent].to_f.positive?
+        if !game_distance? && workout[:ascent].to_f.positive?
           facts << fact("baseline:ascent", "baseline", format.elevation(workout[:ascent]),
                         value: workout[:ascent], unit: "m", weight: 100)
         end
@@ -144,6 +158,8 @@ module Allure
       end
 
       def average_fact
+        return game_distance_average_fact if game_distance?
+
         if pace_display?
           pace = workout[:average_pace]
           pace && fact("baseline:average", "baseline", format.pace(pace, basis: pace_basis),
@@ -152,6 +168,13 @@ module Allure
           speed = workout[:average_speed]
           speed && fact("baseline:average", "baseline", format.speed(speed), value: speed, unit: "m/s", weight: 100)
         end
+      end
+
+      def game_distance_average_fact
+        power = workout[:average_power]
+        return unless power
+
+        fact("baseline:average", "baseline", format.power(power), value: power, unit: "W", weight: 100)
       end
 
       def pace_display? = sport[:pace_speed_display] != "speed"
@@ -167,8 +190,15 @@ module Allure
       # --- records ----------------------------------------------------------
 
       def record_facts
-        Array(context.dig(:records_set, :records)).filter_map { |record| record_fact(record) } +
-          Array(context[:best_efforts]).filter_map { |effort| best_effort_fact(effort) }
+        classic_record_facts + best_effort_facts
+      end
+
+      def classic_record_facts
+        Array(context.dig(:records_set, :records)).filter_map { |record| record_fact(record) }
+      end
+
+      def best_effort_facts
+        Array(context[:best_efforts]).filter_map { |effort| best_effort_fact(effort) }
       end
 
       def record_fact(record)

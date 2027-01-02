@@ -92,4 +92,34 @@ RSpec.describe WorkoutAnomaliesHelper do
     expect(helper.anomaly_map_payload(anomalies).map { |entry| entry["start"] }).to eq([ 60.0 ])
     expect(helper.anomaly_chart_payload(anomalies).length).to eq(2)
   end
+
+  it "skips findings that describe the game's speed or terrain" do
+    kinds = %w[gps_jump timestamp_skew elevation_mismatch hr_jump]
+    workout = build(:workout, sport: build(:sport, virtual: true), game_distance: true, data_anomalies: {
+      "findings" => kinds.map { |kind|
+        { "kind" => kind, "start_distance" => 1.0, "end_distance" => 50.0,
+          "start_time" => 1, "end_time" => 9, "detail" => details.fetch(kind) }
+      },
+      "counts" => kinds.to_h { |kind| [ kind, 1 ] }
+    })
+
+    anomalies = helper.workout_anomalies(workout, signatures: [])
+
+    expect(anomalies.map { |anomaly| anomaly[:kind] }).to eq([ "hr_jump" ])
+  end
+
+  it "omits game-figure notes while keeping physiological impacts" do
+    workout = build(:workout, sport: build(:sport, virtual: true), game_distance: true, data_anomalies: {
+      "impact" => {
+        "max_speed" => { "plausible" => 3.0, "basis" => "track", "start_distance" => 0, "end_distance" => 100 },
+        "ascent" => { "gap" => 25.7, "start_distance" => 0, "end_distance" => 100 },
+        "max_heart_rate" => { "plausible" => 180, "start_distance" => 0, "end_distance" => 100 }
+      }
+    })
+
+    notes = helper.workout_anomaly_notes(workout)
+
+    expect(notes.keys).to contain_exactly(:max_heart_rate)
+    expect(helper.workout_anomaly_impacts(workout).map { |impact| impact[:key] }).to eq([ :max_heart_rate ])
+  end
 end

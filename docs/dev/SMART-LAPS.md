@@ -227,7 +227,10 @@ the grade-adjusted pace (`WORKOUT.md` §6.8) as a quiet second line under the
 pace for qualifying sports, D+ and D− everywhere (zero when recorded and flat),
 then source-specific columns, then HR, cadence and power, each rendered only
 when at least one row carries the value. Splits carry their own elevation gain
-and loss.
+and loss. For a **game-distance recording**, Splits, Climbs and Descents are
+absent and Efforts lists power intervals only. Tables with an effort column use
+average power alone, without a speed or pace fallback or D+/D−
+([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
 
 Tabler `nav-tabs` markup is driven by `workout_tabs_controller.js` (manual
 `aria-selected`/`hidden` management plus arrow/Home/End keys); all panes are
