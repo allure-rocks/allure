@@ -20,6 +20,7 @@ RSpec.describe "Slice 3 responsive tables" do
       workout = create(:workout, user:, sport:)
       create(:track_segment, workout:)
       create(:lap, workout:, number: 1)
+      create(:lap, workout:, number: 2)
       sign_in_as(user)
 
       get workout_path(workout)

@@ -21,6 +21,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Changed
 
+- The workout analysis no longer shows a « Tours enregistrés » tab for a single
+  recorded lap, which only repeats the whole activity; the tab appears from two
+  laps, while the REST API and MCP tools keep returning it.
 - Statistics over time now draw aligned stacked bars at each real calendar
   period, with invisible empty entries, exact-five-sport naming, readable small
   bars, a static sport legend and a tooltip that names every sport and total.
