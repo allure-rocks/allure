@@ -176,6 +176,16 @@ RSpec.describe Allure::Insights::YearFacts do
       expect(ids(rows, passes: passes(rows, [ 400, 399, 200 ]))).not_to include("return:segment_gain")
     end
 
+    it "keeps a pass without a time out of the gain but still counts it as a return" do
+      rows = series(5, from: day(2, 1))
+      options = { passes: passes(rows, [ 400, 390, nil, 395, 360 ]) }
+      found = facts(rows, **options)
+
+      expect(found.map(&:id)).to include("return:segment", "return:segment_gain")
+      expect(sentence("return:segment_gain", rows, **options))
+        .to eq("« La Côte » : 6:00 à votre meilleur passage, 40 s de mieux qu’au premier de l’année.")
+    end
+
     it "tells a summit returned to three times, never a town" do
       summit = [ [ "Namur" ], [ "Le Signal", "summit" ] ]
 

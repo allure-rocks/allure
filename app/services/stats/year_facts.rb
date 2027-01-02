@@ -90,11 +90,12 @@ module Stats
     def segment_passes(ids)
       user.segment_efforts.on_listed_courses
           .where(workout_id: ids, segment_id: ::Segment.visible_to(user).select(:id))
-          .joins(:segment)
-          .pluck(:segment_id, "segments.name", :sport_id, :workout_id, :started_at, :elapsed_time)
-          .map do |segment_id, name, sport_id, workout_id, started_at, elapsed_time|
+          .joins(:segment, :workout)
+          .pluck(:segment_id, "segments.name", :sport_id, :workout_id, :started_at, :elapsed_time,
+                 "workouts.game_distance")
+          .map do |segment_id, name, sport_id, workout_id, started_at, elapsed_time, game_distance|
         values::SegmentPass.new(segment_id:, name:, sport: sports.fetch(sport_id).slug, workout_id:, started_at:,
-                                elapsed_time:)
+                                elapsed_time: game_distance ? nil : elapsed_time)
       end
     end
 

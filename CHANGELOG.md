@@ -33,6 +33,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- The year in review no longer uses a game-distance recording's computed time
+  for a segment's best-gain fact; the passage still counts as a return without
+  a time to compare.
 - The assistant's four-week average and volume now use only the outings whose
   distance the account counts, so a game-distance recording no longer lowers
   the average workout or gets mixed into the volume sentence.

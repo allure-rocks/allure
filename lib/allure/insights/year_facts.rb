@@ -17,7 +17,9 @@ module Allure
       # are the counted SI figures; `trusted` is false for a workout its owner
       # excluded from records or whose readings are contested.
       # The heart rate only keeps a harder effort from passing as a
-      # progression; it is never written in a fact.
+      # progression; it is never written in a fact. A segment pass has no
+      # `elapsed_time` when a game computed its time; it still counts as a
+      # return, but is not a timed comparison.
       Activity = Data.define(
         :id, :date, :sport, :distance, :ascent, :moving_time, :heart_rate, :origin, :trusted, :places
       )
@@ -387,7 +389,7 @@ module Allure
 
       def segment_gain_fact
         trusted = activities.select(&:trusted).to_set(&:id)
-        gains = input.segment_passes.select { trusted.include?(it.workout_id) }
+        gains = input.segment_passes.select { trusted.include?(it.workout_id) && it.elapsed_time }
                      .group_by { [ it.segment_id, it.sport ] }.filter_map do |_key, rows|
           rows = rows.sort_by(&:started_at)
           next if rows.map(&:workout_id).uniq.size < SEGMENT_GAIN_PASSES

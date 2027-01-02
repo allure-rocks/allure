@@ -501,6 +501,9 @@ repetition of what its screen already shows.
 | records | a progression at comparable effort; a segment's gain; a segment returned to | first against last third of comparable outings, 5 % faster (4 % with no higher heart rate, which is never written); 3 passes and 3 %; 5 outings |
 | recap | the best fact left | |
 
+A segment pass from a game-distance recording still counts as a return, but its
+`elapsed_time` is nil, so it is never used for the segment's gain comparison.
+
 No fact is told twice, the opening tells none, and a busiest day made only of
 the outing of the year is left to its screen. The week streak, the distance and
 ascent against the year before, the favourite weekday and the best week are

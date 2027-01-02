@@ -44,6 +44,19 @@ RSpec.describe Stats::YearFacts do
     expect(call.input.activities.first.distance).to eq(250.0)
   end
 
+  it "keeps a game-distance segment pass without its game time" do
+    virtual = catalog_sport("cycling_virtual")
+    marked = create(:workout, user:, sport: virtual, game_distance: true,
+                              started_at: Time.utc(2025, 5, 1), distance: 10_000,
+                              duration: 3_600, moving_time: 3_600, pause_time: 0)
+    segment = create(:segment, user:, sport: virtual)
+    create(:segment_effort, workout: marked, segment:, user:, sport: virtual, elapsed_time: 300)
+
+    pass = call.input.segment_passes.sole
+
+    expect(pass).to have_attributes(workout_id: marked.id, elapsed_time: nil)
+  end
+
   it "keeps places by name and kind, and the owner's segment passes only" do
     mine = workout(Time.utc(2025, 5, 1, 8))
     create(:workout_place_name, workout: mine, name: "Le Signal", kind: "summit", position: 0)
