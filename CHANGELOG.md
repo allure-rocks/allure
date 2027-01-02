@@ -40,6 +40,24 @@ The developer contracts are published under `docs/dev/`; see
 - Assistant metrics now reach `/metrics` from the persisted counters.
 - Empty and truncated assistant answers are counted, including towards
   `AI_MAX_REQUESTS_PER_DAY`.
+- Game-distance recordings no longer show the game's speed, pace or elevation
+  in the workout analysis tables, chart, map or data-quality findings. Their
+  effort columns use power alone without D+/D−, Splits, Climbs and Descents are
+  gone, the Efforts tab lists power efforts only, and the segment page shows no
+  pace or speed for these efforts and leaves them out of the progression. The
+  « Distance du jeu » badge now also appears on phone activity rows, feed cards,
+  credited-activity pages and the owner's own segment efforts, besides the
+  workout page and cards
+  ([VIRTUAL-PLATFORMS.md](docs/dev/VIRTUAL-PLATFORMS.md) §7.3).
+- The assistant summary reads average power instead of writing a speed or a
+  pace for these activities. MCP tools leave the game's speed, pace and
+  elevation out while the REST API keeps the raw figures beside
+  `game_distance: true`; statistics averages leave the activities out even when
+  their distance and elevation are counted
+  ([VIRTUAL-PLATFORMS.md](docs/dev/VIRTUAL-PLATFORMS.md) §7.3).
+- Changing the mark rewrites a stored assistant summary; the upgrade removes
+  summaries already written for marked activities
+  ([VIRTUAL-PLATFORMS.md](docs/dev/VIRTUAL-PLATFORMS.md) §7.3).
 
 ## [0.12.1] - 2027-01-01
 

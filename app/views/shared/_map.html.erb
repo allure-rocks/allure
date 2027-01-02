@@ -34,9 +34,11 @@
     causes a basemap request. %>
 <% inline_style = local_assigns[:inline_style] %>
 <%# A power-led virtual ride offers its watts first and remembers its own
-    colour choice (docs/dev/VIRTUAL-PLATFORMS.md). %>
+    colour choice (docs/dev/VIRTUAL-PLATFORMS.md). Channels hidden because
+    they describe a game are left out of the select as well. %>
 <% power_led = local_assigns.fetch(:power_led, false) %>
-<% colour_metrics = power_led ? %w[power elevation speed] : %w[elevation speed power] %>
+<% hidden_metrics = Array(local_assigns.fetch(:hidden_metrics, [])).map(&:to_s) %>
+<% colour_metrics = (power_led ? %w[power elevation speed] : %w[elevation speed power]) - hidden_metrics %>
 <% actions = [ "allure:theme-changed@window->map#themeChanged", "allure:smoothing-changed@window->map#smoothingChanged" ] %>
 <% actions << "allure:track-hover@window->map#trackHover" if sync %>
 <% actions << "allure:segment-selection@window->map#highlightSelection" if selection %>

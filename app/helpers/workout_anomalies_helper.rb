@@ -16,6 +16,10 @@ module WorkoutAnomaliesHelper
   # The families drawn on the map: only those about positions and timing.
   MAP_ANOMALY_FAMILIES = %w[gps time].freeze
 
+  # These findings describe the game's speed or terrain, not the athlete's,
+  # on a game-distance recording (docs/dev/VIRTUAL-PLATFORMS.md §7.3).
+  GAME_DISTANCE_HIDDEN_KINDS = %w[gps_jump speed_implausible timestamp_skew elevation_step elevation_mismatch].freeze
+
   # One presented row per stored finding, in route order. `tier` is `major`
   # (it changes a figure), `minor`, or `signature` (a minor kind this device
   # shows on most of the owner's recordings, explained once instead).
@@ -23,6 +27,7 @@ module WorkoutAnomaliesHelper
     workout.anomaly_findings.filter_map do |finding|
       kind = finding["kind"].to_s
       next unless Allure::Gpx::Anomalies::KINDS.key?(kind)
+      next if workout.game_distance? && GAME_DISTANCE_HIDDEN_KINDS.include?(kind)
 
       family = Allure::Gpx::Anomalies.family_of(kind)
       tier = finding["tier"] == "major" ? "major" : "minor"
@@ -143,7 +148,7 @@ module WorkoutAnomaliesHelper
       notes[:ascent] = elevation_mismatch_note(ascent, contested.include?("ascent"))
       notes[:descent] = elevation_mismatch_note(ascent, false)
     end
-    notes
+    notes.reject { |key, _note| workout.game_figure?(key) }
   end
 
   # The impact rows the tab lists first, in summary order.

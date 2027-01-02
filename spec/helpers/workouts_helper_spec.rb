@@ -185,6 +185,24 @@ RSpec.describe WorkoutsHelper do
       expect(pane[:icon]).to eq("stopwatch")
       expect(pane[:locals][:places]).to eq({ 7 => 2 })
     end
+
+    it "passes the game-distance mark to the laps that can print game figures" do
+      helper.define_singleton_method(:current_user) { nil }
+      workout = build(:workout, game_distance: true, sport: build(:sport, virtual: true))
+      detected = build(:detected_lap, workout:, source: "loop")
+      stop = build(:detected_lap, workout:, source: "stop")
+      interval = build(:detected_lap, workout:, source: "power_interval")
+      recorded = build(:lap, workout:)
+
+      tabs = helper.workout_lap_tabs(
+        workout:, efforts: [], recorded: [ recorded ], laps: [ detected ], climbs: [], descents: [],
+        stops: [ stop ], intervals: [ interval ], splits: []
+      )
+
+      %w[detected stops intervals recorded].each do |key|
+        expect(tabs.find { |tab| tab[:key] == key }[:locals][:game_distance]).to be(true)
+      end
+    end
   end
 
   describe "#held_record_labels" do
@@ -375,6 +393,15 @@ RSpec.describe WorkoutsHelper do
       expect(helper.workout_chart_display_series(workout, %i[elevation speed power]))
         .to eq(%i[elevation speed power])
     end
+
+    it "removes game speed, pace and elevation but keeps the athlete's power" do
+      workout = build(:workout, game_distance: true, sport: build(:sport, virtual: true, pace_speed_display: "speed"))
+
+      expect(helper.workout_hidden_series(workout)).to eq(Workout::GAME_DISTANCE_HIDDEN_SERIES)
+      expect(helper.workout_chart_display_series(workout, %i[elevation speed heart_rate power]))
+        .to eq(%i[power heart_rate])
+      expect(helper.workout_hidden_series(build(:workout))).to eq([])
+    end
   end
 
   describe "#elevation_change" do
@@ -510,6 +537,17 @@ RSpec.describe WorkoutsHelper do
 
       expect(cell).to eq(helper.pace_speed_cell(average_pace: 200, average_speed: 8.0, sport: virtual))
     end
+
+    it "prints only power for a game-distance row, even without watts" do
+      virtual = build(:sport, virtual: true, pace_speed_display: "speed")
+      cell = helper.effort_cell(average_pace: 200, average_speed: 8.0, average_power: 210, sport: virtual,
+                                game_distance: true)
+      without_power = helper.effort_cell(average_pace: 200, average_speed: 8.0, average_power: nil, sport: virtual,
+                                         game_distance: true)
+
+      expect(cell).to eq(helper.format_power(210))
+      expect(without_power).to eq("—")
+    end
   end
 
   describe "#effort_column_label" do
@@ -538,6 +576,14 @@ RSpec.describe WorkoutsHelper do
     it "dashes zero and nil distances" do
       expect(helper.workout_table_distance(build(:workout, distance: 0))).to eq("—")
       expect(helper.workout_table_distance(build(:workout, distance: nil))).to eq("—")
+    end
+  end
+
+  describe "#workout_table_ascent" do
+    it "dashes the game's elevation on a marked recording" do
+      workout = build(:workout, game_distance: true, sport: build(:sport, virtual: true), ascent: 120)
+
+      expect(helper.workout_table_ascent(workout)).to eq("—")
     end
   end
 
@@ -698,6 +744,14 @@ RSpec.describe WorkoutsHelper do
 
     it "returns nil for a workout that has elevation" do
       expect(helper.workout_elevation_notice(create(:workout, user:, sport:))).to be_nil
+    end
+
+    it "suppresses the notice and source switch for a game-distance recording" do
+      marked = create(:workout, user:, sport: catalog_sport("cycling_virtual"), game_distance: true,
+                                min_elevation: nil, max_elevation: nil)
+
+      expect(helper.workout_elevation_notice(marked)).to be_nil
+      expect(helper.elevation_source_control?(marked)).to be(false)
     end
 
     it "returns nil for a viewer who is not the owner" do

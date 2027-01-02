@@ -253,7 +253,9 @@ Power joins the colour-by metrics (`TrackSeries::METRICS`):
   series uses.
 - A power-led virtual ride offers *Puissance* first (`VIRTUAL-PLATFORMS.md`);
   every other map offers elevation, speed, then power. A metric absent from the
-  track hides its option.
+  track hides its option. A **game-distance recording** offers neither
+  elevation nor speed in the workout page's colour-by selector or track JSON
+  ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
 
 ## 13. Direction chevrons
 

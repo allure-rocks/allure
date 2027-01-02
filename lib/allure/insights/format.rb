@@ -70,6 +70,12 @@ module Allure
         end
       end
 
+      def power(watts)
+        return if watts.nil?
+
+        "#{decimal(watts.round)} #{t("units.power.watt")}"
+      end
+
       # `seconds_per_basis` is seconds per `basis` metres, the payload's pace.
       def pace(seconds_per_basis, basis: 1_000)
         return if seconds_per_basis.nil?

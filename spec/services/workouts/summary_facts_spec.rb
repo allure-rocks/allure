@@ -110,6 +110,22 @@ RSpec.describe Workouts::SummaryFacts do
     expect(snapshot.facts.select { it.kind == "section" }.length).to eq(4)
   end
 
+  it "writes no course or section for a marked workout" do
+    marked = create(:workout, user:, sport: catalog_sport("rowing_virtual"), game_distance: true,
+                              started_at: Time.zone.parse("2026-11-18 09:00:00"), distance: 10_000.0,
+                              average_speed: 6.0, average_power: 200, ascent: 80.0,
+                              duration: 1_700, moving_time: 1_700, pause_time: 0)
+    points = 0.upto(10).map do |index|
+      { "t" => index * 170, "d" => index * 1_000, "lat" => 45.0 + (index * 0.00009), "lon" => 6.0 }
+    end
+    create(:track_segment, workout: marked, points:, distance: 10_000.0)
+
+    snapshot = described_class.new(marked).call
+
+    expect(snapshot.course).to be_nil
+    expect(snapshot.facts.select { %w[course section].include?(it.kind) }).to be_empty
+  end
+
   it "writes no course for a workout too short to have sections" do
     short = create(:workout, user:, sport:, started_at: Time.zone.parse("2026-11-17 09:00:00"),
                              distance: 2_000.0, duration: 900, moving_time: 900, pause_time: 0)

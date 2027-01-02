@@ -149,11 +149,14 @@ for the sport in the member's own calendar year, and `places` — for each of
 this workout's places, whether it was visited before and how many workouts this
 year passed there. Manual entries stay out of `same_sport`: comparing a
 recorded ride with a typed one is not a comparison of outings; they still
-count in the year totals and in `last_same_sport_at`. The same section carries
+count in the year totals and in `last_same_sport_at`. A **marked recording** is
+a virtual recording whose owner marked the distance as computed by the game
+([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3). Marked recordings stay out
+of `same_sport` too: the game computed their figures. The same section carries
 `sport_workouts` (every earlier outing of the sport, every origin included) so
-the model can weigh a record against a lifelong habit, and `route_places` — the
-whole recorded route in order with each place's nature (`hut`, `pass`,
-`summit`, …), which the capped display list loses.
+the model can weigh a record against a lifelong habit, and
+`route_places` — the whole recorded route in order with each place's nature
+(`hut`, `pass`, `summit`, …), which the capped display list loses.
 
 `include_companions: true` adds `companions`: the people on the outing, from a
 mutual confirmation only — a pending invitation, a refusal or a withdrawal
@@ -165,8 +168,9 @@ section exists only for the summary: the MCP payload never asks for it
 (§8).
 
 It adds `:course`, the route cut into sections (`Allure::Insights::Course`,
-`Allure::Insights::CoursePlan` and `Allure::Gpx::RouteProfile`). The cut follows
-the climbs and descents the laps already detected — the same ones the workout
+`Allure::Insights::CoursePlan` and `Allure::Gpx::RouteProfile`). A marked recording
+has no course or sections. The cut follows the climbs and descents the laps
+already detected — the same ones the workout
 page shows — and fills the ground between them; when no climb was detected, or
 when the stored elevation cannot be trusted, equal parts give the shape of the
 outing instead (three, four beyond 8 km). The cut keeps at most eight sections,
@@ -208,6 +212,12 @@ A flat hash, never a sentence the model must complete:
 
 Each returns zero or more facts and never fabricates one: a missing source is
 simply no fact.
+
+When `workout.game_distance` is true, only the baseline, classic records, the
+sport's lifetime count, the gap since the last workout, places, company, heart
+rate and weather produce facts. The distance is labelled as the game's, and the
+average is power when the recording has one. Speed, pace, elevation, splits and
+route sections are left out because they describe the game, not the athlete.
 
 - `baseline` — always present: the local date, the sport, the distance, the
   moving time, the ascent when there is one, and the sport's preferred average
@@ -578,6 +588,8 @@ and `facts_digest` ([DERIVATIONS.md](DERIVATIONS.md) §3).
   - at the end of `Workouts::EnrichToponymyJob`: the places are facts, and the
     digest only moves when they changed;
   - at the end of `Workouts::EnrichWeatherJob` and `HeartRates::RezoneJob`;
+  - by `Workout` when `game_distance` is set or cleared: it drops the stored
+    summary and schedules a new one, even past `AUTO_WINDOW`;
   - by `Participations::SummaryRefresh` when a participation becomes
     confirmed (`Participations::Decide`,
     `Federation::Inbox::ParticipationAnswer#accept`) — the source workout and,

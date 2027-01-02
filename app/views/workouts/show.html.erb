@@ -291,7 +291,7 @@
   <div class="allure-detail-after-map">
     <% if owner %>
       <section id="section-profile" class="allure-detail-section">
-        <% if @workout.min_elevation || @workout.max_elevation || @chart_available_series.any? %>
+        <% if (@workout.metric_visible?(:min_elevation) && (@workout.min_elevation || @workout.max_elevation)) || @chart_available_series.any? %>
           <%# A positionless recording has no places to mark and no distances
               to place its findings at (docs/dev/NO-GPS.md). %>
           <%= render "elevation_chart", workout: @workout, display: @display_workout, table_points: @chart_table,

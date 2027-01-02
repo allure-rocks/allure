@@ -5,7 +5,8 @@
 <% places = workout_place_label(workout) %>
 <% facts = [ sport_display_name(workout.sport), smart_started_at(workout.started_at) ] %>
 <% facts << format_distance(workout.distance) if workout_distance_recorded?(workout) %>
-<% facts << format_elevation(workout.ascent) if workout.ascent.present? %>
+<% facts << t("workouts.game_distance.badge") if workout_game_distance?(workout) %>
+<% facts << format_elevation(workout.ascent) if workout.ascent.present? && workout.metric_visible?(:ascent) %>
 <li class="list-group-item position-relative">
   <div class="d-flex align-items-center gap-3">
     <%= render "segment_sources/thumbnail", workout: %>

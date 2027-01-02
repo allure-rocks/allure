@@ -1248,9 +1248,11 @@ top to bottom:
 - the workout card's top edge: the `md` sport tile (linked, name in its
   tooltip), the `h3` title carrying the card's stretched link — the card
   itself is not a button, the whole card is the link — and, on the right, the
-  commute badge and the record badge naming every published record; the
-  reaction bar's pills are the one deliberate exception, lifted above the
-  stretched link because they act instead of navigating;
+  commute badge, the game-distance badge (§10.4;
+  [VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3) and the record badge
+  naming every published record; the reaction bar's pills are the one deliberate
+  exception, lifted above the stretched link because they act instead of
+  navigating;
 - the activity's smart date (`Hier 07:30`, §8.4), never the publication
   instant: the day separators carry that;
 - a compact row of the primary metric tiles (§10.2, `allure-feed-metrics`):
@@ -1367,8 +1369,10 @@ Below the toolbar:
   button; the title's stretched link covers the route image and the pending
   skeleton). The sport tile and the title share the card's top edge with the
   badges, all icon-only (`fit: :icon`) and named by their tooltip: the commute
-  badge, the record badge naming every record the workout holds (§10.4), the
-  « Avec @X » badge of an activity done with someone (§10.18), and
+  badge, the game-distance badge (§10.4;
+  [VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3), the record badge naming
+  every record the workout holds (§10.4), the « Avec @X » badge of an activity
+  done with someone (§10.18), and
   the audience badge when the workout is shared or scheduled — an unpublished
   card carries none. The group is lifted above the stretched link for its
   tooltips and stays on one line, so the title keeps the width it needs.
@@ -1841,6 +1845,7 @@ rules elsewhere.
 | Personal place on a segment effort | The trophy pill of the personal place (`RP` gold, `2e` silver, `3e` bronze), then — only for the athlete's best effort and only when another athlete is visible on the board — the laurel rank with the board size beside it (trophy `RP`, then laurel `2 / 12`). A first effort earns no place and so no pill; alone on its board it shows no marker at all, leaving no empty span. A personal-place pill remains on its own when the board is lone or does not rank the effort. The rank never tints the pill, the pill never takes a laurel |
 | Commute | `bg-secondary-lt` with `ti-briefcase` and the translated label; shown wherever the workout (or a publication that shares the flag) is presented |
 | Records exclusion | `bg-secondary-lt` with `ti-trophy-off` and the translated label (« Hors records »), owner-only and tooltipped; shown on the owner's header and cards when the owner excluded the activity from records, personal bests and boards ([BEST-EFFORTS.md](BEST-EFFORTS.md)). The record badge it removes is never rendered beside it, and a publication never carries the flag |
+| Game distance | « Distance du jeu » / "Game distance": `bg-secondary-lt` with `ti-route-off`, tooltipped; shown on the workout page, cards, phone activity rows, feed cards, credited-activity pages and the owner's own segment efforts. The source-activity picker names it in its text facts ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3) |
 | Manual entry | « Saisie manuelle » / "Manual entry": `bg-secondary-lt` with `ti-pencil` and the label, on the owner's page header of a workout typed in by hand ([MANUAL-ENTRY.md](MANUAL-ENTRY.md)); its card top states it in place of a route image. Owner-only: a manual entry is never published |
 | Import entry status | `WorkoutImportsHelper#import_entry_status_badge`: imported `bg-success-lt` + `ti-check`, failed `bg-danger-lt` + `ti-x`, processing `bg-info-lt` + `ti-loader`, queued grey (`bg-secondary-lt`) + `ti-clock`, duplicate, cancelled and skipped grey without an icon |
 | Equipment state | active / inactive |
@@ -2978,10 +2983,14 @@ A **power-led virtual sport** (`Sport#power_led?`: `cycling_virtual`) leads
 with average power in place of its speed when the recording carries it, in the
 summary tiles, the activity card, the chart's default secondary line and the
 analysis tables' effort column: the platform's speed is a game output, the
-watts are the athlete's effort ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md)). The fourth tile stays the
-elevation gain; speed keeps its place in the secondary metrics, the tables'
-quiet second line and the chart selector. A publication whose profile withholds
-power, and the credited metric set, fall back to speed.
+watts are the athlete's effort
+([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md)). For an ordinary virtual ride,
+the fourth tile stays the elevation gain; speed keeps its place in the secondary
+metrics, the tables' quiet second line and the chart selector. For an
+unmarked ride, a publication whose profile withholds power, and the credited
+metric set, fall back to speed. A **game-distance recording** follows
+[VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3 instead: power alone in the
+effort column, no D+/D−, and no speed, pace or elevation chart or map channel.
 
 The effort column's header names what its cells print — *Allure*, *Vitesse* or
 *Puissance moyenne* — instead of the fixed *Allure*. A power-led ride's tables
@@ -3276,9 +3285,11 @@ Rules:
   trend is a drawing and the numbers stay data. The selector is absent
   from non-owner pages; detailed point signals remain owner-only until the
   publication privacy filter preserves source-point provenance. A power-led
-  virtual ride ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md)) opens on its power; the selector keeps the
-  speed, and its stored choice is kept apart from the other charts' so neither
-  kind overrides the other's default.
+  virtual ride ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md)) opens on its
+  power; for an ordinary virtual ride the selector keeps the speed, and its
+  stored choice is kept apart from the other charts' so neither kind overrides
+  the other's default. A **game-distance recording** offers no elevation, speed
+  or pace channel ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
 - A profile with no elevation may still show an available owner-only secondary
   series; drawn alone, it takes the primary colour and the normal stroke.
   Missing readings are never converted to zero: a sensor's short hole (up to
@@ -3492,16 +3503,19 @@ compass, location and fullscreen needs a map of 18rem, the lowest a page draws
   whenever at least one metric varies, and the selection highlight is ink so it
   stays visible on the track and its shades.
 - **The metric shades a value, and the legend says which.** A power-led virtual
-  ride offers *Puissance* first ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md)); every other map offers
-  elevation, speed, then power. Speed and power are noisy readings, so the ramp
-  spans their 2nd–98th percentile and each colour stop takes the mean of its own
-  slice of the route — one stop or one sprint never flattens the rest of the
-  ride. Elevation keeps its true extremes and its sampled stops, which preserve
-  summits. While a metric is selected, a compact legend over the map's top-left
-  corner names it and prints the ramp's two ends in the viewer's units
-  (`0 W — 378 W`); the chart and its data table remain the text equivalent. The
-  choice is remembered per kind of map (a separate key for a power-led ride), so
-  neither kind overrides the other's default.
+  ride offers *Puissance* first ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md));
+  every other map offers elevation, speed, then power. A
+  **game-distance recording** offers neither elevation nor speed in this
+  selector ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
+  Speed and power are noisy readings, so the ramp spans their 2nd–98th
+  percentile and each colour stop takes the mean of its own slice of the route
+  — one stop or one sprint never flattens the rest of the ride. Elevation keeps
+  its true extremes and its sampled stops, which preserve summits. While a
+  metric is selected, a compact legend over the map's top-left corner names it
+  and prints the ramp's two ends in the viewer's units (`0 W — 378 W`); the
+  chart and its data table remain the text equivalent. The choice is remembered
+  per kind of map (a separate key for a power-led ride), so neither kind
+  overrides the other's default.
 - The direction of travel uses small full arrows: a 14 px shaft and open head,
   with rounded 1.5 px track-coloured strokes over a subtle 2.8 px surface halo. Their centres sit
   12 screen pixels outside a detected loop, about every 320 screen pixels,
@@ -5441,6 +5455,10 @@ lists it as a metric.
               the header, the §19.20 sentence, one row per participation
 ```
 
+A **game-distance recording** omits Splits, Climbs and Descents; Efforts lists
+power intervals only, and tables with an effort column use power alone without
+D+/D− ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
+
 The owner-only publish and replace pages use §7.4: « Publier l'activité » or
 « Remplacer la publication » with start-date metadata and a parent link to the
 workout's Publications card (`#section-sharing`). The parent uses
@@ -5541,7 +5559,10 @@ is date-sorted: the month is an `h2.hr-text` rule spanning the grid, and the
 endless scroll drops a separator a fetched page repeats, exactly like the
 feed's day separators (§8.3). Sorting by anything else drops the sections, so
 a rule never contradicts the order. The card badges are icon-only and an
-unpublished card carries none (§10.4). The table view scrolls endlessly too
+unpublished card carries none (§10.4). A game-distance recording prints `—`
+in the table's D+ column and puts the compact « Distance du jeu » badge beside
+the phone row's title ([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3). The
+table view scrolls endlessly too
 (`<noscript>`: pagination): the desktop rows and the phone list are both item
 containers, and below `md` it becomes the §12.3 list of stacked rows in a
 card — never the card grid, so the view switch keeps its meaning on a phone.
@@ -5716,6 +5737,12 @@ its place and its gap to the record; on a pointer device a point opens its
 activity. « Voir les données » holds the chronological table (date, activity
 with its trophy, time, gap to the record), read by assistive technology only
 on phones.
+
+In the viewer's own efforts table, a **game-distance effort** keeps its compact
+badge; its pace or speed is `—` on desktop and is omitted from the phone row,
+and the desktop column disappears when every effort is marked. Marked efforts
+also stay out of the Progression chart, like efforts excluded from records
+([VIRTUAL-PLATFORMS.md](VIRTUAL-PLATFORMS.md) §7.3).
 
 On desktop the map is the same sticky left rail as a workout detail, and the
 details and the stored course profile scroll in the right column; the

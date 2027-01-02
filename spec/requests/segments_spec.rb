@@ -25,6 +25,38 @@ RSpec.describe "Segments" do
     )
   end
 
+  def efforts_table(page)
+    page.css("table").find do |table|
+      table.at_css("caption")&.text&.strip == I18n.t("segments.efforts.title")
+    end
+  end
+
+  def effort_row(table, workout)
+    table.css("tbody tr").find { |row| row.at_css("a[href='#{workout_path(workout)}']") }
+  end
+
+  def game_distance_badge_in(node)
+    node.css("[aria-label]").find do |element|
+      element["aria-label"] == I18n.t("workouts.game_distance.badge")
+    end
+  end
+
+  def expect_mixed_effort_markers(page, marked:, plain:)
+    table = efforts_table(page)
+    marked_row = effort_row(table, marked)
+    plain_row = effort_row(table, plain)
+    expect(marked_row.css("td")[4].text.strip).to eq("—")
+    expect(game_distance_badge_in(marked_row)).to be_present
+    expect(plain_row.css("td")[4].text).to include(I18n.t("units.speed.kmh"))
+    expect(game_distance_badge_in(plain_row)).to be_nil
+
+    phone_row = page.css(".allure-card-list > li").find { |row| row.text.include?(marked.title) }
+    expect(game_distance_badge_in(phone_row)).to be_present
+    secondary = phone_row.at_css(".text-secondary.small.allure-table-nums").text.squish
+    expect(secondary).not_to include(I18n.t("units.speed.kmh"))
+    expect(secondary).not_to match(/·\s*$/)
+  end
+
   describe "owner access" do
     it "requires authentication" do
       get segments_path
@@ -561,6 +593,56 @@ RSpec.describe "Segments" do
         .at_css("[data-segment-progress-chart-payload-value]")["data-segment-progress-chart-payload-value"])
       expect(payload["points"].pluck("y")).to eq([ 300, 280 ])
       expect(payload["points"].pluck("place")).to eq([ 2, 1 ])
+    end
+
+    it "keeps a game-distance workout's effort out of the progression it feeds" do
+      virtual = catalog_sport("cycling_virtual")
+      virtual_segment = create(:segment, user:, sport: virtual)
+      first = create(:workout, user:, sport: virtual, title: "Eligible first")
+      later = create(:workout, user:, sport: virtual, title: "Eligible later")
+      marked = create(:workout, user:, sport: virtual, title: "Game distance", game_distance: true)
+      create(:segment_effort, segment: virtual_segment, workout: first, started_at: 2.months.ago, elapsed_time: 300)
+      create(:segment_effort, segment: virtual_segment, workout: later, started_at: 1.week.ago, elapsed_time: 280)
+      create(:segment_effort, segment: virtual_segment, workout: marked, started_at: 1.month.ago, elapsed_time: 250)
+
+      get segment_path(virtual_segment)
+
+      payload = JSON.parse(response.parsed_body
+        .at_css("[data-segment-progress-chart-payload-value]")["data-segment-progress-chart-payload-value"])
+      expect(payload["points"].pluck("y")).to eq([ 300, 280 ])
+      expect(payload["points"].pluck("title")).not_to include(marked.title)
+    end
+
+    it "dashes and badges game-distance efforts while keeping the other effort's speed" do
+      virtual = catalog_sport("cycling_virtual")
+      virtual_segment = create(:segment, user:, sport: virtual)
+      marked = create(:workout, user:, sport: virtual, title: "Marked effort", game_distance: true)
+      plain = create(:workout, user:, sport: virtual, title: "Plain effort")
+      create(:segment_effort, segment: virtual_segment, workout: marked, average_speed: 4.0)
+      create(:segment_effort, segment: virtual_segment, workout: plain, average_speed: 5.0)
+
+      get segment_path(virtual_segment)
+      expect_mixed_effort_markers(response.parsed_body, marked:, plain:)
+
+      get segment_efforts_path(virtual_segment)
+      expect_mixed_effort_markers(response.parsed_body, marked:, plain:)
+    end
+
+    it "drops the pace or speed column when every effort is game-distance" do
+      virtual = catalog_sport("cycling_virtual")
+      virtual_segment = create(:segment, user:, sport: virtual)
+      first = create(:workout, user:, sport: virtual, title: "Marked first", game_distance: true)
+      second = create(:workout, user:, sport: virtual, title: "Marked second", game_distance: true)
+      create(:segment_effort, segment: virtual_segment, workout: first)
+      create(:segment_effort, segment: virtual_segment, workout: second)
+
+      [ segment_path(virtual_segment), segment_efforts_path(virtual_segment) ].each do |path|
+        get path
+        table = efforts_table(response.parsed_body)
+        expect(table.css("thead th").size).to eq(5)
+        expect(table.css("thead th").map(&:text)).not_to include(I18n.t("segments.leaderboard.speed"))
+        expect(table.css("tbody tr").map { |row| row.css("td").size }).to all(eq(5))
+      end
     end
 
     it "sends the trend once the viewer has three outings" do

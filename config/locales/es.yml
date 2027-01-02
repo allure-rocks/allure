@@ -3060,7 +3060,7 @@ es:
       records_excluded: Excluir de los récords
       records_excluded_hint: Esta actividad no poseerá ningún récord, tampoco un mejor tiempo personal en un segmento, y no aparecerá en las clasificaciones. Su análisis y sus totales no cambian. Útil para un entrenamiento Zwift en grupo, cuya velocidad no depende de tus vatios.
       game_distance: Distancia calculada por el juego
-      game_distance_hint: "El juego convirtió tu esfuerzo con el modelo de otra máquina: la distancia, la velocidad y el desnivel describen el juego, no tu esfuerzo. La potencia, la duración y el pulso siguen siendo tus medidas; el ritmo y el desnivel se ocultan, y la distancia permanece visible, marcada. Útil para remar en un juego de ciclismo."
+      game_distance_hint: "El juego convirtió tu esfuerzo con el modelo de otra máquina: la distancia, la velocidad y el desnivel describen el juego, no tu esfuerzo. La potencia, la duración y el pulso siguen siendo tus medidas; el ritmo, la velocidad, los parciales y el desnivel se ocultan, y la distancia permanece visible, marcada. Útil para remar en un juego de ciclismo."
       equipment: Equipo utilizado
       equipment_hint: Selecciona el equipo utilizado en esta actividad. El equipo inactivo no se puede asociar de nuevo.
       equipment_inactive: inactivo
@@ -6015,6 +6015,7 @@ es:
         finish: "llegada"
         passage: "de paso"
       venue: "Mundo: %{place}"
+      game_distance: "%{distance} (distancia del juego)"
       regular_place: "%{place}: %{count} actividades este año"
       place_kind: "%{name} (%{kind})"
       place_kinds:

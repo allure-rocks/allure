@@ -3024,7 +3024,7 @@ en:
       records_excluded: Exclude from records
       records_excluded_hint: This activity holds no record, including a segment personal best, and appears on no leaderboard. Its analysis and totals stay unchanged. Useful for a Zwift group workout, whose speed does not follow your watts.
       game_distance: Distance computed by the game
-      game_distance_hint: "The game converted your effort with another machine's model: the distance, the speed and the elevation describe the game, not your effort. Power, duration and heart rate stay your own measurements; pace and elevation are hidden, and the distance stays visible, marked. Useful for rowing in a cycling game."
+      game_distance_hint: "The game converted your effort with another machine's model: the distance, the speed and the elevation describe the game, not your effort. Power, duration and heart rate stay your own measurements; pace, speed, splits and elevation are hidden, and the distance stays visible, marked. Useful for rowing in a cycling game."
       equipment: Equipment used
       equipment_hint: Select the gear used for this workout. Inactive gear cannot be newly attached.
       equipment_inactive: inactive
@@ -5979,6 +5979,7 @@ en:
         finish: "finish"
         passage: "on the way"
       venue: "World: %{place}"
+      game_distance: "%{distance} (game distance)"
       regular_place: "%{place}: %{count} workouts this year"
       place_kind: "%{name} (%{kind})"
       place_kinds:

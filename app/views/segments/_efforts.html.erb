@@ -10,6 +10,7 @@
   <% seen = Hash.new(0) %>
   <% places = local_assigns.fetch(:places) { efforts.to_h { |effort| [ effort.id, seen[effort.sport_id] += 1 ] } } %>
   <% pace_header = sports.one? ? leaderboard_pace_speed_header(sports.first) : t("segments.leaderboard.pace_speed") %>
+  <% show_pace_speed_column = efforts.any? { |effort| !workout_game_distance?(effort.workout) } %>
   <div class="table-responsive d-none d-md-block">
     <table class="table table-sm table-vcenter card-table allure-table-nums allure-touch-rows">
       <caption class="visually-hidden"><%= local_assigns.fetch(:caption, t("segments.efforts.title")) %></caption>
@@ -19,21 +20,35 @@
           <th scope="col"><%= t("segments.efforts.date") %></th>
           <th scope="col" class="text-end"><%= t("segments.efforts.time") %></th>
           <th scope="col" class="text-end"><%= t("segments.efforts.distance") %></th>
-          <th scope="col" class="text-end"><%= pace_header %></th>
+          <% if show_pace_speed_column %>
+            <th scope="col" class="text-end"><%= pace_header %></th>
+          <% end %>
           <th scope="col" class="text-end"><%= t("segments.efforts.deviation") %></th>
         </tr>
       </thead>
       <tbody>
         <% efforts.each do |effort| %>
+          <% game_distance = workout_game_distance?(effort.workout) %>
           <tr>
             <td>
               <%= link_to workout_display_title(effort.workout), workout_path(effort.workout), class: "allure-row-link" %>
               <%= personal_place_icon(places[effort.id], segment.name, extra_classes: "ms-1") %>
+              <% if game_distance %>
+                <%= render "workouts/game_distance_badge", compact: true %>
+              <% end %>
             </td>
             <td><%= format_started_at(effort.started_at) %></td>
             <td class="text-end"><strong><%= format_duration(effort.elapsed_time) %></strong></td>
             <td class="text-end"><%= format_distance(effort.distance) %></td>
-            <td class="text-end"><%= pace_speed_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, sport: effort.sport) %></td>
+            <% if show_pace_speed_column %>
+              <td class="text-end">
+                <% if game_distance %>
+                  <%= "—" %>
+                <% else %>
+                  <%= pace_speed_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, sport: effort.sport) %>
+                <% end %>
+              </td>
+            <% end %>
             <td class="text-end"><%= format_distance(effort.deviation_meters) %></td>
           </tr>
         <% end %>
@@ -42,17 +57,23 @@
   </div>
   <ul class="list-group list-group-flush d-md-none allure-card-list">
     <% efforts.each do |effort| %>
+      <% game_distance = workout_game_distance?(effort.workout) %>
       <li class="list-group-item allure-touch-row">
         <div class="d-flex justify-content-between align-items-baseline">
           <span class="allure-card-title">
             <%= link_to workout_display_title(effort.workout), workout_path(effort.workout), class: "allure-row-link text-reset" %>
             <%= personal_place_icon(places[effort.id], segment.name, extra_classes: "ms-1") %>
+            <% if game_distance %>
+              <%= render "workouts/game_distance_badge", compact: true %>
+            <% end %>
           </span>
           <strong class="allure-table-nums"><%= format_duration(effort.elapsed_time) %></strong>
         </div>
         <div class="text-secondary small allure-table-nums">
-          <%= format_started_at(effort.started_at) %> · ±<%= format_distance(effort.deviation_meters) %> ·
-          <%= pace_speed_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, sport: effort.sport) %>
+          <%= format_started_at(effort.started_at) %> · ±<%= format_distance(effort.deviation_meters) %>
+          <% unless game_distance %>
+            · <%= pace_speed_cell(average_pace: effort.average_pace, average_speed: effort.average_speed, sport: effort.sport) %>
+          <% end %>
         </div>
       </li>
     <% end %>

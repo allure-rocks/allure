@@ -99,11 +99,11 @@ class WorkoutsController < ApplicationController
     # Recorded laps keep their own tab; every smart-lap source is a derived row
     # rebuilt with the matching job and is never part of a publication.
     @laps = owner ? @workout.laps : []
-    @detected_laps = owner ? @workout.detected_laps.laps.chronological.to_a : []
-    @climbs = owner ? @workout.detected_laps.climbs.chronological.to_a : []
-    @descents = owner ? @workout.detected_laps.descents.chronological.to_a : []
-    @stops = owner ? @workout.detected_laps.stops.chronological.to_a : []
-    @intervals = owner ? @workout.detected_laps.efforts.chronological.to_a : []
+    @detected_laps = owner ? @workout.shown_detected_laps.laps.chronological.to_a : []
+    @climbs = owner ? @workout.shown_detected_laps.climbs.chronological.to_a : []
+    @descents = owner ? @workout.shown_detected_laps.descents.chronological.to_a : []
+    @stops = owner ? @workout.shown_detected_laps.stops.chronological.to_a : []
+    @intervals = owner ? @workout.shown_detected_laps.efforts.chronological.to_a : []
     @best_efforts = owner ? @workout.best_efforts.order(:duration_seconds).to_a : []
     # The power curve is owner-only and never part of a publication or a
     # federation payload (docs/dev/POWER.md §7.1).
@@ -121,7 +121,9 @@ class WorkoutsController < ApplicationController
     @max_climb_lap = if owner && @records_held.any? { |record| record.record_type == "MC" }
       @climbs.max_by { |climb| climb.ascent.to_f }
     end
-    @splits = if owner
+    # The time over a game's kilometre is still a pace, so a marked recording
+    # has no splits even though its stored distance remains visible.
+    @splits = if owner && !@workout.game_distance?
       Workouts::SplitsService.new(workout: @workout, unit: current_user.unit_system).call
     else
       []
@@ -130,10 +132,10 @@ class WorkoutsController < ApplicationController
     @chart_available_series = (Allure::Gpx::ChartSeries::SERIES_KEYS.keys + Workouts::WeatherChartValues::KEYS).select do |key|
       @chart_table.any? { |point| !point[key].nil? }
     end
-    # A game-distance recording's elevation is the game's route
+    # A game-distance recording's speed and elevation describe the game's route
     # (docs/dev/VIRTUAL-PLATFORMS.md §7.3): the chart keeps its power and heart
-    # rate, never that profile.
-    @chart_available_series -= [ :elevation ] if @workout.game_distance?
+    # rate, never those channels.
+    @chart_available_series -= @workout.hidden_series
   end
 
   def edit

@@ -3060,7 +3060,7 @@ de:
       records_excluded: Von Rekorden ausschließen
       records_excluded_hint: Diese Aktivität hält keinen Rekord, auch keinen persönlichen Bestwert auf einem Segment, und erscheint in keiner Bestenliste. Analyse und Summen bleiben unverändert. Nützlich für ein Zwift-Gruppentraining, dessen Geschwindigkeit nicht von deinen Watt abhängt.
       game_distance: Vom Spiel berechnete Distanz
-      game_distance_hint: "Das Spiel hat deine Leistung mit dem Modell einer anderen Maschine umgerechnet: Distanz, Geschwindigkeit und Höhenmeter beschreiben das Spiel, nicht deine Leistung. Leistung, Dauer und Herzfrequenz bleiben deine Messwerte; Pace und Höhenmeter werden ausgeblendet, die Distanz bleibt sichtbar und markiert. Nützlich für Rudern in einem Radspiel."
+      game_distance_hint: "Das Spiel hat deine Leistung mit dem Modell einer anderen Maschine umgerechnet: Distanz, Geschwindigkeit und Höhenmeter beschreiben das Spiel, nicht deine Leistung. Leistung, Dauer und Herzfrequenz bleiben deine Messwerte; Pace, Geschwindigkeit, Zwischenzeiten und Höhenmeter werden ausgeblendet, die Distanz bleibt sichtbar und markiert. Nützlich für Rudern in einem Radspiel."
       equipment: Verwendete Ausrüstung
       equipment_hint: Wähle die für diese Aktivität verwendete Ausrüstung. Inaktive Ausrüstung kann nicht neu zugeordnet werden.
       equipment_inactive: inaktiv
@@ -6015,6 +6015,7 @@ de:
         finish: "Ziel"
         passage: "unterwegs"
       venue: "Welt: %{place}"
+      game_distance: "%{distance} (Spieldistanz)"
       regular_place: "%{place}: %{count} Aktivitäten in diesem Jahr"
       place_kind: "%{name} (%{kind})"
       place_kinds:

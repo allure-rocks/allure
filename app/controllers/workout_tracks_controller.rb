@@ -23,7 +23,7 @@ class WorkoutTracksController < ApplicationController
       # A positionless recording has no track at all (docs/dev/NO-GPS.md).
       raise ActiveRecord::RecordNotFound unless workout.positioned?
 
-      track = Allure::Gpx::TrackSeries.new(segments: workout.track_segments).call
+      track = Allure::Gpx::TrackSeries.new(segments: workout.track_segments, without: workout.hidden_series).call
     else
       publication = Workouts::PublicationResolver.new(workout:, user: current_user).call
       policy = Workouts::PublicationPolicy.new(

@@ -330,34 +330,66 @@ A marked recording reads as a **power-led workout**: `Workout#power_led?` is
 true, and every rule that already existed for `Sport#power_led?` follows at the
 activity level.
 
+`Workout` holds this rule in `GAME_DISTANCE_HIDDEN_METRIC_KEYS`,
+`GAME_DISTANCE_HIDDEN_SERIES` and `GAME_DISTANCE_HIDDEN_LAP_SOURCES`, read
+through `game_figure?`, `hidden_series` and `shown_detected_laps`. A new surface
+reads these instead of deciding for itself what to hide. Splits go too: the time
+over a game's kilometre is still a pace.
+
 - **Display.** Power first, then duration, heart rate and cadence. The distance
   stays visible but the pace, the speed, the ascent, the descent and the
-  elevation range are hidden (`Workout#metric_visible?`); the badge « Distance
-  du jeu » names what the distance is, on the owner's pages and on the frozen
-  publication.
+  elevation range are hidden (`Workout#metric_visible?`). The analysis tables
+  use average power alone in the effort column, never a speed or pace fallback;
+  the column disappears when no row has power, and D+/D− is not shown. Splits,
+  Climbs and Descents are absent, and Efforts lists power intervals only. The
+  workout chart and its JSON omit elevation, speed and pace; the map's
+  colour-by omits elevation and speed. Findings that print those figures are
+  not listed, and there is no elevation notice or source switch. The activity
+  list prints a dash for D+.
+- **Badges.** « Distance du jeu » names the distance on the workout page, cards
+  and frozen publication, and also appears on the phone activity rows, feed
+  cards, credited-activity pages and the owner's own segment efforts. The
+  source-activity picker names the badge in its text facts and withholds the
+  game's elevation.
 - **Records.** No classic distance, pace, speed, elevation or biggest-climb
   record (`AP AS BP FD HA MS MC`); `LD` (longest duration) stays, and the
   power-duration records stay in the sport the owner chose. No standard-distance
   best effort is computed; segment efforts stay visible on the activity but
   place nobody on a board (`Workout.distance_records_eligible`,
-  `BEST-EFFORTS.md` §1.1, `SEGMENTS.md` §11). Power efforts and power records
-  are untouched.
+  `BEST-EFFORTS.md` §1.1, `SEGMENTS.md` §11). On the segment page, the owner's
+  own efforts table prints no pace or speed for a marked effort, and the
+  progression leaves it out. Power efforts and power records are untouched.
 - **Totals.** The distance and the elevation join the account's totals only when
   the account asks (`users.count_game_distance`, off by default, in
-  `/settings/sports`): `Workout.counted_metric_node` reads them as NULL otherwise.
-  Duration, session count and training load always count.
-- **Publication.** The snapshot freezes no pace, no speed and no elevation for
+  `/settings/sports`): `Workout.counted_metric_node` reads them as NULL
+  otherwise. Average speed and pace always read as NULL for a marked recording,
+  even when that choice is on, so statistics averages leave it out. Duration,
+  session count and training load always count.
+- **Publication.** A new snapshot freezes no pace, no speed and no elevation for
   the workout; the distance stays, and the owner's mark is kept on the
-  publication row (`workout_publications.game_distance`) for the badge. The
-  representation itself is unchanged, so the federated payload stays
+  publication row (`workout_publications.game_distance`) for the badge. A
+  publication made before the mark keeps what it froze until it is republished.
+  The representation itself is unchanged, so the federated payload stays
   byte-identical.
-- **Map and world.** Nothing changes: MyWhoosh carries no world map, and a
-  catalogued world still replaces the basemap.
+- **Assistant.** A summary keeps the distance labelled as the game's and uses
+  average power when it exists; speed, pace, elevation, splits and route
+  sections stay out. When a summary is stored, setting or clearing the mark
+  destroys it and schedules a replacement when the workout is eligible for
+  summaries. Toggling alone does not create a summary where none exists, and
+  the upgrade removes summaries already written for marked workouts.
+- **Programmatic surfaces.** MCP leaves the game's speed, pace, splits and
+  elevation out, including speed intervals, climbs and descents; its compact
+  rows keep the flag and use `null` for hidden summary figures. The REST API,
+  webhooks and account export keep the raw figures beside `game_distance: true`.
+- **Map and world.** The basemap and world image do not change: MyWhoosh
+  carries no world map, and a catalogued world still replaces the basemap. The
+  colour-by choices follow **Display**.
 
-The change is not an analysis generation: the track and the stored metrics are
-untouched. Toggling the mark rebuilds the standard-distance efforts (they are
-dropped when set, rebuilt from the stored track when cleared), recomputes the
-records inline (`Records::RecomputeService`) and refreshes the segments the
+The change is not an analysis generation: the track, stored metrics and detected
+laps are not recomputed or deleted, and clearing the mark restores the hidden
+displays. Toggling the mark still rebuilds the standard-distance efforts (they
+are dropped when set, rebuilt from the stored track when cleared), recomputes
+the records inline (`Records::RecomputeService`) and refreshes the segments the
 workout ran on.
 
 ### 7.4 Combining the two marks
@@ -379,25 +411,31 @@ pace/speed display, which is `cycling_virtual` alone in the catalog) or the
 owner's game-distance mark (§7.3) — puts average power in the third summary
 tile in place of the speed, on the activity card, and as the chart's default
 secondary line; the chart keeps its own stored selector choice, apart from the
-other charts'.
+other charts'. A game-distance recording offers no speed, pace or elevation
+there (§7.3).
 
-The fourth tile stays the elevation gain, which a rendered course still asks of
-the rider and a smart trainer still simulates. A game-distance recording reads
-its watts in the third tile and heart rate, then calories, in the fourth, since
-neither its speed nor its elevation is the athlete's. Speed keeps its place in
-the secondary metrics, the analysis tables and the chart selector; it is never a
-record, no more than the game's distance is a best effort
-([POWER.md](POWER.md) §6.3). A virtual run
+The fourth tile stays the elevation gain for an ordinary virtual ride, which a
+rendered course still asks of the rider and a smart trainer still simulates. A
+game-distance recording reads its watts in the third tile and heart rate, then
+calories, in the fourth, since neither its speed nor its elevation is the
+athlete's. For an ordinary virtual ride, speed keeps its place in the secondary
+metrics, the analysis tables and the chart selector; it is never a record, no
+more than the game's distance is a best effort
+([POWER.md](POWER.md) §6.3). A game-distance recording instead follows §7.3
+and shows none of its speed, pace or elevation figures. A virtual run
 keeps its pace, and a virtual row keeps its fixed 500 m basis with power as its
-fourth tile. A publication whose profile withholds power, and the credited
-metric set (which has no power), fall back to speed.
+fourth tile. For an unmarked ride, a publication whose profile withholds power,
+and the credited metric set (which has no power), fall back to speed.
 
 The map follows the same rule: a power-led ride offers *Puissance* first in its
 colour-by selector, the power ramp spans the bulk of its readings (the 2nd to
 98th percentile, each colour stop averaging its own slice of the route), and a
-legend names the ramp's two ends. The analysis tables read their effort column
-as average power with the speed as a quiet second line, and each split carries
-its own average power (the same sample mean as the laps).
+legend names the ramp's two ends. For an ordinary virtual ride, the analysis
+tables read their effort column as average power with the speed as a quiet
+second line, and each split carries its own average power (the same sample mean
+as the laps). A game-distance recording offers no elevation or speed colour
+option and no pace or speed secondary series; its effort column uses power alone
+(§7.3).
 
 Records, best efforts and the publication snapshot are untouched: the
 power-duration curve, and any watts-per-kilogram figure that would need a stored
@@ -450,3 +488,6 @@ body weight, are later contracts.
   proves it yields no standard-distance effort.
 - Importer, toponymy controller, enricher, place-namer and admin specs prove the
   virtual guards and the audited action.
+- `spec/requests/workout_game_distance_spec.rb` proves the hidden figures, tabs,
+  chart and map JSON; `spec/requests/game_distance_markers_spec.rb` proves the
+  badge on the phone rows, feed, credit page and source-activity picker.

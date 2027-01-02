@@ -1,3 +1,4 @@
+<% game_distance = local_assigns.fetch(:game_distance, false) %>
 <% show_heart_rate = column_present?(stops, :average_heart_rate) %>
 <% if stops.any? %>
   <div class="table-responsive allure-analysis-table">
@@ -9,8 +10,10 @@
           <th scope="col"><%= t("workouts.show.laps.name") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.distance") %></th>
           <th scope="col" class="text-end"><%= t("workouts.show.laps.time") %></th>
-          <th scope="col" class="text-end"><%= t("workouts.show.laps.gain") %></th>
-          <th scope="col" class="text-end"><%= t("workouts.show.laps.loss") %></th>
+          <% unless game_distance %>
+            <th scope="col" class="text-end"><%= t("workouts.show.laps.gain") %></th>
+            <th scope="col" class="text-end"><%= t("workouts.show.laps.loss") %></th>
+          <% end %>
           <% if show_heart_rate %><th scope="col" class="text-end allure-col-extra"><%= t("workouts.show.laps.heart_rate") %></th><% end %>
         </tr>
       </thead>
@@ -22,8 +25,10 @@
             <td><%= detected_lap_label(stop) %></td>
             <td class="text-end"><%= format_distance(stop.distance) %></td>
             <td class="text-end"><strong><%= format_duration(stop.elapsed_time) %></strong></td>
-            <td class="text-end"><%= format_elevation(stop.ascent) %></td>
-            <td class="text-end"><%= format_elevation(stop.descent) %></td>
+            <% unless game_distance %>
+              <td class="text-end"><%= format_elevation(stop.ascent) %></td>
+              <td class="text-end"><%= format_elevation(stop.descent) %></td>
+            <% end %>
             <% if show_heart_rate %><td class="text-end allure-col-extra"><%= stop.average_heart_rate || "—" %></td><% end %>
           </tr>
         <% end %>
@@ -39,7 +44,10 @@
           <strong class="allure-table-nums"><%= format_duration(stop.elapsed_time) %></strong>
         </div>
         <div class="text-secondary small allure-table-nums">
-          <%= format_distance(stop.distance) %> · <%= elevation_change(ascent: stop.ascent, descent: stop.descent) %>
+          <%= format_distance(stop.distance) %>
+          <% unless game_distance %>
+            · <%= elevation_change(ascent: stop.ascent, descent: stop.descent) %>
+          <% end %>
         </div>
       </li>
     <% end %>

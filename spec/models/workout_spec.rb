@@ -474,6 +474,46 @@ RSpec.describe Workout do
       end
     end
 
+    it "identifies only the figures hidden by the game-distance mark" do
+      marked = create(:workout, :game_distance)
+      unmarked = create(:workout)
+
+      expect(marked.game_figure?(:average_speed)).to be(true)
+      expect(marked.game_figure?("average_pace")).to be(true)
+      expect(marked.game_figure?(:distance)).to be(false)
+      expect(marked.game_figure?(:average_power)).to be(false)
+      expect(unmarked.game_figure?(:average_speed)).to be(false)
+      expect(unmarked.game_figure?("average_pace")).to be(false)
+    end
+
+    it "hides the recorded series only when the mark is set" do
+      expect(create(:workout, :game_distance).hidden_series).to eq(%i[elevation speed])
+      expect(create(:workout).hidden_series).to eq([])
+    end
+
+    it "keeps the detected laps that do not describe the game's model" do
+      marked = create(:workout, :game_distance)
+      unmarked = create(:workout)
+      [ marked, unmarked ].each do |workout|
+        create(:detected_lap, :speed_interval, workout:)
+        create(:detected_lap, :power_interval, workout:)
+        create(:detected_lap, :climb, workout:)
+        create(:detected_lap, :descent, workout:)
+        create(:detected_lap, :stop, workout:)
+        create(:detected_lap, :loop, workout:)
+      end
+
+      marked_laps = marked.shown_detected_laps
+      expect(marked_laps).to be_a(ActiveRecord::Relation)
+      expect(marked_laps.pluck(:source)).to contain_exactly("power_interval", "stop", "loop")
+      expect(marked_laps.laps.chronological.pluck(:source)).to contain_exactly("loop")
+      expect(marked_laps.efforts.chronological.pluck(:source)).to contain_exactly("power_interval")
+      expect(marked_laps.climbs).to be_empty
+      expect(unmarked.shown_detected_laps.pluck(:source)).to contain_exactly(
+        "speed_interval", "power_interval", "climb", "descent", "stop", "loop"
+      )
+    end
+
     it "counts its distance and elevation only when the account asks" do
       user = create(:user)
       workout = create(:workout, :game_distance, user:, distance: 5_000, ascent: 120, descent: 30)
@@ -488,6 +528,56 @@ RSpec.describe Workout do
       expect(workout.counted_ascent).to eq(120)
       expect(Workout.counted_sum_node(:distance, user).to_sql)
         .to eq('COALESCE(SUM("workouts"."distance"), 0)')
+    end
+
+    describe "assistant summary refresh", :assistant do
+      let(:user) { create(:user, ai_enabled: true) }
+      let(:virtual_sport) { create(:sport, virtual: true) }
+
+      it "replaces a ready summary when the mark is set" do
+        workout = create(:workout, user:, sport: virtual_sport)
+        summary = create(:workout_summary, :ready, workout:)
+
+        workout.update!(game_distance: true)
+
+        refreshed = workout.reload.assistant_summary
+        expect(refreshed).to be_pending
+        expect(refreshed.id).not_to eq(summary.id)
+        expect { summary.reload }.to raise_error(ActiveRecord::RecordNotFound)
+        expect(Workouts::GenerateSummaryJob).to have_been_enqueued.with(workout)
+      end
+
+      it "replaces a ready summary when the mark is cleared" do
+        workout = create(:workout, :game_distance, user:)
+        summary = create(:workout_summary, :ready, workout:)
+
+        workout.update!(game_distance: false)
+
+        refreshed = workout.reload.assistant_summary
+        expect(refreshed).to be_pending
+        expect(refreshed.id).not_to eq(summary.id)
+        expect { summary.reload }.to raise_error(ActiveRecord::RecordNotFound)
+        expect(Workouts::GenerateSummaryJob).to have_been_enqueued.with(workout)
+      end
+
+      it "refreshes a summary for a workout started 60 days ago" do
+        workout = create(:workout, user:, sport: virtual_sport, started_at: 60.days.ago)
+        create(:workout_summary, :ready, workout:)
+
+        workout.update!(game_distance: true)
+
+        expect(workout.reload.assistant_summary).to be_pending
+        expect(Workouts::GenerateSummaryJob).to have_been_enqueued.with(workout)
+      end
+
+      it "gets no summary when the workout did not have one" do
+        workout = create(:workout, user:, sport: virtual_sport)
+
+        expect { workout.update!(game_distance: true) }.not_to change(WorkoutSummary, :count)
+
+        expect(workout.reload.assistant_summary).to be_nil
+        expect(Workouts::GenerateSummaryJob).not_to have_been_enqueued
+      end
     end
 
     it "refuses a metric it does not know" do

@@ -113,6 +113,20 @@ RSpec.describe Allure::Gpx::TrackSeries do
       expect(described_class.new(segments:).call[:features].first[:properties][:elevation])
         .to eq([ 0.0, 0.0 ])
     end
+
+    it "leaves named metrics out while keeping the others" do
+      segments = [ segment(distance: 10.0, points: [
+        point(distance: 0.0, elevation: 100.0, speed: 2.5, power: 200),
+        point(distance: 10.0, elevation: 110.0, speed: 3.0, power: 220)
+      ]) ]
+
+      properties = described_class.new(segments:, without: %i[elevation speed]).call[:features].first[:properties]
+
+      expect(properties).not_to have_key(:elevation)
+      expect(properties).not_to have_key(:speed)
+      expect(properties[:power]).to eq([ 200, 220 ])
+      expect(properties[:distance]).to eq([ 0.0, 10.0 ])
+    end
   end
 
   it "agrees with ChartSeries on cumulative distance, which hover synchronisation relies on" do

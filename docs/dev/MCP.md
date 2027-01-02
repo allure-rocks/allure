@@ -148,7 +148,7 @@ Answer:
 | `splits` | rows over `split_distance`, defaulting to the pace basis, multiplied by five until at most 60 rows; `grade_adjusted_pace` in s/km where the sport has it |
 | `best_efforts` | standard-distance efforts with the owner's personal place |
 | `power_efforts` | best powers over the standard durations (5 s, 1 min, 5 min, 20 min, 60 min) with the owner's personal place, the window's start and its distances (null on a duration-only session) |
-| `segment_efforts` | the REST `SegmentEffort` plus `own_history`: attempts, best and median own time, this effort's rank among the athlete's own efforts, the previous attempt; `leaderboard` follows the REST rule and is null when the athlete is alone on the board |
+| `segment_efforts` | the REST `SegmentEffort` plus `own_history`: attempts, best and median own time, this effort's rank among the athlete's own efforts, the previous attempt; `own_history` leaves out the efforts of game-distance recordings, whose time the game computed; `leaderboard` follows the REST rule and is null when the athlete is alone on the board |
 | `training` | the 28 days before: totals for the sport and for every sport, and the last five workouts of the sport as list rows |
 | `series` | optional, as §5.3 |
 | `geometry` | optional, as §4 |
@@ -156,6 +156,10 @@ Answer:
 
 Owner-only derivations (places, anomalies, detected laps, personal places,
 notes) are included: the reader is the owner.
+
+For `game_distance: true`, the answer leaves out the game's speed, pace, splits
+and elevation, including speed intervals, climbs and descents. The REST API
+keeps the raw figures beside the flag.
 
 ### 5.2 `list_workouts`
 
@@ -165,7 +169,9 @@ account's zone), `place`, `query`, `commute`, `limit` (1–100, default 20),
 title, sport, commute, UTC and local start, distance, times, ascent, average
 speed and pace, heart rate, power, places); `next_cursor` is an encrypted
 `Api::Rest::V1::Cursor` bound to `mcp:list_workouts`. An unknown sport, a bad
-date or a foreign cursor is a tool error.
+date or a foreign cursor is a tool error. Rows marked `game_distance: true` keep
+the distance and flag, with null `ascent`, `average_speed` and `average_pace`.
+The REST API keeps the raw figures beside the flag.
 
 ### 5.3 `get_workout_series`
 
@@ -178,7 +184,9 @@ the same class, which keeps extremes and gap boundaries. The answer is a table
 — `columns` (`distance`, `elapsed_time`, the series, and `recording_segment`
 when there are several) and `rows` — with `recorded_series`,
 `missing_series`, `points_in_range` and `points_returned`. Never a
-coordinate.
+coordinate. `game_distance` is returned beside `sport`. For a marked workout,
+elevation and speed are never returned; a requested hidden series is listed in
+`missing_series`. The REST API keeps the raw figures beside the flag.
 
 ## 6. Code layout
 

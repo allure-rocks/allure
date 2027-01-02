@@ -88,6 +88,7 @@ RSpec.describe "MCP endpoint (docs/dev/MCP.md)", type: :request do
       expect(tools.pluck("name")).to contain_exactly("get_workout_context", "list_workouts", "get_workout_series")
       expect(tools.map { it.dig("annotations", "readOnlyHint") }).to all(be(true))
       expect(tools.map { it.dig("inputSchema", "additionalProperties") }).to all(be(false))
+      tools.each { |tool| expect(tool["description"]).to include("game_distance") }
     end
 
     it "refuses unknown arguments as a tool error" do
@@ -125,6 +126,19 @@ RSpec.describe "MCP endpoint (docs/dev/MCP.md)", type: :request do
       answer, error = call_tool("list_workouts", { sport: "quidditch" })
       expect(error).to be(true)
       expect(answer).to include("quidditch")
+    end
+
+    it "marks a game distance and nulls its compact figures" do
+      marked = create(:workout, user:, sport: catalog_sport("rowing_virtual"), game_distance: true,
+                                distance: 62_400.0, ascent: 120.0, average_speed: 4.0, average_pace: 250,
+                                average_power: 210, started_at: Time.zone.parse("2026-08-20 07:00"))
+
+      answer, error = call_tool("list_workouts")
+      row = answer["workouts"].find { it["id"] == marked.to_param }
+
+      expect(error).to be(false)
+      expect(row).to include("game_distance" => true, "distance" => 62_400, "ascent" => nil,
+                             "average_speed" => nil, "average_pace" => nil, "average_power" => 210)
     end
   end
 
@@ -245,6 +259,32 @@ RSpec.describe "MCP endpoint (docs/dev/MCP.md)", type: :request do
         expect(answer).to start_with("No workout")
       end
     end
+
+    context "with a game-distance workout" do
+      let(:workout) do
+        create(:workout, user:, sport: catalog_sport("rowing_virtual"), game_distance: true, distance: 1_000,
+                         average_speed: 2.5, average_pace: 200, average_power: 210, ascent: 120.0,
+                         started_at: Time.zone.parse("2026-08-20 07:00"))
+      end
+
+      it "omits the game's figures and keeps the athlete's power" do
+        create(:detected_lap, :climb, workout:)
+        create(:detected_lap, :speed_interval, workout:)
+        create(:segment_effort, workout:)
+
+        answer, error = call_tool("get_workout_context", { workout_id: workout.to_param, include_series: true })
+
+        expect(error).to be(false)
+        expect(answer["workout"]).to include("game_distance" => true, "average_power" => 210)
+        expect(answer["workout"].keys).not_to include("average_speed", "average_pace", "max_speed", "ascent",
+                                                      "descent", "min_elevation", "max_elevation")
+        expect(answer["workout"]["plausible_values"]).not_to have_key("max_speed")
+        expect(answer).not_to have_key("splits")
+        expect(answer.dig("laps", "detected").keys).not_to include("climb", "speed_interval")
+        expect(answer["segment_efforts"].sole).to include("average_power" => 200)
+        expect(answer["series"]["columns"]).to eq(%w[distance elapsed_time heart_rate])
+      end
+    end
   end
 
   describe "get_workout_series" do
@@ -276,6 +316,29 @@ RSpec.describe "MCP endpoint (docs/dev/MCP.md)", type: :request do
 
       expect(error).to be(true)
       expect(answer).to include("from_time")
+    end
+
+    context "with a game-distance workout" do
+      let(:workout) do
+        create(:workout, user:, sport: catalog_sport("rowing_virtual"), game_distance: true, distance: 1_000,
+                         average_speed: 2.5, average_power: 210,
+                         started_at: Time.zone.parse("2026-08-20 07:00"))
+      end
+
+      it "hides elevation and speed and reports them as missing when requested" do
+        answer, error = call_tool("get_workout_series", {
+                                    workout_id: workout.to_param, series: %w[elevation speed heart_rate power]
+                                  })
+
+        expect(error).to be(false)
+        expect(answer).to include("sport" => "rowing_virtual", "game_distance" => true)
+        expect(answer["series"]["columns"]).to eq(%w[distance elapsed_time heart_rate])
+        expect(answer["series"]["recorded_series"]).to eq(%w[heart_rate])
+        expect(answer["series"]["missing_series"]).to eq(%w[elevation speed power])
+
+        default_answer, = call_tool("get_workout_series", { workout_id: workout.to_param })
+        expect(default_answer["series"]["columns"]).to eq(%w[distance elapsed_time heart_rate])
+      end
     end
   end
 end

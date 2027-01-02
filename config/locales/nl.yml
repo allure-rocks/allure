@@ -3060,7 +3060,7 @@ nl:
       records_excluded: Uitsluiten van records
       records_excluded_hint: Deze activiteit levert geen record op, ook geen persoonlijk beste tijd op een segment, en verschijnt in geen enkel klassement. De analyse en totalen blijven ongewijzigd. Handig voor een Zwift-groepstraining, waarvan de snelheid niet van je wattage afhangt.
       game_distance: Door het spel berekende afstand
-      game_distance_hint: "Het spel heeft je inspanning omgerekend met het model van een andere machine: de afstand, de snelheid en het hoogteverschil beschrijven het spel, niet je inspanning. Vermogen, duur en hartslag blijven je eigen metingen; tempo en hoogteverschil worden verborgen, de afstand blijft zichtbaar en gemarkeerd. Handig voor roeien in een wielerspel."
+      game_distance_hint: "Het spel heeft je inspanning omgerekend met het model van een andere machine: de afstand, de snelheid en het hoogteverschil beschrijven het spel, niet je inspanning. Vermogen, duur en hartslag blijven je eigen metingen; tempo, snelheid, tussentijden en hoogteverschil worden verborgen, de afstand blijft zichtbaar en gemarkeerd. Handig voor roeien in een wielerspel."
       equipment: Gebruikte uitrusting
       equipment_hint: Kies de uitrusting die je voor deze activiteit hebt gebruikt. Inactieve uitrusting kan niet opnieuw worden gekoppeld.
       equipment_inactive: inactief
@@ -6015,6 +6015,7 @@ nl:
         finish: "finish"
         passage: "onderweg"
       venue: "Wereld: %{place}"
+      game_distance: "%{distance} (spelafstand)"
       regular_place: "%{place}: %{count} activiteiten dit jaar"
       place_kind: "%{name} (%{kind})"
       place_kinds:

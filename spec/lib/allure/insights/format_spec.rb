@@ -17,11 +17,11 @@ RSpec.describe Allure::Insights::Format do
     it "matches WorkoutsHelper in #{locale} (#{units})" do
       format = format_for(locale, units)
       source = <<~ERB
-        <%= format_distance(6123.4, unit_system: "#{units}", precision: 1) %>|<%= format_distance(612.0, unit_system: "#{units}") %>|<%= format_elevation(850.4, unit_system: "#{units}") %>|<%= format_speed(7.4938, unit_system: "#{units}") %>|<%= format_pace(133, unit_system: "#{units}") %>|<%= format_duration_human(9660) %>|<%= format_grade(4.64) %>
+        <%= format_distance(6123.4, unit_system: "#{units}", precision: 1) %>|<%= format_distance(612.0, unit_system: "#{units}") %>|<%= format_elevation(850.4, unit_system: "#{units}") %>|<%= format_speed(7.4938, unit_system: "#{units}") %>|<%= format_pace(133, unit_system: "#{units}") %>|<%= format_duration_human(9660) %>|<%= format_grade(4.64) %>|<%= format_power(321.4) %>
       ERB
       expected = [
         format.distance(6_123.4, precision: 1), format.distance(612.0), format.elevation(850.4),
-        format.speed(7.4938), format.pace(133), format.duration_human(9_660), format.grade(4.64)
+        format.speed(7.4938), format.pace(133), format.duration_human(9_660), format.grade(4.64), format.power(321.4)
       ].join("|")
 
       expect(rendered(source, locale:)).to eq(expected)
