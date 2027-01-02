@@ -239,7 +239,10 @@ route sections are left out because they describe the game, not the athlete.
   (`own_history`): the delta in time, from five seconds.
 - `training` — the four weeks before the sport: their volume, and the workout
   against the sport's average workout of the window when the ratio is under
-  0.7 or at least 1.3.
+  0.7 or at least 1.3. Both use `distance_workouts`, the number of outings
+  whose distance the totals count (game-distance recordings only when the
+  account counts them), so the average and the volume sentence name the same
+  set; at least two are needed.
 - `history` — the year before, all from `history` and never a fabricated
   figure:
   - the pace against the usual one over a comparable distance (0.6 to 1.6

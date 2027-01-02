@@ -208,6 +208,31 @@ RSpec.describe Workouts::ContextPayload do
     end
   end
 
+  context "with game-distance totals" do
+    let(:sport) { catalog_sport("rowing_virtual") }
+    let(:workout) do
+      create(:workout, user:, sport:, started_at: Time.zone.parse("2026-11-17 09:00:00"))
+    end
+
+    before do
+      create(:workout, user:, sport:, game_distance: true, distance: 5_000.0,
+                       started_at: Time.zone.parse("2026-10-25 09:00:00"))
+      create(:workout, user:, sport:, distance: 7_000.0,
+                       started_at: Time.zone.parse("2026-11-10 09:00:00"))
+    end
+
+    it "counts only the outings whose distance the total counts" do
+      expect(payload[:training][:same_sport]).to include(workouts: 2, distance_workouts: 1, distance: 7_000)
+      expect(payload[:training][:all_sports]).to include(workouts: 2, distance_workouts: 1, distance: 7_000)
+
+      user.update!(count_game_distance: true)
+      totals = described_class.new(workout, user:).call[:training]
+
+      expect(totals[:same_sport]).to include(workouts: 2, distance_workouts: 2, distance: 12_000)
+      expect(totals[:all_sports]).to include(workouts: 2, distance_workouts: 2, distance: 12_000)
+    end
+  end
+
   context "with the companions section" do
     let(:options) { { include_history: true, include_companions: true } }
     let(:workout) do

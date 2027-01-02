@@ -469,14 +469,16 @@ module Workouts
     end
 
     def totals(scope)
-      count, distance, moving, elapsed, ascent = scope.pick(
+      count, distance_workouts, distance, moving, elapsed, ascent = scope.pick(
         Arel.sql("COUNT(*)"),
+        Arel::Nodes::NamedFunction.new("COUNT", [ Workout.counted_metric_node(:distance, user) ]),
         Workout.counted_sum_node(:distance, user),
         Arel.sql("COALESCE(SUM(moving_time), 0)"),
         Arel.sql("COALESCE(SUM(duration), 0)"),
         Workout.counted_sum_node(:ascent, user)
       )
-      { workouts: count, distance: number(distance), moving_time: moving.to_i, elapsed_time: elapsed.to_i, ascent: number(ascent) }
+      { workouts: count, distance_workouts:, distance: number(distance), moving_time: moving.to_i,
+        elapsed_time: elapsed.to_i, ascent: number(ascent) }
     end
 
     # The class methods shared with the other tools, with this workout's owner.
