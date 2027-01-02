@@ -149,7 +149,7 @@ Answer:
 | `best_efforts` | standard-distance efforts with the owner's personal place |
 | `power_efforts` | best powers over the standard durations (5 s, 1 min, 5 min, 20 min, 60 min) with the owner's personal place, the window's start and its distances (null on a duration-only session) |
 | `segment_efforts` | the REST `SegmentEffort` plus `own_history`: attempts, best and median own time, this effort's rank among the athlete's own efforts, the previous attempt; `own_history` leaves out the efforts of game-distance recordings, whose time the game computed; `leaderboard` follows the REST rule and is null when the athlete is alone on the board |
-| `training` | the 28 days before: totals for the sport and for every sport, and the last five workouts of the sport as list rows |
+| `training` | the 28 days before: totals for the sport and for every sport, including `distance_workouts` (the number of outings whose distance the total counts), and the last five workouts of the sport as list rows |
 | `series` | optional, as §5.3 |
 | `geometry` | optional, as §4 |
 | `location_level` | the token's effective level |

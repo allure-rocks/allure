@@ -340,7 +340,7 @@ module Allure
         totals = context.dig(:training, :same_sport)
         return [] unless totals.is_a?(Hash)
 
-        count = totals[:workouts].to_i
+        count = totals[:distance_workouts].to_i
         distance = totals[:distance].to_f
         return [] if count < 2 || distance <= 0
 

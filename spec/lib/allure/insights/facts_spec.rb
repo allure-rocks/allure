@@ -26,8 +26,8 @@ RSpec.describe Allure::Insights::Facts do
       segment_efforts: [],
       training: {
         window_days: 28,
-        same_sport: { workouts: 10, distance: 500_000.0, moving_time: 20_000, elapsed_time: 21_000, ascent: 5_000 },
-        all_sports: { workouts: 12, distance: 600_000.0, moving_time: 25_000, elapsed_time: 26_000, ascent: 6_000 },
+        same_sport: { workouts: 10, distance_workouts: 10, distance: 500_000.0, moving_time: 20_000, elapsed_time: 21_000, ascent: 5_000 },
+        all_sports: { workouts: 12, distance_workouts: 12, distance: 600_000.0, moving_time: 25_000, elapsed_time: 26_000, ascent: 6_000 },
         recent_same_sport: []
       }
     }
@@ -595,9 +595,23 @@ RSpec.describe Allure::Insights::Facts do
       expect(fact(facts, "training:volume").display).to eq("500,0 km sur 10 activités en 28 jours")
     end
 
-    it "writes nothing without enough history" do
+    it "averages and counts only the outings whose distance counts" do
       context = base_context
-      context[:training][:same_sport] = { workouts: 1, distance: 0.0 }
+      context[:workout][:distance] = 20_000.0
+      context[:training][:same_sport] = {
+        workouts: 6, distance_workouts: 2, distance: 20_000.0,
+        moving_time: 20_000, elapsed_time: 21_000, ascent: 5_000
+      }
+
+      facts = build(context)
+
+      expect(fact(facts, "training:ratio").display).to eq("2,0 fois votre activité moyenne sur 28 jours (10,0 km)")
+      expect(fact(facts, "training:volume").display).to eq("20,0 km sur 2 activités en 28 jours")
+    end
+
+    it "writes nothing when only one outing counts its distance" do
+      context = base_context
+      context[:training][:same_sport] = { workouts: 6, distance_workouts: 1, distance: 10_000.0 }
 
       expect(build(context).select { it.kind == "training" }).to be_empty
     end
@@ -964,7 +978,7 @@ RSpec.describe Allure::Insights::Facts do
           own_history: { attempts: 6, median_time: 1_200, previous_attempt: { elapsed_time: 1_210 } } }
       ]
       context[:training][:same_sport] = {
-        workouts: 10, distance: 500_000.0, moving_time: 20_000, elapsed_time: 21_000, ascent: 5_000
+        workouts: 10, distance_workouts: 10, distance: 500_000.0, moving_time: 20_000, elapsed_time: 21_000, ascent: 5_000
       }
       context[:history] = {
         same_sport: Array.new(6) do |index|

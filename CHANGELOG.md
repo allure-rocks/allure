@@ -33,6 +33,9 @@ The developer contracts are published under `docs/dev/`; see
 
 ### Fixed
 
+- The assistant's four-week average and volume now use only the outings whose
+  distance the account counts, so a game-distance recording no longer lowers
+  the average workout or gets mixed into the volume sentence.
 - The discover map now opens on the first real positioned outing in a bounded
   newest-first candidate set, skipping virtual and credited-virtual sources
   without per-row queries, while an already-granted device position still takes
