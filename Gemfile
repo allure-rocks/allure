@@ -12,10 +12,10 @@ gem "rgeo", "~> 3.1"
 gem "rgeo-geojson", "~> 2.2"
 # GPX is parsed through Nokogiri::XML::Reader so point limits can be enforced
 # while streaming and parser-specific objects never enter the domain layer.
-gem "nokogiri", "~> 1.19"
+gem "nokogiri", "~> 1.20"
 # ZIP batch imports are read in-process so archive paths are never extracted
 # through a shell command.
-gem "rubyzip", "~> 3.9"
+gem "rubyzip", "~> 3.10"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
@@ -35,7 +35,7 @@ gem "webauthn", "~> 3.5"
 # provider, and Sign in with Apple's form-post flow.
 gem "omniauth", "~> 2.4"
 gem "omniauth-rails_csrf_protection", "~> 2.0"
-gem "omniauth_openid_connect", "~> 0.8"
+gem "omniauth_openid_connect", "~> 0.9"
 gem "omniauth-apple", "~> 1.3"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
@@ -78,7 +78,7 @@ gem "httparty"
 gem "multipart-post"
 # The Model Context Protocol endpoint for AI assistants (docs/dev/MCP.md), served
 # stateless from a controller; the official SDK tracks protocol revisions.
-gem "mcp", "~> 1.14"
+gem "mcp", "~> 1.15"
 # Push notifications for the iOS companion (docs/dev/PUSH.md): RFC 8291
 # payload encryption and the VAPID header; the request itself goes through the
 # federation client and its SSRF guard.
